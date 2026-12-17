@@ -1,0 +1,41 @@
+// "Emberwake Beamer": a small receiver app for the Google TV projector. It only shows the picture and plays the
+// sound the tablet streams (see app/.../StreamHost.java); no game code inside, so it stays tiny.
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.emberwake.beamer'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.emberwake.beamer"
+        minSdk 30
+        targetSdk 35
+        versionCode project.hasProperty('versionCode') ? project.property('versionCode').toInteger() : 1
+        versionName project.hasProperty('versionName') ? project.property('versionName') : "1.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../emberwake-release.jks')
+            storePassword 'emberwake'
+            keyAlias 'emberwake'
+            keyPassword 'emberwake'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

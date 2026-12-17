@@ -1,0 +1,88 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.emberwake.game'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.emberwake.game"
+        minSdk 31
+        targetSdk 35
+        versionCode project.hasProperty('versionCode') ? project.property('versionCode').toInteger() : 1
+        versionName project.hasProperty('versionName') ? project.property('versionName') : "1.0"
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    // Three apps from one game: the tablet build (Xbox controller), the phone build (touch) and the TV build.
+    flavorDimensions = ["device"]
+    productFlavors {
+        tablet {
+            dimension "device"
+            applicationId "com.emberwake.game"
+            resValue "string", "app_name", "Emberwake"
+        }
+        phone {
+            dimension "device"
+            applicationId "com.emberwake.game.phone"
+            resValue "string", "app_name", "Emberwake Mobile"
+        }
+        // the TV build: Google TV / Android TV (a projector or a television), controller only
+        tv {
+            dimension "device"
+            applicationId "com.emberwake.game.tv"
+            resValue "string", "app_name", "Emberwake TV"
+        }
+    }
+
+    signingConfigs {
+        release {
+            // Dedicated sideload key for this private project (keeps updates installable over each other).
+            storeFile file('../emberwake-release.jks')
+            storePassword 'emberwake'
+            keyAlias 'emberwake'
+            keyPassword 'emberwake'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        prefab true
+    }
+    sourceSets {
+        main {
+            assets.srcDirs += files('../../assets')
+        }
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+    androidResources {
+        // Keep game assets uncompressed where it helps streaming; audio/models are already compressed.
+        noCompress += ['ogg', 'glb', 'ktx2']
+    }
+}
+
+dependencies {
+    implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")
+    implementation libs.appcompat
+    implementation libs.core
+    implementation libs.games.activity
+}

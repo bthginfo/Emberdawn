@@ -1,0 +1,221 @@
+//! Contextual onboarding hints – each shown once per character, right when it matters.
+
+use super::theme::*;
+use crate::assets::GameAssets;
+use crate::combat::ai::Enemy;
+use crate::combat::{Player, Unit};
+use crate::input::{Btn, Controls};
+use crate::loot::Loot;
+use crate::npc::NpcTag;
+use crate::save::Character;
+use crate::states::{AppState, PlayState};
+use bevy::prelude::*;
+
+#[derive(Component)]
+struct HintRoot;
+
+#[derive(Resource, Default)]
+struct HintState {
+    current: Option<(&'static str, f32)>,
+    elapsed: f32,
+}
+
+struct HintDef {
+    id: &'static str,
+    title: &'static str,
+    lines: &'static [(Btn, &'static str)],
+    /// the same, told for the phone's touch controls
+    touch: &'static [&'static str],
+}
+
+const HINTS: &[HintDef] = &[
+    HintDef {
+        id: "move",
+        title: "Willkommen in Aldmere",
+        lines: &[(Btn::L3, "Linker Stick: Bewegen"), (Btn::R3, "Rechter Stick: Kamera · R3: zentrieren")],
+        touch: &["Linke Bildschirmhälfte: Daumen ziehen zum Laufen", "Rechte Hälfte wischen: Kamera drehen · zwei Finger: Zoom"],
+    },
+    HintDef {
+        id: "talk",
+        title: "Ein Auftrag wartet",
+        lines: &[(Btn::A, "Gelbes ! über dem Kopf = neue Quest. Hingehen und A drücken.")],
+        touch: &["Gelbes ! über dem Kopf = neue Quest. Hingehen und den Sprechen-Knopf antippen."],
+    },
+    HintDef {
+        id: "target",
+        title: "Kampf",
+        lines: &[(Btn::RB, "Ziel wählen (Fähigkeiten wählen auch automatisch)"), (Btn::RT, "RT · X · Y · B: Fähigkeiten, dazwischen greift Ihr von selbst an"), (Btn::LT, "LT halten: zweites Tastenkreuz · RB halten: drittes · LT + ←/→: andere Leiste")],
+        touch: &["Großer Knopf unten rechts: Fähigkeit 1", "Runde Knöpfe daneben: weitere Fähigkeiten · Knopf „1/3“: andere Leiste", "Dazwischen greift Ihr von selbst an (abschaltbar in den Optionen)", "Auge-Knopf: nächstes Ziel"],
+    },
+    HintDef { id: "loot", title: "Beute!", lines: &[(Btn::A, "Funkelnde Gegner plündern")], touch: &["Zu funkelnden Gegnern laufen und „Plündern“ antippen"] },
+    HintDef {
+        id: "potion",
+        title: "Gefahr!",
+        lines: &[(Btn::Up, "Heiltrank trinken"), (Btn::LB, "Ausweichrolle aus roten Markierungen")],
+        touch: &["Grüner Trank unten: heilen", "Feder-Knopf: Ausweichrolle"],
+    },
+    HintDef {
+        id: "dodge",
+        title: "Rote Markierung!",
+        lines: &[(Btn::LB, "Ausweichen! Rote Flächen kündigen starke Angriffe an.")],
+        touch: &["Feder-Knopf: Ausweichen! Rote Flächen kündigen starke Angriffe an."],
+    },
+    HintDef { id: "quest_ready", title: "Quest erfüllt", lines: &[(Btn::Select, "Gelbes ? = abgeben. Die Karte zeigt, wo.")], touch: &["Gelbes ? = abgeben. Minikarte antippen: Karte"] },
+    HintDef { id: "menu", title: "Ausrüstung & Fähigkeiten", lines: &[(Btn::Start, "Menü: Taschen, Zauberbuch, Talente, Quests")], touch: &["Menü-Knopf oben rechts (drei Striche): Taschen, Zauberbuch, Talente, Quests"] },
+    HintDef { id: "talent", title: "Talentpunkt verfügbar", lines: &[(Btn::Start, "Menü → Talente: Euren Stil formen")], touch: &["Menü → Talente: Euren Stil formen"] },
+    HintDef { id: "mount", title: "Glutross", lines: &[(Btn::L3, "Reittier rufen (außerhalb des Kampfes)")], touch: &["Pfoten-Knopf unten: Reittier rufen (außerhalb des Kampfes)"] },
+    HintDef {
+        id: "spec",
+        title: "Spezialisierung verfügbar",
+        lines: &[(Btn::A, "Gildenmeisterin Odila in Herdmoor lehrt die Wege der Meisterschaft"), (Btn::Start, "Menü → Talente → X: die drei Wege ansehen")],
+        touch: &["Gildenmeisterin Odila in Herdmoor lehrt die Wege der Meisterschaft", "Menü → Talente → „Spezialisierung“: die drei Wege ansehen"],
+    },
+    HintDef {
+        id: "ascent",
+        title: "Aufstieg verfügbar",
+        lines: &[(Btn::A, "Gildenmeisterin Odila in Herdmoor zeigt die Pfade des Aufstiegs"), (Btn::Start, "Menü → Talente → X → X: zweite Spezialisierung")],
+        touch: &["Gildenmeisterin Odila in Herdmoor zeigt die Pfade des Aufstiegs", "Menü → Talente → „Aufstieg“: zweite Spezialisierung"],
+    },
+    HintDef {
+        id: "spec_points",
+        title: "Spezialisierungspunkte",
+        lines: &[(Btn::Start, "Menü → Talente → X: Euer Spezialisierungsbaum")],
+        touch: &["Menü → Talente → „Spezialisierung“: Euer Spezialisierungsbaum"],
+    },
+];
+
+fn def(id: &str) -> &'static HintDef {
+    HINTS.iter().find(|h| h.id == id).unwrap()
+}
+
+#[allow(clippy::too_many_arguments)]
+fn trigger_hints(
+    mut st: ResMut<HintState>,
+    mut character: ResMut<Character>,
+    time: Res<Time<Real>>,
+    player: Query<(&Transform, &Unit), With<Player>>,
+    enemies: Query<(&Transform, &Unit), (With<Enemy>, Without<Player>)>,
+    npcs: Query<(&Transform, &NpcTag), Without<Player>>,
+    corpses: Query<(&Transform, &Loot), Without<Player>>,
+    telegraphs: Query<&crate::vfx::TeleFill>,
+    state: Res<State<PlayState>>,
+) {
+    st.elapsed += time.delta_secs();
+    if let Some((_, t)) = st.current.as_mut() {
+        *t -= time.delta_secs();
+        if *t <= 0.0 {
+            st.current = None;
+        }
+        return;
+    }
+    if *state.get() != PlayState::World || st.elapsed < 1.5 {
+        return;
+    }
+    let Ok((ptf, pu)) = player.single() else { return };
+    let done = |c: &Character, id: &str| c.tutorial_done.iter().any(|x| x == id);
+    let c = character.bypass_change_detection();
+    let p = ptf.translation;
+    let mut want: Option<&'static str> = None;
+    if !done(c, "move") {
+        want = Some("move");
+    } else if !done(c, "talk") && c.quests.is_empty() && c.done.is_empty() && st.elapsed > 9.0 {
+        if npcs.iter().any(|(t, tag)| t.translation.distance(p) < 25.0 && !crate::quests::offers(c, tag.0).is_empty()) {
+            want = Some("talk");
+        }
+    } else if !done(c, "target") && enemies.iter().any(|(t, u)| !u.dead && t.translation.distance(p) < 26.0) {
+        want = Some("target");
+    } else if !done(c, "loot") && corpses.iter().any(|(t, l)| !l.is_empty() && t.translation.distance(p) < 14.0) {
+        want = Some("loot");
+    } else if !done(c, "potion") && pu.hp_frac() < 0.45 && pu.in_combat() {
+        want = Some("potion");
+    } else if !done(c, "dodge") && !telegraphs.is_empty() {
+        want = Some("dodge");
+    } else if !done(c, "quest_ready") && c.quests.iter().any(|q| crate::quests::objectives_done(c, q.id)) {
+        want = Some("quest_ready");
+    } else if !done(c, "menu") && c.done.len() >= 2 {
+        want = Some("menu");
+    } else if !done(c, "talent") && c.level >= 5 && c.talent_points_spent() == 0 {
+        want = Some("talent");
+    } else if !done(c, "mount") && c.has_mount {
+        want = Some("mount");
+    } else if !done(c, "spec") && c.spec_ready() {
+        want = Some("spec");
+    } else if !done(c, "ascent") && c.ascent_ready() {
+        want = Some("ascent");
+    } else if !done(c, "spec_points") && c.spec.is_some() && c.spec_points_spent() == 0 && c.spec_points_left() > 0 {
+        want = Some("spec_points");
+    }
+    if let Some(id) = want {
+        c.tutorial_done.push(id.to_string());
+        st.current = Some((id, if id == "move" { 9.0 } else { 7.5 }));
+    }
+}
+
+fn draw_hint(
+    mut commands: Commands,
+    st: Res<HintState>,
+    roots: Query<Entity, With<HintRoot>>,
+    ga: Res<GameAssets>,
+    controls: Res<Controls>,
+    mut last: Local<Option<&'static str>>,
+    state: Res<State<PlayState>>,
+) {
+    let cur = if *state.get() == PlayState::World { st.current.map(|c| c.0) } else { None };
+    if cur == *last {
+        return;
+    }
+    *last = cur;
+    for r in &roots {
+        commands.entity(r).despawn();
+    }
+    let Some(id) = cur else { return };
+    let h = def(id);
+    commands
+        .spawn((
+            Node {
+                position_type: PositionType::Absolute,
+                left: px(16),
+                top: px(if crate::platform::is_phone() { 118 } else { 150 }),
+                flex_direction: FlexDirection::Column,
+                row_gap: px(6),
+                padding: UiRect::all(px(12)),
+                border: UiRect::left(px(3)),
+                border_radius: BorderRadius::all(px(8)),
+                max_width: px(380),
+                ..default()
+            },
+            BackgroundColor(INDIGO_SOFT),
+            BorderColor::all(GOLD_HI),
+            GlobalZIndex(30),
+            HintRoot,
+            DespawnOnExit(AppState::Playing),
+        ))
+        .with_children(|p| {
+            p.spawn(text(&ga, h.title, FontKind::Title, 17.0, GOLD_HI));
+            if crate::platform::is_phone() {
+                for line in h.touch {
+                    p.spawn(Node { flex_direction: FlexDirection::Row, column_gap: px(8), align_items: AlignItems::Center, ..default() }).with_children(|r| {
+                        r.spawn((Node { width: px(8), height: px(8), border_radius: BorderRadius::MAX, ..default() }, BackgroundColor(GOLD_HI)));
+                        r.spawn(text(&ga, *line, FontKind::Ui, 15.0, PARCH));
+                    });
+                }
+            } else {
+                for (b, line) in h.lines {
+                    p.spawn(Node { flex_direction: FlexDirection::Row, column_gap: px(8), align_items: AlignItems::Center, ..default() }).with_children(|r| {
+                        badge(r, &ga, *b, controls.device, 22.0);
+                        r.spawn(text(&ga, *line, FontKind::Ui, 15.0, PARCH));
+                    });
+                }
+            }
+        });
+}
+
+pub struct HintsPlugin;
+
+impl Plugin for HintsPlugin {
+    fn build(&self, app: &mut App) {
+        app.init_resource::<HintState>()
+            .add_systems(OnEnter(AppState::Playing), |mut st: ResMut<HintState>| *st = HintState::default())
+            .add_systems(Update, (trigger_hints, draw_hint).chain().run_if(in_state(AppState::Playing)));
+    }
+}

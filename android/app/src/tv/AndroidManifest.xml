@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The TV build (Google TV / Android TV: a projector such as the XGIMI Elfin Flip, or a television): started from
+     the TV's own launcher row, with its banner; played with a controller; the screen in its game mode (no motion
+     smoothing or picture processing in between: less delay between the stick and the picture). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+
+    <application android:banner="@drawable/tv_banner">
+        <activity
+            android:name=".MainActivity"
+            android:preferMinimalPostProcessing="true"
+            android:screenOrientation="landscape"
+            tools:replace="android:screenOrientation">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

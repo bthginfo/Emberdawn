@@ -1,0 +1,49 @@
+MIT License
+
+Copyright (c) 2026 Patch
+Copyright (c) 2026 mohamedachrefelouafi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-party parts
+
+Elemental Sandbox (sandbox-august/, sandbox-september/), by Chiro Visuals,
+Copyright (c) 2026 mohamedachrefelouafi, MIT License, the license above; each
+has its own copy (sandbox-august/LICENSE, sandbox-september/LICENSE).
+https://github.com/achrefelouafi/LinearAbilityExtThreeJS
+https://github.com/achrefelouafi/LinearAbiltyCastingThreeJS
+
+three.js and lil-gui (installed by npm): MIT License, their authors.
+
+HDRI (public/hdri/spruit_sunrise.hdr): Spruit Sunrise, Poly Haven, CC0 1.0.
+
+Floor (public/floor/): Rock030, ambientCG, CC0 1.0.
+
+Red Hat Mono (fonts/red-hat-mono-*.woff2): The Red Hat Project Authors, SIL
+Open Font License 1.1, fonts/OFL-red-hat-mono.txt.
+
+NOT covered by this license, and not Patch's to give:
+- public/models/ (the skeleton character, its idle and cast clips, and
+  diffuse.png): Mixamo exports, under Adobe's Mixamo terms, as the August
+  Elemental Sandbox ships them.
+- public/textures/textures.glb (the character's material library): as the
+  August Elemental Sandbox ships it, with no licence stated.
+They are here for a staging demo only and must be replaced before this repo is
+made public or used in a game. See LICENCE-NOTES.md.
