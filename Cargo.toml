@@ -1,17 +1,17 @@
 [package]
-name = "emberwake"
-version = "10.2.3"
+name = "emberdawn"
+version = "0.1.0"
 edition = "2024"
-description = "Emberwake - an offline single-player action RPG"
+description = "Emberdawn - an offline single-player action RPG"
 publish = false
 license = "MIT"
 
 [lib]
-name = "emberwake"
+name = "emberdawn"
 crate-type = ["lib", "cdylib"]
 
 [[bin]]
-name = "emberwake"
+name = "emberdawn"
 path = "src/main.rs"
 
 [dependencies]
@@ -20,7 +20,8 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
 [profile.dev]
-opt-level = 1
+# (2, not 1: the bot plays the game in the container on a software renderer, and the world is built at start)
+opt-level = 2
 
 [profile.dev.package."*"]
 opt-level = 3
@@ -37,7 +38,7 @@ default = []
 # Developer build: readable ECS names in error messages.
 dev = ["bevy/debug"]
 
-# wgpu-hal with one change (src/vulkan/descriptor.rs, marked "Emberwake"): a descriptor set that a driver refuses with
+# wgpu-hal with one change (src/vulkan/descriptor.rs, marked "Emberdawn"): a descriptor set that a driver refuses with
 # VK_ERROR_FRAGMENTED_POOL or VK_ERROR_OUT_OF_POOL_MEMORY is taken from a new pool instead of panicking (the Mali-G68
 # driver r38p1 does so). MIT/Apache-2.0, licences in third_party/wgpu-hal/.
 [patch.crates-io]

@@ -1,4 +1,4 @@
-//! Emberwake – an offline single-player action RPG for Android tablets (Xbox controller).
+//! Emberdawn – an offline single-player action RPG for Android tablets (Xbox controller).
 
 pub mod achievements;
 pub mod appearance;
@@ -87,9 +87,9 @@ pub fn main() {
         DefaultPlugins
             .set(WindowPlugin {
                 primary_window: Some(Window {
-                    title: "Emberwake – Die Glut von Aldmere".into(),
-                    // (EMBERWAKE_WINDOW=1300x600 tries out a phone's shape on the desktop)
-                    resolution: std::env::var("EMBERWAKE_WINDOW")
+                    title: "Emberdawn – Die Aschentiefen".into(),
+                    // (EMBERDAWN_WINDOW=1300x600 tries out a phone's shape on the desktop)
+                    resolution: std::env::var("EMBERDAWN_WINDOW")
                         .ok()
                         .and_then(|v| v.split_once('x').and_then(|(w, h)| Some((w.parse::<u32>().ok()?, h.parse::<u32>().ok()?))))
                         .unwrap_or((1280, 800))
@@ -102,7 +102,7 @@ pub fn main() {
                 ..default()
             })
             .set(AssetPlugin { meta_check: AssetMetaCheck::Never, ..default() })
-            // (EMBERWAKE_LIMITS=storage=4,uniform=16384,...: a mobile GPU's limits tried out on the desktop)
+            // (EMBERDAWN_LIMITS=storage=4,uniform=16384,...: a mobile GPU's limits tried out on the desktop)
             .set(bevy::render::RenderPlugin {
                 render_creation: bevy::render::settings::RenderCreation::Automatic(Box::new(bevy::render::settings::WgpuSettings {
                     constrained_limits: renderpath::test_limits(),
@@ -113,13 +113,13 @@ pub fn main() {
             })
 
             .set(LogPlugin {
-                filter: "wgpu=error,naga=warn,bevy_render=info,bevy_gltf=warn,emberwake=info".into(),
+                filter: "wgpu=error,naga=warn,bevy_render=info,bevy_gltf=warn,emberdawn=info".into(),
                 // (errors are also caught to be shown on the screen, for a device without a console)
                 custom_layer: crashlog::layer,
                 ..default()
             }),
     );
-    // (EMBERWAKE_GPU_PREPROCESS=none: draw lists built on the CPU, as Bevy does on GPUs it does not trust to build them,
+    // (EMBERDAWN_GPU_PREPROCESS=none: draw lists built on the CPU, as Bevy does on GPUs it does not trust to build them,
     // such as Mali with older drivers: to try that path out on the desktop)
     renderpath::apply(&mut app, settings::Settings::load().render_path);
     renderpath::load_camera_fix();

@@ -1,5 +1,5 @@
 //! A contact sheet of every ability's icon, by class, with its name under it (a developer's check that they all look
-//! their own: `EMBERWAKE_ICON_SHEET=<out.png> cargo test --lib ability_contact_sheet -- --ignored`).
+//! their own: `EMBERDAWN_ICON_SHEET=<out.png> cargo test --lib ability_contact_sheet -- --ignored`).
 
 use crate::data::Class;
 use crate::data::abilities::ABILITIES;

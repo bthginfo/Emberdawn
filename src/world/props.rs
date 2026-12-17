@@ -117,6 +117,12 @@ impl Colliders {
         let k = ((center.x / Self::CELL).floor() as i32, (center.y / Self::CELL).floor() as i32);
         self.cells.entry(k).or_default().push(Collider { center, radius });
     }
+    /// Take away every collider within a box (world xz): a hall laid out anew takes its old furniture with it.
+    pub fn clear_box(&mut self, min: Vec2, max: Vec2) {
+        for list in self.cells.values_mut() {
+            list.retain(|c| c.center.x < min.x || c.center.x > max.x || c.center.y < min.y || c.center.y > max.y);
+        }
+    }
     /// Push a circle out of all static colliders.
     pub fn resolve(&self, mut p: Vec2, r: f32) -> Vec2 {
         let kx = (p.x / Self::CELL).floor() as i32;

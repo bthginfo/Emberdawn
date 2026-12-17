@@ -744,19 +744,19 @@ mod tests {
         }
     }
 
-    /// A sheet of the talents' icons, tree by tree (`EMBERWAKE_TALENT_SHEET=<png> cargo test --lib talent_contact_sheet -- --ignored`).
+    /// A sheet of the talents' icons, tree by tree (`EMBERDAWN_TALENT_SHEET=<png> cargo test --lib talent_contact_sheet -- --ignored`).
     #[test]
     #[ignore]
     fn talent_contact_sheet() {
-        let path = std::env::var("EMBERWAKE_TALENT_SHEET").unwrap_or_else(|_| "target/talent_icons.png".into());
+        let path = std::env::var("EMBERDAWN_TALENT_SHEET").unwrap_or_else(|_| "target/talent_icons.png".into());
         super::sheet::write_talents(&path, |t| super::talent_image(t, false));
     }
 
-    /// A contact sheet of all abilities' icons (`EMBERWAKE_ICON_SHEET=<png> cargo test --lib ability_contact_sheet -- --ignored`).
+    /// A contact sheet of all abilities' icons (`EMBERDAWN_ICON_SHEET=<png> cargo test --lib ability_contact_sheet -- --ignored`).
     #[test]
     #[ignore]
     fn ability_contact_sheet() {
-        let path = std::env::var("EMBERWAKE_ICON_SHEET").unwrap_or_else(|_| "target/ability_icons.png".into());
+        let path = std::env::var("EMBERDAWN_ICON_SHEET").unwrap_or_else(|_| "target/ability_icons.png".into());
         super::sheet::write(&path, |d| super::ability_image(d, false));
     }
 

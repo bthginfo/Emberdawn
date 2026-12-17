@@ -11,7 +11,7 @@
     <application
         android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/tv_banner"
-        android:label="Emberwake Beamer"
+        android:label="Emberdawn Beamer"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"
         android:usesCleartextTraffic="true">
         <activity

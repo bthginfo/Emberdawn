@@ -15,10 +15,10 @@ fn reapply(mut commands: Commands, forced: Res<Forced>) {
     commands.insert_resource(GpuPreprocessingSupport { max_supported_mode: forced.0 });
 }
 
-/// Put in a way of our own, if one is asked for: `EMBERWAKE_GPU_PREPROCESS=none|only|culling` on the desktop, or the
+/// Put in a way of our own, if one is asked for: `EMBERDAWN_GPU_PREPROCESS=none|only|culling` on the desktop, or the
 /// one in the settings (0 compatible, 1 Bevy's own choice, 2 CPU). Call right after the default plugins are added.
 pub fn apply(app: &mut App, setting: u8) {
-    let mode = match std::env::var("EMBERWAKE_GPU_PREPROCESS").as_deref() {
+    let mode = match std::env::var("EMBERDAWN_GPU_PREPROCESS").as_deref() {
         Ok("none") => Some(GpuPreprocessingMode::None),
         Ok("only") => Some(GpuPreprocessingMode::PreprocessingOnly),
         Ok("culling") => Some(GpuPreprocessingMode::Culling),
@@ -154,10 +154,10 @@ mod diag {
         );
     }
 
-    /// `EMBERWAKE_TEST_BLIND=<frames>` (desktop testing): the 3D camera loses its view bind group for so many frames
+    /// `EMBERDAWN_TEST_BLIND=<frames>` (desktop testing): the 3D camera loses its view bind group for so many frames
     /// of play, as on the tablet, to try out the diagnosis and the camera's fresh start.
     fn test_blind(mut commands: Commands, views: Query<(Entity, &ExtractedCamera), (With<MeshViewBindGroup>, With<Camera3d>)>, mut frames: Local<u32>, limit: Local<Option<u32>>) {
-        let limit = limit.unwrap_or_else(|| std::env::var("EMBERWAKE_TEST_BLIND").ok().and_then(|v| v.parse().ok()).unwrap_or(0));
+        let limit = limit.unwrap_or_else(|| std::env::var("EMBERDAWN_TEST_BLIND").ok().and_then(|v| v.parse().ok()).unwrap_or(0));
         if limit == 0 {
             return;
         }
@@ -222,11 +222,11 @@ mod diag {
         ra.add_systems(Render, probe_parts.in_set(RenderSystems::Render).before(bevy::render::renderer::render_system));
         ra.add_systems(Render, before_bind.in_set(RenderSystems::PrepareBindGroups).before(prepare_mesh_view_bind_groups))
             .add_systems(Render, diagnose.after(RenderSystems::PrepareBindGroups).before(RenderSystems::Render));
-        // (EMBERWAKE_TEST_PANIC=1: a system of the renderer panics every frame, to see what the screen then says)
-        if std::env::var("EMBERWAKE_TEST_PANIC").is_ok() {
+        // (EMBERDAWN_TEST_PANIC=1: a system of the renderer panics every frame, to see what the screen then says)
+        if std::env::var("EMBERDAWN_TEST_PANIC").is_ok() {
             ra.add_systems(Render, (|| panic!("Testabsturz im Renderer")).in_set(RenderSystems::PrepareBindGroups));
         }
-        if std::env::var("EMBERWAKE_TEST_BLIND").is_ok() {
+        if std::env::var("EMBERDAWN_TEST_BLIND").is_ok() {
             ra.add_systems(Render, test_blind.in_set(RenderSystems::PrepareBindGroups).after(prepare_mesh_view_bind_groups));
         }
     }
@@ -349,10 +349,10 @@ fn camera_kick(
 /// VK_ERROR_FRAGMENTED_POOL, which wgpu holds to be impossible and panics on; Bevy catches the panic and goes on
 /// without the camera's view bind group, and nothing of the world is drawn. Without these features Bevy takes its
 /// plain path (one texture per binding), which every device can do and which draws the same picture.
-/// `EMBERWAKE_BINDLESS=1` keeps them on Android; `EMBERWAKE_ANDROID=1` turns them off on the desktop too.
+/// `EMBERDAWN_BINDLESS=1` keeps them on Android; `EMBERDAWN_ANDROID=1` turns them off on the desktop too.
 pub fn disabled_features() -> Option<bevy::render::settings::WgpuFeatures> {
     use bevy::render::settings::WgpuFeatures as F;
-    if !crate::platform::android_like() || std::env::var("EMBERWAKE_BINDLESS").is_ok_and(|v| v == "1") {
+    if !crate::platform::android_like() || std::env::var("EMBERDAWN_BINDLESS").is_ok_and(|v| v == "1") {
         return None;
     }
     Some(
@@ -365,12 +365,12 @@ pub fn disabled_features() -> Option<bevy::render::settings::WgpuFeatures> {
     )
 }
 
-/// `EMBERWAKE_LIMITS=key=value,...` (desktop testing): the device's limits made no better than these, to see what
+/// `EMBERDAWN_LIMITS=key=value,...` (desktop testing): the device's limits made no better than these, to see what
 /// a weaker GPU does. Keys: storage (storage buffers per stage), uniform (uniform binding size), storage_size
 /// (storage binding size), textures (sampled textures per stage), samplers, groups (bind groups), varyings
 /// (inter-stage variables), attributes (vertex attributes), invocations (compute invocations per workgroup).
 pub fn test_limits() -> Option<bevy::render::settings::WgpuLimits> {
-    let spec = std::env::var("EMBERWAKE_LIMITS").ok()?;
+    let spec = std::env::var("EMBERDAWN_LIMITS").ok()?;
     let mut l = bevy::render::settings::WgpuLimits { ..bevy::render::settings::WgpuLimits::default() };
     // (start from "no limit" for everything, then lower what is asked)
     let big = bevy::render::settings::WgpuLimits {

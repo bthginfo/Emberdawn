@@ -15,7 +15,7 @@ pub fn render_scale(settings: &Settings) -> f32 {
     if crate::renderpath::CAMERA_FIX.load(std::sync::atomic::Ordering::SeqCst) & crate::renderpath::FIX_DIRECT != 0 {
         return 1.0;
     }
-    if let Some(f) = std::env::var("EMBERWAKE_RENDER_SCALE").ok().and_then(|v| v.parse::<f32>().ok()) {
+    if let Some(f) = std::env::var("EMBERDAWN_RENDER_SCALE").ok().and_then(|v| v.parse::<f32>().ok()) {
         return f.clamp(0.3, 1.0);
     }
     if crate::platform::is_phone() && crate::platform::android_like() {
@@ -127,9 +127,9 @@ impl Plugin for RenderScalePlugin {
     }
 }
 
-/// (testing: `EMBERWAKE_DUMP_SCALED=<dir>` saves the scaled 3D image every few seconds)
+/// (testing: `EMBERDAWN_DUMP_SCALED=<dir>` saves the scaled 3D image every few seconds)
 pub fn dump_scaled(mut commands: Commands, st: Res<Scaled>, time: Res<Time<Real>>, mut last: Local<f32>) {
-    let Ok(dir) = std::env::var("EMBERWAKE_DUMP_SCALED") else { return };
+    let Ok(dir) = std::env::var("EMBERDAWN_DUMP_SCALED") else { return };
     let Some(h) = st.image.clone() else { return };
     if time.elapsed_secs() - *last < 4.0 {
         return;

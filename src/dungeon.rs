@@ -595,7 +595,7 @@ fn build(commands: &mut Commands, ra: &mut Raise, colliders: &mut Colliders, d: 
     let k = kit_of(d);
     let o = d.origin;
     let server = ra.server;
-    let mut rng = Rng::new(d.id as u64 * 1_000_003 + 7);
+    let mut rng = Rng::new(d.id as u64 * 1_000_003 + 7 + d.seed);
     let put_scaled = |commands: &mut Commands, path: &'static str, x: f32, z: f32, yaw: f32, y: f32, scale: f32| {
         let scene: Handle<bevy::world_serialization::WorldAsset> = server.load(GltfAssetLabel::Scene(0).from_asset(path));
         commands.spawn((
@@ -696,7 +696,29 @@ fn build(commands: &mut Commands, ra: &mut Raise, colliders: &mut Colliders, d: 
                         continue;
                     }
                     let out = Vec2::new(ex - x, ez - z).normalize();
-                    if cave {
+                    // (Emberdawn: the camera looks down from the south-east, so the walls on those sides of a room
+                    // stand between it and the hero: they are built as a low course only, as in the old games of the
+                    // kind, and the room is seen as if cut open)
+                    let toward_eye = out.x > 0.5 || out.y > 0.5;
+                    if cave && toward_eye {
+                        let along = Vec2::new(-out.y, out.x);
+                        let yaw = along.x.atan2(along.y);
+                        for t in [-1.0f32, 0.0, 1.0] {
+                            let sz = rng.range(0.9, 1.3);
+                            let at = Vec2::new(ex, ez) + along * (t * 1.5 + rng.range(-0.3, 0.3)) + out * (sz * 0.6 + 0.45);
+                            rock_facing(&mut rocks, Vec3::new(at.x - rc.x, sz * 0.2, at.y - rc.y), Vec3::new(sz * 1.25, sz * 0.45, sz * 0.75), rock_col * rng.range(0.7, 0.9), yaw, &mut rng);
+                        }
+                    } else if toward_eye {
+                        let w = k.wall[((cx * 3 + cz * 5 + nx).rem_euclid(31) as usize) % k.wall.len()];
+                        let scene: Handle<bevy::world_serialization::WorldAsset> = server.load(GltfAssetLabel::Scene(0).from_asset(w));
+                        commands.spawn((
+                            WorldAssetRoot(scene),
+                            Transform::from_xyz(o.x + ex, o.y, o.z + ez).with_rotation(Quat::from_rotation_y(yaw)).with_scale(Vec3::new(1.0, 0.22, 1.0)),
+                            crate::world::towns::WorldModel,
+                            DungeonPiece,
+                            DespawnOnExit(AppState::Playing),
+                        ));
+                    } else if cave {
                         // (rock piled along the edge, a little outside it, two deep and two high)
                         let along = Vec2::new(-out.y, out.x);
                         let yaw = along.x.atan2(along.y);
@@ -1016,7 +1038,7 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
                 let level = if lo == hi { lo } else { rng.int(lo as i32, hi as i32 - 1) as u32 };
                 let e = spawn_enemy(commands, server, pa, meshes, *en, level, d.world(at), usize::MAX);
                 let fort = if aff.contains(&Affix::Fortified) { 1.25 } else { 1.0 };
-                commands.entity(e).insert((DungeonMob { boss: None }, DungeonPiece, Scaled { hp: hp * 1.35 * fort * group, dmg: dmg * (0.9 + 0.1 * party / 3.0), elite: None }));
+                commands.entity(e).insert((DungeonMob { boss: None }, DungeonPiece, Scaled { hp: hp * 0.7 * fort * group, dmg: dmg * 0.75 * (0.9 + 0.1 * party / 3.0), elite: None }));
                 i += 1;
             }
         }
@@ -1090,7 +1112,13 @@ fn come_and_go(
                 return;
             };
             let _ = id;
-            let colliders_done = built.0.contains(&d.id);
+            // (Emberdawn: each visit has its own layout, so the furniture of the last one is cleared out first)
+            if let Some(col) = b.colliders.as_mut() {
+                let o = Vec2::new(d.origin.x, d.origin.z);
+                col.clear_box(o + Vec2::new(-190.0, -340.0), o + Vec2::new(190.0, 200.0));
+            }
+            built.0.retain(|x| *x != d.id);
+            let colliders_done = false;
             {
                 let Builders { server, pa, meshes, colliders, solids, mats } = &mut b;
                 let mut ra = Raise { server, meshes, solids, mats, pa };
@@ -2847,7 +2875,9 @@ fn gate_air(
 
 /// Go in: the plan is laid, and the hero is taken through the gate.
 pub fn enter(plan: &mut Plan, travel: &mut PendingTravel, id: DungeonId, diff: Difficulty) {
-    let d = dungeons::def(id);
+    // (Emberdawn: no two visits alike — the hall is laid out anew with a seed of its own)
+    let seed = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|t| t.as_nanos() as u64).unwrap_or(1);
+    let d = dungeons::reroll(id, seed);
     plan.0 = Some((id, diff));
     let s = d.world(d.start);
     travel.0 = Some((s, std::f32::consts::PI, "portal"));

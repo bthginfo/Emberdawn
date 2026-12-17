@@ -7,18 +7,18 @@ use bevy::prelude::*;
 use std::path::PathBuf;
 
 /// Is this the phone build (touch controls, phone layout)? The phone APK is its own app
-/// (`com.emberwake.game.phone`); on the desktop `EMBERWAKE_PHONE=1` tries it out.
+/// (`com.emberdawn.game.phone`); on the desktop `EMBERDAWN_PHONE=1` tries it out.
 /// Does the game take the paths it takes on Android (its default quality and render path, no MSAA, the 3D view drawn
-/// at a fraction of the resolution into an image)? On Android, and on the desktop with `EMBERWAKE_ANDROID=1`, to see
-/// there what a tablet or phone does (with `EMBERWAKE_PHONE=1` the phone's).
+/// at a fraction of the resolution into an image)? On Android, and on the desktop with `EMBERDAWN_ANDROID=1`, to see
+/// there what a tablet or phone does (with `EMBERDAWN_PHONE=1` the phone's).
 pub fn android_like() -> bool {
-    cfg!(target_os = "android") || std::env::var("EMBERWAKE_ANDROID").is_ok_and(|v| v != "0")
+    cfg!(target_os = "android") || std::env::var("EMBERDAWN_ANDROID").is_ok_and(|v| v != "0")
 }
 
 pub fn is_phone() -> bool {
     static PHONE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *PHONE.get_or_init(|| {
-        if std::env::var("EMBERWAKE_PHONE").is_ok_and(|v| v != "0") {
+        if std::env::var("EMBERDAWN_PHONE").is_ok_and(|v| v != "0") {
             return true;
         }
         // (on Android a process's command line is its package name)
@@ -29,11 +29,11 @@ pub fn is_phone() -> bool {
 }
 
 /// Is this the TV build (Google TV / Android TV: a projector or a television, played from the sofa with a
-/// controller)? Its own app (`com.emberwake.game.tv`); on the desktop `EMBERWAKE_TV=1` tries it out.
+/// controller)? Its own app (`com.emberdawn.game.tv`); on the desktop `EMBERDAWN_TV=1` tries it out.
 pub fn is_tv() -> bool {
     static TV: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *TV.get_or_init(|| {
-        if std::env::var("EMBERWAKE_TV").is_ok_and(|v| v != "0") {
+        if std::env::var("EMBERDAWN_TV").is_ok_and(|v| v != "0") {
             return true;
         }
         std::fs::read("/proc/self/cmdline")
@@ -49,15 +49,15 @@ pub fn data_dir() -> PathBuf {
         if let Some(p) = android::data_dir() {
             return p;
         }
-        return PathBuf::from("/data/local/tmp/emberwake");
+        return PathBuf::from("/data/local/tmp/emberdawn");
     }
     #[cfg(not(target_os = "android"))]
     {
-        if let Ok(dir) = std::env::var("EMBERWAKE_DATA") {
+        if let Ok(dir) = std::env::var("EMBERDAWN_DATA") {
             return PathBuf::from(dir);
         }
         let base = std::env::var("HOME").map(PathBuf::from).unwrap_or_else(|_| PathBuf::from("."));
-        base.join(".local/share/emberwake")
+        base.join(".local/share/emberdawn")
     }
 }
 

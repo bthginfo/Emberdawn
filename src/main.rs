@@ -1,3 +1,3 @@
 fn main() {
-    emberwake::main();
+    emberdawn::main();
 }

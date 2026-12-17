@@ -178,8 +178,8 @@ pub struct PacingPlugin;
 impl Plugin for PacingPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<FrameClock>();
-        // (EMBERWAKE_RAW_TIME=1: the measured times as they come, to compare)
-        if std::env::var("EMBERWAKE_RAW_TIME").is_ok() {
+        // (EMBERDAWN_RAW_TIME=1: the measured times as they come, to compare)
+        if std::env::var("EMBERDAWN_RAW_TIME").is_ok() {
             app.add_systems(First, raw_clock.after(TimeSystems));
             return;
         }

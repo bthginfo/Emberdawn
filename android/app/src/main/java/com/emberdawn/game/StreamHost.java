@@ -1,4 +1,4 @@
-package com.emberwake.game;
+package com.emberdawn.game;
 
 import android.Manifest;
 import android.app.Activity;
@@ -43,7 +43,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Streams the tablet's game picture and sound to the "Emberwake Beamer" receiver app on a Google TV projector.
+ * Streams the tablet's game picture and sound to the "Emberdawn Beamer" receiver app on a Google TV projector.
  *
  * The tablet keeps doing all the work (rendering, controllers stay paired with the tablet); the projector only
  * decodes. Flow: the tablet announces itself on the Wi-Fi (NSD, port 47800). When the receiver connects, the
@@ -53,12 +53,12 @@ import java.util.concurrent.atomic.AtomicInteger;
  * the Wi-Fi (2 to 14 Mbit/s): it drops as soon as pictures wait and climbs back slowly; only when far behind are
  * old pictures dropped for a fresh key frame, so a Wi-Fi hiccup never turns into a growing delay.
  *
- * Active only in the tablet build (com.emberwake.game).
+ * Active only in the tablet build (com.emberdawn.game).
  */
 final class StreamHost {
     static final int REQ_CAPTURE = 0x5E71;
     static final int REQ_AUDIO = 0x5E72;
-    private static final String TABLET_PACKAGE = "com.emberwake.game";
+    private static final String TABLET_PACKAGE = "com.emberdawn.game";
     private static final int SAMPLE_RATE = 48000;
 
     private static StreamHost instance;
@@ -144,7 +144,7 @@ final class StreamHost {
         try {
             nsd = (NsdManager) activity.getSystemService(Context.NSD_SERVICE);
             NsdServiceInfo info = new NsdServiceInfo();
-            info.setServiceName("Emberwake Tablet");
+            info.setServiceName("Emberdawn Tablet");
             info.setServiceType(StreamProtocol.SERVICE_TYPE);
             info.setPort(StreamProtocol.PORT);
             registration = new NsdManager.RegistrationListener() {
@@ -414,7 +414,7 @@ final class StreamHost {
             int w = Math.round(sw * (float) h / sh / 16f) * 16;
 
             startEncoder(w, h);
-            display = projection.createVirtualDisplay("emberwake-beamer", w, h,
+            display = projection.createVirtualDisplay("emberdawn-beamer", w, h,
                     activity.getResources().getDisplayMetrics().densityDpi,
                     DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, inputSurface, null, null);
 

@@ -97,7 +97,7 @@ impl Settings {
     pub fn load() -> Self {
         let mut s: Settings = std::fs::read_to_string(path()).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default();
         // (for testing the look of each preset on the desktop)
-        match std::env::var("EMBERWAKE_QUALITY").unwrap_or_default().as_str() {
+        match std::env::var("EMBERDAWN_QUALITY").unwrap_or_default().as_str() {
             "low" => s.quality = Quality::Low,
             "medium" => s.quality = Quality::Medium,
             "high" => s.quality = Quality::High,

@@ -207,6 +207,8 @@ pub struct DungeonDef {
     /// how long a Glutpfad run may take, seconds
     pub par: f32,
     pub lore: &'static str,
+    /// the seed its rooms were laid out with (0 for the halls built by hand)
+    pub seed: u64,
 }
 
 impl DungeonDef {
@@ -260,8 +262,29 @@ use En::*;
 
 /// All the halls: the four built by hand, then those raised from their plans (sixteen, then the eleven of the
 /// Splitterlande).
-pub static DUNGEONS: std::sync::LazyLock<Vec<&'static DungeonDef>> =
-    std::sync::LazyLock::new(|| HANDMADE.iter().chain(PLANS.iter().enumerate().map(|(i, s)| &*Box::leak(Box::new(raise(s, i))))).collect());
+pub static DUNGEONS: std::sync::LazyLock<Halls> = std::sync::LazyLock::new(|| {
+    let v: Vec<&'static DungeonDef> = HANDMADE.iter().chain(PLANS.iter().enumerate().map(|(i, s)| &*Box::leak(Box::new(raise(s, i))))).collect();
+    Halls(std::sync::RwLock::new(Box::leak(v.into_boxed_slice())))
+});
+
+/// The table of the halls as they are laid out now (a hall raised from a plan is laid out anew for each visit, see
+/// `reroll`; the table is then swapped for one with the new plan in it).
+pub struct Halls(std::sync::RwLock<&'static [&'static DungeonDef]>);
+
+impl Halls {
+    fn table(&self) -> &'static [&'static DungeonDef] {
+        *self.0.read().unwrap_or_else(|e| e.into_inner())
+    }
+    pub fn iter(&self) -> std::slice::Iter<'static, &'static DungeonDef> {
+        self.table().iter()
+    }
+    pub fn len(&self) -> usize {
+        self.table().len()
+    }
+    pub fn is_empty(&self) -> bool {
+        self.table().is_empty()
+    }
+}
 
 static HANDMADE: [DungeonDef; 4] = [
     // ---------------------------------------------------------------- a sea cave
@@ -314,6 +337,7 @@ static HANDMADE: [DungeonDef; 4] = [
         bosses: &[(Grollo, Vec2::new(0.0, 36.0)), (Nerissa, Vec2::new(-60.0, -94.0)), (Morvath, Vec2::new(12.0, -238.0))],
         par: 24.0 * 60.0,
         lore: "Unter den Klippen der Sturmküste haben Rabenherz' Schmuggler eine alte Grotte zu ihrem Lager gemacht. Doch weiter unten, wo das Meer durch den Fels drückt, wohnt etwas Älteres: der Ertrunkene König, dem die Flut gehorcht.",
+        seed: 0,
     },
     // ---------------------------------------------------------------- a dwarves' forge
     DungeonDef {
@@ -366,6 +390,7 @@ static HANDMADE: [DungeonDef; 4] = [
         bosses: &[(Ferrox, Vec2::new(0.0, 16.0)), (Kor, Vec2::new(-88.0, -68.0)), (Ignivar, Vec2::new(36.0, -282.0))],
         par: 26.0 * 60.0,
         lore: "Tief im Berg unter Glutfeste liegt die erste Schmiede der Zwerge, in der einst die Glutkrone gegossen wurde. Der Aschenkult hat sie besetzt und schürt ihre Feuer mit etwas, das nicht schlafen sollte: dem ersten Funken selbst.",
+        seed: 0,
     },
     // ---------------------------------------------------------------- an ice cave
     DungeonDef {
@@ -417,6 +442,7 @@ static HANDMADE: [DungeonDef; 4] = [
         bosses: &[(Hrimgar, Vec2::new(0.0, 20.0)), (Ylva, Vec2::new(-72.0, -80.0)), (Skarn, Vec2::new(12.0, -264.0))],
         par: 25.0 * 60.0,
         lore: "Unter dem Gletscher von Reifwacht schlägt ein Herz aus Eis. Seit Ysolde fiel, sammelt sich die Kälte dort, und mit ihr ein König, den der Frost nicht sterben ließ.",
+        seed: 0,
     },
     // ---------------------------------------------------------------- a castle
     DungeonDef {
@@ -474,6 +500,7 @@ static HANDMADE: [DungeonDef; 4] = [
         bosses: &[(Grauna, Vec2::new(-76.0, 22.0)), (Brak, Vec2::new(0.0, -128.0)), (Morwen, Vec2::new(80.0, -256.0))],
         par: 28.0 * 60.0,
         lore: "Wo das Moor am tiefsten ist, steht die Schleierfeste, die Burg des Schleiers: was er aus Aldmere geraubt hat, liegt dort, bewacht von Rittern, Hexen, Ghulen und Fürstin Morwen, die Malvorens Beute hütet. Wer die Glut wirklich retten will, muss ihr Herz brechen.",
+        seed: 0,
     },
 ];
 
@@ -560,25 +587,39 @@ fn leak<T>(v: Vec<T>) -> &'static [T] {
     Box::leak(v.into_boxed_slice())
 }
 
-/// Lay out a hall from its plan: down from the entrance, a passage and a hall at a time, the halls wandering left and
-/// right; side rooms off the halls, on alternating sides; the first master in a hall a third of the way down, the
-/// second in a side room, the third in the great hall at the end; packs in the other halls, led by elites; the rare
-/// master in a side room of its own.
+/// The seed a hall is laid out with when the game starts (the same each time, for the tests and the gates); every
+/// visit lays it out anew with a seed of its own (`reroll`).
+pub fn first_seed(id: DungeonId) -> u64 {
+    0x5eed_0000 + id as u64 * 7919
+}
+
+/// Lay out a hall from its plan, with the seed of this visit (Emberdawn: no two visits alike). Down from the
+/// entrance, a passage and a hall at a time: passages that run straight or bend aside, halls of many shapes (plain,
+/// with a wing, a cross), wandering left and right; branches off the halls, on either side and sometimes two rooms
+/// deep, which hold the rare master, the masters met on the way and packs of their own; the last master in the great
+/// hall at the end. Packs are many and large, as in the old games of the kind: three to five in a hall, one in a long
+/// passage, each of four to seven foes.
 pub fn raise(s: &HallPlan, index: usize) -> DungeonDef {
-    let mut rng = crate::util::Rng::new(0x5eed_0000 + s.id as u64 * 7919);
+    raise_seeded(s, index, first_seed(s.id))
+}
+
+pub fn raise_seeded(s: &HallPlan, index: usize, seed: u64) -> DungeonDef {
+    let mut rng = crate::util::Rng::new(seed);
+    // (the first numbers of a seed differing in its low bits alone come out alike: stir it first)
+    for _ in 0..4 {
+        rng.next_u32();
+    }
     let (kinds, side_kind, last_kind) = room_kinds(s.theme);
     let mut rooms: Vec<Room> = vec![r(-3, 34, 3, 40)];
     let mut packs: Vec<Pack> = Vec::new();
     let mut bosses: Vec<(En, Vec2)> = s.bosses.iter().map(|b| (*b, Vec2::ZERO)).collect();
     let nb = s.bosses.len() as i32;
-    let steps = s.steps as i32;
+    // (as many halls as the plan wants, give or take one, but never more than fit down to the end of the grounds)
+    let steps = (s.steps as i32 + rng.int(-1, 1)).clamp(4, 6).max(nb - 1).min(7);
     let first_master = (steps / 3).max(1);
     let second_master = ((2 * steps) / 3).max(first_master + 1).min(steps - 2);
-    // (where the masters before the last are met: a hall's step, and in its main hall or a side room. Three: the first
-    // in a hall a third of the way down, the second in a side room; more: spread down the way, by turns in the hall
-    // and the side room)
     let masters: Vec<(i32, bool)> = if nb == 3 {
-        vec![(first_master, false), (second_master, true)]
+        vec![(first_master, rng.chance(0.4)), (second_master, true)]
     } else {
         (0..nb - 1).map(|k| (((k + 1) * steps / nb).clamp(1, steps - 2), k % 2 == 1)).collect()
     };
@@ -586,48 +627,90 @@ pub fn raise(s: &HallPlan, index: usize) -> DungeonDef {
     let side_master = |step: i32| masters.iter().position(|m| m.0 == step && m.1);
     let mut rare_laid = false;
     let mut elite = 0usize;
-    let mut roster_at = 0usize;
-    // (a pack of two or three kinds from the roster, more deeper down)
+    let mut roster_at = rng.int(0, s.roster.len() as i32 - 1) as usize;
+    // (a pack of two kinds from the roster: four to seven foes, more deeper down)
     let mut mobs = |step: i32, rng: &mut crate::util::Rng| -> &'static [(En, u32)] {
         let a = s.roster[roster_at % s.roster.len()];
-        let b = s.roster[(roster_at + 1 + rng.int(0, 1) as usize) % s.roster.len()];
-        roster_at += 1;
-        let n = if step >= steps / 2 { 2 } else { 1 };
+        let b = s.roster[(roster_at + 1 + rng.int(0, 2) as usize) % s.roster.len()];
+        roster_at += 1 + rng.int(0, 1) as usize;
+        let deep = (step >= steps / 2) as u32;
+        let n = 3 + deep + rng.int(0, 2) as u32;
         if a == b {
             leak(vec![(a, n + 1)])
         } else {
-            leak(vec![(a, n), (b, 1)])
+            leak(vec![(a, n), (b, 1 + rng.int(0, 1) as u32)])
         }
     };
-    let (mut cx, mut z) = (0i32, 34i32);
+    // a place for a pack in a room (local metres), kept off its walls
+    let spot = |room: &Room, rng: &mut crate::util::Rng| -> Vec2 {
+        let c = room.centre();
+        let h = room.size() * 0.5 - Vec2::splat(5.0);
+        c + Vec2::new(rng.range(-1.0, 1.0) * h.x.max(0.0), rng.range(-1.0, 1.0) * h.y.max(0.0))
+    };
+    let clamp_x = |x0: i32, w: i32| x0.clamp(-45, 45 - w);
+    let (mut cx, mut z) = (rng.int(-2, 2), 34i32);
     for step in 0..steps {
         let last = step == steps - 1;
-        // a passage down
-        let clen = rng.int(3, 5);
+        // ---- a passage down: straight, or bending aside first
+        if !last && step > 0 && rng.chance(0.45) {
+            let dx = rng.int(5, 12) * if rng.chance(0.5) { -1 } else { 1 };
+            let nx = (cx + dx).clamp(-30, 30);
+            let (a, b) = if nx < cx { (nx - 1, cx + 1) } else { (cx - 1, nx + 1) };
+            rooms.push(r(cx - 1, z - 2, cx + 1, z));
+            rooms.push(r(a, z - 4, b, z - 2));
+            z -= 4;
+            cx = nx;
+            if (b - a) >= 10 && rng.chance(0.5) {
+                let at = Vec2::new((a + b) as f32 * 2.0, (z + 1) as f32 * 4.0);
+                packs.push(p(at.x, at.y, mobs(step, &mut rng)));
+            }
+        }
+        let clen = rng.int(2, 4);
         rooms.push(r(cx - 1, z - clen, cx + 1, z));
         z -= clen;
-        // the hall
+        // ---- the hall
         let w = if last { 18 } else { 10 + 2 * rng.int(0, 3) };
         let l = if last { 15 } else { 8 + 2 * rng.int(0, 2) };
-        let x0 = cx - w / 2 + rng.int(-(w / 2 - 2), w / 2 - 2);
-        let kind = if last { last_kind } else { kinds[(step as usize + index) % kinds.len()] };
-        rooms.push(rk(x0, z - l, x0 + w, z, kind));
-        let c = Vec2::new((2 * x0 + w) as f32 * 2.0, (2 * z - l) as f32 * 2.0);
-        let half = Vec2::new(w as f32 * 2.0, l as f32 * 2.0);
+        let x0 = clamp_x(cx - w / 2 + rng.int(-(w / 2 - 2), w / 2 - 2), w);
+        let kind = if last { last_kind } else { kinds[(step as usize + index + rng.int(0, 3) as usize) % kinds.len()] };
+        let hall = rk(x0, z - l, x0 + w, z, kind);
+        rooms.push(hall);
+        // (a wing on one side, or a cross through the middle: not every hall a box)
+        if !last && rng.chance(0.45) {
+            let wl = l / 2 + rng.int(0, 1);
+            let ww = rng.int(3, 5);
+            let zc = z - l / 2;
+            if rng.chance(0.5) {
+                let left = rng.chance(0.5) && x0 - ww > -45 || x0 + w + ww > 45;
+                let (a, b) = if left { (x0 - ww, x0) } else { (x0 + w, x0 + w + ww) };
+                rooms.push(rk(a, zc - wl / 2 - 1, b, zc + wl / 2 + 1, kind));
+            } else {
+                let bar = rng.int(2, 3);
+                rooms.push(rk(clamp_x(x0 - 3, w + 6), zc - bar, clamp_x(x0 - 3, w + 6) + w + 6, zc + bar, kind));
+            }
+        }
+        let c = hall.centre();
+        let half = hall.size() * 0.5;
         if last {
             bosses[nb as usize - 1].1 = c + Vec2::new(0.0, -half.y * 0.25);
             packs.push(p(c.x - half.x * 0.45, c.y + half.y * 0.45, mobs(step, &mut rng)));
             packs.push(p(c.x + half.x * 0.45, c.y + half.y * 0.45, mobs(step, &mut rng)));
         } else if let Some(k) = main_master(step) {
             bosses[k].1 = c;
+            packs.push(p(c.x - half.x * 0.5, c.y + half.y * 0.5, mobs(step, &mut rng)));
         } else {
-            let n = if w * l >= 140 { 3 } else { 2 };
+            let n = if w * l >= 160 { 4 + rng.int(0, 1) } else { 3 };
+            let mut laid: Vec<Vec2> = Vec::new();
             for k in 0..n {
-                let at = match k {
-                    0 => c + Vec2::new(-half.x * 0.45, half.y * 0.3),
-                    1 => c + Vec2::new(half.x * 0.45, -half.y * 0.3),
-                    _ => c,
-                };
+                // (spread out: a pack not on another's heels)
+                let mut at = spot(&hall, &mut rng);
+                for _ in 0..8 {
+                    if laid.iter().all(|o| o.distance(at) > 9.0) {
+                        break;
+                    }
+                    at = spot(&hall, &mut rng);
+                }
+                laid.push(at);
                 if k == 1 && !s.elites.is_empty() {
                     let (en, name, kind) = s.elites[elite % s.elites.len()];
                     elite += 1;
@@ -637,29 +720,53 @@ pub fn raise(s: &HallPlan, index: usize) -> DungeonDef {
                 }
             }
         }
-        // a side room off the middle of the hall
+        // ---- branches off the hall: one, sometimes one each side; two rooms deep now and then
         if !last && step >= 1 {
-            let zc = z - l / 2;
-            let slen = rng.int(3, 4);
-            let sw = 8 + 2 * rng.int(0, 1);
-            let left = if step % 2 == 1 { x0 - slen - sw > -46 } else { x0 + w + slen + sw >= 46 };
-            let (sx0, sx1) = if left {
-                rooms.push(r(x0 - slen, zc - 1, x0, zc + 1));
-                (x0 - slen - sw, x0 - slen)
-            } else {
-                rooms.push(r(x0 + w, zc - 1, x0 + w + slen, zc + 1));
-                (x0 + w + slen, x0 + w + slen + sw)
-            };
-            rooms.push(rk(sx0, zc - 4, sx1, zc + 4, side_kind));
-            let sc = Vec2::new((sx0 + sx1) as f32 * 2.0, zc as f32 * 4.0);
-            if let Some(k) = side_master(step) {
-                bosses[k].1 = sc;
-            } else if !rare_laid {
-                rare_laid = true;
-                let (en, name, kind) = s.rare;
-                packs.push(rare(sc.x, sc.y, mobs(step, &mut rng), en, name, kind));
-            } else {
-                packs.push(p(sc.x, sc.y, mobs(step, &mut rng)));
+            let both = rng.chance(0.35);
+            let first_left = rng.chance(0.5);
+            for side in 0..(1 + both as i32) {
+                let left = (side == 0) == first_left;
+                let zc = z - l / 2 + rng.int(-(l / 2 - 2), l / 2 - 2);
+                let slen = rng.int(3, 5);
+                let sw = 8 + 2 * rng.int(0, 1);
+                let fits = if left { x0 - slen - sw > -46 } else { x0 + w + slen + sw < 46 };
+                if !fits {
+                    continue;
+                }
+                let (sx0, sx1) = if left {
+                    rooms.push(r(x0 - slen, zc - 1, x0, zc + 1));
+                    (x0 - slen - sw, x0 - slen)
+                } else {
+                    rooms.push(r(x0 + w, zc - 1, x0 + w + slen, zc + 1));
+                    (x0 + w + slen, x0 + w + slen + sw)
+                };
+                let sh = 3 + rng.int(0, 1);
+                let side_room = rk(sx0, zc - sh, sx1, zc + sh, side_kind);
+                rooms.push(side_room);
+                let sc = side_room.centre();
+                if let Some(k) = side_master(step).filter(|_| side == 0) {
+                    bosses[k].1 = sc;
+                } else if !rare_laid {
+                    rare_laid = true;
+                    let (en, name, kind) = s.rare;
+                    packs.push(rare(sc.x, sc.y, mobs(step, &mut rng), en, name, kind));
+                } else {
+                    packs.push(p(sc.x, sc.y, mobs(step, &mut rng)));
+                }
+                // (a room beyond, up or down from the first, now and then: a dead end with a pack of its own)
+                if rng.chance(0.4) {
+                    let up = rng.chance(0.5);
+                    let (bx0, bx1) = (sx0 + 1, sx1 - 1);
+                    let mid = (bx0 + bx1) / 2;
+                    let (cz0, cz1, rz0, rz1) = if up { (zc + sh, zc + sh + 3, zc + sh + 3, zc + sh + 9) } else { (zc - sh - 3, zc - sh, zc - sh - 9, zc - sh - 3) };
+                    if rz0 > -84 && rz1 < 49 {
+                        rooms.push(r(mid - 1, cz0, mid + 1, cz1));
+                        let beyond = rk(bx0, rz0, bx1, rz1, side_kind);
+                        rooms.push(beyond);
+                        let bc = beyond.centre();
+                        packs.push(p(bc.x, bc.y, mobs(step, &mut rng)));
+                    }
+                }
             }
         }
         z -= l;
@@ -680,7 +787,22 @@ pub fn raise(s: &HallPlan, index: usize) -> DungeonDef {
         bosses: leak(bosses),
         par: (16 + 2 * s.steps) as f32 * 60.0,
         lore: s.lore,
+        seed,
     }
+}
+
+/// Lay a hall out anew for a visit (the halls built by hand stay as they are). Returns the new plan; `def` and `at`
+/// give it from now on.
+pub fn reroll(id: DungeonId, seed: u64) -> &'static DungeonDef {
+    let Some(i) = PLANS.iter().position(|p| p.id == id) else { return def(id) };
+    let fresh: &'static DungeonDef = Box::leak(Box::new(raise_seeded(&PLANS[i], i, seed)));
+    let mut table = DUNGEONS.0.write().unwrap_or_else(|e| e.into_inner());
+    let mut v: Vec<&'static DungeonDef> = table.to_vec();
+    if let Some(slot) = v.iter_mut().find(|d| d.id == id) {
+        *slot = fresh;
+    }
+    *table = Box::leak(v.into_boxed_slice());
+    fresh
 }
 
 use EliteKind::*;
@@ -967,9 +1089,27 @@ mod tests {
 
     /// Every room touches the one before it (or one before it), so that all can be walked through; every pack, boss
     /// and the start stand on the floor, away from the walls.
+    /// Emberdawn: every hall raised from a plan holds together with any seed, not only the first.
+    #[test]
+    fn rerolled_halls_hold_together() {
+        for (i, s) in PLANS.iter().enumerate() {
+            for k in 0..40u64 {
+                let d = raise_seeded(s, i, k.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ 0xabcdef);
+                check(&d, false);
+            }
+        }
+    }
+
     #[test]
     fn dungeons_hold_together() {
         for d in DUNGEONS.iter() {
+            check(d, true);
+        }
+        assert_eq!(DUNGEONS.len(), 38);
+    }
+
+    fn check(d: &DungeonDef, listed: bool) {
+        {
             // flood the floor from the start
             let start = d.world(d.start);
             let s = ((d.start.x / 4.0).floor() as i32, (d.start.y / 4.0).floor() as i32);
@@ -1004,7 +1144,9 @@ mod tests {
             for (b, at) in d.bosses {
                 assert!(w(*at), "{}: {:?} at {:?} not walkable", d.name, b, at);
             }
-            assert!(at(Vec2::new(start.x, start.z)).is_some_and(|x| x.id == d.id));
+            if listed {
+                assert!(at(Vec2::new(start.x, start.z)).is_some_and(|x| x.id == d.id));
+            }
             // (all of it within its grounds, and the grounds of no two halls overlap)
             for r in d.rooms {
                 for (cx, cz) in [(r.x0, r.z0), (r.x1, r.z1)] {
@@ -1017,7 +1159,6 @@ mod tests {
                 }
             }
         }
-        assert_eq!(DUNGEONS.len(), 38);
     }
 }
 

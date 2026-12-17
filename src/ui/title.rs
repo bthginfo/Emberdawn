@@ -87,7 +87,7 @@ fn spawn_boot(mut commands: Commands) {
             DespawnOnExit(AppState::Boot),
         ))
         .with_children(|p| {
-            p.spawn((Text::new("EMBERWAKE"), TextFont { font_size: FontSize::Px(48.0), ..default() }, TextColor(EMBER)));
+            p.spawn((Text::new("EMBERDAWN"), TextFont { font_size: FontSize::Px(48.0), ..default() }, TextColor(EMBER)));
             p.spawn((Text::new("Die Welt wird erschaffen …"), TextFont { font_size: FontSize::Px(18.0), ..default() }, TextColor(PARCH_DIM), BootText));
         });
 }
@@ -290,8 +290,8 @@ fn draw_title(
         ))
         .with_children(|p| {
             let phone = crate::platform::is_phone();
-            p.spawn((text(&ga, "EMBERWAKE", FontKind::Title, if phone { 74.0 } else { 92.0 }, Color::srgb(1.0, 0.66, 0.26)), TextShadow { offset: Vec2::new(0.0, 4.0), color: Color::srgba(0.25, 0.06, 0.0, 0.9) }));
-            p.spawn((text(&ga, "Die Glut von Aldmere", FontKind::Body, 26.0, PARCH), TextShadow { offset: Vec2::new(0.0, 2.0), color: Color::srgba(0.0, 0.0, 0.05, 0.8) }));
+            p.spawn((text(&ga, "EMBERDAWN", FontKind::Title, if phone { 74.0 } else { 92.0 }, Color::srgb(1.0, 0.66, 0.26)), TextShadow { offset: Vec2::new(0.0, 4.0), color: Color::srgba(0.25, 0.06, 0.0, 0.9) }));
+            p.spawn((text(&ga, "Die Aschentiefen", FontKind::Body, 26.0, PARCH), TextShadow { offset: Vec2::new(0.0, 2.0), color: Color::srgba(0.0, 0.0, 0.05, 0.8) }));
             p.spawn(Node { height: px(if phone { 4 } else { 20 }), ..default() });
             // (alone or two together at one screen: two tabs above the slots)
             if two_possible() {
@@ -905,7 +905,7 @@ fn enter_loading(mut commands: Commands, ga: Res<GameAssets>, mut timer: ResMut<
             DespawnOnExit(AppState::Loading),
         ))
         .with_children(|p| {
-            p.spawn(text(&ga, "EMBERWAKE", FontKind::Title, 56.0, EMBER));
+            p.spawn(text(&ga, "EMBERDAWN", FontKind::Title, 56.0, EMBER));
             p.spawn(text(&ga, "Aldmere erwacht …", FontKind::Body, 22.0, PARCH));
             p.spawn((Node { width: px(420), height: px(10), border: UiRect::all(px(1)), border_radius: BorderRadius::all(px(5)), overflow: Overflow::clip(), ..default() }, BorderColor::all(GOLD), BackgroundColor(INDIGO)))
                 .with_children(|b| {

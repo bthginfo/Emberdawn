@@ -1,5 +1,5 @@
-//! Automated play-testing: `EMBERWAKE_AUTOTEST=<scenario>` creates a character, drives virtual
-//! controller input and writes screenshots to `EMBERWAKE_SHOTS` (desktop only, for CI/headless).
+//! Automated play-testing: `EMBERDAWN_AUTOTEST=<scenario>` creates a character, drives virtual
+//! controller input and writes screenshots to `EMBERDAWN_SHOTS` (desktop only, for CI/headless).
 
 use crate::combat::{Player, Unit};
 use crate::data::{CharModel, Class};
@@ -40,13 +40,13 @@ pub struct AutoTest {
 }
 
 fn setup(mut commands: Commands, mut settings: ResMut<crate::settings::Settings>) {
-    match std::env::var("EMBERWAKE_TEST_ERROR").as_deref() {
+    match std::env::var("EMBERDAWN_TEST_ERROR").as_deref() {
         Ok("path") => error!("Dynamic uniform batch sets shouldn't be used here (Test)"),
         Ok(_) => error!("Testfehler: so sähe eine Meldung des Grafiktreibers aus (Pipeline 'fx' konnte nicht erstellt werden)"),
         _ => {}
     }
-    let Ok(s) = std::env::var("EMBERWAKE_AUTOTEST") else { return };
-    let class = match std::env::var("EMBERWAKE_CLASS").unwrap_or_default().as_str() {
+    let Ok(s) = std::env::var("EMBERDAWN_AUTOTEST") else { return };
+    let class = match std::env::var("EMBERDAWN_CLASS").unwrap_or_default().as_str() {
         "mage" => Class::Mage,
         "ranger" => Class::Ranger,
         "shaman" => Class::Shaman,
@@ -54,7 +54,7 @@ fn setup(mut commands: Commands, mut settings: ResMut<crate::settings::Settings>
         "necromancer" => Class::Necromancer,
         _ => Class::Warrior,
     };
-    let shots = std::env::var("EMBERWAKE_SHOTS").unwrap_or_else(|_| "/tmp/emberwake-shots".into());
+    let shots = std::env::var("EMBERDAWN_SHOTS").unwrap_or_else(|_| "/tmp/emberdawn-shots".into());
     let _ = std::fs::create_dir_all(&shots);
     info!("AUTOTEST scenario={s} class={class:?} shots={shots}");
     // (the blows and bolts between spells would be taken for what a tested spell did, and cloud its pictures)
@@ -92,6 +92,55 @@ fn inject(mut at: Option<ResMut<AutoTest>>, mut c: ResMut<Controls>, time: Res<T
         *t -= dt;
         *t > 0.0
     });
+}
+
+/// The way through a hall's rooms from one place to another (world xz), over its cells: how long it is, and the
+/// farthest point along it that can be walked to straight from here (for the bot, which has no other way-finding).
+pub fn crawl_path(d: &crate::data::dungeons::DungeonDef, from: Vec2, to: Vec2) -> Option<(f32, Vec2)> {
+    let o = Vec2::new(d.origin.x, d.origin.z);
+    let cell = |p: Vec2| (((p.x - o.x) / 4.0).floor() as i32, ((p.y - o.y) / 4.0).floor() as i32);
+    let centre = |c: (i32, i32)| o + Vec2::new(c.0 as f32 * 4.0 + 2.0, c.1 as f32 * 4.0 + 2.0);
+    let (s, g) = (cell(from), cell(to));
+    if !d.floor(g.0, g.1) {
+        return None;
+    }
+    let mut prev: std::collections::HashMap<(i32, i32), (i32, i32)> = std::collections::HashMap::new();
+    let mut q = std::collections::VecDeque::from([s]);
+    prev.insert(s, s);
+    while let Some(c) = q.pop_front() {
+        if c == g {
+            break;
+        }
+        for n in [(c.0 + 1, c.1), (c.0 - 1, c.1), (c.0, c.1 + 1), (c.0, c.1 - 1)] {
+            if d.floor(n.0, n.1) && !prev.contains_key(&n) && prev.len() < 20000 {
+                prev.insert(n, c);
+                q.push_back(n);
+            }
+        }
+    }
+    prev.get(&g)?;
+    let mut path = vec![g];
+    let mut c = g;
+    while c != s {
+        c = prev[&c];
+        path.push(c);
+    }
+    path.reverse();
+    let len = path.len() as f32 * 4.0;
+    // (the farthest cell along the way still in plain sight; the goal itself when it is)
+    let mut next = to;
+    if !crate::world::in_sight(Vec3::new(from.x, 0.0, from.y), Vec3::new(to.x, 0.0, to.y)) {
+        next = centre(path[path.len().min(2) - 1]);
+        for c in path.iter().skip(1) {
+            let p = centre(*c);
+            if crate::world::in_sight(Vec3::new(from.x, 0.0, from.y), Vec3::new(p.x, 0.0, p.y)) {
+                next = p;
+            } else {
+                break;
+            }
+        }
+    }
+    Some((len, next))
 }
 
 /// "coopnew": the title switched to two players, then both heroes made one after the other (Title and CharCreate share one clock here).
@@ -359,6 +408,55 @@ fn drive(
                         at.move_axis = Vec2::ZERO;
                         if let Some(r) = extra.run.as_ref() {
                             info!("AUTOTEST dungeon: {:?} {} killed {:?} t {:.0}s deaths {}", r.id, r.diff.name(), r.killed, r.t, r.deaths);
+                        }
+                        done = true;
+                    }
+                }
+                Step::Crawl(secs) => {
+                    let cleared = extra.run.as_ref().is_some_and(|r| r.done);
+                    let hall = crate::data::dungeons::at(Vec2::new(ppos.x, ppos.z));
+                    let alive: Vec<Vec3> = enemies.iter().filter(|(_, u)| !u.dead).map(|(t, _)| t.translation).filter(|p| hall.is_some_and(|d| d.contains(Vec2::new(p.x, p.z)))).collect();
+                    // (the nearest by the way there, not as the crow flies)
+                    let target = hall.and_then(|d| {
+                        alive
+                            .iter()
+                            .filter_map(|e| crawl_path(d, Vec2::new(ppos.x, ppos.z), Vec2::new(e.x, e.z)).map(|(len, next)| (len, *e, next)))
+                            .min_by(|a, b| a.0.partial_cmp(&b.0).unwrap())
+                    });
+                    let dead = player.single().map(|(_, u)| u.dead).unwrap_or(false);
+                    if let Some((_, e, next)) = target.filter(|_| !cleared && !dead) {
+                        let reach = if matches!(at.class, Class::Warrior) { 2.6 } else { 14.0 };
+                        let sees = crate::world::in_sight(ppos, e);
+                        if e.distance(ppos) > reach || !sees {
+                            walk_to(&mut at, next, 0.5);
+                        } else {
+                            at.move_axis = Vec2::ZERO;
+                        }
+                        if e.distance(ppos) < reach + 6.0 && sees {
+                            at.fight_t -= dt;
+                            if at.fight_t <= 0.0 {
+                                at.fight_t = 0.35;
+                                let order = [Btn::RT, Btn::X, Btn::RT, Btn::Y, Btn::RT, Btn::B];
+                                at.fight_i = (at.fight_i + 1) % order.len();
+                                let b = order[at.fight_i];
+                                press(&mut at, b);
+                            }
+                        }
+                        if let Ok((_, u)) = player.single() {
+                            if u.hp_frac() < 0.4 {
+                                press(&mut at, Btn::Up);
+                            }
+                        }
+                    } else if dead {
+                        at.move_axis = Vec2::ZERO;
+                        // (up again at the start of the hall)
+                        press(&mut at, Btn::A);
+                    }
+                    if at.step_t > secs || cleared || (alive.is_empty() && hall.is_some()) {
+                        at.move_axis = Vec2::ZERO;
+                        if let Some(r) = extra.run.as_ref() {
+                            let lvl = character.as_ref().map(|c| c.level).unwrap_or(0);
+                            info!("AUTOTEST crawl: {:?} {} seed {} masters {:?} left {} t {:.0}s deaths {} level {}", r.id, r.diff.name(), hall.map(|d| d.seed).unwrap_or(0), r.killed, alive.len(), r.t, r.deaths, lvl);
                         }
                         done = true;
                     }
@@ -1020,9 +1118,9 @@ fn drive(
     }
 }
 
-/// (EMBERWAKE_STATS=1: what the world holds, written to the log every ten seconds)
+/// (EMBERDAWN_STATS=1: what the world holds, written to the log every ten seconds)
 fn world_stats(time: Res<Time<Real>>, mut last: Local<f32>, meshes: Res<Assets<Mesh>>, images: Res<Assets<Image>>, all: Query<Entity>, enemies: Query<(), With<crate::combat::ai::Enemy>>) {
-    if std::env::var("EMBERWAKE_STATS").is_err() || time.elapsed_secs() - *last < 10.0 {
+    if std::env::var("EMBERDAWN_STATS").is_err() || time.elapsed_secs() - *last < 10.0 {
         return;
     }
     *last = time.elapsed_secs();
@@ -1030,7 +1128,7 @@ fn world_stats(time: Res<Time<Real>>, mut last: Local<f32>, meshes: Res<Assets<M
     info!("STATS entities={} enemies={} meshes={} images={} image_mb_cpu={}", all.iter().count(), enemies.iter().count(), meshes.len(), images.len(), img >> 20);
 }
 
-/// The main schedule's own time per frame (the simulation, without drawing), for `EMBERWAKE_PERF`.
+/// The main schedule's own time per frame (the simulation, without drawing), for `EMBERDAWN_PERF`.
 #[derive(Resource, Default)]
 struct Probe {
     start: Option<std::time::Instant>,
@@ -1113,14 +1211,14 @@ impl Plugin for DevPlugin {
             .add_systems(PostUpdate, aerial_camera.after(crate::player::update_camera).before(bevy::transform::TransformSystems::Propagate))
             .add_systems(Update, world_stats)
             .add_systems(Update, fx_clock);
-        if std::env::var("EMBERWAKE_PERF").is_ok() {
+        if std::env::var("EMBERDAWN_PERF").is_ok() {
             app.init_resource::<Probe>().add_systems(First, probe_start).add_systems(Last, probe_end);
         }
     }
 }
 
 /// The spells' sheets (`fxsheet`): in the world, every frame the game goes on by the same twentieth of a second, however
-/// slowly it is drawn, so that the same moment of a spell is caught every time (with EMBERWAKE_RAW_TIME, which leaves the
+/// slowly it is drawn, so that the same moment of a spell is caught every time (with EMBERDAWN_RAW_TIME, which leaves the
 /// clock to this). Before the world, the clock runs as it is.
 /// In the world, nothing of the HUD is laid out either (it would cover the spells; it shows itself again each frame, so
 /// it is not hidden but left out).
@@ -1294,6 +1392,9 @@ pub enum Step {
     Gate(crate::data::dungeons::DungeonId),
     /// fight on in a dungeon until its masters are dead or the seconds are up
     Clear(f32),
+    /// play a hall through as a player would (Emberdawn): find the way through its rooms to the nearest foe, fight with
+    /// the whole bar, drink a potion when low, no help from the bot; logs kills, deaths and time (AUTOTEST crawl)
+    Crawl(f32),
     /// keep running this way (world x, z; the length is how hard the stick is pushed; 0, 0 stops)
     RunDir(f32, f32),
     /// equip generated gear of a rarity for the current level
@@ -1377,7 +1478,7 @@ fn aerial_camera(at: Option<Res<AutoTest>>, mut cams: Query<&mut Transform, With
 /// The spells of the test's class (base abilities and those of the talents), in the order a player learns them.
 fn class_spells() -> Vec<crate::data::abilities::Ab> {
     use crate::data::abilities::{self, Ab};
-    let class = match std::env::var("EMBERWAKE_CLASS").unwrap_or_default().as_str() {
+    let class = match std::env::var("EMBERDAWN_CLASS").unwrap_or_default().as_str() {
         "mage" => Class::Mage,
         "ranger" => Class::Ranger,
         "shaman" => Class::Shaman,
@@ -1390,12 +1491,12 @@ fn class_spells() -> Vec<crate::data::abilities::Ab> {
     v
 }
 
-/// Spend a character's talent points as a player might: down one tree as far as it goes (`EMBERWAKE_TREE`, else the
+/// Spend a character's talent points as a player might: down one tree as far as it goes (`EMBERDAWN_TREE`, else the
 /// first), then the others.
 fn spend_talents(c: &mut crate::save::Character) {
     use crate::data::talents;
     c.talents.clear();
-    let first: u32 = std::env::var("EMBERWAKE_TREE").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+    let first: u32 = std::env::var("EMBERDAWN_TREE").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
     let order = [first, (first + 1) % 3, (first + 2) % 3];
     let mut left = talents::points_for_level(c.level);
     for tree in order {
@@ -1426,7 +1527,7 @@ fn scenario(name: &str) -> Vec<Step> {
             Tp(-330.0, -280.0), Wait(2.5), Shot("21_crypt_entrance"),
             Exit,
         ],
-        // the small things of the land, laid out in rows (with `EMBERWAKE_PROPSHEET=1`)
+        // the small things of the land, laid out in rows (with `EMBERDAWN_PROPSHEET=1`)
         "props" => {
             let mut v = vec![Wait(3.0), Level(40), Tp(-210.0, 300.0), Wait(2.0)];
             for i in 0..4 {
@@ -1539,7 +1640,7 @@ fn scenario(name: &str) -> Vec<Step> {
             TapUi(UiTarget::Btn(Btn::Y)), Wait(0.8), Shot("t6_map_me"),
             TapUi(UiTarget::Btn(Btn::B)), Wait(1.0), Shot("t7_closed"), Wait(3.0), Exit,
         ],
-        // the phone's touch controls (run with EMBERWAKE_PHONE=1 EMBERWAKE_WINDOW=1300x600)
+        // the phone's touch controls (run with EMBERDAWN_PHONE=1 EMBERDAWN_WINDOW=1300x600)
         "touch" => vec![
             Wait(3.0), Shot("70_phone_hud"),
             Drag(1, 0.16, 0.72, 0.16, 0.42, 1.6), Shot("71_walk"),
@@ -1564,8 +1665,8 @@ fn scenario(name: &str) -> Vec<Step> {
             Clear(30.0), Shot("93_fight"), Clear(30.0), Shot("94_fight"), Tp(2400.0, 62.0), Wait(3.0), Front(170.0), Wait(0.4), Shot("95_pool"),
             Clear(60.0), Shot("96_boss"), Tp(2342.0, -60.0), Wait(3.0), Front(170.0), Wait(0.4), Shot("97_nerissa_room"), Clear(60.0), Shot("98_nerissa"), Exit,
         ],
-        // where the frames are spent: town squares old and new, open land old and new, a hall (with EMBERWAKE_PERF)
-        // standing about in the open, fighting a little, to catch hitches that come back every few seconds (EMBERWAKE_PERF)
+        // where the frames are spent: town squares old and new, open land old and new, a hall (with EMBERDAWN_PERF)
+        // standing about in the open, fighting a little, to catch hitches that come back every few seconds (EMBERDAWN_PERF)
         "hitch" => vec![
             Wait(4.0), Level(45), Gear(3), Hud(true), Tp(815.0, -985.0), Wait(40.0), Shot("hi_1"), Fight(20.0), Wait(20.0), Tp(-900.0, 300.0), Wait(40.0), Shot("hi_2"), Exit,
         ],
@@ -1621,6 +1722,17 @@ fn scenario(name: &str) -> Vec<Step> {
             Mount, Wait(4.0), Shot("m3_mounted"), Wait(0.5), TapUi(UiTarget::Btn(Btn::L3)), Wait(1.5), Shot("m4_off"), Wait(1.0), Exit,
         ],
         // the minimap inside a dungeon: halls, the way out, the masters
+        // Emberdawn: a hall laid out anew, played through twice by the bot without help (EMBERDAWN_CRAWL_LEVEL, _GEAR)
+        "crawl" => {
+            let lvl: u32 = std::env::var("EMBERDAWN_CRAWL_LEVEL").ok().and_then(|v| v.parse().ok()).unwrap_or(6);
+            let gear: u8 = std::env::var("EMBERDAWN_CRAWL_GEAR").ok().and_then(|v| v.parse().ok()).unwrap_or(1);
+            let id = crate::data::dungeons::DungeonId::WolfDen;
+            vec![
+                Wait(2.0), Level(lvl), Gear(gear), Wait(0.5), Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("c1_inside"),
+                Crawl(25.0), Shot("c2_fight"), Crawl(90.0), Shot("c3_deeper"), Crawl(400.0), Shot("c4_end"),
+                Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("c5_second_visit"), Crawl(40.0), Shot("c6_second_fight"), Exit,
+            ]
+        }
         "dungeonmap" => vec![
             Wait(2.0), Level(16), Gear(3), Wait(0.5), Gate(crate::data::dungeons::DungeonId::Veil), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("dm1"),
             Tp(3600.0, 44.0), Wait(3.0), Shot("dm2"), Wait(1.0), Exit,
@@ -1782,15 +1894,15 @@ fn scenario(name: &str) -> Vec<Step> {
         }
         "spells" => {
             use crate::data::abilities::Ab;
-            let class = std::env::var("EMBERWAKE_CLASS").unwrap_or_default();
-            let only = std::env::var("EMBERWAKE_SPELLS").ok();
+            let class = std::env::var("EMBERDAWN_CLASS").unwrap_or_default();
+            let only = std::env::var("EMBERDAWN_SPELLS").ok();
             let list: Vec<Ab> = match class.as_str() {
                 "mage" => vec![Ab::Fireball, Ab::Frostbolt, Ab::FireBlast, Ab::Polymorph, Ab::ArcaneMissiles, Ab::Evocation, Ab::FrostNova, Ab::Blink, Ab::Flamestrike, Ab::Meteor, Ab::IceBarrier, Ab::Pyroblast, Ab::ConeOfCold, Ab::ArcaneExplosion],
                 "ranger" => vec![Ab::AimedShot, Ab::QuickShot, Ab::SerpentSting, Ab::KillShot, Ab::EntanglingRoots, Ab::MultiShot, Ab::Disengage, Ab::SpiritWolf, Ab::Rejuvenation, Ab::WildStorm, Ab::ThornVolley, Ab::PiercingShot, Ab::BestialWrath, Ab::ExplosiveTrap],
                 "warrior" | "" => vec![Ab::HeroicStrike, Ab::Charge, Ab::Cleave, Ab::ThunderClap, Ab::Enrage, Ab::Whirlwind, Ab::ShieldWall, Ab::Execute, Ab::HeroicLeap, Ab::EmberWrath, Ab::MortalStrike, Ab::Bloodthirst, Ab::ShieldSlam],
                 _ => class_spells(),
             };
-            let far = std::env::var("EMBERWAKE_FAR").is_ok();
+            let far = std::env::var("EMBERDAWN_FAR").is_ok();
             let mut v = if far { vec![Wait(2.0), Level(20), Tp(-262.0, 236.0), Wait(1.5), Look(200.0), Wait(0.5), Dummy(17.0), Wait(1.5)] } else { vec![Wait(2.0), Level(20), Tp(-172.0, 300.0), Wait(2.0)] };
             for ab in list {
                 let name = format!("{ab:?}").to_lowercase();
@@ -1808,7 +1920,7 @@ fn scenario(name: &str) -> Vec<Step> {
             v.push(Exit);
             v
         }
-        // every ability of the class (EMBERWAKE_CLASS; EMBERWAKE_SPELLS narrows it), the way it looks: used as a player
+        // every ability of the class (EMBERDAWN_CLASS; EMBERDAWN_SPELLS narrows it), the way it looks: used as a player
         // would, on a still target in an open meadow, seen from behind the hero; six frames each, by a clock that goes
         // on by the same step every frame (see `setup`), so that a sheet of them can be laid beside an earlier one
         // the blows, shots and staff's bolts between spells, with no mana left: from afar and up close
@@ -1821,7 +1933,7 @@ fn scenario(name: &str) -> Vec<Step> {
         ],
         "fxsheet" => {
             use crate::data::abilities::{Ab, TargetMode, MELEE_RANGE};
-            let only = std::env::var("EMBERWAKE_SPELLS").ok();
+            let only = std::env::var("EMBERDAWN_SPELLS").ok();
             let mut v = vec![Wait(1.0), Level(40), Tp(-210.0, 300.0), Wait(1.5), Look(200.0), Wait(0.3), Dummy(12.0), Wait(0.8)];
             for (i, ab) in class_spells().into_iter().enumerate() {
                 let name = format!("{ab:?}").to_lowercase();
@@ -1884,13 +1996,13 @@ fn scenario(name: &str) -> Vec<Step> {
             v.push(Exit);
             v
         }
-        // standing still a few minutes (with EMBERWAKE_TEST_BLIND: the camera going blind and being started afresh)
-        // the ways of mastery (EMBERWAKE_CLASS): at the highest level, the endgame done, the choice at the guild with
+        // standing still a few minutes (with EMBERDAWN_TEST_BLIND: the camera going blind and being started afresh)
+        // the ways of mastery (EMBERDAWN_CLASS): at the highest level, the endgame done, the choice at the guild with
         // both ways shown; the first way taken, its tree spent and shown, its three abilities used on a target (judged
         // as in the self-check: SELFCHECK lines); then a change to the other way (paid for) and the same again
         "specs" => {
             use crate::data::abilities::{TargetMode, MELEE_RANGE};
-            let class = match std::env::var("EMBERWAKE_CLASS").unwrap_or_default().as_str() {
+            let class = match std::env::var("EMBERDAWN_CLASS").unwrap_or_default().as_str() {
                 "mage" => Class::Mage,
                 "ranger" => Class::Ranger,
                 "shaman" => Class::Shaman,
@@ -1920,12 +2032,12 @@ fn scenario(name: &str) -> Vec<Step> {
             v.push(Exit);
             v
         }
-        // the paths of ascent (EMBERWAKE_CLASS; EMBERWAKE_ASCENT=1: only the second): at the highest level with a way of
+        // the paths of ascent (EMBERDAWN_CLASS; EMBERDAWN_ASCENT=1: only the second): at the highest level with a way of
         // mastery taken, the choice at the guild, the path taken and its tree spent and shown, its three spells cast
         // at a pack of foes (judged as in the self-check)
         "ascents" => {
             use crate::data::abilities::{TargetMode, MELEE_RANGE};
-            let class = match std::env::var("EMBERWAKE_CLASS").unwrap_or_default().as_str() {
+            let class = match std::env::var("EMBERDAWN_CLASS").unwrap_or_default().as_str() {
                 "mage" => Class::Mage,
                 "ranger" => Class::Ranger,
                 "shaman" => Class::Shaman,
@@ -1933,7 +2045,7 @@ fn scenario(name: &str) -> Vec<Step> {
                 "necromancer" => Class::Necromancer,
                 _ => Class::Warrior,
             };
-            let only = std::env::var("EMBERWAKE_ASCENT").ok().and_then(|s| s.parse::<usize>().ok());
+            let only = std::env::var("EMBERDAWN_ASCENT").ok().and_then(|s| s.parse::<usize>().ok());
             let mut v = vec![Wait(2.0), Level(50), Endgame, Spec(0), SpecLearn, Purse(400_000), Tp(-262.0, 236.0), Wait(1.5), Look(200.0), Wait(0.5)];
             for (i, way) in crate::data::ascents::of_class(class).into_iter().enumerate() {
                 if only.is_some_and(|o| o != i) {
@@ -1994,9 +2106,9 @@ fn scenario(name: &str) -> Vec<Step> {
         }
         // the dungeons' gates: each from the road before it (16 m out, at the hero's eye), from further off (its
         // outline against the land), from a little above the land before it (over any rise between), and from above;
-        // `EMBERWAKE_GATES=3,7` picks some by their place in the list
+        // `EMBERDAWN_GATES=3,7` picks some by their place in the list
         "dgates" => {
-            let pick: Vec<usize> = std::env::var("EMBERWAKE_GATES").unwrap_or_default().split(',').filter_map(|s| s.trim().parse().ok()).collect();
+            let pick: Vec<usize> = std::env::var("EMBERDAWN_GATES").unwrap_or_default().split(',').filter_map(|s| s.trim().parse().ok()).collect();
             let mut v = vec![Wait(2.0), Level(40)];
             for (i, d) in crate::data::dungeons::DUNGEONS.iter().enumerate() {
                 if !pick.is_empty() && !pick.contains(&i) {
@@ -2043,8 +2155,8 @@ fn scenario(name: &str) -> Vec<Step> {
                 ("titan", Vec2::new(-895.0, -282.0), &[(-940.0, -230.0, 260.0), (-860.0, -330.0, 180.0), (-945.0, -360.0, 240.0), (-905.0, -180.0, 0.0)]),
                 ("dusk", Vec2::new(-895.0, 272.0), &[(-930.0, 205.0, 270.0), (-900.0, 345.0, 250.0), (-985.0, 200.0, 300.0), (-850.0, 330.0, 160.0)]),
             ];
-            // `EMBERWAKE_LANDS=sky,astral` for only some of them
-            let only = std::env::var("EMBERWAKE_LANDS").ok();
+            // `EMBERDAWN_LANDS=sky,astral` for only some of them
+            let only = std::env::var("EMBERDAWN_LANDS").ok();
             for (name, hub, spots) in lands {
                 if only.as_deref().is_some_and(|o| !o.split(',').any(|x| x.trim() == name)) {
                     continue;
@@ -2178,10 +2290,10 @@ fn scenario(name: &str) -> Vec<Step> {
             Press(Btn::Select), Wait(1.5), Shot("m_map"), Wait(1.5),
             Exit,
         ],
-        // the abilities' icons where a player sees them (EMBERWAKE_CLASS): the bar with a buff over it, the spellbook,
+        // the abilities' icons where a player sees them (EMBERDAWN_CLASS): the bar with a buff over it, the spellbook,
         // the talent trees and the specialisation's tree, at the highest level with a way taken and learned
         "icons" => {
-            let buff = match std::env::var("EMBERWAKE_CLASS").unwrap_or_default().as_str() {
+            let buff = match std::env::var("EMBERDAWN_CLASS").unwrap_or_default().as_str() {
                 "mage" => crate::data::abilities::Ab::IceBarrier,
                 "ranger" => crate::data::abilities::Ab::Rejuvenation,
                 "shaman" => crate::data::abilities::Ab::HealingWave,

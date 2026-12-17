@@ -36,7 +36,7 @@ fn push(msg: PadMsg) {
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_emberwake_game_MainActivity_nativeKey(
+pub extern "system" fn Java_com_emberdawn_game_MainActivity_nativeKey(
     _env: *mut c_void,
     _class: *mut c_void,
     device: i32,
@@ -48,7 +48,7 @@ pub extern "system" fn Java_com_emberwake_game_MainActivity_nativeKey(
 
 #[unsafe(no_mangle)]
 #[allow(clippy::too_many_arguments)]
-pub extern "system" fn Java_com_emberwake_game_MainActivity_nativeMotion(
+pub extern "system" fn Java_com_emberdawn_game_MainActivity_nativeMotion(
     _env: *mut c_void,
     _class: *mut c_void,
     device: i32,
@@ -69,7 +69,7 @@ pub extern "system" fn Java_com_emberwake_game_MainActivity_nativeMotion(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_emberwake_game_MainActivity_nativeDeviceRemoved(
+pub extern "system" fn Java_com_emberdawn_game_MainActivity_nativeDeviceRemoved(
     _env: *mut c_void,
     _class: *mut c_void,
     device: i32,
@@ -78,7 +78,7 @@ pub extern "system" fn Java_com_emberwake_game_MainActivity_nativeDeviceRemoved(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_emberwake_game_MainActivity_nativeSystemBack(
+pub extern "system" fn Java_com_emberdawn_game_MainActivity_nativeSystemBack(
     _env: *mut c_void,
     _class: *mut c_void,
 ) {
@@ -86,7 +86,7 @@ pub extern "system" fn Java_com_emberwake_game_MainActivity_nativeSystemBack(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_emberwake_game_MainActivity_nativePollRumble(
+pub extern "system" fn Java_com_emberdawn_game_MainActivity_nativePollRumble(
     _env: *mut c_void,
     _class: *mut c_void,
 ) -> i64 {

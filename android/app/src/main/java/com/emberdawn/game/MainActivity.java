@@ -1,4 +1,4 @@
-package com.emberwake.game;
+package com.emberdawn.game;
 
 import android.content.Context;
 import android.hardware.input.InputManager;
@@ -21,7 +21,7 @@ import android.view.WindowManager;
 import com.google.androidgamesdk.GameActivity;
 
 /**
- * Emberwake host activity.
+ * Emberdawn host activity.
  *
  * Bevy's gamepad backend (gilrs) has no Android implementation, so this activity intercepts
  * gamepad/joystick input before GameActivity sees it and forwards it to Rust through a tiny JNI
@@ -29,7 +29,7 @@ import com.google.androidgamesdk.GameActivity;
  */
 public class MainActivity extends GameActivity implements InputManager.InputDeviceListener {
     static {
-        System.loadLibrary("emberwake");
+        System.loadLibrary("emberdawn");
     }
 
     // Order must match AXIS_* indices in src/platform/android.rs

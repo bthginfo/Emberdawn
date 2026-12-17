@@ -643,10 +643,10 @@ fn spin_bob(time: Res<Time>, mut q: Query<(&mut Transform, Option<&Spin>, Option
     }
 }
 
-/// The game's own speed (testing: `EMBERWAKE_SLOWMO=0.25` slows everything, to watch spells frame by frame).
+/// The game's own speed (testing: `EMBERDAWN_SLOWMO=0.25` slows everything, to watch spells frame by frame).
 pub fn base_speed() -> f32 {
     static S: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
-    *S.get_or_init(|| std::env::var("EMBERWAKE_SLOWMO").ok().and_then(|v| v.parse().ok()).unwrap_or(1.0))
+    *S.get_or_init(|| std::env::var("EMBERDAWN_SLOWMO").ok().and_then(|v| v.parse().ok()).unwrap_or(1.0))
 }
 
 fn hit_stop(real: Res<Time<Real>>, mut hs: ResMut<HitStop>, mut virt: ResMut<Time<Virtual>>) {

@@ -1,13 +1,13 @@
-package com.emberwake.game;
+package com.emberdawn.game;
 
 /**
- * Wire format of the beamer stream (tablet = host, "Emberwake Beamer" app on the TV = receiver).
+ * Wire format of the beamer stream (tablet = host, "Emberdawn Beamer" app on the TV = receiver).
  * Must match android/receiver/.../StreamProtocol.java.
  *
  * Every message: [type: 1 byte][length: 4 bytes, big endian][payload].
  */
 final class StreamProtocol {
-    static final String SERVICE_TYPE = "_emberwake._tcp.";
+    static final String SERVICE_TYPE = "_emberdawn._tcp.";
     static final int PORT = 47800;
     static final int MAGIC = 0x454D4257; // "EMBW"
     /** 2: pictures in parts (VIDEO_MORE), so sound can go in between; tablet and beamer app must match. */

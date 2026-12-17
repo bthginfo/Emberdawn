@@ -1586,7 +1586,7 @@ fn spawn_victory(mut commands: Commands, ga: Res<GameAssets>, controls: Res<Cont
             p.spawn((text(&ga, title, FontKind::Title, 52.0, EMBER), TextShadow { offset: Vec2::new(2.0, 2.0), color: Color::BLACK }));
             p.spawn(text(&ga, body, FontKind::Body, 21.0, PARCH));
             p.spawn(text(&ga, format!("{} · Stufe {} {} · Spielzeit {}h {:02}m · {} Gegner besiegt · {} Tode · {} Quests", c.name, c.level, c.class.name(), (c.playtime / 3600.0) as u32, ((c.playtime / 60.0) as u32) % 60, c.kills, c.deaths, c.done.len()), FontKind::Ui, 17.0, GOLD_HI));
-            p.spawn(text(&ga, concat!("Emberwake v", env!("CARGO_PKG_VERSION"), " · Musik: Kevin MacLeod (incompetech.com, CC BY 4.0) u. a. · Figuren: KayKit (CC0) · Kreaturen: Polyfork (CC BY 4.0) · Gemalter Look nach „Small Magic“ (MIT) · Engine: Bevy"), FontKind::Ui, 14.0, PARCH_DIM));
+            p.spawn(text(&ga, concat!("Emberdawn v", env!("CARGO_PKG_VERSION"), " · Musik: Kevin MacLeod (incompetech.com, CC BY 4.0) u. a. · Figuren: KayKit (CC0) · Kreaturen: Polyfork (CC BY 4.0) · Gemalter Look nach „Small Magic“ (MIT) · Engine: Bevy"), FontKind::Ui, 14.0, PARCH_DIM));
             p.spawn(Node { margin: UiRect::top(px(10)), ..default() }).with_children(|h| hint_row(h, &ga, controls.device, &[(Btn::A, "Weiterspielen")]));
         });
 }

@@ -1,17 +1,17 @@
 //! Balance report using the real game formulas: `cargo run --example balance`.
-use emberwake::combat::abilities::base_amount;
-use emberwake::combat::{armor_reduction, Auras};
-use emberwake::data::abilities::{class_abilities, def, Ab};
-use emberwake::data::enemies::{self, base_hit, base_hp, En};
-use emberwake::data::items::{generate_equipment, Slot};
-use emberwake::data::npcs;
-use emberwake::data::specs::Spec;
-use emberwake::data::quests::{mob_xp, quest_xp, xp_to_next, Obj, QuestDef, Q, MAX_LEVEL, QUESTS};
-use emberwake::data::{Class, Rank, Rarity};
-use emberwake::player::compute_stats;
-use emberwake::save::Character;
-use emberwake::util::Rng;
-use emberwake::world::layout::ZoneId;
+use emberdawn::combat::abilities::base_amount;
+use emberdawn::combat::{armor_reduction, Auras};
+use emberdawn::data::abilities::{class_abilities, def, Ab};
+use emberdawn::data::enemies::{self, base_hit, base_hp, En};
+use emberdawn::data::items::{generate_equipment, Slot};
+use emberdawn::data::npcs;
+use emberdawn::data::specs::Spec;
+use emberdawn::data::quests::{mob_xp, quest_xp, xp_to_next, Obj, QuestDef, Q, MAX_LEVEL, QUESTS};
+use emberdawn::data::{Class, Rank, Rarity};
+use emberdawn::player::compute_stats;
+use emberdawn::save::Character;
+use emberdawn::util::Rng;
+use emberdawn::world::layout::ZoneId;
 
 fn geared(class: Class, level: u32) -> Character {
     let mut c = Character::new(0, "Sim".into(), class);

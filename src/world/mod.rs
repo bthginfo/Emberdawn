@@ -106,7 +106,7 @@ fn poll_terrain_task(mut commands: Commands, task: Option<ResMut<TerrainTask>>, 
     let Some(mut task) = task else { return };
     if let Some(b) = block_on(future::poll_once(&mut task.0)) {
         let t = b.terrain;
-        if std::env::var("EMBERWAKE_STATS").is_ok() {
+        if std::env::var("EMBERDAWN_STATS").is_ok() {
             let mb = |m: &meshgen::MeshBuf| m.pos.len() * 40 + m.idx.len() * 4;
             let rocks: usize = b.chunks.iter().map(|c| c.rock.iter().map(mb).sum::<usize>() + mb(&c.plain)).sum();
             info!("STATS world: plain alone={} MB", b.chunks.iter().map(|c| mb(&c.plain)).sum::<usize>() >> 20);
@@ -294,8 +294,8 @@ pub fn spawn_land<T: Bundle + Clone>(
         }
     }
 
-    // (for looking at the small things one by one: `EMBERWAKE_PROPSHEET=1` lays them out in rows on the meadow)
-    if area.is_none() && std::env::var("EMBERWAKE_PROPSHEET").is_ok() {
+    // (for looking at the small things one by one: `EMBERDAWN_PROPSHEET=1` lays them out in rows on the meadow)
+    if area.is_none() && std::env::var("EMBERDAWN_PROPSHEET").is_ok() {
         use props::PropKind::*;
         let kinds = [Crystal, GlassShard, IceShard, Mushroom, Toadstool, Reeds, LavaVent, Fern, Broadleaf, Spires, Stump, Cinder, Log, Drift, Bones, Pebbles];
         let mut sheet = meshgen::MeshBuf::default();

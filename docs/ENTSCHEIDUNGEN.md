@@ -1,0 +1,8 @@
+# Entscheidungen
+
+- **2026-12-17 – Grundlage.** Nutzer: „Ich möchte noch ein weiteres game haben und wir bauen direkt auf emberwake auf. Diesmal soll es aber mehr in die Richtung Diablo gehen. Also auch open world, dungeons (procedural generiert und jedes Mal anders) … Aber auch mit skills, Talenten usw. Auch eine so große map wie wir sie haben, ggf noch größer sogar.“ → Fork von Emberwake 10.2.3 in `bthginfo/Emberdawn`; Genre-Vorbild klassische ARPGs, aber kein Nachbau eines bestimmten Spiels.
+- **2026-12-17 – Geräte.** „Wieder tablet und mobile apks bitte.“ und „Es soll auch wie emberwake im splitscreen funktionieren auf tablet. Mit Xbox controller Steuerung.“ → Zwei APKs (Tablet, Phone); TV- und Beamer-App werden nicht mehr gebaut (Code bleibt).
+- **2026-12-17 – Versionen.** „Fang mit drei Versionen unter v1 an, dann auf eine v1 hoch, dann auf v 1.5 dann v2 dann v3 und die v3 soll dann wirklich ohne Bugs o.ä. spielbar sein.“ → 0.1, 0.2, 0.3, 1.0, 1.5, 2.0, 3.0; jede mit Bot-Test und Testpersonen (Game Tester, Game Dev, Publisher, Quest Dev, Pro Gamer).
+- **2026-12-17 – Kamera.** Feste Schrägsicht (ca. 54° von oben, aus Südost). In der offenen Welt dreht der rechte Stick, in Dungeons ist die Blickrichtung fest, damit die Wände zur Kamera hin niedrig gebaut werden können (Schnittansicht).
+- **2026-12-17 – Dungeons.** Die 34 aus Plänen gebauten Dungeons werden bei jedem Betreten mit neuem Seed ausgewürfelt; die vier handgebauten Story-Dungeons bleiben fest.
+- **2026-12-17 – Schlüssel.** Neuer eigener Signaturschlüssel für Emberdawn (andere Paketnamen als Emberwake, beide Spiele nebeneinander installierbar).

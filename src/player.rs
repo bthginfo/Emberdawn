@@ -67,6 +67,13 @@ pub struct Steed {
     kind: &'static str,
 }
 
+/// The slant the camera looks down at the hero from (radians below the horizon, as `GameCamera::pitch`).
+pub const ISO_PITCH: f32 = -0.94;
+/// Which way it looks from by default: from the south-east, across the grid of the halls.
+pub const ISO_YAW: f32 = std::f32::consts::FRAC_PI_4;
+/// Its field of view (degrees).
+pub const ISO_FOV: f32 = 48.0;
+
 #[derive(Component, Clone)]
 pub struct GameCamera {
     pub yaw: f32,
@@ -252,7 +259,7 @@ pub fn spawn_player(
     // camera
     commands.spawn((
         Camera3d::default(),
-        Projection::Perspective(PerspectiveProjection { fov: 62f32.to_radians(), far: 6000.0, ..default() }),
+        Projection::Perspective(PerspectiveProjection { fov: ISO_FOV.to_radians(), far: 6000.0, ..default() }),
         bevy::core_pipeline::tonemapping::Tonemapping::None,
         Transform::from_translation(pos + Vec3::new(0.0, 5.0, 9.0)).looking_at(pos, Vec3::Y),
         GameCamera::behind(c.yaw),
@@ -314,7 +321,8 @@ pub fn spawn_hero(commands: &mut Commands, c: &Character, pos: Vec3, faction: Fa
 impl GameCamera {
     /// A camera behind a hero facing `yaw`.
     pub fn behind(yaw: f32) -> Self {
-        GameCamera { yaw: yaw + std::f32::consts::PI, pitch: -0.32, dist: 9.0, target_dist: 9.0, idle_look: 0.0, fov_kick: 0.0, held: 9.0, focus_y: None, lift: 0.0 }
+        let _ = yaw;
+        GameCamera { yaw: ISO_YAW, pitch: ISO_PITCH, dist: 18.0, target_dist: 18.0, idle_look: 0.0, fov_kick: 0.0, held: 18.0, focus_y: None, lift: 0.0 }
     }
 }
 
@@ -675,7 +683,7 @@ pub fn update_camera(
 #[allow(clippy::too_many_arguments)]
 pub fn rig_camera(
     dt: f32,
-    mut look: Vec2,
+    look: Vec2,
     recenter: bool,
     zoom: f32,
     interactive: bool,
@@ -688,77 +696,58 @@ pub fn rig_camera(
     terrain: &Terrain,
     crowns: Option<&crate::world::props::Crowns>,
 ) {
-    if settings.invert_y {
-        look.y = -look.y;
-    }
-    let sens = settings.camera_sensitivity * 2.6;
-    if look.length() > 0.05 {
+    // Emberdawn: the camera of an action RPG of the old kind. It hangs high over the hero at a fixed slant and looks
+    // down at them from the south-east; in the open world the right stick may turn it about them, in the halls
+    // underground it always looks from the same side (there the walls toward it are built low, see `dungeon::build`).
+    let _ = settings.invert_y;
+    let underground = ptf.translation.x > 1200.0;
+    let sens = settings.camera_sensitivity * 1.6;
+    if look.x.abs() > 0.2 && !underground {
         cam.yaw -= look.x * sens * dt;
-        cam.pitch = (cam.pitch + look.y * sens * 0.6 * dt).clamp(-1.15, 0.35);
         cam.idle_look = 0.0;
     } else {
         cam.idle_look += dt;
     }
+    if underground {
+        let diff = wrap_angle(ISO_YAW - cam.yaw);
+        cam.yaw += diff * (5.0 * dt).min(1.0);
+    }
+    cam.pitch += (ISO_PITCH - cam.pitch) * (6.0 * dt).min(1.0);
     if recenter {
-        // recenter behind player and cycle zoom
-        cam.yaw = mv.yaw + std::f32::consts::PI;
+        cam.yaw = ISO_YAW;
         cam.target_dist = match cam.target_dist as i32 {
-            0..=7 => 10.0,
-            8..=11 => 14.0,
-            _ => 7.0,
+            0..=14 => 18.0,
+            15..=19 => 23.0,
+            _ => 14.0,
         };
     }
     if zoom.abs() > 0.0 {
-        cam.target_dist = (cam.target_dist + zoom * 0.8).clamp(4.0, 20.0);
+        cam.target_dist = (cam.target_dist + zoom * 1.2).clamp(11.0, 27.0);
     }
-    // auto-follow behind the player while running
-    if settings.camera_auto_follow && mv.moving && cam.idle_look > 1.2 && interactive {
-        let behind = mv.yaw + std::f32::consts::PI;
-        let diff = wrap_angle(behind - cam.yaw);
-        cam.yaw += diff * (1.4 * dt).min(1.0);
-    }
+    let _ = (mv.moving, interactive, settings.camera_auto_follow);
     cam.dist += (cam.target_dist - cam.dist) * (6.0 * dt).min(1.0);
-    // (over the right shoulder a little: the hero to the left of the middle, so that what they cast at, straight
-    // ahead, is not hidden behind them, nor their spells as they fly)
-    let shoulder = Vec3::new(cam.yaw.cos(), 0.0, -cam.yaw.sin()) * 0.6 * (cam.dist / 9.0).clamp(0.3, 1.2);
     // (the height it looks at is eased a little, so that it does not bob over every bump; a leap or a fall is
     // followed at once)
-    let fy = ptf.translation.y + if mv.mounted { 2.6 } else { 1.7 };
+    let fy = ptf.translation.y + if mv.mounted { 1.6 } else { 0.9 };
     let y = match cam.focus_y {
         Some(y) if (y - fy).abs() < 3.0 => y + (fy - y) * (1.0 - (-14.0 * dt).exp()),
         _ => fy,
     };
     cam.focus_y = Some(y);
-    let focus = Vec3::new(ptf.translation.x, y, ptf.translation.z) + shoulder;
+    let focus = Vec3::new(ptf.translation.x, y, ptf.translation.z);
     let off = Vec3::new(cam.yaw.sin() * cam.pitch.cos(), -cam.pitch.sin(), cam.yaw.cos() * cam.pitch.cos());
-    // pull the camera in front of tree crowns (and keep it short in the crypt)
+    // pull the camera in before something solid (a house; tree crowns are drawn away about the line of sight)
     let mut dist = cam.dist;
-    if ptf.translation.x > 1200.0 {
-        dist = dist.min(8.0);
-    }
-    if let Some(cr) = crowns {
-        let mut d = 1.5;
+    if let Some(cr) = crowns.filter(|_| !underground) {
+        let mut d = 3.0;
         while d < dist {
             if cr.hit(focus + off * d) {
-                // (a step short of the leaves, not on their edge)
-                d = (d - 1.0).max(1.5);
+                d = (d - 1.0).max(3.0);
                 break;
             }
             d += 0.5;
         }
         dist = dist.min(d);
-    }
-    // (in a dungeon, inside its walls: not out in the dark behind them)
-    if let Some(dg) = crate::data::dungeons::at(Vec2::new(focus.x, focus.z)) {
-        let mut d = 1.0;
-        while d < dist {
-            let p = focus + off * (d + 0.6);
-            if !dg.open(Vec2::new(p.x, p.z)) {
-                break;
-            }
-            d += 0.25;
-        }
-        dist = dist.min(d.max(1.5));
     }
     // The camera is held rigidly to the hero: only how far back it stands is eased (pulled in quickly before a crown,
     // let out slowly after it). A camera that trailed after them by a distance that changed with every uneven frame
@@ -779,7 +768,7 @@ pub fn rig_camera(
     }
     cam.fov_kick *= (1.0 - 4.0 * dt).max(0.0);
     if let Projection::Perspective(p) = proj {
-        p.fov = 62f32.to_radians() + cam.fov_kick;
+        p.fov = ISO_FOV.to_radians() + cam.fov_kick * 0.5;
     }
 }
 

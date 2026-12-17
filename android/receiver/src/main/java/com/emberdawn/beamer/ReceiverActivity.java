@@ -1,4 +1,4 @@
-package com.emberwake.beamer;
+package com.emberdawn.beamer;
 
 import android.app.Activity;
 import android.content.Context;
@@ -45,7 +45,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * "Emberwake Beamer": shows what the Emberwake tablet streams. Finds the tablet on the Wi-Fi by itself,
+ * "Emberdawn Beamer": shows what the Emberdawn tablet streams. Finds the tablet on the Wi-Fi by itself,
  * decodes the H.264 picture in hardware with the decoder's low-latency mode, plays the sound, and reconnects
  * when the link drops. Controllers stay paired with the tablet; the remote's Back button closes the app.
  */
@@ -227,7 +227,7 @@ public class ReceiverActivity extends Activity implements SurfaceHolder.Callback
         try {
             WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
             if (wm != null) {
-                multicastLock = wm.createMulticastLock("emberwake-beamer");
+                multicastLock = wm.createMulticastLock("emberdawn-beamer");
                 multicastLock.setReferenceCounted(false);
                 multicastLock.acquire();
             }
@@ -313,7 +313,7 @@ public class ReceiverActivity extends Activity implements SurfaceHolder.Callback
         long lastTry = 0;
         while (active) {
             boolean connected = false;
-            setStatus("Suche Emberwake auf dem Tablet …\n\nTablet und Beamer im selben WLAN,\nEmberwake auf dem Tablet geöffnet.\n\nEmberwake Beamer " + appVersion());
+            setStatus("Suche Emberdawn auf dem Tablet …\n\nTablet und Beamer im selben WLAN,\nEmberdawn auf dem Tablet geöffnet.\n\nEmberdawn Beamer " + appVersion());
             InetAddress target = found;
             String last = prefs.getString(LAST_HOST, null);
             try {

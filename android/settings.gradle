@@ -12,6 +12,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Emberwake"
+rootProject.name = "Emberdawn"
 include ':app'
 include ':receiver'

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The tablet build streams its picture and sound to the "Emberwake Beamer" receiver app on a Google TV projector
+<!-- The tablet build streams its picture and sound to the "Emberdawn Beamer" receiver app on a Google TV projector
      (see StreamHost): Wi-Fi, screen capture in a foreground service, and recording of the game's own sound. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 

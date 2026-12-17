@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.emberwake.game'
+    namespace 'com.emberdawn.game'
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.emberwake.game"
+        applicationId "com.emberdawn.game"
         minSdk 31
         targetSdk 35
         versionCode project.hasProperty('versionCode') ? project.property('versionCode').toInteger() : 1
@@ -22,29 +22,29 @@ android {
     productFlavors {
         tablet {
             dimension "device"
-            applicationId "com.emberwake.game"
-            resValue "string", "app_name", "Emberwake"
+            applicationId "com.emberdawn.game"
+            resValue "string", "app_name", "Emberdawn"
         }
         phone {
             dimension "device"
-            applicationId "com.emberwake.game.phone"
-            resValue "string", "app_name", "Emberwake Mobile"
+            applicationId "com.emberdawn.game.phone"
+            resValue "string", "app_name", "Emberdawn Mobile"
         }
         // the TV build: Google TV / Android TV (a projector or a television), controller only
         tv {
             dimension "device"
-            applicationId "com.emberwake.game.tv"
-            resValue "string", "app_name", "Emberwake TV"
+            applicationId "com.emberdawn.game.tv"
+            resValue "string", "app_name", "Emberdawn TV"
         }
     }
 
     signingConfigs {
         release {
             // Dedicated sideload key for this private project (keeps updates installable over each other).
-            storeFile file('../emberwake-release.jks')
-            storePassword 'emberwake'
-            keyAlias 'emberwake'
-            keyPassword 'emberwake'
+            storeFile file('../emberdawn-release.jks')
+            storePassword 'emberdawn'
+            keyAlias 'emberdawn'
+            keyPassword 'emberdawn'
         }
     }
 

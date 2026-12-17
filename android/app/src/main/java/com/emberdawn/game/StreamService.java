@@ -1,4 +1,4 @@
-package com.emberwake.game;
+package com.emberdawn.game;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -21,7 +21,7 @@ public class StreamService extends Service {
     static final String EXTRA_CODE = "code";
     static final String EXTRA_DATA = "data";
     private static final String CHANNEL = "beamer_stream";
-    private static final String ACTION_STOP = "com.emberwake.game.STOP_STREAM";
+    private static final String ACTION_STOP = "com.emberdawn.game.STOP_STREAM";
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
@@ -38,7 +38,7 @@ public class StreamService extends Service {
         }
         Notification n = new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_menu_upload_you_tube)
-                .setContentTitle("Emberwake")
+                .setContentTitle("Emberdawn")
                 .setContentText("Wird auf den Beamer übertragen")
                 .setOngoing(true)
                 .addAction(new Notification.Action.Builder(

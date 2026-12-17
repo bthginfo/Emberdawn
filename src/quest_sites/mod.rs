@@ -809,16 +809,16 @@ impl Plugin for QuestSitesPlugin {
     }
 }
 
-/// A tour of the places for the screenshot harness (`EMBERWAKE_AUTOTEST=sites`): each seen from before it, as its
-/// quest stands untaken or open, and again once its deed is done. `EMBERWAKE_SITES` (names of looks, comma
-/// separated) keeps the tour to some of them; `EMBERWAKE_SITES_BACK` sets how far back the camera stands.
+/// A tour of the places for the screenshot harness (`EMBERDAWN_AUTOTEST=sites`): each seen from before it, as its
+/// quest stands untaken or open, and again once its deed is done. `EMBERDAWN_SITES` (names of looks, comma
+/// separated) keeps the tour to some of them; `EMBERDAWN_SITES_BACK` sets how far back the camera stands.
 pub fn tour() -> Vec<crate::devtools::Step> {
     use crate::devtools::Step::{self, *};
     static TOUR: OnceLock<Vec<Step>> = OnceLock::new();
     TOUR.get_or_init(|| {
         let t = crate::world::terrain::generate();
         let all = sites(&t);
-        let only: Vec<String> = std::env::var("EMBERWAKE_SITES").unwrap_or_default().split(',').filter(|s| !s.is_empty()).map(|s| s.to_string()).collect();
+        let only: Vec<String> = std::env::var("EMBERDAWN_SITES").unwrap_or_default().split(',').filter(|s| !s.is_empty()).map(|s| s.to_string()).collect();
         let name = |s: &Site| match s.kind {
             Kind::Use(l) => format!("{l:?}"),
             Kind::Courier(w) => format!("{w:?}"),
@@ -828,16 +828,16 @@ pub fn tour() -> Vec<crate::devtools::Step> {
         let leak = |s: String| -> &'static str { Box::leak(s.into_boxed_str()) };
         // (each seen from the south at a little over head height, the camera held there, the hero standing beside
         // it for its size; the big ones from farther back)
-        // (`EMBERWAKE_SITES_NEAR` puts the hero beside it for its size; otherwise the hero waits out of the picture,
+        // (`EMBERDAWN_SITES_NEAR` puts the hero beside it for its size; otherwise the hero waits out of the picture,
         // behind the camera, where the foes about the place do not see them)
-        let near = std::env::var("EMBERWAKE_SITES_NEAR").is_ok();
+        let near = std::env::var("EMBERDAWN_SITES_NEAR").is_ok();
         let look_at = |s: &Site| -> Vec<Step> {
             let (h, back): (f32, f32) = match s.kind {
                 Kind::Use(_) => (3.0, 8.5),
                 Kind::Courier(_) => (3.6, 11.0),
                 Kind::Defend(_) | Kind::Mark(_) => (6.5, 20.0),
             };
-            let back = std::env::var("EMBERWAKE_SITES_BACK").ok().and_then(|v| v.parse().ok()).unwrap_or(back);
+            let back = std::env::var("EMBERDAWN_SITES_BACK").ok().and_then(|v| v.parse().ok()).unwrap_or(back);
             // (over a dune or a bank between, the camera is raised to see over it)
             let base = t.height(s.at.x, s.at.y);
             let rise = (0..=8).map(|k| t.height(s.at.x, s.at.y + back * k as f32 / 8.0) - base).fold(0.0f32, f32::max);

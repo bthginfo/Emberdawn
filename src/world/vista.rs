@@ -20,9 +20,9 @@ pub struct VistaCam {
     look: Vec3,
 }
 
-/// Where the eye stands and what it looks at (x, z of each); `EMBERWAKE_VISTA=ex,ez,lx,lz` to try others.
+/// Where the eye stands and what it looks at (x, z of each); `EMBERDAWN_VISTA=ex,ez,lx,lz` to try others.
 fn view() -> (Vec2, Vec2) {
-    if let Ok(v) = std::env::var("EMBERWAKE_VISTA") {
+    if let Ok(v) = std::env::var("EMBERDAWN_VISTA") {
         let n: Vec<f32> = v.split(',').filter_map(|x| x.trim().parse().ok()).collect();
         if n.len() == 4 {
             return (Vec2::new(n[0], n[1]), Vec2::new(n[2], n[3]));
@@ -52,8 +52,8 @@ fn spawn_vista(
     spawn_land(&mut commands, &mut meshes, &mut ps, &maps, &terrain, &flora, &settings, Some((centre, 330.0)), VistaPart);
     let eye = Vec3::new(e.x, terrain.height(e.x, e.y).max(0.0) + 4.2, e.y);
     let look = Vec3::new(l.x, terrain.height(l.x, l.y).max(0.0) + 14.0, l.y);
-    // (EMBERWAKE_DEBUG_CUBES=1: three cubes before the eye, to see which kinds of material are drawn)
-    if std::env::var("EMBERWAKE_DEBUG_CUBES").is_ok() {
+    // (EMBERDAWN_DEBUG_CUBES=1: three cubes before the eye, to see which kinds of material are drawn)
+    if std::env::var("EMBERDAWN_DEBUG_CUBES").is_ok() {
         let fwd = (look - eye).normalize();
         let right = fwd.cross(Vec3::Y).normalize();
         let at = eye + fwd * 9.0;

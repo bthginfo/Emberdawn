@@ -1,12 +1,12 @@
 //! A bare scene drawn with the draw lists built on the CPU (as on Mali with older drivers): does Bevy draw opaque
-//! things on that path at all? EMBERWAKE_GPU_PREPROCESS=none to force it; EMBERWAKE_SHOT=path to save a picture.
+//! things on that path at all? EMBERDAWN_GPU_PREPROCESS=none to force it; EMBERDAWN_SHOT=path to save a picture.
 use bevy::prelude::*;
 use bevy::render::view::screenshot::{save_to_disk, Screenshot};
 
 fn main() {
     let mut app = App::new();
     app.add_plugins(DefaultPlugins);
-    emberwake::renderpath::apply(&mut app, 1);
+    emberdawn::renderpath::apply(&mut app, 1);
     app.add_systems(Startup, setup).add_systems(Update, shoot).run();
 }
 
@@ -21,7 +21,7 @@ fn setup(mut commands: Commands, mut meshes: ResMut<Assets<Mesh>>, mut mats: Res
 fn shoot(mut commands: Commands, mut n: Local<u32>, mut exit: MessageWriter<AppExit>) {
     *n += 1;
     if *n == 90 {
-        if let Ok(p) = std::env::var("EMBERWAKE_SHOT") {
+        if let Ok(p) = std::env::var("EMBERDAWN_SHOT") {
             commands.spawn(Screenshot::primary_window()).observe(save_to_disk(p));
         }
     }

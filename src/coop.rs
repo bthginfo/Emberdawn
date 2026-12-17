@@ -325,12 +325,12 @@ fn coop_camera(time: Res<Time<Real>>, coop: Res<Coop>, input: Res<CoopInput>, he
     let (Some(h), Some(c)) = (coop.hero, coop.cam) else { return };
     let (Ok(htf), Ok((mut cam, mut tf))) = (heroes.get(h), cams.get_mut(c)) else { return };
     let dt = time.delta_secs().min(0.05);
-    if input.look.length() > 0.12 {
-        cam.yaw -= input.look.x * 2.4 * dt;
-        cam.pitch = (cam.pitch + input.look.y * 1.5 * dt).clamp(-1.1, 0.3);
+    if input.look.x.abs() > 0.2 && htf.translation.x < 1200.0 {
+        cam.yaw -= input.look.x * 1.6 * dt;
     }
-    let focus = htf.translation + Vec3::Y * 1.6;
-    let back = Quat::from_euler(EulerRot::YXZ, cam.yaw, cam.pitch, 0.0) * Vec3::Z * 9.0;
+    cam.pitch = crate::player::ISO_PITCH;
+    let focus = htf.translation + Vec3::Y * 0.9;
+    let back = Quat::from_euler(EulerRot::YXZ, cam.yaw, cam.pitch, 0.0) * Vec3::Z * 18.0;
     let mut eye = focus + back;
     let ground = ground_height(&terrain, eye.x, eye.z) + 0.8;
     eye.y = eye.y.max(ground);
