@@ -772,7 +772,9 @@ pub fn raise_seeded(s: &HallPlan, index: usize, seed: u64) -> DungeonDef {
                 let side_room = rk(sx0, zc - sh, sx1, zc + sh, side_kind);
                 rooms.push(side_room);
                 let sc = side_room.centre();
-                if let Some(k) = side_master(step).filter(|_| side == 0) {
+                // (the first branch that fits takes the master; Emberdawn 3.0: before, only the first side, and when
+                // that one did not fit the master stood in the rock)
+                if let Some(k) = side_master(step).filter(|k| bosses[*k].1 == Vec2::ZERO) {
                     bosses[k].1 = sc;
                 } else if !rare_laid {
                     rare_laid = true;
@@ -797,9 +799,16 @@ pub fn raise_seeded(s: &HallPlan, index: usize, seed: u64) -> DungeonDef {
                 }
             }
         }
+        // (no branch fitted for a master meant for one: they wait in the hall itself)
+        if let Some(k) = side_master(step).filter(|k| bosses[*k].1 == Vec2::ZERO) {
+            bosses[k].1 = c;
+        }
         z -= l;
         // the next passage leaves from somewhere along the bottom of the hall
-        cx = rng.int((x0 + 2).max(-24), (x0 + w - 2).min(24));
+        // (Emberdawn 3.0: a hall far out at the side has no cell inside ±24; the passage then leaves from its inner
+        // edge, never from beside it, which cut the rest of the hall off now and then)
+        let (lo, hi) = ((x0 + 2).max(-24), (x0 + w - 2).min(24));
+        cx = if lo <= hi { rng.int(lo, hi) } else if x0 < 0 { x0 + w - 2 } else { x0 + 2 };
     }
     DungeonDef {
         id: s.id,
@@ -1124,6 +1133,21 @@ mod tests {
             for k in 0..40u64 {
                 let d = raise_seeded(s, i, k.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ 0xabcdef);
                 check(&d, false);
+            }
+        }
+    }
+
+    #[test]
+    fn rerolled_halls_hold_together_for_many_seeds() {
+        // (seeds as the game makes them, from the clock: wide and arbitrary; one of them once cut the last hall off)
+        let mut seeds = vec![1797574061690656581u64];
+        let mut rng = crate::util::Rng::new(0x5EED_5EED);
+        for _ in 0..300 {
+            seeds.push(((rng.next_u32() as u64) << 32) | rng.next_u32() as u64);
+        }
+        for (i, s) in PLANS.iter().enumerate() {
+            for seed in &seeds {
+                check(&raise_seeded(s, i, *seed), false);
             }
         }
     }

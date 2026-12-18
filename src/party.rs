@@ -916,12 +916,6 @@ fn companions_with_hero(player: Query<&Unit, (With<Player>, Without<Companion>)>
     *was_dead = pu.dead;
 }
 
-pub fn despawn_party(commands: &mut Commands, q: &Query<Entity, With<Companion>>) {
-    for e in q {
-        commands.entity(e).despawn();
-    }
-}
-
 // ---------------------------------------------------------------- the party's frames
 
 #[derive(Component)]
@@ -955,7 +949,7 @@ fn party_frames(
     let visible = state.is_some_and(|s| !matches!(s.get(), crate::states::PlayState::Menu));
     if list.len() != *shown || (frames.is_empty() && !list.is_empty()) {
         for f in &frames {
-            commands.entity(f).despawn();
+            commands.entity(f).try_despawn();
         }
         *shown = list.len();
         *was_visible = None;
@@ -993,7 +987,7 @@ fn party_frames(
     if *was_visible != Some(visible) {
         *was_visible = Some(visible);
         for f in &frames {
-            commands.entity(f).insert(if visible { Visibility::Inherited } else { Visibility::Hidden });
+            commands.entity(f).try_insert(if visible { Visibility::Inherited } else { Visibility::Hidden });
         }
     }
     for (b, mut n, mut bg) in &mut bars {
@@ -1027,24 +1021,26 @@ pub enum Moment {
 }
 
 /// A companion's words for a moment (two to choose from, so that it is not always the same).
+/// Two lines each: for `Down` the first is for the first depth and the second for one further down; for `Won` the
+/// first is for a win that cost a fall and the second for a clean one.
 pub fn words(id: Comp, m: Moment) -> [&'static str; 2] {
     use Moment::*;
     match (id, m) {
         (Comp::Hagen, Down) => ["Hinter mich. Was hier unten wartet, trifft zuerst meinen Schild.", "Tiefer also. Haltet die Augen offen, die Gänge lügen."],
         (Comp::Hagen, Hurt) => ["Zurück zu mir, ich halte sie auf!", "Trinkt etwas, ich nehme ihren Zorn!"],
-        (Comp::Hagen, Won) => ["Der Schild hält. Weiter.", "Gut gekämpft. Das hätte schlimmer ausgehen können."],
+        (Comp::Hagen, Won) => ["Das hätte schlimmer ausgehen können. Steht auf, weiter.", "Der Schild hält. Gut gekämpft."],
         (Comp::Ilvy, Down) => ["Die Glut ist hier dünn. Bleibt in meiner Nähe, dann reicht mein Licht.", "Ich spüre Asche in der Luft. Tiefer als zuvor."],
         (Comp::Ilvy, Hurt) => ["Bleibt stehen, ich heile Euch!", "Nicht so weit vor, ich erreiche Euch kaum!"],
-        (Comp::Ilvy, Won) => ["Möge die Glut über ihnen ruhen.", "Niemand verloren. Die Glut ist mit uns."],
+        (Comp::Ilvy, Won) => ["Das war knapp. Ich bringe Euch wieder auf die Beine.", "Niemand verloren. Die Glut ist mit uns."],
         (Comp::Fenn, Down) => ["Spuren, frisch. Es sind viele, und sie warten.", "Ich zähle mindestens drei Rudel. Leise jetzt."],
         (Comp::Fenn, Hurt) => ["Ich decke Euch, zieht Euch zurück!", "Weg da, ich hab sie im Visier!"],
-        (Comp::Fenn, Won) => ["Sauberer Schuss, sauberer Sieg.", "Das war das letzte. Ich höre nichts mehr."],
+        (Comp::Fenn, Won) => ["Das war das letzte. Ich höre nichts mehr.", "Sauberer Schuss, sauberer Sieg."],
         (Comp::Liora, Down) => ["Hier unten brennt die Luft fast von selbst. Herrlich.", "Mehr Dunkel. Gebt mir einen Grund, es anzuzünden."],
         (Comp::Liora, Hurt) => ["Weg von ihnen, ich brenne sie nieder!", "Ihr blutet! Lasst mich das regeln!"],
-        (Comp::Liora, Won) => ["Asche zu Asche. Ich liebe diesen Teil.", "Nichts mehr da, was brennen könnte. Schade."],
+        (Comp::Liora, Won) => ["Nichts mehr da, was brennen könnte. Und Ihr lebt noch, gerade so.", "Asche zu Asche. Ich liebe diesen Teil."],
         (Comp::Garrek, Down) => ["Endlich. Ich dachte schon, wir gehen nur spazieren.", "Tiefer, stärker, besser. Los!"],
         (Comp::Garrek, Hurt) => ["Steht auf, das ist doch nur ein Kratzer!", "Ich hol sie von Euch runter!"],
-        (Comp::Garrek, Won) => ["Ha! Wer ist der Nächste?", "Zu schnell vorbei. Gehen wir tiefer?"],
+        (Comp::Garrek, Won) => ["Ihr seid hart im Nehmen. Wer ist der Nächste?", "Zu schnell vorbei. Gehen wir tiefer?"],
     }
 }
 
@@ -1067,9 +1063,16 @@ fn chatter(
     };
     let Some(c) = comps.iter().min_by_key(|c| c.slot) else { return };
     let rng = rng.get_or_insert_with(|| Rng::new(0xC0_4A_77));
+    // (which of the two lines fits: going down the first time or deeper; a win with or without a fallen hero)
+    let (deeper, clean) = (run.depth > 1, run.deaths == 0);
     let mut say = |m: Moment, rng: &mut Rng| {
         let w = words(c.id, m);
-        let line = w[(rng.next_u32() % 2) as usize];
+        let i = match m {
+            Moment::Down => deeper as usize,
+            Moment::Won => clean as usize,
+            Moment::Hurt => (rng.next_u32() % 2) as usize,
+        };
+        let line = w[i];
         toasts.write(crate::ui::Toast::emote(&format!("{}: „{line}“", def(c.id).name)));
     };
     let now = (run.id, run.depth, run.done);

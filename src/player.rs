@@ -271,7 +271,7 @@ pub fn spawn_player(
     let c = &*character;
     let pos = Vec3::new(c.pos[0], ground_height(&terrain, c.pos[0], c.pos[2]), c.pos[2]);
     let e = spawn_hero(&mut commands, c, pos, Faction::Player, &server, &pa, &mut meshes);
-    commands.entity(e).insert(Player);
+    commands.entity(e).try_insert(Player);
     // camera
     commands.spawn((
         Camera3d::default(),
@@ -358,7 +358,7 @@ pub fn dress_hero(
 ) {
     for c in children.into_iter().flat_map(|c| c.iter()) {
         if visuals.get(c).is_ok() || shadows.get(c).is_ok() {
-            commands.entity(c).despawn();
+            commands.entity(c).try_despawn();
         }
     }
     // (the druid in the bear's or the wolf's shape, the shaman as a ghost wolf: that figure instead of their own)
@@ -399,7 +399,7 @@ fn refresh_look(
 }
 
 /// Both heroes' stats from their characters (the second player's from `save::Partner`).
-fn update_player_stats(character: Res<Character>, partner: Option<Res<crate::save::Partner>>, mut q: Query<(&mut Unit, &mut Stats, &Auras, Has<PlayerTwo>), With<Caster>>) {
+pub(crate) fn update_player_stats(character: Res<Character>, partner: Option<Res<crate::save::Partner>>, mut q: Query<(&mut Unit, &mut Stats, &Auras, Has<PlayerTwo>), With<Caster>>) {
     for (mut u, mut s, auras, second) in &mut q {
         let Some(character) = crate::combat::abilities::character_of(second, &character, partner.as_deref()) else { continue };
         let arcane_power = crate::combat::abilities::talent_flag(character, talents::TalentFlag::ArcanePower);
@@ -818,7 +818,7 @@ fn on_steed_ready(
     let Some(anims) = ga.anims.get(&md.model) else { return };
     for d in kids.iter_descendants(ev.entity) {
         if players.get(d).is_ok() {
-            commands.entity(d).insert((AnimationGraphHandle(anims.graph.clone()), AnimationTransitions::new()));
+            commands.entity(d).try_insert((AnimationGraphHandle(anims.graph.clone()), AnimationTransitions::new()));
             if let Ok(mut s) = steeds.get_mut(ev.entity) {
                 s.player = Some(d);
                 s.current = None;
@@ -847,7 +847,7 @@ fn on_steed_ready(
             } else {
                 continue;
             };
-            commands.entity(d).insert(MeshMaterial3d(h));
+            commands.entity(d).try_insert(MeshMaterial3d(h));
         }
     }
 }
@@ -984,7 +984,7 @@ fn mount_step(
     for c in children.iter() {
         if let Ok((m, st)) = mounts.get(c) {
             if !mv.mounted || st.kind != md.id {
-                commands.entity(m).despawn();
+                commands.entity(m).try_despawn();
                 other = mv.mounted;
             }
         }
@@ -1054,6 +1054,8 @@ impl Plugin for PlayerPlugin {
                     .in_set(crate::combat::CombatSet::Act)
                     .run_if(in_state(AppState::Playing).and_then(crate::states::sim_running)),
             )
+            // (with the menu open the world stands still, but a rune or a piece changed there shows in the numbers at once)
+            .add_systems(Update, update_player_stats.run_if(in_state(AppState::Playing).and_then(not(crate::states::sim_running)).and_then(not(in_state(PlayState::Menu)))))
             .add_systems(Update, drive_steed.run_if(in_state(AppState::Playing)))
             .add_systems(Update, hero_ring)
             .add_systems(PostUpdate, update_camera.before(bevy::transform::TransformSystems::Propagate).run_if(in_state(AppState::Playing)));

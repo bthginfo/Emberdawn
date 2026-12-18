@@ -1211,7 +1211,7 @@ fn fields_tick(
             }
         }
         if f.left <= 0.0 {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
 }
@@ -1234,7 +1234,7 @@ fn laters_tick(
         if l.t > 0.0 {
             continue;
         }
-        commands.entity(e).despawn();
+        commands.entity(e).try_despawn();
         let Ok((g, u)) = units.get(l.dst) else { continue };
         if u.dead {
             continue;

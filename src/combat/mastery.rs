@@ -454,7 +454,7 @@ pub fn execute(
             let b = spawn_projectile(&mut fx.commands, &fx.vfx, Projectile {
                 src: pe, target: t, speed, school: School::Shadow, amount, crit, kind: DmgKind::Direct, aura: None, splash: 0.0, age: 0.0, arc: 0.2, start: hand, style: ProjStyle::Orb,
             });
-            fx.commands.entity(b).insert(magic::spells::Trail::new(School::Shadow, ProjStyle::Orb, 1.1));
+            fx.commands.entity(b).try_insert(magic::spells::Trail::new(School::Shadow, ProjStyle::Orb, 1.1));
             // (it leaps on: to the nearest foe not struck, or two with Leerenfäden, at half its weight)
             let leaps = if talent_flag(c, TalentFlag::VoidThreads) { 2 } else { 1 };
             let mut near = enemies_near(others, tpos, d.radius);
@@ -692,7 +692,7 @@ pub fn channel_tick(ab: Ab, n: u32, pe: Entity, ptf: &Transform, stats: &Stats, 
             let arrow = spawn_projectile(&mut fx.commands, &fx.vfx, Projectile {
                 src: pe, target: e, speed: 46.0, school: School::Physical, amount, crit, kind: DmgKind::Ranged, aura: None, splash: 0.0, age: 0.0, arc: 1.2, start, style: ProjStyle::Arrow,
             });
-            fx.commands.entity(arrow).insert(magic::spells::Trail::new(School::Physical, ProjStyle::Arrow, 0.8));
+            fx.commands.entity(arrow).try_insert(magic::spells::Trail::new(School::Physical, ProjStyle::Arrow, 0.8));
             let dir = (tpos - pos).with_y(0.0).normalize_or(Vec3::Z);
             magic::with(&mut fx.commands, move |m| m.barrage_loose(start, dir));
             fx.sfx.write(Sfx::at("crossbow", pos));
@@ -972,7 +972,7 @@ fn fields_tick(
             EndKind::Ascend => m.ascension_air(c, dt),
         }
         if f.left <= 0.0 {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
 }
@@ -1016,7 +1016,7 @@ fn traps_tick(
         t.armed -= dt;
         if t.left <= 0.0 || gone.contains(&e) || units.get(t.owner).is_err() {
             m.dust_ring(at, 0.8, 0.4);
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         m.trap_idle(at, t.kind, t.armed <= 0.0, dt);
@@ -1081,7 +1081,7 @@ fn traps_tick(
                 sfx.write(Sfx::at("explosion", at));
             }
         }
-        commands.entity(e).despawn();
+        commands.entity(e).try_despawn();
     }
 }
 
@@ -1092,7 +1092,7 @@ fn falcons_tick(mut commands: Commands, time: Res<Time>, mut falcons: Query<(Ent
         f.t -= time.delta_secs();
         let prey = units.get(f.target).ok().filter(|(_, u)| !u.dead);
         let Some((g, u)) = prey else {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         };
         if f.t > 0.0 {
@@ -1112,7 +1112,7 @@ fn falcons_tick(mut commands: Commands, time: Res<Time>, mut falcons: Query<(Ent
         m.falcon_dive(at, side);
         sfx.write(Sfx::at("aggro_beast", at));
         if f.dives == 0 {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
 }
@@ -1125,7 +1125,7 @@ fn echoes_tick(mut commands: Commands, time: Res<Time>, vfx_assets: Res<vfx::Vfx
         if x.t > 0.0 {
             continue;
         }
-        commands.entity(e).despawn();
+        commands.entity(e).try_despawn();
         let Ok((g, u)) = units.get(x.dst) else { continue };
         if u.dead {
             continue;
@@ -1138,12 +1138,12 @@ fn echoes_tick(mut commands: Commands, time: Res<Time>, vfx_assets: Res<vfx::Vfx
         if l.t > 0.0 {
             continue;
         }
-        commands.entity(e).despawn();
+        commands.entity(e).try_despawn();
         if let Some(b) = l.bolt.take() {
             if units.get(b.target).is_ok_and(|(_, u)| !u.dead) {
                 let (school, style) = (b.school, b.style);
                 let p = spawn_projectile(&mut commands, &vfx_assets, b);
-                commands.entity(p).insert(magic::spells::Trail::new(school, style, 0.8));
+                commands.entity(p).try_insert(magic::spells::Trail::new(school, style, 0.8));
             }
         }
     }

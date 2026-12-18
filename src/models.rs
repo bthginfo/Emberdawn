@@ -144,7 +144,7 @@ pub fn spawn_visual(
             .observe(on_scene_ready)
             .id();
         commands.entity(root).add_child(vis);
-        commands.entity(root).insert(GltfAnimator { model, player: None, current: None, oneshot_left: 0.0, lunge: 0.0, fall: 0.0 });
+        commands.entity(root).try_insert(GltfAnimator { model, player: None, current: None, oneshot_left: 0.0, lunge: 0.0, fall: 0.0 });
     } else {
         let rig = build_creature(commands, proc_assets, meshes, model, scale, &look);
         commands.entity(root).add_child(rig);
@@ -275,7 +275,7 @@ fn put_on_gear(
         } else {
             continue;
         };
-        commands.entity(t).insert(MeshMaterial3d(handle));
+        commands.entity(t).try_insert(MeshMaterial3d(handle));
     }
 }
 
@@ -304,11 +304,11 @@ fn on_scene_ready(ev: On<WorldInstanceReady>, mut commands: Commands, mut q: Sce
         if let Ok(name) = names.get(d) {
             let n = name.as_str();
             if OPTIONAL_PARTS.contains(&n) && !look.show.iter().any(|s| s == n) {
-                commands.entity(d).insert(Visibility::Hidden);
+                commands.entity(d).try_insert(Visibility::Hidden);
             }
             // (the hero wears a cape only with something on their body)
             if look.gear.is_some() && n.ends_with("_Cape") && !look.show.iter().any(|s| s == n) {
-                commands.entity(d).insert(Visibility::Hidden);
+                commands.entity(d).try_insert(Visibility::Hidden);
                 capes_hidden.push(d);
             }
             // skeleton weapons on hand slots
@@ -329,7 +329,7 @@ fn on_scene_ready(ev: On<WorldInstanceReady>, mut commands: Commands, mut q: Sce
             if let Some(m) = model {
                 if let Some(anims) = ga.anims.get(&m) {
                     let mut transitions = AnimationTransitions::new();
-                    commands.entity(d).insert((AnimationGraphHandle(anims.graph.clone()), transitions.clone()));
+                    commands.entity(d).try_insert((AnimationGraphHandle(anims.graph.clone()), transitions.clone()));
                     let _ = &mut transitions;
                     if let Ok(mut a) = animators.get_mut(root) {
                         a.player = Some(d);
@@ -388,7 +388,7 @@ fn on_scene_ready(ev: On<WorldInstanceReady>, mut commands: Commands, mut q: Sce
                 } else {
                     continue;
                 };
-                commands.entity(d).insert(MeshMaterial3d(handle));
+                commands.entity(d).try_insert(MeshMaterial3d(handle));
             }
         }
     }
@@ -756,7 +756,7 @@ fn part(commands: &mut Commands, meshes: &mut Assets<Mesh>, brush: &Brush, mb: M
     if let (Some(cm), Some((_, mat))) = (coat_mesh, brush.fur.as_ref()) {
         let coat_e = commands.spawn((Mesh3d(cm), MeshMaterial3d(mat.clone()), Transform::IDENTITY, NotShadowCaster)).id();
         // (a furred part has no ink line: its coat is its edge)
-        commands.entity(e).insert(crate::paint::ink::Inked).add_child(coat_e);
+        commands.entity(e).try_insert(crate::paint::ink::Inked).add_child(coat_e);
     }
     e
 }
@@ -1360,7 +1360,7 @@ pub fn build_creature(commands: &mut Commands, pa: &ProcAssets, meshes: &mut Ass
             let mut head = MeshBuf::default();
             eyes(&mut head, 0.1, 0.0, 0.22, 0.05, if fire { LinearRgba::rgb(5.0, 4.0, 1.5) } else { LinearRgba::rgb(3.0, 4.0, 5.0) });
             parts.push(part(commands, meshes, &g, head, Transform::from_xyz(0.0, 1.75, 0.0), Part::Head));
-            commands.entity(rig).insert(crate::magic::spells::Aura { school: if fire { crate::data::School::Fire } else { crate::data::School::Frost }, size: 1.0, lift: 1.5 });
+            commands.entity(rig).try_insert(crate::magic::spells::Aura { school: if fire { crate::data::School::Fire } else { crate::data::School::Frost }, size: 1.0, lift: 1.5 });
         }
         CharModel::Scorpion => {
             // (an armoured scorpion: plated back, eight jointed legs, great pincers, the tail's five segments curled up
@@ -1475,7 +1475,7 @@ pub fn build_creature(commands: &mut Commands, pa: &ProcAssets, meshes: &mut Ass
         }
     }
     for p in &parts {
-        commands.entity(*p).insert(NotShadowCaster);
+        commands.entity(*p).try_insert(NotShadowCaster);
     }
     commands.entity(rig).add_children(&parts);
     rig
@@ -1724,7 +1724,7 @@ fn unit_lod(
         match far {
             Some(mut f) => f.0 = is_far,
             None => {
-                commands.entity(e).insert(Far(is_far));
+                commands.entity(e).try_insert(Far(is_far));
             }
         }
         *vis = if is_far { Visibility::Hidden } else { Visibility::Inherited };
@@ -1750,13 +1750,13 @@ fn mark_heads(mut commands: Commands, q: Query<(Entity, &Name), Added<Name>>) {
     for (e, n) in &q {
         match n.as_str() {
             "head" => {
-                commands.entity(e).insert(HeadJoint);
+                commands.entity(e).try_insert(HeadJoint);
             }
             "upperleg.l" => {
-                commands.entity(e).insert(ThighJoint(1.0));
+                commands.entity(e).try_insert(ThighJoint(1.0));
             }
             "upperleg.r" => {
-                commands.entity(e).insert(ThighJoint(-1.0));
+                commands.entity(e).try_insert(ThighJoint(-1.0));
             }
             _ => {}
         }

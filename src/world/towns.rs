@@ -157,11 +157,11 @@ pub fn stream_towns(
                 s.loaded[ti] = false;
                 s.queue.retain(|q| q.0 != ti);
                 for e in std::mem::take(&mut s.roots[ti]) {
-                    commands.entity(e).despawn();
+                    commands.entity(e).try_despawn();
                 }
                 for (e, f) in &folk {
                     if f.town == ti {
-                        commands.entity(e).despawn();
+                        commands.entity(e).try_despawn();
                     }
                 }
             }
@@ -543,7 +543,7 @@ pub fn find_gate_leaves(mut commands: Commands, named: Query<(Entity, &Name, &Tr
         } else {
             continue;
         };
-        commands.entity(e).insert(GateLeaf { hand, base: tf.rotation, angle: 0.0, way: 0.0 });
+        commands.entity(e).try_insert(GateLeaf { hand, base: tf.rotation, angle: 0.0, way: 0.0 });
     }
 }
 

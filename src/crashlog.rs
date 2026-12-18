@@ -319,7 +319,7 @@ pub fn show_live(
     *shown = lines.len();
     *since = 0.0;
     for b in &boxes {
-        commands.entity(b).despawn();
+        commands.entity(b).try_despawn();
     }
     commands
         .spawn((

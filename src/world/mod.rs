@@ -187,7 +187,7 @@ fn stream_trees(mut commands: Commands, time: Res<Time>, stream: Option<ResMut<T
     let gone: Vec<(i32, i32)> = s.loaded.keys().filter(|c| centre(**c).distance(p) > reach + TREE_CELL).copied().collect();
     for c in gone {
         for e in s.loaded.remove(&c).unwrap_or_default() {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
 }
@@ -486,7 +486,7 @@ fn crypt_sky(
 fn add_pushers(mut commands: Commands, q: Query<(Entity, Option<&Transform>), (Added<crate::combat::Unit>, Without<GrassPusher>)>) {
     for (e, t) in &q {
         let s = t.map(|t| t.scale.x).unwrap_or(1.0);
-        commands.entity(e).insert(GrassPusher { radius: 1.1 * s.max(0.6), strength: 0.85 });
+        commands.entity(e).try_insert(GrassPusher { radius: 1.1 * s.max(0.6), strength: 0.85 });
     }
 }
 

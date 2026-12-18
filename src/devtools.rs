@@ -248,6 +248,7 @@ struct DevExtra<'w, 's> {
     helpers: Query<'w, 's, (Option<&'static crate::combat::Pet>, Option<&'static crate::combat::classes::Totem>)>,
     threats: Query<'w, 's, &'static crate::combat::Threat>,
     ember_rifts: Option<ResMut<'w, crate::events::Rifts>>,
+    second: Query<'w, 's, (&'static Transform, &'static Unit), (With<crate::combat::PlayerTwo>, Without<Player>)>,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -310,7 +311,7 @@ fn drive(
             }
             // ("coop2": a game for two begun at once, the class asked for and beside it a mage, or a warrior beside a
             // mage)
-            if matches!(at.scenario.as_str(), "coop2" | "coop2ai") && at.t > 7.5 && at.step == 1 {
+            if matches!(at.scenario.as_str(), "coop2" | "coop2ai" | "coopcrawl") && at.t > 7.5 && at.step == 1 {
                 let other = if at.class == Class::Mage { Class::Warrior } else { Class::Mage };
                 commands.insert_resource(crate::save::Character::new(crate::save::COOP_A + 2, "Testheld".into(), at.class));
                 commands.insert_resource(crate::save::Partner(crate::save::Character::new(crate::save::COOP_B + 2, "Mitstreiterin".into(), other)));
@@ -815,6 +816,13 @@ fn drive(
                         c.level = l;
                         spend_talents(c);
                     }
+                    // (in a game for two, the second hero as well)
+                    commands.queue(move |w: &mut World| {
+                        if let Some(mut p) = w.get_resource_mut::<crate::save::Partner>() {
+                            p.0.level = l;
+                            spend_talents(&mut p.0);
+                        }
+                    });
                     done = true;
                 }
                 Step::Purse(copper) => {
@@ -1252,6 +1260,22 @@ fn drive(
                     extra.next_play.set(crate::states::PlayState::Menu);
                     done = true;
                 }
+                Step::Partner => {
+                    let p1 = player.single().map(|(t, _)| t.translation).unwrap_or(Vec3::ZERO);
+                    if let Ok((t, u)) = extra.second.single() {
+                        let d = t.translation.distance(p1);
+                        let same = crate::data::dungeons::at(Vec2::new(t.translation.x, t.translation.z)).map(|d| d.id) == crate::data::dungeons::at(Vec2::new(p1.x, p1.z)).map(|d| d.id);
+                        let ok = same && (d < 30.0 || u.dead);
+                        info!("AUTOTEST partner: {:.1} m from Spieler 1, same dungeon {same}, life {:.0} %, dead {} ({})", d, u.hp_frac() * 100.0, u.dead, if ok { "ok" } else { "FAIL" });
+                        if !ok {
+                            at.verdict.3 += 1;
+                        }
+                    } else {
+                        info!("AUTOTEST partner: none (FAIL)");
+                        at.verdict.3 += 1;
+                    }
+                    done = true;
+                }
                 Step::Spellbook => {
                     commands.queue(|w: &mut World| {
                         if let Some(mut ms) = w.get_resource_mut::<crate::ui::menu::MenuState>() {
@@ -1304,7 +1328,7 @@ fn drive(
                     info!("AUTOTEST done: enemies alive {alive}, playstate {:?}", play.as_ref().map(|p| *p.get()));
                     // (Emberdawn: a verdict for the crawl: a hall cleared, the second depth reached, no stall and not
                     // one error or warning caught on the way (those the game would show in its red box))
-                    if at.scenario == "crawl" {
+                    if matches!(at.scenario.as_str(), "crawl" | "coopcrawl") {
                         let errors = crate::crashlog::LIVE.lock().map(|l| l.len()).unwrap_or(0);
                         let (cleared, depth, deaths, stalls) = at.verdict;
                         let cleared = cleared.count_ones();
@@ -1610,6 +1634,8 @@ pub enum Step {
     Rift(f32),
     /// open the spell book (Emberdawn 2.0: for its runes)
     Spellbook,
+    /// log where the second player's hero is and how it fares (Emberdawn 3.0: a game for two in a hall)
+    Partner,
     /// with a dialogue open: show this view of it (Emberdawn 2.0: the guild's board of bounties)
     DialogueView(crate::npc::DView),
     /// keep running this way (world x, z; the length is how hard the stick is pushed; 0, 0 stops)
@@ -1956,6 +1982,24 @@ fn scenario(name: &str) -> Vec<Step> {
             vec![
                 Wait(2.0), Level(lvl), Gear(2), Wait(0.5), Tp(-200.0, 335.0), Wait(3.0), Shot("r0_meadow"), Rift(25.0), Shot("r1_open"), Rift(30.0), Shot("r2_wave"),
                 Rift(300.0), Shot("r3_closed"), Wait(1.0), Exit,
+            ]
+        }
+        // Emberdawn 3.0: a game for two down in a hall: the first player played by the bot, the second left to itself
+        // (it follows and fights), both through the first level and into the second
+        "coopcrawl" => {
+            let id = crate::data::dungeons::DungeonId::WolfDen;
+            vec![
+                Wait(3.0), Level(8), Gear(2), Wait(0.5), Shot("cc0_two"), Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("cc1_inside"), Partner, Crawl(30.0), Shot("cc2_fight"),
+                Crawl(500.0), Shot("cc3_end"), Partner, Wait(4.0), Descend(20.0), Wait(5.0), Shot("cc4_depth2"), Partner, Crawl(500.0), Shot("cc5_depth2_end"), Partner, Wait(2.0), Exit,
+            ]
+        }
+        // out of a hall in the middle of a fight, twice (Emberdawn 3.0: leaving a hall not yet cleared must not trip
+        // over its foes)
+        "leave" => {
+            let id = crate::data::dungeons::DungeonId::WolfDen;
+            vec![
+                Wait(2.0), Level(8), Gear(2), Wait(0.5), Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Crawl(50.0), Shot("lv1_fight"),
+                Gate(id), Wait(5.0), Shot("lv2_out"), Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Crawl(40.0), Gate(id), Wait(5.0), Exit,
             ]
         }
         // in and straight out again (Emberdawn 2.0: the world waking up after a hall must not trip over anything)
@@ -2640,7 +2684,7 @@ fn lineup(
             p.y = terrain.height(p.x, p.z);
             if let Some(pa) = pa.as_ref() {
                 let e = crate::combat::ai::spawn_enemy(&mut commands, &server, pa, &mut meshes, En::Boar, 30, p, 0);
-                commands.entity(e).insert(LineupFigure);
+                commands.entity(e).try_insert(LineupFigure);
                 // (it stands still to be shot at)
                 commands.queue(move |w: &mut World| {
                     if let Some(mut a) = w.get_mut::<crate::combat::Auras>(e) {
@@ -2654,7 +2698,7 @@ fn lineup(
     let Some(group) = at.lineup.take() else { return };
     let (Some(pa), Ok(ptf), Ok(cam), Some(terrain)) = (pa.as_ref(), player.single(), cams.single(), terrain.as_ref()) else { return };
     for e in &old {
-        commands.entity(e).despawn();
+        commands.entity(e).try_despawn();
     }
     // (200 + 6 × row + view: a row of heroes in the gear of `gear::sample_outfits`, seen from the front (0), the
     // side (1), behind (2), running (3), striking (4) and casting (5); 255 clears the row)

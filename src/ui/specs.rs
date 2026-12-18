@@ -162,7 +162,7 @@ fn draw(
     }
     screen.dirty = false;
     for r in &roots {
-        commands.entity(r).despawn();
+        commands.entity(r).try_despawn();
     }
     let Ok(window) = windows.single() else { return };
     let c = &*character;

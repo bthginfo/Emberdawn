@@ -60,7 +60,7 @@ fn update_embers(
     for (e, mut em, mut n, mut bg) in &mut q {
         em.life += dt;
         if em.life >= em.max {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         let t = em.life / em.max;
@@ -267,7 +267,7 @@ fn draw_title(
     }
     ts.dirty = false;
     for r in &roots {
-        commands.entity(r).despawn();
+        commands.entity(r).try_despawn();
     }
     let device = controls.device;
     commands
@@ -694,7 +694,7 @@ fn update_preview(
     // (only on the looks page)
     if cs.step != 1 {
         for e in &old {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
         cs.preview_dirty = true;
         return;
@@ -705,7 +705,7 @@ fn update_preview(
     let (Ok(cam), Some(pa)) = (cams.single(), pa) else { return };
     cs.preview_dirty = false;
     for e in &old {
-        commands.entity(e).despawn();
+        commands.entity(e).try_despawn();
     }
     let class = Class::ALL[cs.class_idx];
     let mut c = crate::save::Character::new(cs.slot, cs.name.clone(), class);
@@ -742,7 +742,7 @@ fn draw_create(
     }
     cs.dirty = false;
     for r in &roots {
-        commands.entity(r).despawn();
+        commands.entity(r).try_despawn();
     }
     let device = controls.device;
     if cs.step == 1 {

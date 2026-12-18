@@ -88,7 +88,7 @@ fn rifts(
     mut rifts: ResMut<Rifts>,
     run: Option<Res<crate::dungeon::Run>>,
     heroes: Query<(&Transform, &Unit), Or<(With<Player>, With<PlayerTwo>)>>,
-    foes: Query<&Unit, With<RiftFoe>>,
+    foes: Query<(Entity, &Unit), With<RiftFoe>>,
     terrain: Res<Terrain>,
     server: Res<AssetServer>,
     pa: Res<ProcAssets>,
@@ -103,7 +103,8 @@ fn rifts(
     let dt = time.delta_secs();
     let living: Vec<Vec3> = heroes.iter().filter(|(_, u)| !u.dead).map(|(t, _)| t.translation).collect();
     let all: Vec<Vec3> = heroes.iter().map(|(t, _)| t.translation).collect();
-    let Some(&lead) = all.first() else { return };
+    // (outdoors is where a living hero stands; with both down, the first one)
+    let Some(&lead) = living.first().or(all.first()) else { return };
     let rifts = &mut *rifts;
     // ---- an open rift: waiting, its waves, its end
     if let Some(r) = rifts.open.as_mut() {
@@ -114,10 +115,10 @@ fn rifts(
             if near(9.0) {
                 r.wave = 1;
                 r.breath = 0.8;
-                toasts.write(Toast::emote("Der Glutriss erwacht – haltet stand!"));
+                toasts.write(Toast::emote("Der Aschenriss erwacht – haltet stand!"));
                 sfx.write(Sfx::at("boss_roar", r.pos));
             } else if r.left <= 0.0 || gone {
-                toasts.write(Toast::info("Der Glutriss ist erloschen."));
+                toasts.write(Toast::info("Der Aschenriss ist erloschen."));
                 close(&mut commands, r);
                 rifts.open = None;
             }
@@ -125,15 +126,17 @@ fn rifts(
         }
         if gone {
             // (the heroes went away: the rift and what came out of it go out)
-            toasts.write(Toast::info("Ohne Euch schließt sich der Glutriss wieder."));
+            toasts.write(Toast::info("Ohne Euch schließt sich der Aschenriss wieder."));
+            // (those still standing fade away as summoned ones do: no hard despawn under other systems' feet)
             for f in r.foes.drain(..) {
-                commands.entity(f).try_despawn();
+                commands.entity(f).try_insert(crate::dungeon::Dismissed);
             }
             close(&mut commands, r);
             rifts.open = None;
             return;
         }
-        r.foes.retain(|f| foes.get(*f).is_ok_and(|u| !u.dead));
+        // (all of the rift's still standing: those called and what came of them, a slime's halves)
+        r.foes = foes.iter().filter(|(_, u)| !u.dead).map(|(e, _)| e).collect();
         if !r.foes.is_empty() {
             return;
         }
@@ -153,12 +156,15 @@ fn rifts(
             let it = crate::data::items::generate_equipment(level, rarity, slot, character.class, &mut rifts.rng);
             let name = it.name.clone();
             let kept = character.add_item(it);
+            // (a full bag: the piece goes to the guild's anvil at once, its marks to the hero; Emberdawn 3.0)
+            let melt = if kept { 0 } else { crate::ui::dialogue::salvage_marks(rarity) };
+            character.marks += melt;
             if let Some(mut p) = partner {
                 p.0.gold += gold;
                 p.0.marks += marks;
             }
             xp.write(crate::progression::GainXp { amount: 40 + level * 25, at: Some(r.pos) });
-            toasts.write(Toast::progress(&format!("Glutriss geschlossen · +{} · +{marks} Glutmarken · {}", crate::util::money_str(gold), if kept { name } else { "Taschen voll – kein Fund".into() })));
+            toasts.write(Toast::progress(&format!("Aschenriss geschlossen · +{} · +{marks} Glutmarken · {}", crate::util::money_str(gold), if kept { name } else { format!("Taschen voll – Fund zerlegt, +{melt} Glutmarken") })));
             sfx.write(Sfx::ui("loot_rare"));
             vfx::aoe_burst(&mut commands, &vfxa, r.pos, 5.0, School::Holy, 1.4);
             close(&mut commands, r);
@@ -173,8 +179,9 @@ fn rifts(
             return;
         }
         let two = living.len().max(1) as u32;
-        let n = 3 + r.wave + two;
-        let level = character.level.max(1);
+        // (Emberdawn 3.0: a step above the heroes and more of them each wave; the panel found 2.0's rift too easy)
+        let n = 3 + 2 * r.wave + two;
+        let level = character.level.max(1) + 1;
         for k in 0..n {
             let a = k as f32 / n as f32 * std::f32::consts::TAU + rifts.rng.range(-0.3, 0.3);
             let d = rifts.rng.range(5.0, 8.0);
@@ -185,10 +192,10 @@ fn rifts(
             let at = Vec3::new(p.x, ground_height(&terrain, p.x, p.y), p.y);
             let id = *rifts.rng.pick(&beasts);
             let e = spawn_enemy(&mut commands, &server, &pa, &mut meshes, id, level, at, usize::MAX);
-            commands.entity(e).insert((AddSpawn, RiftFoe));
+            commands.entity(e).try_insert((AddSpawn, RiftFoe));
             if r.wave == WAVES && k == 0 {
                 let kind = *rifts.rng.pick(&[EliteKind::Molten, EliteKind::Frozen, EliteKind::Swift, EliteKind::Cleave]);
-                crate::dungeon::make_champion(&mut commands, e, id, kind, 1.0, 1.0, &mut rifts.rng);
+                crate::dungeon::make_champion(&mut commands, e, id, kind, 1.4, 1.15, &mut rifts.rng);
             }
             vfx::aoe_burst(&mut commands, &vfxa, at, 1.4, School::Fire, 0.6);
             r.foes.push(e);
@@ -220,7 +227,7 @@ fn rifts(
         let mut signs = Vec::new();
         let seal = crate::magic::seal::Seal::new(School::Fire, 3.2, 1.6, f32::INFINITY).spin(0.5).strength(1.0).on_ground();
         let s = crate::magic::seal::spawn(&mut commands, seal, Transform::from_translation(pos + Vec3::Y * 0.06), None);
-        commands.entity(s).insert((RiftSign, DespawnOnExit(AppState::Playing)));
+        commands.entity(s).try_insert((RiftSign, DespawnOnExit(AppState::Playing)));
         signs.push(s);
         let embers = commands
             .spawn((
@@ -233,7 +240,7 @@ fn rifts(
             .id();
         signs.push(embers);
         rifts.open = Some(OpenRift { pos, wave: 0, foes: Vec::new(), left: RIFT_WAITS, breath: 0.0, signs });
-        toasts.write(Toast::emote("Ganz in der Nähe bricht ein Glutriss auf! Tretet hinein, um ihn zu schließen."));
+        toasts.write(Toast::emote("Ganz in der Nähe bricht ein Aschenriss auf! Tretet hinein, um ihn zu schließen."));
         sfx.write(Sfx::at("telegraph", pos));
         return;
     }

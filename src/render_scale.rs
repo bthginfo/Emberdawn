@@ -67,12 +67,12 @@ fn apply_render_scale(
     if (f >= 0.999 && !two) || !have_cam {
         // drawn straight to the screen
         if let Some((c, n)) = st.display.take() {
-            commands.entity(c).despawn();
-            commands.entity(n).despawn();
+            commands.entity(c).try_despawn();
+            commands.entity(n).try_despawn();
         }
         for (e, t, _) in &cams {
             if !matches!(t, RenderTarget::Window(_)) {
-                commands.entity(e).insert((RenderTarget::default(), IsDefaultUiCamera));
+                commands.entity(e).try_insert((RenderTarget::default(), IsDefaultUiCamera));
             }
         }
         if f >= 0.999 {
@@ -97,10 +97,10 @@ fn apply_render_scale(
     for (e, t, is_ui) in &cams {
         let same = matches!(t, RenderTarget::Image(i) if i.handle == handle);
         if !same {
-            commands.entity(e).insert(target.clone());
+            commands.entity(e).try_insert(target.clone());
         }
         if is_ui {
-            commands.entity(e).remove::<IsDefaultUiCamera>();
+            commands.entity(e).try_remove::<IsDefaultUiCamera>();
         }
     }
     if st.display.is_none() {

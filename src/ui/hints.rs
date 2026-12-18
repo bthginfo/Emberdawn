@@ -104,7 +104,9 @@ fn trigger_hints(
 ) {
     st.elapsed += time.delta_secs();
     // (Emberdawn: a new hero hears once what lies under the land)
-    if st.elapsed > 2.5 && *state.get() == PlayState::World && !character.tutorial_done.iter().any(|x| x == "intro_depths") {
+    // (Emberdawn 3.0: only once the greeting has gone, so the two do not lie over each other)
+    let greeted = character.tutorial_done.iter().any(|x| x == "move") && st.current.is_none();
+    if st.elapsed > 2.5 && greeted && *state.get() == PlayState::World && !character.tutorial_done.iter().any(|x| x == "intro_depths") {
         let c = character.bypass_change_detection();
         c.tutorial_done.push("intro_depths".into());
         toasts.write(crate::ui::Toast::banner(
@@ -184,7 +186,7 @@ fn draw_hint(
     }
     *last = cur;
     for r in &roots {
-        commands.entity(r).despawn();
+        commands.entity(r).try_despawn();
     }
     let Some(id) = cur else { return };
     let h = def(id);

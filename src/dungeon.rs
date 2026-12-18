@@ -177,8 +177,9 @@ impl Affix {
     }
 }
 
+/// The game's day: it turns at 03:00 UTC (early morning in Europe), not at midnight, so an evening's play stays one day.
 pub fn today() -> u64 {
-    crate::save::now_secs() / 86_400
+    crate::save::now_secs().saturating_sub(3 * 3600) / 86_400
 }
 
 pub fn affixes(diff: Difficulty, day: u64) -> Vec<Affix> {
@@ -255,9 +256,11 @@ pub struct NextDepth(pub u32);
 pub struct Descent;
 
 /// How much stronger the foes are at a depth (life, blows) and how many levels higher.
+/// (Emberdawn 3.0: the second depth at the hero's own level and blows +8 % a depth; with +1 level and +10 % the
+/// second depth was a wall, on Normal as well as on Hart.)
 pub fn depth_scale(depth: u32) -> (f32, f32, u32) {
     let k = depth.saturating_sub(1) as i32;
-    (1.16f32.powi(k), 1.10f32.powi(k), k as u32)
+    (1.16f32.powi(k), 1.08f32.powi(k), (k - 1).max(0) as u32)
 }
 
 /// The foe level of a hall on Normal (Emberdawn): from the second depth down the hall grows with the hero, so that
@@ -334,7 +337,7 @@ fn apply_scaling(mut commands: Commands, mut q: Query<(Entity, &Scaled, &mut Uni
         if ashen && !u.name.contains(" der ") && !u.name.contains(" des ") && !u.name.contains(" die ") {
             u.name = format!("{} der Tiefe", u.name);
         }
-        commands.entity(e).remove::<Scaled>();
+        commands.entity(e).try_remove::<Scaled>();
     }
 }
 
@@ -342,7 +345,7 @@ fn apply_scaling(mut commands: Commands, mut q: Query<(Entity, &Scaled, &mut Uni
 /// are the pack's own scaling, which this multiplies.
 pub fn make_champion(commands: &mut Commands, e: Entity, en: crate::data::enemies::En, kind: EliteKind, hp: f32, dmg: f32, rng: &mut Rng) {
     let name: &'static str = Box::leak(format!("{} {}", crate::data::enemies::def(en).name, kind.champion_title()).into_boxed_str());
-    commands.entity(e).insert((Elite { kind, cd: rng.range(2.0, 5.0), cried: false }, Scaled { hp: hp * 2.4, dmg: dmg * 1.2, elite: Some((name, Rank::Elite, 1.12)) }));
+    commands.entity(e).try_insert((Elite { kind, cd: rng.range(2.0, 5.0), cried: false }, Scaled { hp: hp * 2.4, dmg: dmg * 1.2, elite: Some((name, Rank::Elite, 1.12)) }));
 }
 
 /// A pack's leader, or a rare master: what it does, and when next.
@@ -534,7 +537,7 @@ fn boss_ways(
     }
     if !fed.is_empty() {
         for f in &fed {
-            commands.entity(*f).despawn();
+            commands.entity(*f).try_despawn();
         }
         if let Some((k, kp)) = kor {
             if let Ok((_, _, _, ku, ..)) = mobs.get(k) {
@@ -1165,7 +1168,7 @@ fn build(commands: &mut Commands, ra: &mut Raise, colliders: &mut Colliders, d: 
     // (Emberdawn: flat on the floor; standing, from above it was only a streak)
     let seal = crate::magic::seal::Seal::new(School::Shadow, 1.4, 1.6, f32::INFINITY).spin(0.35).strength(0.95).on_ground();
     let s = crate::magic::seal::spawn(commands, seal, Transform::from_translation(out + Vec3::Y * 0.05), None);
-    commands.entity(s).insert(DungeonPiece);
+    commands.entity(s).try_insert(DungeonPiece);
 }
 
 /// The level of a heroic hall or the Glutpfad: the hero's own (at least 30, and never below the hall's own).
@@ -1216,14 +1219,14 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
                 let e = spawn_enemy(commands, server, pa, meshes, *en, level, d.world(at), usize::MAX);
                 let fort = if aff.contains(&Affix::Fortified) { 1.25 } else { 1.0 };
                 let (mh, md) = (hp * 0.7 * fort * group, dmg * (0.9 + 0.1 * party));
-                commands.entity(e).insert((DungeonMob { boss: None }, DungeonPiece));
+                commands.entity(e).try_insert((DungeonMob { boss: None }, DungeonPiece));
                 if depth > 1 {
-                    commands.entity(e).insert(Ashen);
+                    commands.entity(e).try_insert(Ashen);
                 }
                 if let Some(kind) = champions {
                     make_champion(commands, e, *en, kind, mh, md, &mut rng);
                 } else {
-                    commands.entity(e).insert(Scaled { hp: mh, dmg: md, elite: None });
+                    commands.entity(e).try_insert(Scaled { hp: mh, dmg: md, elite: None });
                 }
                 i += 1;
             }
@@ -1234,14 +1237,14 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
             let e = spawn_enemy(commands, server, pa, meshes, el.en, level, d.world(p.at), usize::MAX);
             let fort = if aff.contains(&Affix::Fortified) { 1.25 } else { 1.0 };
             let (hk, dk, rank, grow) = if el.rare { (4.6, 1.35, Rank::Rare, 1.5) } else { (2.5, 1.25, Rank::Elite, 1.25) };
-            commands.entity(e).insert((
+            commands.entity(e).try_insert((
                 DungeonMob { boss: None },
                 DungeonPiece,
                 Elite { kind: el.kind, cd: rng.range(4.0, 7.0), cried: false },
                 Scaled { hp: hp * 1.35 * fort * group * hk, dmg: dmg * dk, elite: Some((el.name, rank, grow)) },
             ));
             if depth > 1 {
-                commands.entity(e).insert(Ashen);
+                commands.entity(e).try_insert(Ashen);
             }
         }
     }
@@ -1251,11 +1254,11 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
         let ty = if aff.contains(&Affix::Tyrannical) { (1.3, 1.15) } else { (1.0, 1.0) };
         // (the throne's masters are a raid's: tougher, and they hit harder)
         let raid = if d.id.is_raid() { (1.6, 1.15) } else { (1.0, 1.0) };
-        commands.entity(e).insert((DungeonMob { boss: Some(i) }, DungeonPiece, Scaled { hp: hp * ty.0 * raid.0 * (0.4 + 0.2 * party), dmg: dmg * ty.1 * raid.1, elite: None }));
+        commands.entity(e).try_insert((DungeonMob { boss: Some(i) }, DungeonPiece, Scaled { hp: hp * ty.0 * raid.0 * (0.4 + 0.2 * party), dmg: dmg * ty.1 * raid.1, elite: None }));
         if depth > 1 {
             // (Emberdawn: below the first depth a master brings a champion's power along)
             let kind = *rng.pick(&[EliteKind::Molten, EliteKind::Frozen, EliteKind::Desecrator]);
-            commands.entity(e).insert((Ashen, Elite { kind, cd: rng.range(5.0, 9.0), cried: false }));
+            commands.entity(e).try_insert((Ashen, Elite { kind, cd: rng.range(5.0, 9.0), cried: false }));
         }
     }
 }
@@ -1271,6 +1274,17 @@ struct Builders<'w> {
 }
 
 use bevy::ecs::system::SystemParam;
+
+/// What a hall left behind holds (its pieces, foes, floors and the party), taken down in `Last`.
+#[derive(Resource, Default)]
+pub struct Doomed(pub Vec<Entity>);
+
+fn bury(mut doomed: ResMut<Doomed>, mut commands: Commands) {
+    for e in doomed.0.drain(..) {
+        // (try_: a piece may sit under another and go with it)
+        commands.entity(e).try_despawn();
+    }
+}
 
 /// Coming into a hall raises it; leaving takes it down.
 #[allow(clippy::too_many_arguments)]
@@ -1289,6 +1303,7 @@ fn come_and_go(
     mut fade: ResMut<crate::ui::ScreenFade>,
     coop: Option<Res<crate::coop::Coop>>,
     mut next_depth: ResMut<NextDepth>,
+    mut doomed: ResMut<Doomed>,
 ) {
     let Ok((mut tf, mut mv)) = player.single_mut() else { return };
     let p = Vec2::new(tf.translation.x, tf.translation.z);
@@ -1355,23 +1370,15 @@ fn come_and_go(
         // while the last was still under way, as from its gate's keeper without a step outside between (Emberdawn:
         // the hall is laid out anew): the hall, its foes and the party go)
         (Some(d), Some(r)) if r.id != d.id || plan.0.is_some_and(|x| x.0 == d.id) => {
-            for e in &pieces {
-                commands.entity(e).despawn();
-            }
-            for e in &floors {
-                commands.entity(e).despawn();
-            }
-            party::despawn_party(&mut commands, &comps);
+            // (Emberdawn 3.0: taken down at the end of the frame, once every other system has had its say about the
+            // foes and the party: leaving a hall not yet cleared, their commands fell on despawned ones)
+            doomed.0.extend(pieces.iter().chain(floors.iter()).chain(comps.iter()));
             commands.remove_resource::<Run>();
         }
         (None, Some(_)) => {
-            for e in &pieces {
-                commands.entity(e).despawn();
-            }
-            for e in &floors {
-                commands.entity(e).despawn();
-            }
-            party::despawn_party(&mut commands, &comps);
+            // (Emberdawn 3.0: taken down at the end of the frame, once every other system has had its say about the
+            // foes and the party: leaving a hall not yet cleared, their commands fell on despawned ones)
+            doomed.0.extend(pieces.iter().chain(floors.iter()).chain(comps.iter()));
             commands.remove_resource::<Run>();
             fade.start(0.6);
         }
@@ -1457,7 +1464,7 @@ fn run_clock(
                 }
                 let e = spawn_enemy(&mut commands, &b.server, &b.pa, &mut b.meshes, En::MalvorenEcho, level, at, usize::MAX);
                 let (hp, dm) = run.diff.scale();
-                commands.entity(e).insert((DungeonMob { boss: None }, DungeonPiece, Scaled { hp: hp * 0.8, dmg: dm, elite: None }, crate::combat::ai::AddSpawn));
+                commands.entity(e).try_insert((DungeonMob { boss: None }, DungeonPiece, Scaled { hp: hp * 0.8, dmg: dm, elite: None }, crate::combat::ai::AddSpawn));
                 toasts.write(Toast::emote("Ein Schemen des Schleiers tritt aus der Dunkelheit!"));
             }
         }
@@ -1501,7 +1508,8 @@ fn on_deaths(
         let Ok((_, m, u, tf)) = mobs.get(d.entity) else { continue };
         run.slain += 1;
         // (Emberdawn 2.0: the day's bounty for elites, champions and masters)
-        if u.rank > Rank::Normal {
+        // (only one struck down counts: a summoned add sent away with its master does not)
+        if u.rank > Rank::Normal && d.killer.is_some() {
             let lvl = character.level;
             for b in character.bounties.note(today(), lvl, |b| matches!(b, crate::data::bounties::Bounty::Elites(_)) as u32) {
                 toasts.write(Toast::progress(&format!("Kopfgeld erfüllt: {} – in der Gilde einlösen", b.text())));
@@ -1741,14 +1749,14 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
     commands.spawn((Transform::from_translation(out), Visibility::default(), crate::npc::Portal { to: entrance, label: "Den Dungeon verlassen", yaw: std::f32::consts::PI }, DungeonPiece, DespawnOnExit(AppState::Playing)));
     let seal = crate::magic::seal::Seal::new(School::Holy, 1.4, 1.6, f32::INFINITY).spin(0.35).strength(0.95).on_ground();
     let s = crate::magic::seal::spawn(commands, seal, Transform::from_translation(out + Vec3::Y * 0.05), None);
-    commands.entity(s).insert(DungeonPiece);
+    commands.entity(s).try_insert(DungeonPiece);
     // (Emberdawn: and on the other side a rift down, into the hall laid out anew one level deeper)
     if !d.id.is_raid() {
         let down = at + Vec3::new(-4.0, 0.0, 0.0);
         commands.spawn((Transform::from_translation(down), Visibility::default(), Descent, DungeonPiece, DespawnOnExit(AppState::Playing)));
         let rift = crate::magic::seal::Seal::new(School::Fire, 1.5, 1.6, f32::INFINITY).spin(-0.5).strength(1.0).on_ground();
         let s = crate::magic::seal::spawn(commands, rift, Transform::from_translation(down + Vec3::Y * 0.05), None);
-        commands.entity(s).insert(DungeonPiece);
+        commands.entity(s).try_insert(DungeonPiece);
         toasts.write(Toast::info(&format!("Ein Glutriss öffnet sich: hinein geht es zur Tiefe {}", run.depth + 1)));
     }
 }
@@ -1917,7 +1925,7 @@ pub struct Dismissed;
 
 fn dismiss(mut q: Query<(Entity, &mut Unit), With<Dismissed>>, mut died: MessageWriter<Died>, mut commands: Commands) {
     for (e, mut u) in &mut q {
-        commands.entity(e).remove::<Dismissed>();
+        commands.entity(e).try_remove::<Dismissed>();
         if !u.dead {
             u.hp = 0.0;
             u.dead = true;
@@ -2016,7 +2024,7 @@ fn run_panel(
 ) {
     let Some(run) = run else {
         for p in &panels {
-            commands.entity(p).despawn();
+            commands.entity(p).try_despawn();
         }
         return;
     };
@@ -3355,6 +3363,8 @@ impl Plugin for DungeonPlugin {
         app.init_resource::<Plan>()
             .init_resource::<NextDepth>()
             .init_resource::<BuiltHalls>()
+            .init_resource::<Doomed>()
+            .add_systems(Last, bury)
             .add_systems(OnExit(AppState::Playing), forget_run)
             .init_resource::<GateStream>()
             .add_systems(OnEnter(AppState::Playing), (gate_colliders, fill_party))
@@ -3374,6 +3384,20 @@ impl Plugin for DungeonPlugin {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn depths_grow_gently_and_the_first_is_the_hall_itself() {
+        assert_eq!(depth_scale(0), (1.0, 1.0, 0));
+        assert_eq!(depth_scale(1), (1.0, 1.0, 0));
+        let (h2, d2, up2) = depth_scale(2);
+        assert!(h2 > 1.0 && d2 > 1.0 && up2 == 0);
+        assert_eq!(depth_scale(3).2, 1);
+        for depth in 1..30 {
+            let (h, d, up) = depth_scale(depth);
+            let (h1, d1, up1) = depth_scale(depth + 1);
+            assert!(h1 > h && d1 > d && up1 >= up && up1 <= up + 1 && up < 30, "depth {depth}");
+        }
+    }
 
     #[test]
     fn upgrades_grow_and_are_counted() {

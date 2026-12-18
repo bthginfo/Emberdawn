@@ -260,11 +260,11 @@ fn coop_keep(
     if !coop.active {
         if let Some(h) = coop.hero.take() {
             if alive {
-                commands.entity(h).despawn();
+                commands.entity(h).try_despawn();
             }
         }
         if let Some(c) = coop.cam.take() {
-            commands.entity(c).despawn();
+            commands.entity(c).try_despawn();
         }
         return;
     }
@@ -274,7 +274,7 @@ fn coop_keep(
     if swap {
         coop.hold = 0.0;
         if let Some(h) = coop.hero.take() {
-            commands.entity(h).despawn();
+            commands.entity(h).try_despawn();
         }
     }
     if !alive || swap {
@@ -283,7 +283,7 @@ fn coop_keep(
         let id = ORDER[coop.comp % ORDER.len()];
         let made = party::spawn_party(&mut commands, &server, &pa, &mut meshes, &character, at, ptf.rotation.to_euler(EulerRot::YXZ).0, &[id]);
         if let Some(e) = made.first() {
-            commands.entity(*e).insert(CoopHero);
+            commands.entity(*e).try_insert(CoopHero);
             coop.hero = Some(*e);
         }
     }

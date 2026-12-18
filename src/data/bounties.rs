@@ -66,13 +66,18 @@ pub struct BountyLog {
     pub paid: [bool; 3],
     /// the veiled legendary piece for all three, given
     pub crowned: bool,
+    /// bounties done on an earlier day but not paid yet: still paid at a guild (Emberdawn 3.0)
+    pub owed: u32,
 }
 
 impl BountyLog {
     /// Begun anew on a new day.
     pub fn fresh(&mut self, day: u64, level: u32) {
         if self.day != day || self.level == 0 {
-            *self = BountyLog { day, level: level.max(1), ..Default::default() };
+            // (what was done and not paid is not lost with the day)
+            let left = if self.level == 0 { 0 } else { (0..3).filter(|i| self.done(*i) && !self.paid[*i]).count() as u32 };
+            let owed = (self.owed + left).min(9);
+            *self = BountyLog { day, level: level.max(1), owed, ..Default::default() };
         }
     }
     /// The day's three.
@@ -97,6 +102,59 @@ impl BountyLog {
             }
         }
         finished
+    }
+}
+
+/// What a press on a line of the board does: one of the day's three paid (with the piece for all three when it is the
+/// last), one done on an earlier day paid, or the piece for all three taken that a full bag kept back.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Claim {
+    Pay { crown: bool },
+    Owed,
+    Crown,
+}
+
+/// The board's lines past the day's three: one done on an earlier day, the piece for all three kept back.
+pub const OWED_LINE: usize = 3;
+pub const CROWN_LINE: usize = 4;
+
+/// Whether line `i` of the board can be paid with `free` places free in the bags, and how (else what is told).
+pub fn claim(log: &BountyLog, i: usize, free: usize) -> Result<Claim, String> {
+    let full = "Die Taschen sind voll.".to_string();
+    match i {
+        OWED_LINE => {
+            if log.owed == 0 {
+                return Err("Von früheren Tagen ist nichts offen.".into());
+            }
+            if free == 0 {
+                return Err(full);
+            }
+            Ok(Claim::Owed)
+        }
+        CROWN_LINE => {
+            if !log.paid.iter().all(|p| *p) || log.crowned {
+                return Err("Hier ist nichts abzuholen.".into());
+            }
+            if free == 0 {
+                return Err(full);
+            }
+            Ok(Claim::Crown)
+        }
+        _ if i < 3 => {
+            if log.paid[i] {
+                return Err("Dieses Kopfgeld ist schon eingelöst.".into());
+            }
+            if !log.done(i) {
+                return Err(format!("Noch nicht erfüllt: {}", log.list()[i].text()));
+            }
+            // (the last of the day's three brings two pieces: room for both first)
+            let crown = !log.crowned && (0..3).all(|j| j == i || log.paid[j]);
+            if free < 1 + crown as usize {
+                return Err(if crown { "Für das letzte Kopfgeld braucht ihr zwei freie Taschenplätze.".into() } else { full });
+            }
+            Ok(Claim::Pay { crown })
+        }
+        _ => Err(String::new()),
     }
 }
 
@@ -132,5 +190,51 @@ mod tests {
         assert_eq!(log.level, 10);
         log.note(20_001, 12, |_| 0);
         assert_eq!((log.day, log.level, log.progress), (20_001, 12, [0, 0, 0]));
+    }
+
+    #[test]
+    fn a_bounty_done_and_not_paid_is_still_owed_the_next_day() {
+        let mut log = BountyLog::default();
+        log.note(20_000, 10, |b| matches!(b, Bounty::Elites(_) | Bounty::Clear(_)) as u32 * 30);
+        log.paid[0] = true;
+        log.fresh(20_001, 10);
+        assert_eq!(log.owed, 1);
+        assert_eq!(log.progress, [0, 0, 0]);
+        // (and only once: the same day again changes nothing)
+        log.fresh(20_001, 10);
+        assert_eq!(log.owed, 1);
+    }
+
+    #[test]
+    fn the_last_bounty_needs_room_for_both_pieces_and_a_kept_back_crown_can_be_taken() {
+        let mut log = BountyLog::default();
+        log.note(20_000, 10, |b| b.goal());
+        assert!((0..3).all(|i| log.done(i)));
+        assert_eq!(claim(&log, 0, 1), Ok(Claim::Pay { crown: false }));
+        log.paid[0] = true;
+        log.paid[1] = true;
+        // (one place free: the last one waits until there is room for both)
+        assert!(claim(&log, 2, 1).is_err());
+        assert_eq!(claim(&log, 2, 2), Ok(Claim::Pay { crown: true }));
+        assert!(claim(&log, 1, 5).is_err());
+        // (paid in 2.0 with a full bag and the crown lost: taken now)
+        log.paid[2] = true;
+        assert_eq!(claim(&log, CROWN_LINE, 1), Ok(Claim::Crown));
+        assert!(claim(&log, CROWN_LINE, 0).is_err());
+        log.crowned = true;
+        assert!(claim(&log, CROWN_LINE, 3).is_err());
+        assert!(claim(&log, OWED_LINE, 3).is_err());
+    }
+
+    #[test]
+    fn a_bounty_not_done_is_not_paid_and_the_owed_ones_are() {
+        let mut log = BountyLog::default();
+        log.fresh(20_000, 10);
+        assert!(claim(&log, 0, 5).is_err());
+        log.note(20_000, 10, |b| matches!(b, Bounty::Clear(_)) as u32);
+        log.fresh(20_001, 10);
+        assert_eq!(log.owed, 1);
+        assert_eq!(claim(&log, OWED_LINE, 1), Ok(Claim::Owed));
+        assert!(claim(&log, OWED_LINE, 0).is_err());
     }
 }

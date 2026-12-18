@@ -537,16 +537,16 @@ fn spawn_node(commands: &mut Commands, meshes: &mut Assets<Mesh>, server: &Asset
         commands.entity(root).add_child(child);
     } else {
         let mat = commands.spawn_empty().id();
-        commands.entity(mat).despawn();
+        commands.entity(mat).try_despawn();
         let child = commands
             .spawn((Mesh3d(meshes.add(mb.build())), MeshMaterial3d::<StandardMaterial>(Handle::default()), Transform::IDENTITY, NotShadowCaster, NodeMesh))
             .id();
         commands.entity(root).add_child(child);
     }
     let sparkle = vfx::fx_quad(commands, vfxa, vfxa.sparkle.clone(), pos + Vec3::Y * 1.4, Quat::IDENTITY, 1e9, 1.1, 1.1, 1.2, true);
-    commands.entity(sparkle).insert((NodeSparkle, Visibility::Hidden, vfx::Bob { base: pos.y + 1.4, amp: 0.2, speed: 2.5 }));
+    commands.entity(sparkle).try_insert((NodeSparkle, Visibility::Hidden, vfx::Bob { base: pos.y + 1.4, amp: 0.2, speed: 2.5 }));
     commands.entity(root).add_child(sparkle);
-    commands.entity(sparkle).insert(Transform::from_xyz(0.0, 1.4, 0.0));
+    commands.entity(sparkle).try_insert(Transform::from_xyz(0.0, 1.4, 0.0));
 }
 
 #[derive(Component)]
@@ -556,7 +556,7 @@ pub struct NodeMesh;
 fn node_material(mut commands: Commands, q: Query<Entity, Added<NodeMesh>>, mut mat: Local<Option<Handle<StandardMaterial>>>, mut mats: ResMut<Assets<StandardMaterial>>) {
     let m = mat.get_or_insert_with(|| mats.add(StandardMaterial { base_color: Color::WHITE, perceptual_roughness: 0.7, ..default() })).clone();
     for e in &q {
-        commands.entity(e).insert(MeshMaterial3d(m.clone()));
+        commands.entity(e).try_insert(MeshMaterial3d(m.clone()));
     }
 }
 
@@ -762,7 +762,7 @@ fn interact(
                 if loot.is_empty() {
                     for c in children.iter() {
                         if sparkles.get(c).is_ok() {
-                            commands.entity(c).despawn();
+                            commands.entity(c).try_despawn();
                         }
                     }
                 }

@@ -333,7 +333,7 @@ pub fn spawn_enemy(
     models::spawn_visual(commands, server, e, d.model, d.scale, look, pa, meshes);
     // (the shadow lord trails dark smoke and violet sparks)
     if id == En::Vael {
-        commands.entity(e).insert(crate::magic::spells::Aura { school: School::Shadow, size: 1.0, lift: 1.5 });
+        commands.entity(e).try_insert(crate::magic::spells::Aura { school: School::Shadow, size: 1.0, lift: 1.5 });
     }
     e
 }
@@ -410,7 +410,7 @@ fn stream_camps(
             continue;
         }
         for (e, _) in members {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
         respawns.0.retain(|r| r.0 != ci);
         stream.loaded[ci] = false;
@@ -558,12 +558,12 @@ fn enemy_ai(
             let sheep = models::build_creature(&mut commands, &pa, &mut meshes, CharModel::Sheep, 1.0, &Look { show: vec![], tint: None, glow: None, ghost: false, skin: 0, gear: None });
             commands.entity(e).add_child(sheep);
             en.sheep = Some(sheep);
-            commands.entity(e).insert(crate::ui::HideVisual(true));
+            commands.entity(e).try_insert(crate::ui::HideVisual(true));
         } else if !poly && en.sheep.is_some() {
             if let Some(s) = en.sheep.take() {
-                commands.entity(s).despawn();
+                commands.entity(s).try_despawn();
             }
-            commands.entity(e).insert(crate::ui::HideVisual(false));
+            commands.entity(e).try_insert(crate::ui::HideVisual(false));
         }
         let speed_mult = auras.speed_mult();
         let mut desired_vel = Vec3::ZERO;
@@ -918,7 +918,7 @@ fn enemy_ai(
     // spawn boss adds requested by scripts
     for (id, lvl, p) in boss_adds.drain(..) {
         let add = spawn_enemy(&mut commands, &server, &pa, &mut meshes, id, lvl, p, usize::MAX);
-        commands.entity(add).insert((AddSpawn, BossAdd));
+        commands.entity(add).try_insert((AddSpawn, BossAdd));
     }
 }
 
@@ -930,7 +930,8 @@ pub struct BossAdd;
 fn boss_adds_leave(mut commands: Commands, q: Query<(Entity, &Enemy, &Unit), With<BossAdd>>) {
     for (e, en, u) in &q {
         if en.state == AiState::Evade && !u.dead {
-            commands.entity(e).despawn();
+            // (they fade as their master's other summons do: a hard despawn left other systems' commands dangling)
+            commands.entity(e).try_insert(crate::dungeon::Dismissed);
         }
     }
 }
@@ -1981,7 +1982,7 @@ fn ember_lights(
     for (e, tf, mut l) in &mut lights {
         l.life -= time.delta_secs();
         if l.life <= 0.0 {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         alive.push((tf.translation, l.radius));
@@ -2080,15 +2081,15 @@ fn pet_ai(
     for (e, mut ai, mut tf, unit, stats, mut anim, auras) in &mut pets {
         if unit.dead {
             anim.dead = true;
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         let Ok((otf, caster, otarget, ounit)) = owners.get(ai.owner) else {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         };
         if ounit.dead {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         ai.attack_cd -= dt;
@@ -2175,7 +2176,7 @@ fn on_damage(
 
 fn on_death(
     mut died: MessageReader<Died>,
-    mut enemies: Query<(&mut Enemy, &Unit, &Transform)>,
+    mut enemies: Query<(&mut Enemy, &Unit, &Transform, Has<crate::events::RiftFoe>)>,
     mut respawns: ResMut<Respawns>,
     mut sfx: MessageWriter<Sfx>,
     mut commands: Commands,
@@ -2185,7 +2186,7 @@ fn on_death(
     vfxa: Res<VfxAssets>,
 ) {
     for d in died.read() {
-        if let Ok((en, u, tf)) = enemies.get_mut(d.entity) {
+        if let Ok((en, u, tf, rift)) = enemies.get_mut(d.entity) {
             if en.camp != usize::MAX {
                 respawns.0.push((en.camp, CAMPS[en.camp].respawn * if u.rank == Rank::Normal { 1.0 } else { 1.0 }));
             }
@@ -2195,12 +2196,17 @@ fn on_death(
                 Family::Slime => "slime",
                 _ => "death_humanoid",
             }, tf.translation));
-            // slimes split
-            if def(en.id).special == Special::Split {
+            // slimes split (when struck down: one sent away with its master, or out of a rift left behind, does not;
+            // Emberdawn 3.0)
+            if def(en.id).special == Special::Split && d.killer.is_some() {
                 for i in 0..2 {
                     let p = tf.translation + Vec3::new(if i == 0 { 1.2 } else { -1.2 }, 0.0, 0.8);
                     let add = spawn_enemy(&mut commands, &server, &pa, &mut meshes, En::SlimeSmall, u.level.saturating_sub(1).max(1), p, usize::MAX);
-                    commands.entity(add).insert(AddSpawn);
+                    commands.entity(add).try_insert(AddSpawn);
+                    // (the halves of a rift's slime are the rift's too: it is not closed while they live)
+                    if rift {
+                        commands.entity(add).try_insert(crate::events::RiftFoe);
+                    }
                 }
             }
             if matches!(u.family, Family::Elemental) {
@@ -2218,7 +2224,7 @@ fn corpse_cleanup(mut commands: Commands, time: Res<Time>, mut q: Query<(Entity,
         en.corpse_t += time.delta_secs();
         let keep = if loot.is_some_and(|l| !l.is_empty()) { 90.0 } else { 12.0 };
         if en.corpse_t > keep {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
 }

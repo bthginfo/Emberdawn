@@ -1689,7 +1689,30 @@ fn show_toasts(
             }
         }
     };
-    for t in toasts.read() {
+    // (Emberdawn 3.0: of a burst within one frame only the newest that fit a column are shown at all)
+    let column = |k: &ToastKind| match k {
+        ToastKind::Progress | ToastKind::QuestReady | ToastKind::Discover | ToastKind::QuestDone { .. } => Some((0usize, 3usize)),
+        ToastKind::LootGold(_) | ToastKind::LootItem { .. } => Some((1, 4)),
+        ToastKind::Yell { .. } | ToastKind::Emote | ToastKind::Info => Some((2, 4)),
+        _ => None,
+    };
+    let all: Vec<&Toast> = toasts.read().collect();
+    let mut skip = [0usize; 3];
+    for t in &all {
+        if let Some((c, _)) = column(&t.kind) {
+            skip[c] += 1;
+        }
+    }
+    for (c, keep) in [(0, 3), (1, 4), (2, 4)] {
+        skip[c] = skip[c].saturating_sub(keep);
+    }
+    for t in all {
+        if let Some((c, _)) = column(&t.kind) {
+            if skip[c] > 0 {
+                skip[c] -= 1;
+                continue;
+            }
+        }
         match &t.kind {
             ToastKind::Banner { subtitle } => cache.banners.push((t.text.clone(), subtitle.clone(), GOLD_HI, 4.0)),
             ToastKind::Zone { levels } => cache.banners.push((t.text.clone(), levels.clone(), PARCH, 3.5)),
@@ -1908,7 +1931,7 @@ fn update_floats(
     for (e, mut f, mut n, mut c, mut tf) in &mut q {
         f.life += time.delta_secs();
         if f.life >= f.max {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         let t = f.life / f.max;
@@ -2042,7 +2065,7 @@ fn nameplates(
     }
     for (pe, np, ..) in &plates {
         if !keep.contains(&np.unit) {
-            commands.entity(pe).despawn();
+            commands.entity(pe).try_despawn();
         }
     }
 }

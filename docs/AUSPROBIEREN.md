@@ -2,6 +2,13 @@
 
 (neuester Eintrag oben)
 
+## 3.0.0
+- Zu zweit (zwei Xbox-Controller, Titelbild RB): gemeinsam in einen Dungeon, Tiefe 2 schaffen. Bleibt Spieler 2 dabei, laufen beide Hälften flüssig?
+- Draußen auf einen Aschenriss warten (etwa alle vier Minuten): Ist er spürbar fordernder als in 2.0, aber machbar?
+- Ein Kopfgeld erfüllen, nicht einlösen, am nächsten Morgen in der Gilde: Steht „Erfüllt an früheren Tagen“ auf der Tafel?
+- Echorune auf eine Fertigkeit legen (ab Stufe 20): Sieht und hört man, wenn sie anspringt?
+- Bildrate auf dem Tablet im vollen Dungeon (große Rudel, Bosskampf): ruckelt es?
+
 ## 2.0.0
 - Zauberbuch (Menü → Zauberbuch), eine Fertigkeit mit Abklingzeit wählen, X drücken: Steht die Rune orange darunter? Ändert sich die Abklingzeit in der Zeile?
 - Draußen ein paar Minuten unterwegs sein: Kommt die Meldung „Ganz in der Nähe bricht ein Glutriss auf“, und ist der orange Punkt auf der Minikarte? Hineinlaufen, drei Wellen schaffen: Kommt der Lohn?

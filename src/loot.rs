@@ -194,7 +194,7 @@ fn on_enemy_died(
     for d in died.read() {
         let Ok((en, u, tf)) = enemies.get(d.entity) else { continue };
         // (in a game for two the second player's kill is the party's as well)
-        let by_player = d.killer == Some(pe) || d.killer.is_some_and(|k| pets.get(k).is_ok() || second.contains(k)) || en.tagged;
+        let by_player = d.killer == Some(pe) || d.killer.is_some_and(|k| pets.get(k).is_ok() || second.contains(k)) || (en.tagged && d.killer.is_some());
         if !by_player {
             continue;
         }
@@ -246,11 +246,11 @@ fn on_enemy_died(
         let loot = roll_loot_ranked(&character, en.id, u.level, u.rank, &mut rng);
         if !loot.is_empty() {
             let best = loot.items.iter().map(|i| i.rarity).max().unwrap_or(Rarity::Common);
-            commands.entity(d.entity).insert(loot);
+            commands.entity(d.entity).try_insert(loot);
             let sparkle = vfx::fx_quad(&mut commands, &vfxa, vfxa.sparkle.clone(), tf.translation + Vec3::Y * 0.6, Quat::IDENTITY, 999.0, 1.0, 1.0, 1.5, true);
-            commands.entity(sparkle).insert((LootSparkle, crate::vfx::Bob { base: tf.translation.y + 0.9, amp: 0.15, speed: 3.0 }));
+            commands.entity(sparkle).try_insert((LootSparkle, crate::vfx::Bob { base: tf.translation.y + 0.9, amp: 0.15, speed: 3.0 }));
             commands.entity(d.entity).add_child(sparkle);
-            commands.entity(sparkle).insert(Transform::from_xyz(0.0, 0.9, 0.0).with_scale(Vec3::splat(if best >= Rarity::Rare { 1.6 } else { 1.0 })));
+            commands.entity(sparkle).try_insert(Transform::from_xyz(0.0, 0.9, 0.0).with_scale(Vec3::splat(if best >= Rarity::Rare { 1.6 } else { 1.0 })));
             if best >= Rarity::Rare {
                 // light pillar in rarity colour
                 let col = best.color().to_linear();
@@ -275,7 +275,7 @@ fn on_enemy_died(
                 let _ = col;
             }
             if settings.auto_loot && tf.translation.distance(ppos) < 40.0 {
-                commands.entity(d.entity).insert(AutoLoot(0.7));
+                commands.entity(d.entity).try_insert(AutoLoot(0.7));
             }
         }
     }
@@ -474,12 +474,12 @@ fn auto_loot(
         if al.0 > 0.0 {
             continue;
         }
-        commands.entity(e).remove::<AutoLoot>();
+        commands.entity(e).try_remove::<AutoLoot>();
         take_loot(&mut loot, &mut character, &mut toasts, &mut sfx);
         if loot.is_empty() {
             for c in children.iter() {
                 if sparkles.get(c).is_ok() {
-                    commands.entity(c).despawn();
+                    commands.entity(c).try_despawn();
                 }
             }
         }
@@ -528,7 +528,7 @@ fn health_orbs(
     for (e, mut o, mut tf) in &mut orbs {
         o.t += dt;
         if o.t > 60.0 {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         // (the nearest living hero draws it in from a few steps away)
@@ -557,7 +557,7 @@ fn health_orbs(
                 }
             }
             sfx.write(Sfx::at("heal", at));
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         tf.translation.y = o.base + (o.t * 3.0).sin() * 0.12;

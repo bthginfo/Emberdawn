@@ -96,7 +96,7 @@ fn quest_spots(
         .collect();
     for (e, s, _) in &spots {
         if !want.iter().any(|w| w.0 == s.q && w.1 == s.i) {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
     for (q, i, at, verb) in want {
@@ -118,7 +118,7 @@ fn quest_spots(
             .id();
         // (and the glint a gatherer's herb has, a little smaller, bobbing at a hand's height before it)
         let sparkle = vfx::fx_quad(&mut commands, &vfxa, vfxa.sparkle.clone(), pos + glint, Quat::IDENTITY, 1e9, 0.75, 0.75, 1.2, true);
-        commands.entity(sparkle).insert((Transform::from_translation(glint).with_scale(Vec3::splat(0.75)), vfx::Bob { base: glint.y, amp: 0.15, speed: 2.2 }));
+        commands.entity(sparkle).try_insert((Transform::from_translation(glint).with_scale(Vec3::splat(0.75)), vfx::Bob { base: glint.y, amp: 0.15, speed: 2.2 }));
         commands.entity(e).add_child(sparkle);
     }
 }
@@ -172,7 +172,7 @@ fn defences(
         // (the foes of an unfinished wave fade back into the land)
         for e in h.foes.drain(..) {
             if foes.get(e).is_ok_and(|u| !u.dead) {
-                commands.entity(e).despawn();
+                commands.entity(e).try_despawn();
             }
         }
         hold.0 = None;
@@ -197,7 +197,7 @@ fn defences(
             let en = kinds[(k as usize + h.wave as usize) % kinds.len()];
             let pos = Vec3::new(at.x, ground_height(&terrain, at.x, at.y), at.y);
             let e = spawn_enemy(&mut commands, &server, &pa, &mut meshes, en, level, pos, usize::MAX);
-            commands.entity(e).insert((WaveFoe, AddSpawn));
+            commands.entity(e).try_insert((WaveFoe, AddSpawn));
             h.foes.push(e);
         }
         if h.wave > 0 {
@@ -257,7 +257,7 @@ fn hunts(
     // (the hunted of a quest given up, or done, go)
     for (e, t, u) in &targets {
         if !u.dead && !open.iter().any(|o| o.0 == t.q && o.1 == t.i) {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
     for (q, i, o) in open {
@@ -270,7 +270,7 @@ fn hunts(
         let pos = Vec3::new(at.x, ground_height(&terrain, at.x, at.y), at.y);
         let e = spawn_enemy(&mut commands, &server, &pa, &mut meshes, en, level, pos, usize::MAX);
         let kind = if crate::data::enemies::def(en).ranged.is_some() { crate::data::dungeons::EliteKind::Nova } else { crate::data::dungeons::EliteKind::Cleave };
-        commands.entity(e).insert((
+        commands.entity(e).try_insert((
             HuntTarget { q, i },
             crate::dungeon::Scaled { hp: 3.4, dmg: 1.25, elite: Some((name, Rank::Rare, 1.35)) },
             crate::dungeon::Elite { kind, cd: 5.0, cried: false },

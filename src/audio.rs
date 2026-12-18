@@ -261,7 +261,7 @@ fn fade_tracks(
             s.set_volume(Volume::Linear(t.fade * base));
         }
         if t.target <= 0.0 && t.fade <= 0.0 {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
 }

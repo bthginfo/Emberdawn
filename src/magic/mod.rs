@@ -673,10 +673,10 @@ fn setup_magic(
     let se = spawn(sm.clone(), &mut commands);
     let ge = spawn(gm.clone(), &mut commands);
     let be = spawn(bm.clone(), &mut commands);
-    commands.entity(le).insert(MeshMaterial3d(fx_mats.add(FxMat { u: FxU { mode: Vec4::ZERO }, runes: runes.clone() })));
-    commands.entity(se).insert(MeshMaterial3d(fx_mats.add(FxMat { u: FxU { mode: Vec4::X }, runes: runes.clone() })));
-    commands.entity(ge).insert(MeshMaterial3d(seal_mats.add(SealMat { u: FxU::default(), runes: runes.clone() })));
-    commands.entity(be).insert(MeshMaterial3d(bolt_mats.add(BoltMat { u: FxU::default() })));
+    commands.entity(le).try_insert(MeshMaterial3d(fx_mats.add(FxMat { u: FxU { mode: Vec4::ZERO }, runes: runes.clone() })));
+    commands.entity(se).try_insert(MeshMaterial3d(fx_mats.add(FxMat { u: FxU { mode: Vec4::X }, runes: runes.clone() })));
+    commands.entity(ge).try_insert(MeshMaterial3d(seal_mats.add(SealMat { u: FxU::default(), runes: runes.clone() })));
+    commands.entity(be).try_insert(MeshMaterial3d(bolt_mats.add(BoltMat { u: FxU::default() })));
     commands.insert_resource(MagicMeshes { light: (le, lm), soft: (se, sm), seals: (ge, gm), bolts: (be, bm), runes });
 }
 

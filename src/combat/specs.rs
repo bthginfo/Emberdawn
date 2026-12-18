@@ -305,7 +305,7 @@ pub fn execute(
                 };
                 if i == 0 {
                     let b = spawn_projectile(&mut fx.commands, &fx.vfx, bolt);
-                    fx.commands.entity(b).insert(magic::spells::Trail::of(Ab::ShieldThrow, School::Holy, ProjStyle::Orb, 0.7));
+                    fx.commands.entity(b).try_insert(magic::spells::Trail::of(Ab::ShieldThrow, School::Holy, ProjStyle::Orb, 0.7));
                 } else {
                     fx.commands.spawn((SpecDelay { t: delay, act: Delayed::Bolt(Some(bolt)) }, DespawnOnExit(AppState::Playing)));
                 }
@@ -396,7 +396,7 @@ pub fn execute(
             if let Ok(mut a) = auras.get_mut(t) {
                 a.apply(Aura::new("stasis", "Zeitfessel", AuraKind::Stun, d.duration, School::Arcane, Glyph::Shackle, false).from(pe));
             }
-            fx.commands.entity(t).insert(Stasis { owner: pe, left: d.duration, stored: 0.0, base: amount, crit });
+            fx.commands.entity(t).try_insert(Stasis { owner: pe, left: d.duration, stored: 0.0, base: amount, crit });
             let h = others.get(t).map(|o| o.2.height).unwrap_or(2.0);
             // (a clock face about it, its hands stopped)
             let time_col = Vec3::new(1.0, 1.6, 1.5);
@@ -533,7 +533,7 @@ pub fn execute(
             let arrow = spawn_projectile(&mut fx.commands, &fx.vfx, Projectile {
                 src: pe, target: t, speed: 52.0, school: School::Shadow, amount, crit, kind: DmgKind::Ranged, aura: None, splash: 0.0, age: 0.0, arc: 0.0, start: hand, style: ProjStyle::Arrow,
             });
-            fx.commands.entity(arrow).insert(magic::spells::Trail::of(Ab::ShadowArrow, School::Shadow, ProjStyle::Arrow, 1.0));
+            fx.commands.entity(arrow).try_insert(magic::spells::Trail::of(Ab::ShadowArrow, School::Shadow, ProjStyle::Arrow, 1.0));
             // (its echo, a moment later: from where it left, at half its weight, at the full on a marked foe)
             let echo = Projectile {
                 src: pe, target: t, speed: 60.0, school: School::Shadow, amount: base_amount(ab, stats, class) * if marked { 1.0 } else { 0.5 }, crit: false, kind: DmgKind::Ranged,
@@ -593,7 +593,7 @@ pub fn execute(
                 ))
                 .id();
             vfx::attach_projectile_visual(&mut fx.commands, &fx.vfx, e, School::Nature, ProjStyle::Orb);
-            fx.commands.entity(e).insert(magic::spells::Trail::of(Ab::BallLightning, School::Nature, ProjStyle::Orb, 1.3));
+            fx.commands.entity(e).try_insert(magic::spells::Trail::of(Ab::BallLightning, School::Nature, ProjStyle::Orb, 1.3));
             let dir = (tpos + Vec3::Y - hand).normalize_or(facing);
             magic::with(&mut fx.commands, move |m| m.release(hand, dir, School::Nature));
             anim.trigger(Anim::CastRelease);
@@ -625,7 +625,7 @@ pub fn execute(
         Ab::AncestorSpirit => {
             let at = pos + facing * 2.0 + facing.cross(Vec3::Y) * 1.5;
             let spirit = classes::spawn_minion(&mut fx.commands, &mut fx.meshes, pa, server, pe, at, c.level, stats, MinionKind::Ancestor, amt * 2.0, Some(d.duration));
-            fx.commands.entity(spirit).insert(Healer { every: 2.0, t: 0.3, amount: amt * 2.5, radius: 15.0 });
+            fx.commands.entity(spirit).try_insert(Healer { every: 2.0, t: 0.3, amount: amt * 2.5, radius: 15.0 });
             magic::with(&mut fx.commands, move |m| m.ancestor_call(at));
             magic::seal::spawn(&mut fx.commands, magic::seal::Seal::new(School::Holy, 2.0, 0.4, 1.8).on_ground().style(magic::seal::style::RUNES).sides(8.0).spin(0.5), Transform::from_translation(at), None);
             anim.trigger(Anim::Raise);
@@ -1041,7 +1041,7 @@ fn delays(mut commands: Commands, time: Res<Time>, vfx: Res<vfx::VfxAssets>, mut
                             School::Shadow => magic::spells::Trail::of(Ab::ShadowArrow, school, style, 0.4),
                             _ => magic::spells::Trail::new(school, style, 0.7),
                         };
-                        commands.entity(p).insert(trail);
+                        commands.entity(p).try_insert(trail);
                     }
                 }
             }
@@ -1051,7 +1051,7 @@ fn delays(mut commands: Commands, time: Res<Time>, vfx: Res<vfx::VfxAssets>, mut
                 }
             }
         }
-        commands.entity(e).despawn();
+        commands.entity(e).try_despawn();
     }
 }
 
@@ -1080,7 +1080,7 @@ fn stasis_tick(
         if s.left > 0.0 && !u.dead {
             continue;
         }
-        commands.entity(e).remove::<Stasis>();
+        commands.entity(e).try_remove::<Stasis>();
         if u.dead {
             continue;
         }
@@ -1249,7 +1249,7 @@ fn fields_tick(
             }
         }
         if f.left <= 0.0 {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
 }
@@ -1310,7 +1310,7 @@ fn orbs_tick(
             m.ball_lightning_burst(at, o.radius, &hits);
             shake.add(0.35);
             sfx.write(Sfx::at("explosion", at));
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
 }

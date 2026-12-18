@@ -154,7 +154,7 @@ fn move_projectiles(
     for (e, mut p, mut tf, big, trail) in &mut q {
         p.age += dt;
         let Ok((tgt_tf, tgt_unit)) = targets.get(p.target) else {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         };
         let aim = tgt_tf.translation() + Vec3::Y * tgt_unit.height * 0.55;
@@ -200,7 +200,7 @@ fn move_projectiles(
                 }
                 None => vfx::impact(&mut commands, &vfx, aim, p.school, scale),
             }
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         let dir = to / dist;
@@ -294,7 +294,7 @@ fn tick_ground_effects(
                     ec.despawn();
                 }
             }
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
 }

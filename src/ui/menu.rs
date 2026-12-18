@@ -1018,7 +1018,7 @@ fn draw_menu(
     let Ok(window) = windows.single() else { return };
     ms.dirty = false;
     for r in &roots {
-        commands.entity(r).despawn();
+        commands.entity(r).try_despawn();
     }
     let device = controls.device;
     let touch = device == crate::input::Device::Touch || crate::platform::is_phone();
@@ -2467,7 +2467,7 @@ fn menu_scroll(
         if node.size().y <= 0.0 {
             continue;
         }
-        commands.entity(e).remove::<ScrollTarget>();
+        commands.entity(e).try_remove::<ScrollTarget>();
         let mut at = e;
         let mut found = None;
         while let Ok(p) = parents.get(at) {
@@ -2679,7 +2679,8 @@ impl Plugin for MenuPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<MenuState>()
             .add_systems(Update, open_menu.run_if(in_state(PlayState::World)))
-            .add_systems(Update, (menu_taps, menu_input, draw_menu, menu_scroll, update_map).chain().run_if(in_state(PlayState::Menu)))
+            // (the hero's numbers worked out again between a press and the drawing: a rune turned shows at once)
+            .add_systems(Update, (menu_taps, menu_input, crate::player::update_player_stats, draw_menu, menu_scroll, update_map).chain().run_if(in_state(PlayState::Menu)))
             .add_systems(OnEnter(PlayState::Menu), |mut ms: ResMut<MenuState>| {
                 ms.dirty = true;
                 ms.tapped = None;

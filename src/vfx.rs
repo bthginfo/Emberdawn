@@ -570,7 +570,7 @@ pub fn attach_projectile_visual(commands: &mut Commands, vfx: &VfxAssets, parent
         let arrow = commands.spawn((Mesh3d(vfx.arrow_mesh.clone()), MeshMaterial3d(vfx.arrow_mat.clone()), Transform::IDENTITY, NotShadowCaster)).id();
         commands.entity(parent).add_child(arrow);
     }
-    commands.entity(parent).insert(magic::spells::Trail::new(school, style, big));
+    commands.entity(parent).try_insert(magic::spells::Trail::new(school, style, big));
 }
 
 // ---------------------------------------------------------------- systems
@@ -584,7 +584,7 @@ fn update_fx(mut commands: Commands, time: Res<Time>, mut q: Query<(Entity, &mut
     for (e, mut fx, mut tf) in &mut q {
         fx.life += dt;
         if fx.life >= fx.max {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         let t = fx.life / fx.max;
@@ -605,7 +605,7 @@ fn update_flash(mut commands: Commands, time: Res<Time>, mut q: Query<(Entity, &
     for (e, mut f, mut l) in &mut q {
         f.life += dt;
         if f.life >= f.max {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         n += 1;

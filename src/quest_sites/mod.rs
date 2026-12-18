@@ -648,7 +648,7 @@ fn spawn_part(commands: &mut Commands, ctx: &mut SiteCtx, t: &Terrain, root: Ent
         _ => 0.0,
     };
     if block > 0.0 {
-        commands.entity(e).insert(Blocker { at: w, r: block });
+        commands.entity(e).try_insert(Blocker { at: w, r: block });
     }
     commands.entity(root).add_child(e);
     Some(e)
@@ -702,7 +702,7 @@ fn stream_sites(
         let s = &all[root.site];
         let d = s.at.distance(p);
         if d > 190.0 {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         up[root.site] = true;
@@ -740,7 +740,7 @@ fn stream_sites(
         let parts = s.parts(&t);
         let ph = s.phase(&character);
         let live = parts.iter().map(|part| if part.when.holds(ph, &character) { spawn_part(&mut commands, &mut ctx, &t, e, s, root_y, part) } else { None }).collect();
-        commands.entity(e).insert(SiteRoot { site: i, parts, live, last: ph });
+        commands.entity(e).try_insert(SiteRoot { site: i, parts, live, last: ph });
     }
 }
 

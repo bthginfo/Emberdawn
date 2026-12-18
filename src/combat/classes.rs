@@ -163,7 +163,7 @@ pub fn execute(
             src: pe, target: t, speed, school, amount, crit, kind: DmgKind::Direct, aura, splash: 0.0, age: 0.0, arc: 1.2, start: hand, style,
         });
         // (each bolt flies and lands in its own way)
-        fx.commands.entity(b).insert(magic::spells::Trail::of(ab, school, style, if style == ProjStyle::Orb { 0.7 } else { 0.45 }));
+        fx.commands.entity(b).try_insert(magic::spells::Trail::of(ab, school, style, if style == ProjStyle::Orb { 0.7 } else { 0.45 }));
         let dir = (tpos + Vec3::Y - hand).normalize_or(facing);
         magic::with(&mut fx.commands, move |m| m.release(hand, dir, school));
     };
@@ -623,7 +623,7 @@ pub fn execute(
                     if let Ok((_, gt, _)) = others.get(e) {
                         fallen.push(gt.translation());
                     }
-                    fx.commands.entity(e).despawn();
+                    fx.commands.entity(e).try_despawn();
                     n += 1;
                 }
             }
@@ -778,7 +778,7 @@ fn minion_life(mut commands: Commands, time: Res<Time>, mut q: Query<(Entity, &m
             if *l <= 0.0 {
                 let at = tf.translation;
                 magic::with(&mut commands, move |m| m.dust_ring(at, 1.2, 0.6));
-                commands.entity(e).despawn();
+                commands.entity(e).try_despawn();
                 continue;
             }
         } else if m.kind == MinionKind::Skeleton {
@@ -790,7 +790,7 @@ fn minion_life(mut commands: Commands, time: Res<Time>, mut q: Query<(Entity, &m
     let n = skeletons.len();
     if n > 3 {
         for (_, e) in skeletons.iter().take(n - 3) {
-            commands.entity(*e).despawn();
+            commands.entity(*e).try_despawn();
         }
     }
 }
@@ -858,7 +858,7 @@ fn totem_tick(
         if t.left <= 0.0 || replaced || units.get(t.owner).is_err() {
             let at = tf.translation;
             magic::with(&mut commands, move |m| m.dust_ring(at, 1.0, 0.5));
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         t.tick -= dt;
@@ -879,7 +879,7 @@ fn totem_tick(
                         src: t.owner, target, speed: 24.0, school: School::Fire, amount: t.amount * if crit { super::CRIT_MULT } else { 1.0 }, crit, kind: DmgKind::Direct,
                         aura: None, splash: 0.0, age: 0.0, arc: 1.0, start: at + Vec3::Y * 1.9, style: ProjStyle::Orb,
                     });
-                    commands.entity(b).insert(magic::spells::Trail::of(crate::data::abilities::Ab::SearingTotem, School::Fire, ProjStyle::Orb, 0.3));
+                    commands.entity(b).try_insert(magic::spells::Trail::of(crate::data::abilities::Ab::SearingTotem, School::Fire, ProjStyle::Orb, 0.3));
                 }
             }
             TotemKind::Earthbind => {
@@ -964,9 +964,9 @@ fn follow_shape(
 ) {
     let Ok((pe, a, held)) = player.single() else { return };
     if a.has(BEAR) && !held {
-        commands.entity(pe).insert(ThreatMod(BEAR_THREAT));
+        commands.entity(pe).try_insert(ThreatMod(BEAR_THREAT));
     } else if !a.has(BEAR) && held {
-        commands.entity(pe).remove::<ThreatMod>();
+        commands.entity(pe).try_remove::<ThreatMod>();
     }
     let want = shape_of(a);
     if *shape != want {

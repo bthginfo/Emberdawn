@@ -23,6 +23,27 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v3.0.0 – Fertig zum Spielen
+- **Kopfgelder gehen nicht mehr verloren:** Ein erfüllter, noch nicht eingelöster Auftrag bleibt über Nacht offen und lässt sich an der Tafel einlösen („Erfüllt an früheren Tagen“). Der Spieltag wechselt früh am Morgen (4 Uhr Winterzeit, 5 Uhr Sommerzeit), nicht um Mitternacht, damit ein Abend ein Tag bleibt.
+- **Belohnung für alle drei sicher:** Fürs letzte Kopfgeld des Tages braucht Ihr zwei freie Taschenplätze, sonst sagt die Gilde Bescheid. Ging sie in 2.0 bei voller Tasche verloren, lässt sie sich jetzt nachholen („Belohnung für alle drei abholen“).
+- **Elite-Kopfgeld ehrlich:** Es zählen nur Elite-Gegner, die Ihr wirklich besiegt; Diener, die mit ihrem Meister verschwinden, nicht.
+- **Aschenriss statt Glutriss draußen:** Das Weltereignis heißt jetzt „Aschenriss“, damit es nicht mit dem Glutriss in die Tiefe verwechselt wird. Er ist fordernder: Gegner eine Stufe über Euch, mehr je Welle, der Champion der letzten Welle zäher.
+- **Gildenamboss:** Zerlegen, Verhülltes kaufen und Neuschmieden in der Gilde heißen „Gildenamboss“, nicht mehr wie der Dungeon „Glutschmiede“.
+- **Runen spürbar:** Das Zauberbuch zeigt den Schaden mit Rune sofort, auch bei offenem Menü. Springt die Echorune an, leuchtet ein Ring um den Helden und ein heller Ton erklingt.
+- **Begleiter reden passend:** Beim ersten Abstieg andere Worte als in der Tiefe, nach einem Sieg mit Gefallenen andere als nach einem sauberen.
+- **Weniger Text auf einmal:** Die Einführung „Die Aschentiefen“ kommt erst, wenn die Begrüßung weg ist. Kommen in einem Augenblick viele Meldungen, erscheinen nur die neuesten.
+- **Splitscreen:** Der KI-gesteuerte zweite Held zeigt keine roten Fehlermeldungen mehr („Nicht während der Bewegung“); bei einem echten zweiten Spieler gibt es zur Meldung einen Fehlerton.
+- **Behoben:** Gerufene Diener eines Bosses, der den Kampf abbricht, und übrig gebliebene Riss-Gegner verschwinden nicht mehr hart (Warnungen im Protokoll); sie fallen regulär und lassen keine Beute fallen.
+- **Behoben – Dungeon ohne Weg zum letzten Boss:** Selten lag die letzte Halle abgeschnitten hinter der Wand, wenn eine Halle davor ganz am Rand lag; ebenso stand ein Boss im Fels, wenn sein Seitenraum nicht auf die Karte passte. Beides ist behoben und mit 4000 ausgewürfelten Grundrissen je Dungeon geprüft.
+- **Splitscreen ohne zweiten Controller:** Der KI-geführte zweite Held bleibt in Dungeons nicht mehr an Wänden hängen; liegt er ein paar Sekunden weit zurück, kommt er an die Seite von Spieler 1.
+- **Tiefe 2 machbarer:** Gegner in Tiefe 2 auf Eurer Stufe (eine mehr erst ab Tiefe 3), je Tiefe +8 % statt +10 % Schaden. Tiefe 2 war auf Normal wie auf Hart eine Wand.
+- **Aschenriss bei voller Tasche:** Der Fund wird gleich am Amboss zerlegt, Ihr bekommt die Glutmarken (statt leer auszugehen). Die Hälften eines geteilten Schleims gehören zum Riss: Er schließt erst, wenn auch sie fallen.
+- **Behoben:** Schleime, die mit ihrem Meister verschwinden, teilen sich nicht mehr in herrenlose Klumpen.
+- **Hinweis „Kein zweiter Controller“** verschwindet nach 20 Sekunden aus der Hälfte von Spieler 2.
+- **Behoben:** Warnungen beim Verlassen eines Dungeons, der noch nicht geräumt war (die Halle wird jetzt am Ende des Bildes abgebaut, Befehle an verschwundene Figuren bleiben folgenlos).
+- Test-Bot: neues Szenario `leave` (verlässt einen Dungeon mitten im Kampf und betritt ihn neu).
+- Test-Bot: neues Szenario `coopcrawl` (zwei Helden im Dungeon, Spieler 2 von der KI gesteuert, mit Urteil und Abstand/Halle des Partners).
+
 ### v2.0.0 – Runen, Risse und Kopfgelder
 - **Runen auf Fertigkeiten (ab Stufe 8):** Im Zauberbuch legt X eine Rune auf die gewählte Fertigkeit mit Abklingzeit: **Glutrune** (+40 % Schaden, 15 % längere Abklingzeit), **Sturmrune** (ab Stufe 14: 30 % kürzere Abklingzeit, 15 % weniger Schaden), **Echorune** (ab Stufe 20: 18 % Chance, dass die Fertigkeit sofort wieder bereit ist). Alle drei sind über die Zeit gleich stark, sie fühlen sich nur anders an.
 - **Glutrisse in der offenen Welt:** Etwa alle vier Minuten draußen (nicht in Städten) bricht in der Nähe ein Glutriss auf, auch als orangener Punkt auf der Minikarte. Wer hineintritt, ruft drei Wellen der Tiere der Gegend, in der letzten mit einem Champion. Geschlossen bringt er Gold, 5 Glutmarken, Erfahrung und ein seltenes oder episches Teil. Unbeachtet erlischt er nach zwei Minuten.

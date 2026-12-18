@@ -302,13 +302,21 @@ fn show(n: &mut Node, on: bool) {
 #[derive(Resource, Default)]
 struct Feed(VecDeque<(String, Color, f32)>);
 
-fn read_notes(mut feed: ResMut<Feed>, mut notes: MessageReader<P2Note>, time: Res<Time<Real>>) {
+fn read_notes(mut feed: ResMut<Feed>, mut notes: MessageReader<P2Note>, time: Res<Time<Real>>, state: Option<Res<super::PartnerState>>, mut sfx: MessageWriter<crate::audio::Sfx>) {
+    // (Emberdawn 3.0: a hero left to itself tries what it can; its refusals are no one's business)
+    let ai = state.is_some_and(|s| s.ai);
     let dt = time.delta_secs();
     for n in feed.0.iter_mut() {
         n.2 -= dt;
     }
     feed.0.retain(|n| n.2 > 0.0);
     for n in notes.read() {
+        if ai && n.refusal {
+            continue;
+        }
+        if n.refusal {
+            sfx.write(crate::audio::Sfx::ui("ui_error"));
+        }
         feed.0.push_back((n.text.clone(), n.color, 4.5));
         while feed.0.len() > NOTES {
             feed.0.pop_front();
@@ -368,7 +376,8 @@ fn update_partner_hud(
             P2Node::XpFill => n.width = percent(xp_frac * 100.0),
             P2Node::Banner => show(&mut n, st.banner.is_some()),
             P2Node::Death => show(&mut n, u.dead),
-            P2Node::Hint => show(&mut n, st.ai && !u.dead),
+            // (Emberdawn 3.0: told for a while, then out of the way of the picture)
+            P2Node::Hint => show(&mut n, st.ai && !u.dead && st.alone < 20.0),
             P2Node::Sweep(_) => {}
         }
     }

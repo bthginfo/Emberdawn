@@ -202,7 +202,7 @@ fn named_at_work(
     let Ok(ptf) = player.single() else { return };
     for (tag, mut tf, mut anim, chatter, e) in &mut q {
         let Some(mut ch) = chatter else {
-            commands.entity(e).insert(Chatter { cd: 0.0, work: 3.0 + (tag.0 as u32 % 7) as f32 });
+            commands.entity(e).try_insert(Chatter { cd: 0.0, work: 3.0 + (tag.0 as u32 % 7) as f32 });
             continue;
         };
         let d = Vec2::new(ptf.translation.x - tf.translation.x, ptf.translation.z - tf.translation.z);
@@ -316,11 +316,11 @@ fn bubbles(
     for (e, mut b, mut n, mut vis) in &mut q {
         b.life -= time.delta_secs();
         let Ok(gt) = over.get(b.over) else {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         };
         if b.life <= 0.0 {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         *vis = if *state.get() == PlayState::World { Visibility::Inherited } else { Visibility::Hidden };

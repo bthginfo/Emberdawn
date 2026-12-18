@@ -718,7 +718,7 @@ fn convert_materials(
             cache.map.insert(key, h.clone());
             h
         };
-        commands.entity(e).remove::<MeshMaterial3d<StandardMaterial>>().insert(MeshMaterial3d(handle));
+        commands.entity(e).try_remove::<MeshMaterial3d<StandardMaterial>>().insert(MeshMaterial3d(handle));
         // and its ink line, if it is solid (not at the lowest quality: it draws each thing twice)
         if matches!(m.alpha_mode, AlphaMode::Opaque | AlphaMode::Mask(_)) && settings.quality != Quality::Low {
             let kind = if building { ink::InkKind::Building } else { ink::InkKind::Figure };

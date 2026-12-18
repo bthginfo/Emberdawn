@@ -43,14 +43,16 @@ const JOURNEY: f32 = 15.0;
 pub struct P2Note {
     pub text: String,
     pub color: Color,
+    /// a refusal ("not ready", "not while moving"): only for a player who pressed the button
+    pub refusal: bool,
 }
 
 impl P2Note {
     pub fn new(text: String, color: Color) -> Self {
-        Self { text, color }
+        Self { text, color, refusal: false }
     }
     pub fn error(text: &str) -> Self {
-        Self { text: text.into(), color: Color::srgb(1.0, 0.45, 0.4) }
+        Self { text: text.into(), color: Color::srgb(1.0, 0.45, 0.4), refusal: true }
     }
 }
 
@@ -70,6 +72,8 @@ pub struct PartnerState {
     last_p1: Option<Vec3>,
     /// the first player was fallen last frame
     p1_dead: bool,
+    /// left to itself in a dungeon and far behind (caught on a wall): for how long (Emberdawn 3.0)
+    lagging: f32,
     /// what the figure is drawn from (shape, gear, looks): a change dresses it anew
     look_key: String,
     shape: Shape,
@@ -222,7 +226,7 @@ fn spawn_partner(
     let p1 = Vec3::new(c.pos[0], ground_height(&terrain, c.pos[0], c.pos[2]), c.pos[2]);
     let pos = beside(&terrain, colliders.as_deref(), crowns.as_deref(), p1, c.yaw);
     let e = spawn_hero(&mut commands, &partner.0, pos, Faction::Ally, &server, &pa, &mut meshes);
-    commands.entity(e).insert((PlayerTwo, Name::new("Spieler 2")));
+    commands.entity(e).try_insert((PlayerTwo, Name::new("Spieler 2")));
     // (their camera, as the first player's: behind them, on the right half of the screen; `CoopCam` tells the split
     // screen and the rest of the world that it is the second one)
     // (looking the way the first player looks, as they start side by side)
@@ -296,6 +300,7 @@ fn partner_camera(
 /// hearthstone, the graveyard) or fall more than `CATCH_UP` behind.
 #[allow(clippy::type_complexity)]
 fn partner_follow(
+    time: Res<Time>,
     mut st: ResMut<PartnerState>,
     terrain: Res<Terrain>,
     colliders: Option<Res<Colliders>>,
@@ -307,9 +312,15 @@ fn partner_follow(
     let p1 = ptf.translation;
     let jumped = st.last_p1.is_some_and(|l| l.distance(p1) > JOURNEY);
     st.last_p1 = Some(p1);
-    if pu.dead || !(jumped || tf.translation.distance(p1) > CATCH_UP) {
+    // (Emberdawn 3.0: the hero left to itself walks straight and can hang on a wall of the halls; down there it is
+    // set beside the first player once it has stayed far behind for a few seconds)
+    let far = tf.translation.distance(p1);
+    st.lagging = if st.ai && !u.dead && p1.x > 2200.0 && far > 22.0 { st.lagging + time.delta_secs() } else { 0.0 };
+    let lagged = st.lagging > 4.0;
+    if pu.dead || !(jumped || far > CATCH_UP || lagged) {
         return;
     }
+    st.lagging = 0.0;
     let to = beside(&terrain, colliders.as_deref(), None, p1, pmv.yaw);
     tf.translation = to;
     mv.last_safe = to;
@@ -524,9 +535,9 @@ fn partner_look(
     let shape = classes::shape_of(auras);
     let bear = shape.0 == Some(CharModel::Bear) && !shape.1;
     if bear && !held {
-        commands.entity(pe).insert(ThreatMod(classes::bear_threat()));
+        commands.entity(pe).try_insert(ThreatMod(classes::bear_threat()));
     } else if !bear && held {
-        commands.entity(pe).remove::<ThreatMod>();
+        commands.entity(pe).try_remove::<ThreatMod>();
     }
     if !partner.is_changed() && shape == st.shape {
         return;

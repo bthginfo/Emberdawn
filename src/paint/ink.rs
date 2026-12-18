@@ -121,7 +121,7 @@ pub fn ink(commands: &mut Commands, e: Entity, mesh: &Mesh3d, skin: Option<&bevy
         line.insert((s.clone(), NoFrustumCulling));
     }
     let id = line.id();
-    commands.entity(e).insert(Inked).add_child(id);
+    commands.entity(e).try_insert(Inked).add_child(id);
     true
 }
 

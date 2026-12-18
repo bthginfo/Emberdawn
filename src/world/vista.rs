@@ -93,7 +93,7 @@ fn drift(time: Res<Time<Real>>, mut q: Query<(&mut Transform, &mut VistaCam)>) {
 
 pub fn despawn_vista(mut commands: Commands, q: Query<Entity, With<VistaPart>>) {
     for e in &q {
-        commands.entity(e).despawn();
+        commands.entity(e).try_despawn();
     }
 }
 

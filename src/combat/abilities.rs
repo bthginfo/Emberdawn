@@ -113,6 +113,12 @@ pub fn start_cooldown(caster: &mut Caster, c: &Character, ab: Ab, rng: &mut Rng)
     false
 }
 
+/// The echo rune rang: the spell is ready again at once (a bright ring and a clear note at the hero, so it is felt).
+fn echo_shown(fx: &mut Fx, at: Vec3) {
+    vfx::impact(&mut fx.commands, &fx.vfx, at + Vec3::Y * 1.2, School::Arcane, 0.8);
+    fx.sfx.write(Sfx::at("impact_arcane", at));
+}
+
 pub fn effective_cast(c: &Character, ab: Ab, stats: &Stats) -> f32 {
     ((def(ab).cast - talent_cast_reduction(c, ab)).max(0.0)) * CAST_TEMPO * stats.haste_mult()
 }
@@ -501,7 +507,9 @@ fn cast_for<F: QueryFilter>(
             if ok {
                 unit.res -= cost_of(cast.ab, &unit);
                 unit.res = unit.res.max(0.0);
-                start_cooldown(&mut caster, &character, cast.ab, &mut fx.rng);
+                if start_cooldown(&mut caster, &character, cast.ab, &mut fx.rng) {
+                    echo_shown(&mut fx, ptf.translation);
+                }
                 gain_resource(&mut unit, def(cast.ab).gain, stats);
             }
             caster.face = None;
@@ -598,7 +606,7 @@ fn cast_for<F: QueryFilter>(
                                     src: pe, target: eng, speed: 34.0, school: sc, amount, crit, kind: DmgKind::Ranged,
                                     aura: None, splash: 0.0, age: 0.0, arc: 0.15, start: hand, style: ProjStyle::Missile,
                                 });
-                                fx.commands.entity(bolt).insert(magic::spells::Trail::staff(sc));
+                                fx.commands.entity(bolt).try_insert(magic::spells::Trail::staff(sc));
                                 magic::with(&mut fx.commands, move |m| m.staff_shot(hand, dir, sc));
                                 anim.trigger(Anim::CastRelease);
                                 fx.sfx.write(Sfx { volume: 0.45, ..Sfx::at(auto_bolt_sound(sc), ptf.translation) });
@@ -660,12 +668,13 @@ fn cast_for<F: QueryFilter>(
     let mut fail = |msg: &str, fx: &mut Fx, caster: &mut Caster| {
         debug!("ability failed: {msg}");
         if caster.last_error <= 0.0 {
+            // (the second player's sound comes with the note in their half, and not at all while no one plays them)
             if *fx.second {
                 fx.notes.write(crate::partner::P2Note::error(msg));
             } else {
                 fx.toasts.write(Toast::error(msg));
+                fx.sfx.write(Sfx::ui("ui_error"));
             }
-            fx.sfx.write(Sfx::ui("ui_error"));
             caster.last_error = 0.6;
         }
     };
@@ -869,8 +878,8 @@ fn cast_for<F: QueryFilter>(
         });
         if d.channel > 0.0 {
             unit.res -= cost;
-            if d.cooldown > 0.0 {
-                start_cooldown(&mut caster, &character, ab, &mut fx.rng);
+            if d.cooldown > 0.0 && start_cooldown(&mut caster, &character, ab, &mut fx.rng) {
+                echo_shown(&mut fx, ptf.translation);
             }
         }
     } else {
@@ -879,7 +888,9 @@ fn cast_for<F: QueryFilter>(
             unit.res -= cost;
             unit.res = unit.res.max(0.0);
             gain_resource(&mut unit, d.gain, stats);
-            start_cooldown(&mut caster, &character, ab, &mut fx.rng);
+            if start_cooldown(&mut caster, &character, ab, &mut fx.rng) {
+                echo_shown(&mut fx, ptf.translation);
+            }
             unit.combat_timer = unit.combat_timer.min(4.0);
         }
     }
@@ -1004,7 +1015,7 @@ fn channel_tick(
                     src: pe, target: t, speed: 30.0, school: School::Arcane, amount, crit, kind: DmgKind::Direct, aura: None, splash: 0.0,
                     age: 0.0, arc: 2.0, start: ptf.translation + Vec3::Y * 1.4 + ptf.forward() * 0.8 + side, style: ProjStyle::Missile,
                 });
-                fx.commands.entity(m).insert(magic::spells::Trail::of(Ab::ArcaneMissiles, School::Arcane, ProjStyle::Missile, 0.0));
+                fx.commands.entity(m).try_insert(magic::spells::Trail::of(Ab::ArcaneMissiles, School::Arcane, ProjStyle::Missile, 0.0));
                 let (hand, fwd) = (ptf.translation + Vec3::Y * 1.4 + ptf.forward() * 0.8 + side, *ptf.forward());
                 magic::with(&mut fx.commands, move |m| m.release(hand, fwd, School::Arcane));
                 fx.sfx.write(Sfx::at("launch_arcane", ptf.translation));
@@ -1258,7 +1269,7 @@ fn execute(
                         src: pe, target: t, speed: if ab == Ab::Fireball { 21.0 } else { 26.0 }, school: d.school, amount, crit, kind: DmgKind::Direct,
                         aura, splash: 0.0, age: 0.0, arc: 1.5, start: hand, style,
                     });
-                    fx.commands.entity(b).insert(magic::spells::Trail::of(ab, d.school, style, if ab == Ab::Fireball { 0.7 } else { 0.45 }));
+                    fx.commands.entity(b).try_insert(magic::spells::Trail::of(ab, d.school, style, if ab == Ab::Fireball { 0.7 } else { 0.45 }));
                     fx.sfx.write(Sfx::at(if ab == Ab::Fireball { "launch_fire" } else { "launch_frost" }, pos));
                 }
             }
@@ -1368,7 +1379,7 @@ fn execute(
                         src: pe, target: t, speed: 46.0, school: School::Nature, amount: amount * 0.15, crit: false, kind: DmgKind::Ranged,
                         aura: None, splash: 0.0, age: 0.0, arc: 0.0, start: hand, style: ProjStyle::Arrow,
                     });
-                    fx.commands.entity(b).insert(magic::spells::Trail::of(Ab::SerpentSting, School::Nature, ProjStyle::Arrow, 0.5));
+                    fx.commands.entity(b).try_insert(magic::spells::Trail::of(Ab::SerpentSting, School::Nature, ProjStyle::Arrow, 0.5));
                 }
                 Ab::EntanglingRoots => {
                     if let Ok(mut a) = auras.get_mut(t) {
@@ -1388,9 +1399,9 @@ fn execute(
                     });
                     // (each shot flies its own way: the aimed and the killing one with a heavier line)
                     if !wild {
-                        fx.commands.entity(arrow).insert(magic::spells::Trail::of(ab, school, ProjStyle::Arrow, if ab == Ab::QuickShot { 0.3 } else { 1.0 }));
+                        fx.commands.entity(arrow).try_insert(magic::spells::Trail::of(ab, school, ProjStyle::Arrow, if ab == Ab::QuickShot { 0.3 } else { 1.0 }));
                     } else if matches!(ab, Ab::AimedShot | Ab::KillShot) {
-                        fx.commands.entity(arrow).insert(magic::spells::Trail::new(school, ProjStyle::Arrow, 1.0));
+                        fx.commands.entity(arrow).try_insert(magic::spells::Trail::new(school, ProjStyle::Arrow, 1.0));
                     }
                     if wild {
                         for (e, _) in enemies_near(others, tpos, 10.0).into_iter().take(2) {
@@ -1434,7 +1445,7 @@ fn execute(
                     src: pe, target: e, speed: 46.0, school: School::Physical, amount, crit, kind: DmgKind::Ranged,
                     aura: None, splash: 0.0, age: 0.0, arc: 0.5, start: hand + Vec3::new(fx.rng.range(-0.3, 0.3), fx.rng.range(0.0, 0.3), 0.0), style: ProjStyle::Arrow,
                 });
-                fx.commands.entity(b).insert(magic::spells::Trail::of(Ab::MultiShot, School::Physical, ProjStyle::Arrow, 0.5));
+                fx.commands.entity(b).try_insert(magic::spells::Trail::of(Ab::MultiShot, School::Physical, ProjStyle::Arrow, 0.5));
             }
             let dir = (tpos + Vec3::Y - hand).normalize_or(facing);
             magic::with(&mut fx.commands, move |m| m.loose(Ab::MultiShot, hand, dir));
@@ -1461,7 +1472,7 @@ fn execute(
         Ab::SpiritWolf => {
             for (e, p) in pets.iter() {
                 if p.owner == pe {
-                    fx.commands.entity(e).despawn();
+                    fx.commands.entity(e).try_despawn();
                 }
             }
             crate::combat::ai::spawn_spirit_wolf(&mut fx.commands, pe, pos + facing * 2.0, c, stats, pa, &mut fx.meshes, server);
@@ -1532,7 +1543,7 @@ fn execute(
                 src: pe, target: t, speed: 17.0, school: School::Fire, amount, crit, kind: DmgKind::Direct,
                 aura: Some(aura), splash: 3.0, age: 0.0, arc: 1.2, start: hand, style: ProjStyle::Orb,
             });
-            fx.commands.entity(e).insert((magic::spells::Trail::of(Ab::Pyroblast, School::Fire, ProjStyle::Orb, 0.9), super::projectile::ImpactScale(2.0)));
+            fx.commands.entity(e).try_insert((magic::spells::Trail::of(Ab::Pyroblast, School::Fire, ProjStyle::Orb, 0.9), super::projectile::ImpactScale(2.0)));
             let dir = (tpos + Vec3::Y - hand).normalize_or(facing);
             magic::with(&mut fx.commands, move |m| m.pyro_release(hand, dir));
             fx.shake.add(0.2);
@@ -1663,7 +1674,7 @@ pub struct Meteor {
 fn meteors(mut commands: Commands, time: Res<Time>, mut q: Query<(Entity, &mut Meteor, &mut Transform, Option<&magic::spells::Trail>)>, mut shake: ResMut<Shake>, mut hs: ResMut<HitStop>) {
     for (e, mut m, mut tf, trail) in &mut q {
         if trail.is_none() {
-            commands.entity(e).insert(magic::spells::Trail::new(School::Fire, ProjStyle::Orb, 1.0));
+            commands.entity(e).try_insert(magic::spells::Trail::new(School::Fire, ProjStyle::Orb, 1.0));
         }
         m.t += time.delta_secs();
         let k = (m.t / m.dur).clamp(0.0, 1.0);
@@ -1676,7 +1687,7 @@ fn meteors(mut commands: Commands, time: Res<Time>, mut q: Query<(Entity, &mut M
             });
             shake.add(0.8);
             hs.t = 0.08;
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
         }
     }
 }
@@ -1697,10 +1708,10 @@ fn reprieve_tick(mut commands: Commands, time: Res<Time>, character: Res<Charact
         match (has, r) {
             (true, Some(mut r)) => r.0 = (r.0 - time.delta_secs()).max(0.0),
             (true, None) => {
-                commands.entity(e).insert(super::Reprieve(0.0));
+                commands.entity(e).try_insert(super::Reprieve(0.0));
             }
             (false, Some(_)) => {
-                commands.entity(e).remove::<super::Reprieve>();
+                commands.entity(e).try_remove::<super::Reprieve>();
             }
             (false, None) => {}
         }

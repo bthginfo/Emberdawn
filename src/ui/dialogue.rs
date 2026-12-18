@@ -72,8 +72,6 @@ enum Opt {
     BountyClaim(usize),
 }
 
-/// The ember forge's prices (Emberdawn): what a piece salvaged gives in marks, by its rarity; a veiled piece; forging
-/// a worn one anew.
 /// The day's bounties as the board shows them (drawn afresh for a new day, without touching the hero).
 fn bounty_board(c: &Character) -> crate::data::bounties::BountyLog {
     let mut log = c.bounties.clone();
@@ -81,6 +79,8 @@ fn bounty_board(c: &Character) -> crate::data::bounties::BountyLog {
     log
 }
 
+/// The ember forge's prices (Emberdawn): what a piece salvaged gives in marks, by its rarity; a veiled piece; forging
+/// a worn one anew.
 pub fn salvage_marks(r: crate::data::Rarity) -> u32 {
     use crate::data::Rarity::*;
     match r {
@@ -142,11 +142,11 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
             if d.guild {
                 v.push((Opt::Party, "Meine Gruppe zusammenstellen.".into()));
                 v.push((Opt::Upgrade, format!("Ausrüstung aufwerten ({} Glutmarken)", c.marks)));
-                v.push((Opt::Salvage(0), "Glutschmiede: Ausrüstung zerlegen".into()));
-                v.push((Opt::Gamble, format!("Glutschmiede: Verhülltes kaufen ({GAMBLE_COST} Glutmarken)")));
-                v.push((Opt::Reforge, "Glutschmiede: Teil neu schmieden".into()));
+                v.push((Opt::Salvage(0), "Gildenamboss: Ausrüstung zerlegen".into()));
+                v.push((Opt::Gamble, format!("Gildenamboss: Verhülltes kaufen ({GAMBLE_COST} Glutmarken)")));
+                v.push((Opt::Reforge, "Gildenamboss: Teil neu schmieden".into()));
                 let log = bounty_board(c);
-                let ready = (0..3).filter(|i| log.done(*i) && !log.paid[*i]).count();
+                let ready = (0..3).filter(|i| log.done(*i) && !log.paid[*i]).count() + log.owed as usize;
                 v.push((Opt::Bounties, if ready > 0 { format!("! Kopfgelder des Tages ({ready} einzulösen)") } else { format!("Kopfgelder des Tages ({}/3 erfüllt)", (0..3).filter(|i| log.done(*i)).count()) }));
             }
             // (the guild's master teaches the ways of mastery, from level 30)
@@ -258,6 +258,12 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
                     (Opt::BountyClaim(i), format!("{} – {state}", b.text()))
                 })
                 .collect();
+            if log.paid.iter().all(|p| *p) && !log.crowned {
+                v.push((Opt::BountyClaim(crate::data::bounties::CROWN_LINE), "! Belohnung für alle drei abholen".into()));
+            }
+            if log.owed > 0 {
+                v.push((Opt::BountyClaim(crate::data::bounties::OWED_LINE), format!("Erfüllt an früheren Tagen: {} – einlösen", log.owed)));
+            }
             v.push((Opt::Back, "Zurück".into()));
             v
         }
@@ -609,31 +615,35 @@ fn dialogue_input(
             st.cursor = 0;
         }
         Opt::BountyClaim(i) => {
+            use crate::data::bounties::Claim;
             use crate::data::Rarity;
             let (day, lvl) = (crate::dungeon::today(), character.level);
             character.bounties.fresh(day, lvl);
-            let log = character.bounties.clone();
-            if log.paid[i] {
-                toasts.write(Toast::info("Dieses Kopfgeld ist schon eingelöst."));
-                return;
-            }
-            if !log.done(i) {
-                toasts.write(Toast::error(&format!("Noch nicht erfüllt: {}", log.list()[i].text())));
-                return;
-            }
-            if !character.bag.iter().any(|s| s.is_none()) {
-                toasts.write(Toast::error("Die Taschen sind voll."));
-                return;
-            }
+            let free = character.bag.iter().filter(|s| s.is_none()).count();
+            let how = match crate::data::bounties::claim(&character.bounties, i, free) {
+                Ok(how) => how,
+                Err(why) => {
+                    if !why.is_empty() {
+                        toasts.write(Toast::error(&why));
+                    }
+                    return;
+                }
+            };
             let mut rng = crate::util::Rng::new(day.wrapping_mul(7919) ^ (i as u64 * 104_729) ^ character.kills as u64);
-            let slot = *rng.pick(GAMBLE_KINDS[3].1);
-            let it = crate::data::items::generate_equipment(character.level, Rarity::Rare, slot, character.class, &mut rng);
-            character.marks += crate::data::bounties::BOUNTY_MARKS;
-            character.bounties.paid[i] = true;
-            toasts.write(Toast::progress(&format!("Kopfgeld eingelöst · +{} Glutmarken · {}", crate::data::bounties::BOUNTY_MARKS, it.name)));
-            character.add_item(it);
+            if matches!(how, Claim::Pay { .. } | Claim::Owed) {
+                let slot = *rng.pick(GAMBLE_KINDS[3].1);
+                let it = crate::data::items::generate_equipment(character.level, Rarity::Rare, slot, character.class, &mut rng);
+                character.marks += crate::data::bounties::BOUNTY_MARKS;
+                if i < 3 {
+                    character.bounties.paid[i] = true;
+                } else {
+                    character.bounties.owed -= 1;
+                }
+                toasts.write(Toast::progress(&format!("Kopfgeld eingelöst · +{} Glutmarken · {}", crate::data::bounties::BOUNTY_MARKS, it.name)));
+                character.add_item(it);
+            }
             // (all three of the day: a veiled piece besides, epic or legendary)
-            if character.bounties.paid.iter().all(|p| *p) && !character.bounties.crowned && character.bag.iter().any(|s| s.is_none()) {
+            if matches!(how, Claim::Pay { crown: true } | Claim::Crown) {
                 character.bounties.crowned = true;
                 let slot = *rng.pick(GAMBLE_KINDS[3].1);
                 let rarity = if rng.chance(0.3) { Rarity::Legendary } else { Rarity::Epic };
@@ -868,7 +878,7 @@ fn draw_dialogue(
     }
     dirty.0 = false;
     for r in &roots {
-        commands.entity(r).despawn();
+        commands.entity(r).try_despawn();
     }
     // (a new view starts at its top; the same one, redrawn, stays where it was)
     if scroll.view.as_ref() != Some(&st.view) {
@@ -1165,7 +1175,7 @@ fn draw_dialogue(
                                 p.spawn(text(&ga, "Ein episches oder legendäres Teil ist danach fort.", FontKind::Body, body_size - 1.0, PARCH));
                             }
                             DView::Salvage(_) | DView::Gamble | DView::Reforge => {
-                                p.spawn(text(&ga, format!("Glutschmiede · {} Glutmarken", c.marks), FontKind::Title, 20.0, EMBER));
+                                p.spawn(text(&ga, format!("Gildenamboss · {} Glutmarken", c.marks), FontKind::Title, 20.0, EMBER));
                                 let line = match st.view {
                                     DView::Salvage(_) => "Zerlegte Ausrüstung wird zu Glutmarken: grau und weiß 1, blau 2, gelb 4, episch 8, legendär 15. Plunder wird gleich verkauft.",
                                     DView::Gamble => "Ein verhülltes Teil ist immer selten oder besser, eines von zehn legendär – mit einer Glutkraft.",
@@ -1300,7 +1310,7 @@ fn dialogue_scroll(
         if node.size().y <= 0.0 {
             continue;
         }
-        commands.entity(e).remove::<DialogueFollow>();
+        commands.entity(e).try_remove::<DialogueFollow>();
         let (ht, hs) = (node.size().y * 0.5 * k, n.size().y * 0.5 * k);
         let (t0, t1) = (tf.translation.y - ht, tf.translation.y + ht);
         let (s0, s1) = (btf.translation.y - hs, btf.translation.y + hs);
@@ -1617,7 +1627,7 @@ fn draw_vendor(
     }
     vs.dirty = false;
     for r in &roots {
-        commands.entity(r).despawn();
+        commands.entity(r).try_despawn();
     }
     let c = &*character;
     let d = npcs::def(vs.npc);
@@ -1861,7 +1871,7 @@ fn vendor_scroll(
         if node.size().y <= 0.0 {
             continue;
         }
-        commands.entity(e).remove::<VendorFollow>();
+        commands.entity(e).try_remove::<VendorFollow>();
         let (ht, hs) = (node.size().y * 0.5 * k, n.size().y * 0.5 * k);
         let (t0, t1) = (tf.translation.y - ht, tf.translation.y + ht);
         let (s0, s1) = (btf.translation.y - hs, btf.translation.y + hs);

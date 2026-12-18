@@ -165,7 +165,7 @@ mod diag {
             if cam.order == 0 {
                 *frames += 1;
                 if *frames > 200 && *frames < 200 + limit {
-                    commands.entity(e).remove::<MeshViewBindGroup>();
+                    commands.entity(e).try_remove::<MeshViewBindGroup>();
                 }
             }
         }
@@ -324,7 +324,7 @@ fn camera_kick(
         }
         3 => {
             let (gc, tf, proj) = (gc.clone(), *tf, proj.clone());
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             commands.spawn((
                 Camera3d::default(),
                 proj,
