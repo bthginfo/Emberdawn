@@ -219,6 +219,9 @@ pub struct Item {
     /// name, level and rarity). Saves from before the sets have none.
     #[serde(default)]
     pub look: u8,
+    /// the Glutkraft of a legendary piece (Emberdawn); none on all else and in saves from before
+    #[serde(default)]
+    pub glut: Option<crate::data::powers::Power>,
 }
 
 fn one() -> u32 {
@@ -552,8 +555,13 @@ pub fn generate_equipment(level: u32, rarity: Rarity, slot: Slot, class: Class, 
         class: weapon_class,
         power: 0.0,
         look: 0,
+        glut: None,
     };
     roll_affixes(&mut it, rng);
+    // (Emberdawn: a legendary piece carries one Glutkraft besides its values)
+    if rarity == Rarity::Legendary {
+        it.glut = Some(*rng.pick(&crate::data::powers::Power::ALL));
+    }
     it
 }
 
@@ -661,6 +669,7 @@ pub fn potion(kind: Consumable, tier: u32) -> Item {
         class: None,
         power,
         look: 0,
+        glut: None,
     }
 }
 
@@ -704,6 +713,7 @@ pub fn quest_item(key: &str, name: &str, glyph: Glyph) -> Item {
         class: None,
         power: 0.0,
         look: 0,
+        glut: None,
     }
 }
 
@@ -735,6 +745,7 @@ pub fn junk(family: super::enemies::Family, level: u32, rng: &mut Rng) -> Item {
         class: None,
         power: 0.0,
         look: 0,
+        glut: None,
     }
 }
 

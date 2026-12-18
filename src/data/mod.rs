@@ -6,6 +6,7 @@ pub mod dungeons;
 pub mod abilities;
 pub mod enemies;
 pub mod items;
+pub mod powers;
 pub mod mounts;
 pub mod npcs;
 pub mod quests;

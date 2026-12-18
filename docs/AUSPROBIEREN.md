@@ -2,6 +2,13 @@
 
 (neuester Eintrag oben)
 
+## 1.5.0
+- In der Gilde „Glutschmiede: Verhülltes kaufen“ (30 Glutmarken): Was kommt heraus? Bei legendär: Steht die Glutkraft orange im Tooltip, und spürt man sie (z. B. Aschenwanderer schneller, Seelenzehrer heilt bei Kills)?
+- „Glutschmiede: Ausrüstung zerlegen“ → „Alles Graue, Weiße und Blaue zerlegen“: Werden die Taschen leer und die Glutmarken mehr?
+- Mit vollen Taschen weiterkämpfen: Wird grauer Fund zu Gold, und kommt ein besseres Teil trotzdem an?
+- In Tiefe 2: Hat ein Boss Feuer-, Frost- oder Schattenkreise? Fühlt sich das fair an?
+- Im Dungeon: Läuft das Spiel flüssiger als in 1.0?
+
 ## 1.0.0
 - Beim Wirt „Meine Truhe: einlagern“: Ein Teil hineinlegen, in einer anderen Stadt beim Wirt wieder herausnehmen.
 - Einen Dungeon ganz durchspielen: Zeigt das Siegesbanner Zeit, Gegner und Tode? Verschwinden die Feuerkreise des Bosses sofort?

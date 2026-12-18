@@ -72,8 +72,9 @@ impl Difficulty {
             Difficulty::Normal => (1.0, 1.0),
             Difficulty::Heroic => (1.3, 1.1),
             Difficulty::Path(n) => (1.3 * 1.09f32.powi(n as i32), 1.1 * 1.07f32.powi(n as i32)),
-            Difficulty::Hard => (1.5, 1.25),
-            Difficulty::Torment(n) => (2.2 * 1.5f32.powi(n as i32 - 1), 1.5 * 1.2f32.powi(n as i32 - 1)),
+            // (Emberdawn 1.5: harder means more dangerous rather than only longer: less life, harder blows)
+            Difficulty::Hard => (1.35, 1.6),
+            Difficulty::Torment(n) => (2.0 * 1.4f32.powi(n as i32 - 1), 2.0 * 1.25f32.powi(n as i32 - 1)),
         }
     }
 }
@@ -910,7 +911,8 @@ fn build(commands: &mut Commands, ra: &mut Raise, colliders: &mut Colliders, d: 
     }
     // ---------------------------------------------------------------- what the rooms hold
     let glow = ra.pa.glow_mat.clone();
-    let water = ra.mats.add(StandardMaterial { base_color: Color::srgba(0.12, 0.38, 0.42, 0.82), alpha_mode: AlphaMode::Blend, unlit: true, ..default() });
+    // (Emberdawn: deep water, lit by the torches, so that a pool reads as a pool and neither as a bright teal sheet nor as a black pit)
+    let water = ra.mats.add(StandardMaterial { base_color: Color::srgba(0.09, 0.24, 0.28, 0.82), alpha_mode: AlphaMode::Blend, perceptual_roughness: 0.18, reflectance: 0.6, ..default() });
     let lava = ra.mats.add(StandardMaterial { base_color: Color::srgb(1.0, 0.45, 0.1), emissive: LinearRgba::rgb(4.0, 1.2, 0.2), unlit: true, ..default() });
     for (i, r) in d.rooms.iter().enumerate() {
         let c = r.centre();
@@ -933,12 +935,13 @@ fn build(commands: &mut Commands, ra: &mut Raise, colliders: &mut Colliders, d: 
         match r.kind {
             RoomKind::Pool => {
                 // a pool of sea water in the middle, stones about it
-                let pw = (s.x * 0.42).min(22.0);
-                let pl = (s.y * 0.4).min(22.0);
+                let pw = (s.x * 0.3).min(12.0);
+                let pl = (s.y * 0.28).min(12.0);
+                // (round, not a square whose corner cuts the picture from above)
                 commands.spawn((
-                    Mesh3d(ra.meshes.add(Plane3d::default().mesh().size(pw, pl))),
+                    Mesh3d(ra.meshes.add(Circle::new(0.5).mesh().resolution(40))),
                     MeshMaterial3d(water.clone()),
-                    Transform::from_xyz(o.x + c.x, o.y + 0.06, o.z + c.y),
+                    Transform::from_xyz(o.x + c.x, o.y + 0.06, o.z + c.y).with_rotation(Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2)).with_scale(Vec3::new(pw, pl, 1.0)),
                     crate::paint::KeepStandard,
                     bevy::light::NotShadowCaster,
                     DungeonPiece,
@@ -1245,7 +1248,9 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
         let raid = if d.id.is_raid() { (1.6, 1.15) } else { (1.0, 1.0) };
         commands.entity(e).insert((DungeonMob { boss: Some(i) }, DungeonPiece, Scaled { hp: hp * ty.0 * raid.0 * (0.4 + 0.2 * party), dmg: dmg * ty.1 * raid.1, elite: None }));
         if depth > 1 {
-            commands.entity(e).insert(Ashen);
+            // (Emberdawn: below the first depth a master brings a champion's power along)
+            let kind = *rng.pick(&[EliteKind::Molten, EliteKind::Frozen, EliteKind::Desecrator]);
+            commands.entity(e).insert((Ashen, Elite { kind, cd: rng.range(5.0, 9.0), cried: false }));
         }
     }
 }
@@ -1860,6 +1865,40 @@ fn before_hero(p: Vec2, hero: Vec2, along_min: f32, wide: f32) -> bool {
     along > along_min && along < 16.0 && side < wide
 }
 
+/// The open land put to sleep while every hero is below (Emberdawn): its land, towns and props are hidden as a whole
+/// (their roots), so that nothing of them is checked, prepared or drawn under the halls; woken as one comes up.
+#[derive(Component)]
+pub struct Asleep;
+
+#[allow(clippy::type_complexity)]
+fn overworld_sleep(
+    mut commands: Commands,
+    mut last: Local<bool>,
+    heroes: Query<&Transform, Or<(With<Player>, With<crate::combat::PlayerTwo>)>>,
+    mut roots: Query<
+        (Entity, &GlobalTransform, &mut Visibility, Has<Asleep>),
+        (Or<(With<Mesh3d>, With<crate::world::towns::WorldModel>, With<Asleep>)>, Without<ChildOf>, Without<crate::models::AnimCtl>, Without<DungeonPiece>, Without<DungeonFloor>, Without<Unit>),
+    >,
+) {
+    let below = !heroes.is_empty() && heroes.iter().all(|t| t.translation.x > 1200.0);
+    if below == *last {
+        return;
+    }
+    *last = below;
+    // (try_: a spark or a falling leaf may be gone by the time the commands run)
+    for (e, gt, mut v, asleep) in &mut roots {
+        if below {
+            if gt.translation().x < 1200.0 && *v != Visibility::Hidden {
+                *v = Visibility::Hidden;
+                commands.entity(e).try_insert(Asleep);
+            }
+        } else if asleep {
+            *v = Visibility::Inherited;
+            commands.entity(e).try_remove::<Asleep>();
+        }
+    }
+}
+
 fn cull_pieces(
     time: Res<Time>,
     mut acc: Local<f32>,
@@ -1918,6 +1957,7 @@ fn run_panel(
     mut texts: Query<&mut Text, With<RunText>>,
     tracker: Query<(Entity, &ChildOf), With<crate::ui::hud::Tracker>>,
     kids: Query<&Children>,
+    mobs: Query<&Unit, With<DungeonMob>>,
 ) {
     let Some(run) = run else {
         for p in &panels {
@@ -1931,6 +1971,11 @@ fn run_panel(
         let left = d.par - run.t;
         let (m, s) = ((left.abs() / 60.0) as u32, (left.abs() % 60.0) as u32);
         lines.push(if left >= 0.0 { format!("Zeit: {m}:{s:02}") } else { format!("Zeit überschritten: −{m}:{s:02}") });
+    } else {
+        // (Emberdawn: the clock of the level and how many foes are left in it)
+        let left = mobs.iter().filter(|u| !u.dead).count();
+        let secs = run.t.max(0.0) as u32;
+        lines.push(format!("{}:{:02} · {} Gegner übrig", secs / 60, secs % 60, left));
     }
     for (i, (en, _)) in d.bosses.iter().enumerate() {
         lines.push(format!("{} {}", if run.killed[i] { "◆" } else { "◇" }, crate::data::enemies::def(*en).name));
@@ -3266,7 +3311,7 @@ impl Plugin for DungeonPlugin {
                     .run_if(in_state(AppState::Playing).and_then(sim_running)),
             )
             .add_systems(Update, on_deaths.in_set(crate::combat::CombatSet::React).run_if(in_state(AppState::Playing)))
-            .add_systems(Update, (run_panel, cull_pieces, descend, keep_bonus).run_if(in_state(AppState::Playing)));
+            .add_systems(Update, (run_panel, cull_pieces, descend, keep_bonus, overworld_sleep).run_if(in_state(AppState::Playing)));
     }
 }
 

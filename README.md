@@ -23,6 +23,20 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v1.5.0 – Glut und Schmiede
+- **Glutkräfte:** Jedes legendäre Teil trägt eine von acht Kräften, die das Spiel verändern: Funkenschlag (kritische Treffer bersten in Glut), Seelenzehrer (Leben pro Kill), Zornquell (Wut/Mana/Fokus pro Kill), Glutpanzer (weniger Schaden bei wenig Leben), Kettenfunke (Treffer springen als Blitz über), Elitejäger (+30 % gegen Elite und Bosse, kühlere Fertigkeiten bei deren Tod), Aschenwanderer (+15 % Lauftempo), Kugelsammler (rote Kugeln heilen doppelt und geben Wut/Mana/Fokus). Die Kraft steht orange im Tooltip.
+- **Glutschmiede in der Gilde:** Ausrüstung zerlegen (zu Glutmarken, mit einem Druck alles Graue, Weiße und Blaue samt Plunder), verhüllte Teile kaufen (30 Glutmarken, immer selten oder besser, eins von zehn legendär) und ein angelegtes Teil neu schmieden (alle Werte neu, Seltenheit und Stufe bleiben).
+- **Volle Taschen:** Grauer und weißer Fund wird gleich zu Gold; für ein besseres Teil macht das schlichteste in den Taschen Platz.
+- **Tiefen:** Bosse ab Tiefe 2 bringen eine Champion-Kraft mit (Glut, Frost oder Schändung). Die Zielliste zeigt die Zeit und wie viele Gegner noch übrig sind.
+- **Dungeon-Look:** Wasserbecken sind rund, kleiner und tiefblau statt einer hellen türkisen Fläche.
+- **Tod im Dungeon:** Der Todesbildschirm sagt jetzt richtig, dass Ihr am Eingang der Tiefe wieder aufsteht (nicht am Friedhof).
+- **Beute:** Seltene Funde leuchten mit einer goldenen Lichtsäule statt einer weißen.
+- **Leistung:** Solange alle Helden unten sind, schläft die offene Welt ganz (Land, Städte, Wasser werden nicht mehr geprüft und vorbereitet).
+- **Hart und Qual gefährlicher statt nur länger:** Gegner haben weniger Leben (×1,35 statt ×1,5), schlagen aber deutlich härter (×1,6 statt ×1,25).
+- **Fertigkeiten bleiben in der Ecke:** Kommt eine fünfte Fertigkeit dazu, erscheint ihr Kreuz links neben den Tränken, das erste bleibt unten rechts.
+- Test-Bot: räumt jetzt auch Tiefe 2 ganz, besteht nur, wenn beide Ebenen geräumt sind, meldet das niedrigste Leben des Helden und steht nach einem Tod wieder auf.
+- Behoben: Warnungen „Entity despawned“ beim Betreten und Verlassen eines Dungeons.
+
 ### v1.0.0 – Die erste runde Fassung
 - **Truhe beim Wirt:** Jeder Wirt bewahrt bis zu 70 Ausrüstungsteile für Euch auf („Meine Truhe: einlagern / herausnehmen“), in allen Städten dieselbe Truhe.
 - **Abschluss mit Zusammenfassung:** Das Siegesbanner zeigt Zeit, besiegte Gegner und Tode des Laufs. Beim ersten Mal wird erklärt, wofür Glutmarken und Glutkristalle gut sind.

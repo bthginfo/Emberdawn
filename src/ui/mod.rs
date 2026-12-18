@@ -233,6 +233,10 @@ fn stat_lines(it: &Item) -> Vec<(String, Color)> {
             v.push((text, blue));
         }
     }
+    // (Emberdawn: the Glutkraft of a legendary piece, in its own ember colour)
+    if let Some(p) = it.glut {
+        v.push((format!("Glutkraft – {}: {}", p.name(), p.text()), Color::srgb(1.0, 0.62, 0.22)));
+    }
     v
 }
 

@@ -551,13 +551,17 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                                 }
                             });
                         });
-                        // utility column (dodge, potions)
-                        row.spawn(Node { flex_direction: FlexDirection::Column, row_gap: px(6), align_items: AlignItems::Center, margin: UiRect::bottom(px(10)), ..default() }).with_children(|u| {
-                            util_icon(u, &ga, &mut icons, &mut images, crate::data::abilities::Glyph::Feather, School::Physical, Btn::LB, device, UtilDodge, 0);
-                            util_icon(u, &ga, &mut icons, &mut images, crate::data::abilities::Glyph::Potion, School::Nature, Btn::Up, device, UtilPotion(true), 1);
-                            util_icon(u, &ga, &mut icons, &mut images, crate::data::abilities::Glyph::Drop, School::Arcane, Btn::Down, device, UtilPotion(false), 2);
-                        });
-                        for cluster in 0..3 {
+                        // (Emberdawn: the first cross always in the corner, the others (when they hold skills) to its
+                        // left, beyond the potions; so a fifth skill does not push the first cross back under the hero)
+                        for cluster in [2usize, 1, 0] {
+                            if cluster == 0 {
+                                // utility column (dodge, potions)
+                                row.spawn(Node { flex_direction: FlexDirection::Column, row_gap: px(6), align_items: AlignItems::Center, margin: UiRect::bottom(px(10)), ..default() }).with_children(|u| {
+                                    util_icon(u, &ga, &mut icons, &mut images, crate::data::abilities::Glyph::Feather, School::Physical, Btn::LB, device, UtilDodge, 0);
+                                    util_icon(u, &ga, &mut icons, &mut images, crate::data::abilities::Glyph::Potion, School::Nature, Btn::Up, device, UtilPotion(true), 1);
+                                    util_icon(u, &ga, &mut icons, &mut images, crate::data::abilities::Glyph::Drop, School::Arcane, Btn::Down, device, UtilPotion(false), 2);
+                                });
+                            }
                             // (room between the two crosses of buttons, under the hero: the camera shows them in the
                             // middle of the screen, and the top buttons sat on their legs and their gear)
                             if cluster == 1 {

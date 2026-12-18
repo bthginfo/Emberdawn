@@ -35,7 +35,7 @@ Aldmere aus Emberwake (2176 × 2176 m, 20 Gebiete, 18 Städte) ist die offene We
 | 0.2 | Beute mit Zufallsaffixen und Seltenheiten, Gesundheitskugeln, Champion-/Elite-Rudel mit Eigenschaften, schnelleres Kampftempo |
 | 0.3 | Mehrere Ebenen pro Dungeon, Wegpunkte, Schwierigkeitsgrade, Splitscreen-Prüfung |
 | 1.0 | Erste runde Fassung: Truhe, Laufzusammenfassung, Tiefen auf Heldenstufe, aufgeräumter HUD (auch Splitscreen), Story-Einstieg, Bot-Urteil PASS/FAIL |
-| 1.5 | Endlose Tiefen (Riss mit Zeit und Stufen), legendäre Kräfte, Zerlegen und Verzaubern, Glücksspiel |
+| 1.5 | Glutkräfte auf legendären Teilen, Glutschmiede (Zerlegen, verhüllt kaufen, neu schmieden), Tiefen mit Uhr und Gegnerzähler, Bosse mit Champion-Kraft ab Tiefe 2, schlafende Oberwelt |
 | 2.0 | Fertigkeitsrunen, Weltereignisse, Kopfgelder, neue Region |
 | 3.0 | Fehlerfrei: Durchsicht aller Systeme, Leistung, Speicherstände, Koop |
 

@@ -95,6 +95,11 @@ pub enum DView {
     Journal(crate::data::dungeons::DungeonId, usize),
     /// the inn's chest (Emberdawn): laying gear in (true) or taking it out, at a page of the list
     Stash(bool, usize),
+    /// the guild's ember forge (Emberdawn): salvaging the bags' gear (at a page), a veiled piece bought, a worn piece
+    /// forged anew
+    Salvage(usize),
+    Gamble,
+    Reforge,
 }
 
 pub fn spawn_npcs(

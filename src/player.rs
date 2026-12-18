@@ -189,6 +189,11 @@ pub fn compute_stats(c: &Character, auras: &Auras) -> (Stats, f32, f32) {
     s.elite_dmg = gear.elite_dmg;
     s.dmg_mult += gear.all_dmg / 100.0;
     s.speed_mult *= 1.0 + gear.speed.min(40.0) / 100.0;
+    // (the Glutkräfte of the legendary pieces worn)
+    s.powers = c.equipment.iter().flatten().filter_map(|it| it.glut).fold(0, |a, p| a | p.bit());
+    if crate::data::powers::has(s.powers, crate::data::powers::Power::AshWalker) {
+        s.speed_mult *= 1.15;
+    }
     let max_hp = (40.0 + l * 12.0 + sta * 6.0) * hp_mult;
     let max_res = match c.class.resource() {
         ResourceKind::Mana => 60.0 + l * 15.0 + int * 8.0,

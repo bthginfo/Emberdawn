@@ -99,6 +99,8 @@ pub struct Stats {
     pub regen_flat: f32,
     /// % more damage against elites, champions and masters
     pub elite_dmg: f32,
+    /// the Glutkräfte of the legendary pieces worn (bits of `data::powers::Power`)
+    pub powers: u32,
 }
 
 impl Default for Stats {
@@ -122,6 +124,7 @@ impl Default for Stats {
             life_hit: 0.0,
             regen_flat: 0.0,
             elite_dmg: 0.0,
+            powers: 0,
         }
     }
 }
@@ -253,7 +256,7 @@ fn apply_damage(
     for m in list {
         let src_info = m.src.and_then(|s| units.get(s).ok()).map(|(u, _, a)| (u.level, u.alive(), a.map(|a| a.dmg_mult()).unwrap_or(1.0)));
         // (Emberdawn: what a hero's gear adds to their blows: harder crits, more against the strong, life drawn back)
-        let hero_src = m.src.filter(|s| heroes.contains(*s)).and_then(|s| units.get(s).ok()).map(|(_, st, _)| (st.crit_dmg, st.elite_dmg, st.life_hit));
+        let hero_src = m.src.filter(|s| heroes.contains(*s)).and_then(|s| units.get(s).ok()).map(|(_, st, _)| (st.crit_dmg, st.elite_dmg, st.life_hit, st.powers));
         let src_level = src_info.map(|x| x.0).unwrap_or(1);
         let src_alive = src_info.map(|x| x.1).unwrap_or(true);
         // (what weakens or strengthens whoever strikes: a roar that cows the foes, a pet's frenzy; the hero's own is in
@@ -285,12 +288,15 @@ fn apply_damage(
         // through, a companion's shield wall; the hero's own is in their stats already)
         let aura_taken = if heroes.contains(m.dst) { 1.0 } else { auras.as_ref().map(|a| a.taken_mult()).unwrap_or(1.0) };
         let mut amount = m.amount * stats.taken_mult * src_mult * aura_taken;
-        if let Some((cd, ed, lh)) = hero_src.filter(|_| m.kind != DmgKind::Heal) {
+        if let Some((cd, ed, lh, pw)) = hero_src.filter(|_| m.kind != DmgKind::Heal) {
             if m.crit {
                 amount *= 1.0 + cd / 100.0;
             }
             if unit.rank >= Rank::Elite {
                 amount *= 1.0 + ed / 100.0;
+                if crate::data::powers::has(pw, crate::data::powers::Power::EliteHunter) {
+                    amount *= 1.3;
+                }
             }
             if lh > 0.0 && m.kind != DmgKind::Periodic {
                 if let Some(s) = m.src {
@@ -300,6 +306,10 @@ fn apply_damage(
         }
         if m.school == School::Physical {
             amount *= 1.0 - armor_reduction(stats.armor, src_level);
+        }
+        // (Glutpanzer: a hero low on life takes a quarter less)
+        if crate::data::powers::has(stats.powers, crate::data::powers::Power::EmberMail) && heroes.contains(m.dst) && unit.hp_frac() < 0.35 {
+            amount *= 0.75;
         }
         let mut absorbed = 0.0;
         if let Some(mut auras) = auras {

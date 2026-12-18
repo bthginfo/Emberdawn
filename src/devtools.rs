@@ -19,6 +19,8 @@ pub struct AutoTest {
     pub stall: f32,
     /// what the crawl reached, for its verdict: halls cleared, the deepest depth, deaths, stalls
     pub verdict: (u32, u32, u32, u32),
+    /// the lowest share of life the hero fell to in a crawl (how much pressure the halls put on)
+    pub min_hp: f32,
     pub scenario: String,
     pub class: Class,
     pub t: f32,
@@ -68,7 +70,7 @@ fn setup(mut commands: Commands, mut settings: ResMut<crate::settings::Settings>
     info!("AUTOTEST scenario={s} class={class:?} shots={shots}");
     // (the blows and bolts between spells would be taken for what a tested spell did, and cloud its pictures)
     settings.auto_attack = !matches!(s.as_str(), "selfcheck" | "forms" | "fxsheet" | "specs" | "spells");
-    commands.insert_resource(AutoTest { stuck_at: Vec2::ZERO, stuck_t: 0.0, unstick: 0.0, left_seen: 0, stall: 0.0, verdict: (0, 0, 0, 0), scenario: s, class, t: 0.0, step: 0, shots, hold: vec![], move_axis: Vec2::ZERO, run_dir: None, look_axis: Vec2::ZERO, log: vec![], step_t: 0.0, fight_t: 0.0, fight_i: 0, touch_up: vec![], drag: None, drag_step: None, slot: None, lineup: None, dummy: None, aerial: None });
+    commands.insert_resource(AutoTest { stuck_at: Vec2::ZERO, stuck_t: 0.0, unstick: 0.0, left_seen: 0, stall: 0.0, verdict: (0, 0, 0, 0), min_hp: 1.0, scenario: s, class, t: 0.0, step: 0, shots, hold: vec![], move_axis: Vec2::ZERO, run_dir: None, look_axis: Vec2::ZERO, log: vec![], step_t: 0.0, fight_t: 0.0, fight_i: 0, touch_up: vec![], drag: None, drag_step: None, slot: None, lineup: None, dummy: None, aerial: None });
 }
 
 /// Inject virtual input after real input was gathered.
@@ -462,6 +464,11 @@ fn drive(
                     }
                 }
                 Step::Crawl(secs) => {
+                    if let Ok((_, u)) = player.single() {
+                        if !u.dead {
+                            at.min_hp = at.min_hp.min(u.hp_frac());
+                        }
+                    }
                     let cleared = extra.run.as_ref().is_some_and(|r| r.done);
                     let hall = crate::data::dungeons::at(Vec2::new(ppos.x, ppos.z));
                     let alive: Vec<Vec3> = enemies.iter().filter(|(_, u)| !u.dead).map(|(t, _)| t.translation).filter(|p| hall.is_some_and(|d| d.contains(Vec2::new(p.x, p.z)))).collect();
@@ -511,8 +518,12 @@ fn drive(
                         }
                     } else if dead {
                         at.move_axis = Vec2::ZERO;
-                        // (up again at the start of the hall)
-                        press(&mut at, Btn::A);
+                        // (up again at the start of the hall: tapped, not held, or the screen never sees a new press)
+                        at.fight_t -= dt;
+                        if at.fight_t <= 0.0 && !at.hold.iter().any(|(b, _)| *b == Btn::A) {
+                            at.fight_t = 0.5;
+                            press(&mut at, Btn::A);
+                        }
                     }
                     if alive.len() != at.left_seen {
                         at.left_seen = alive.len();
@@ -532,7 +543,8 @@ fn drive(
                             let lvl = character.as_ref().map(|c| c.level).unwrap_or(0);
                             info!("AUTOTEST crawl: {:?} {} seed {} masters {:?} left {} t {:.0}s deaths {} level {}", r.id, r.diff.name(), hall.map(|d| d.seed).unwrap_or(0), r.killed, alive.len(), r.t, r.deaths, lvl);
                             if r.done {
-                                at.verdict.0 += 1;
+                                // (each depth counted once, however many steps saw it done)
+                                at.verdict.0 |= 1 << r.depth.min(31);
                             }
                             at.verdict.1 = at.verdict.1.max(r.depth);
                             at.verdict.2 = at.verdict.2.max(r.deaths);
@@ -1199,8 +1211,10 @@ fn drive(
                     if at.scenario == "crawl" {
                         let errors = crate::crashlog::LIVE.lock().map(|l| l.len()).unwrap_or(0);
                         let (cleared, depth, deaths, stalls) = at.verdict;
-                        let pass = cleared >= 1 && depth >= 2 && stalls == 0 && errors == 0;
-                        info!("AUTOTEST verdict: {} (halls cleared {cleared}, deepest {depth}, deaths {deaths}, stalls {stalls}, errors {errors})", if pass { "PASS" } else { "FAIL" });
+                        let cleared = cleared.count_ones();
+                        // (Emberdawn 1.5: both levels cleared, the first and the second depth)
+                        let pass = cleared >= 2 && depth >= 2 && stalls == 0 && errors == 0;
+                        info!("AUTOTEST verdict: {} (halls cleared {cleared}, deepest {depth}, deaths {deaths}, stalls {stalls}, errors {errors}, lowest life {:.0} %)", if pass { "PASS" } else { "FAIL" }, at.min_hp * 100.0);
                     }
                     exit.write(AppExit::Success);
                     done = true;
@@ -1829,7 +1843,7 @@ fn scenario(name: &str) -> Vec<Step> {
             let id = crate::data::dungeons::DungeonId::WolfDen;
             vec![
                 Wait(2.0), Level(lvl), Gear(gear), Wait(0.5), Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("c1_inside"),
-                Crawl(25.0), Shot("c2_fight"), Crawl(90.0), Shot("c3_deeper"), Crawl(400.0), Shot("c4_end"), Wait(4.0), Descend(20.0), Wait(5.0), Shot("c4b_depth2"), Crawl(60.0), Shot("c4c_depth2_fight"), Gate(crate::data::dungeons::DungeonId::WolfDen), Wait(3.0),
+                Crawl(25.0), Shot("c2_fight"), Crawl(90.0), Shot("c3_deeper"), Crawl(400.0), Shot("c4_end"), Wait(4.0), Descend(20.0), Wait(5.0), Shot("c4b_depth2"), Crawl(60.0), Shot("c4c_depth2_fight"), Crawl(500.0), Shot("c4d_depth2_end"), Wait(4.0), Gate(crate::data::dungeons::DungeonId::WolfDen), Wait(3.0),
                 Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("c5_second_visit"), Crawl(40.0), Shot("c6_second_fight"), Exit,
             ]
         }
@@ -3022,6 +3036,13 @@ fn coop2(
                 let fwd = Vec3::new(-cam.0.yaw.sin(), 0.0, -cam.0.yaw.cos());
                 let mut p = p2pos + fwd * 10.0;
                 p.y = crate::world::terrain::ground_height(ter, p.x, p.z);
+                // (the open land's own beasts near the place are sent away first, so that RB has only the dummy to
+                // choose: one of them standing nearer made the measure fail now and then)
+                for (fe, ft, _, _, _) in foes.iter() {
+                    if ft.translation.distance(p2pos) < 30.0 {
+                        commands.entity(fe).try_despawn();
+                    }
+                }
                 let e = crate::combat::ai::spawn_enemy(&mut commands, &cx.server, pa, &mut cx.meshes, crate::data::enemies::En::Boar, 10, p, 0);
                 commands.queue(move |w: &mut World| {
                     if let Some(mut a) = w.get_mut::<crate::combat::Auras>(e) {

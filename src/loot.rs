@@ -259,7 +259,8 @@ fn on_enemy_died(
                     Rarity::Epic => crate::data::School::Arcane,
                     _ => crate::data::School::Holy,
                 };
-                let mat = vfxa.glow[crate::combat::school_index(school)][1].clone();
+                // (a rare find's column gold, not the near-white of holy light's brightest step)
+                let mat = vfxa.glow[crate::combat::school_index(school)][if best == Rarity::Rare { 2 } else { 1 }].clone();
                 let beam = commands
                     .spawn((
                         Mesh3d(vfxa.quad.clone()),
@@ -324,12 +325,34 @@ pub fn take_loot(loot: &mut Loot, c: &mut Character, toasts: &mut MessageWriter<
             toasts.write(Toast::loot_item(&name, rarity, count, it.glyph));
             sfx.write(Sfx::ui(if rarity >= Rarity::Rare { "loot_rare" } else if quest { "quest_progress" } else { "loot_item" }));
             any = true;
-        } else {
-            left.push(it);
+            continue;
         }
+        // (Emberdawn: full bags no longer stop the hunt: plain things are turned to gold at once, and for a better
+        // piece the plainest thing in the bags makes room)
+        let plain = |x: &Item| x.kind == ItemKind::Junk || (matches!(x.kind, ItemKind::Equip(_)) && x.rarity <= Rarity::Common);
+        if plain(&it) {
+            let g = it.value as u64 * it.count.max(1) as u64;
+            c.gold += g;
+            toasts.write(Toast::loot_gold(g));
+            any = true;
+            continue;
+        }
+        let room = c.bag.iter().position(|s| s.as_ref().is_some_and(plain));
+        if let Some(i) = room {
+            if let Some(old) = c.bag[i].take() {
+                c.gold += old.value as u64 * old.count.max(1) as u64;
+            }
+            if c.add_item(it.clone()) {
+                toasts.write(Toast::loot_item(&name, rarity, count, it.glyph));
+                sfx.write(Sfx::ui(if rarity >= Rarity::Rare { "loot_rare" } else { "loot_item" }));
+                any = true;
+                continue;
+            }
+        }
+        left.push(it);
     }
     if !left.is_empty() {
-        toasts.write(Toast::error("Eure Taschen sind voll."));
+        toasts.write(Toast::error("Eure Taschen sind voll – in der Gilde zerlegen oder beim Wirt einlagern."));
     }
     loot.items = left;
     any
@@ -498,7 +521,7 @@ fn health_orbs(
     mut commands: Commands,
     time: Res<Time>,
     mut orbs: Query<(Entity, &mut HealthOrb, &mut Transform)>,
-    mut heroes: Query<(&Transform, &mut Unit), (Or<(With<Player>, With<crate::combat::PlayerTwo>)>, Without<HealthOrb>)>,
+    mut heroes: Query<(&Transform, &mut Unit, &crate::combat::Stats), (Or<(With<Player>, With<crate::combat::PlayerTwo>)>, Without<HealthOrb>)>,
     mut sfx: MessageWriter<Sfx>,
 ) {
     let dt = time.delta_secs();
@@ -509,7 +532,7 @@ fn health_orbs(
             continue;
         }
         // (the nearest living hero draws it in from a few steps away)
-        let near = heroes.iter().filter(|(_, u)| !u.dead).map(|(h, _)| h.translation).min_by(|a, b| a.distance(tf.translation).partial_cmp(&b.distance(tf.translation)).unwrap());
+        let near = heroes.iter().filter(|(_, u, _)| !u.dead).map(|(h, _, _)| h.translation).min_by(|a, b| a.distance(tf.translation).partial_cmp(&b.distance(tf.translation)).unwrap());
         let mut taken = false;
         if let Some(h) = near {
             let flat = Vec3::new(h.x, tf.translation.y, h.z);
@@ -523,9 +546,14 @@ fn health_orbs(
         }
         if taken {
             let at = tf.translation;
-            for (h, mut u) in &mut heroes {
+            for (h, mut u, st) in &mut heroes {
                 if !u.dead && h.translation.distance(at) < 18.0 {
-                    u.hp = (u.hp + u.max_hp * ORB_HEAL).min(u.max_hp);
+                    // (Kugelsammler: twice the life, and fury, mana or focus besides)
+                    let gather = crate::data::powers::has(st.powers, crate::data::powers::Power::OrbGatherer);
+                    u.hp = (u.hp + u.max_hp * ORB_HEAL * if gather { 2.0 } else { 1.0 }).min(u.max_hp);
+                    if gather {
+                        u.res = (u.res + 10.0).min(u.max_res);
+                    }
                 }
             }
             sfx.write(Sfx::at("heal", at));

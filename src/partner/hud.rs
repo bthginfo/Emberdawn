@@ -238,7 +238,7 @@ fn spawn_partner_hud(mut commands: Commands, ga: Res<GameAssets>, partner: Optio
                 bottom.spawn((text(&ga, "Leiste 1/3", FontKind::Bold, 14.0, GOLD_HI), shadow(), P2BarSet, Node { display: Display::None, align_self: AlignSelf::FlexEnd, margin: UiRect::right(px(40)), ..default() }));
                 // (Emberdawn: as the first player's, in the corner at the bottom right of the half)
                 bottom.spawn(Node { flex_direction: FlexDirection::Row, column_gap: px(24), align_items: AlignItems::End, align_self: AlignSelf::FlexEnd, margin: UiRect::right(px(28)), ..default() }).with_children(|row| {
-                    for cluster in 0..3 {
+                    for cluster in [2usize, 1, 0] {
                         row.spawn((Node { width: px(SLOT * 3.0 + 12.0), height: px(SLOT * 3.0 + 4.0), display: if cluster == 0 { Display::Flex } else { Display::None }, ..default() }, P2Cluster(cluster), UiTransform::default())).with_children(|c| {
                             c.spawn(Node { position_type: PositionType::Absolute, left: px(SLOT + 6.0), top: px(SLOT + 2.0), width: px(SLOT), height: px(SLOT), justify_content: JustifyContent::Center, align_items: AlignItems::Center, ..default() })
                                 .with_children(|m| {

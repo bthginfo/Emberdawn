@@ -56,7 +56,43 @@ enum Opt {
     StashPut(usize),
     StashTake(usize),
     StashPage(usize),
+    /// (Emberdawn) the guild's ember forge: salvage a piece of the bags (or all the plain ones), buy a veiled piece of
+    /// a kind, forge a worn piece anew
+    Salvage(usize),
+    SalvageOne(usize),
+    SalvagePlain,
+    Gamble,
+    GambleBuy(usize),
+    Reforge,
+    ReforgeOne(usize),
 }
+
+/// The ember forge's prices (Emberdawn): what a piece salvaged gives in marks, by its rarity; a veiled piece; forging
+/// a worn one anew.
+pub fn salvage_marks(r: crate::data::Rarity) -> u32 {
+    use crate::data::Rarity::*;
+    match r {
+        Poor | Common => 1,
+        Uncommon => 2,
+        Rare => 4,
+        Epic => 8,
+        Legendary => 15,
+    }
+}
+pub const GAMBLE_COST: u32 = 30;
+pub fn reforge_cost(it: &crate::data::items::Item) -> u32 {
+    12 + it.ilvl / 2
+}
+/// What a veiled piece can be: (its name at the forge, the slots it is drawn from).
+const GAMBLE_KINDS: [(&str, &[crate::data::items::Slot]); 4] = {
+    use crate::data::items::Slot::*;
+    [
+        ("Eine verhüllte Waffe", &[MainHand, OffHand]),
+        ("Eine verhüllte Rüstung", &[Head, Chest, Legs, Feet, Hands, Shoulders]),
+        ("Ein verhülltes Schmuckstück", &[Neck, Ring, Trinket]),
+        ("Irgendetwas Verhülltes", &[MainHand, Head, Chest, Legs, Feet, Hands, Shoulders, Neck, Ring]),
+    ]
+};
 
 /// How many pieces the chest holds, and how many of a list a page shows.
 pub const STASH_MAX: usize = 70;
@@ -94,6 +130,9 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
             if d.guild {
                 v.push((Opt::Party, "Meine Gruppe zusammenstellen.".into()));
                 v.push((Opt::Upgrade, format!("Ausrüstung aufwerten ({} Glutmarken)", c.marks)));
+                v.push((Opt::Salvage(0), "Glutschmiede: Ausrüstung zerlegen".into()));
+                v.push((Opt::Gamble, format!("Glutschmiede: Verhülltes kaufen ({GAMBLE_COST} Glutmarken)")));
+                v.push((Opt::Reforge, "Glutschmiede: Teil neu schmieden".into()));
             }
             // (the guild's master teaches the ways of mastery, from level 30)
             if st.npc == npcs::Npc::Odila && c.level >= crate::data::specs::UNLOCK_LEVEL {
@@ -158,6 +197,42 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
             }
             if pages > 1 {
                 v.push((Opt::StashPage((page + 1) % pages), format!("Weiter (Seite {} von {pages})", page + 1)));
+            }
+            v.push((Opt::Back, "Zurück".into()));
+            v
+        }
+        DView::Salvage(page) => {
+            let all: Vec<(Opt, String)> = c
+                .bag
+                .iter()
+                .enumerate()
+                .filter_map(|(i, it)| it.as_ref().filter(|it| matches!(it.kind, crate::data::items::ItemKind::Equip(_))).map(|it| (Opt::SalvageOne(i), format!("{} · {} → +{} Glutmarken", it.name, it.rarity.name(), salvage_marks(it.rarity)))))
+                .collect();
+            let pages = all.len().div_ceil(STASH_PAGE).max(1);
+            let page = (*page).min(pages - 1);
+            let mut v: Vec<(Opt, String)> = vec![(Opt::SalvagePlain, "Alles Graue, Weiße und Blaue zerlegen, Plunder verkaufen".into())];
+            v.extend(all.into_iter().skip(page * STASH_PAGE).take(STASH_PAGE));
+            if pages > 1 {
+                v.push((Opt::Salvage((page + 1) % pages), format!("Weiter (Seite {} von {pages})", page + 1)));
+            }
+            v.push((Opt::Back, "Zurück".into()));
+            v
+        }
+        DView::Gamble => {
+            let mut v: Vec<(Opt, String)> = GAMBLE_KINDS.iter().enumerate().map(|(i, (name, _))| (Opt::GambleBuy(i), format!("{name} – {GAMBLE_COST} Glutmarken"))).collect();
+            v.push((Opt::Back, "Zurück".into()));
+            v
+        }
+        DView::Reforge => {
+            let mut v: Vec<(Opt, String)> = c
+                .equipment
+                .iter()
+                .enumerate()
+                .filter_map(|(i, it)| it.as_ref().filter(|it| it.rarity >= crate::data::Rarity::Uncommon).map(|it| (i, it)))
+                .map(|(i, it)| (Opt::ReforgeOne(i), format!("{} · {} – {} Marken", it.name, it.rarity.name(), reforge_cost(it))))
+                .collect();
+            if v.is_empty() {
+                v.push((Opt::Back, "Nichts Magisches angelegt.".into()));
             }
             v.push((Opt::Back, "Zurück".into()));
             v
@@ -467,6 +542,103 @@ fn dialogue_input(
             st.view = DView::Upgrade;
             st.cursor = 0;
         }
+        Opt::Salvage(p) => {
+            st.view = DView::Salvage(p);
+            st.cursor = 0;
+        }
+        Opt::Gamble => {
+            st.view = DView::Gamble;
+            st.cursor = 0;
+        }
+        Opt::Reforge => {
+            st.view = DView::Reforge;
+            st.cursor = 0;
+        }
+        Opt::SalvageOne(i) => {
+            if let Some(it) = character.bag.get_mut(i).and_then(|s| s.take()) {
+                let m = salvage_marks(it.rarity);
+                character.marks += m;
+                toasts.write(Toast::progress(&format!("{} zerlegt · +{m} Glutmarken", it.name)));
+                sfx.write(Sfx::ui("sell"));
+                save.write(SaveNow);
+            }
+        }
+        Opt::SalvagePlain => {
+            use crate::data::items::ItemKind;
+            let (mut n, mut marks, mut gold) = (0, 0u32, 0u64);
+            for slot in character.bag.iter_mut() {
+                let take = slot.as_ref().is_some_and(|it| match it.kind {
+                    ItemKind::Equip(_) => it.rarity <= crate::data::Rarity::Uncommon,
+                    ItemKind::Junk => true,
+                    _ => false,
+                });
+                if take {
+                    if let Some(it) = slot.take() {
+                        if it.kind == ItemKind::Junk {
+                            gold += it.value as u64 * it.count as u64;
+                        } else {
+                            marks += salvage_marks(it.rarity);
+                        }
+                        n += 1;
+                    }
+                }
+            }
+            if n == 0 {
+                toasts.write(Toast::info("Nichts Schlichtes in den Taschen."));
+            } else {
+                character.marks += marks;
+                character.gold += gold;
+                toasts.write(Toast::progress(&format!("{n} Teile zerlegt oder verkauft · +{marks} Glutmarken · +{}", money_str(gold))));
+                sfx.write(Sfx::ui("sell"));
+                save.write(SaveNow);
+            }
+        }
+        Opt::GambleBuy(k) => {
+            use crate::data::Rarity;
+            if character.marks < GAMBLE_COST {
+                toasts.write(Toast::error(&format!("Nicht genug Glutmarken ({} von {GAMBLE_COST}).", character.marks)));
+                return;
+            }
+            if !character.bag.iter().any(|s| s.is_none()) {
+                toasts.write(Toast::error("Die Taschen sind voll."));
+                return;
+            }
+            let mut rng = crate::util::Rng::new(crate::save::now_secs() ^ ((character.marks as u64) << 20) ^ (k as u64 * 7919) ^ character.kills as u64);
+            let slots = GAMBLE_KINDS[k.min(GAMBLE_KINDS.len() - 1)].1;
+            let slot = *rng.pick(slots);
+            let roll = rng.f();
+            let rarity = if roll < 0.10 { Rarity::Legendary } else if roll < 0.38 { Rarity::Epic } else { Rarity::Rare };
+            let it = crate::data::items::generate_equipment(character.level, rarity, slot, character.class, &mut rng);
+            character.marks -= GAMBLE_COST;
+            toasts.write(Toast::progress(&format!("Enthüllt: {} ({})", it.name, rarity.name())));
+            character.add_item(it);
+            sfx.write(Sfx::ui("loot_rare"));
+            save.write(SaveNow);
+        }
+        Opt::ReforgeOne(i) => {
+            let Some(Some(old)) = character.equipment.get(i).cloned() else { return };
+            let cost = reforge_cost(&old);
+            if character.marks < cost {
+                toasts.write(Toast::error(&format!("Nicht genug Glutmarken ({} von {cost}).", character.marks)));
+                return;
+            }
+            let Some(slot) = old.slot() else { return };
+            let mut rng = crate::util::Rng::new(crate::save::now_secs() ^ ((character.marks as u64) << 20) ^ (i as u64 * 104729));
+            let mut it = crate::data::items::generate_equipment(old.req_level + 1, old.rarity, slot, old.class.unwrap_or(character.class), &mut rng);
+            // (as high as it was raised at the guild, at least)
+            while it.ilvl < old.ilvl && it.ilvl < crate::dungeon::MAX_ILVL {
+                crate::dungeon::upgrade(&mut it);
+            }
+            it.look = old.look;
+            if it.flavor.is_empty() {
+                it.flavor = old.flavor.clone();
+            }
+            character.marks -= cost;
+            toasts.write(Toast::progress(&format!("Neu geschmiedet: {}", it.name)));
+            character.equipment[i] = Some(it);
+            sfx.write(Sfx::ui("level_up"));
+            save.write(SaveNow);
+        }
         Opt::Specs => {
             spec_screen.open(&character);
             next.set(PlayState::Specs);
@@ -534,6 +706,7 @@ fn sign_of(opt: &Opt) -> Sign {
         Opt::Trade => Sign::Glyph(Glyph::Coin, GOLD_HI),
         Opt::Inn => Sign::Glyph(Glyph::Hearth, EMBER),
         Opt::Stash(_) | Opt::StashPut(_) | Opt::StashTake(_) | Opt::StashPage(_) => Sign::Glyph(Glyph::Gem, GOLD_HI),
+        Opt::Salvage(_) | Opt::SalvageOne(_) | Opt::SalvagePlain | Opt::Gamble | Opt::GambleBuy(_) | Opt::Reforge | Opt::ReforgeOne(_) => Sign::Glyph(Glyph::Gem, Color::srgb(1.0, 0.62, 0.22)),
         Opt::Coach | Opt::Travel(_) => Sign::Glyph(Glyph::Horse, GOLD_HI),
         Opt::Stable | Opt::Steed(_) => Sign::Glyph(Glyph::Paw, EMBER),
         Opt::Dungeon(_) | Opt::Enter => Sign::Glyph(Glyph::Swords, EMBER),
@@ -882,6 +1055,15 @@ fn draw_dialogue(
                             DView::Stash(put, _) => {
                                 p.spawn(text(&ga, format!("Truhe · {}/{STASH_MAX}", c.stash.len()), FontKind::Title, 20.0, EMBER));
                                 let line = if *put { "Was Ihr hier ablegt, wartet in jedem Gasthaus auf Euch." } else { "Wählt, was zurück in die Taschen soll." };
+                                p.spawn(text(&ga, line, FontKind::Body, body_size - 1.0, PARCH));
+                            }
+                            DView::Salvage(_) | DView::Gamble | DView::Reforge => {
+                                p.spawn(text(&ga, format!("Glutschmiede · {} Glutmarken", c.marks), FontKind::Title, 20.0, EMBER));
+                                let line = match st.view {
+                                    DView::Salvage(_) => "Zerlegte Ausrüstung wird zu Glutmarken: grau und weiß 1, blau 2, gelb 4, episch 8, legendär 15. Plunder wird gleich verkauft.",
+                                    DView::Gamble => "Ein verhülltes Teil ist immer selten oder besser, eines von zehn legendär – mit einer Glutkraft.",
+                                    _ => "Ein angelegtes Teil wird neu geschmiedet: Seltenheit und Stufe bleiben, alle Werte (und eine Glutkraft) werden neu gewürfelt.",
+                                };
                                 p.spawn(text(&ga, line, FontKind::Body, body_size - 1.0, PARCH));
                             }
                             DView::Upgrade => {
@@ -1593,7 +1775,9 @@ fn vendor_scroll(
 #[derive(Component)]
 struct DeathRoot;
 
-fn spawn_death(mut commands: Commands, ga: Res<GameAssets>, controls: Res<Controls>, coop: Option<Res<crate::coop::Coop>>) {
+fn spawn_death(mut commands: Commands, ga: Res<GameAssets>, controls: Res<Controls>, coop: Option<Res<crate::coop::Coop>>, run: Option<Res<crate::dungeon::Run>>) {
+    // (in a dungeon one stands up again at its door, inside, not at a graveyard)
+    let body = if run.is_some() { "Die Glut in Euch glimmt noch. Am Eingang dieser Tiefe könnt Ihr wieder aufstehen." } else { "Die Glut in Euch glimmt noch. Am nächsten Friedhof könnt Ihr wieder aufstehen." };
     // (in a game for two only the fallen hero's half: the other fights on and must see)
     let wide = if coop.is_some_and(|c| c.duo) { 50 } else { 100 };
     commands
@@ -1606,7 +1790,7 @@ fn spawn_death(mut commands: Commands, ga: Res<GameAssets>, controls: Res<Contro
         ))
         .with_children(|p| {
             p.spawn((text(&ga, "Ihr seid gefallen", FontKind::Title, 54.0, Color::srgb(0.95, 0.35, 0.3)), TextShadow { offset: Vec2::new(2.0, 2.0), color: Color::BLACK }));
-            p.spawn(text(&ga, "Die Glut in Euch glimmt noch. Am nächsten Friedhof könnt Ihr wieder aufstehen.", FontKind::Body, 20.0, PARCH));
+            p.spawn(text(&ga, body, FontKind::Body, 20.0, PARCH));
             p.spawn(Node { margin: UiRect::top(px(10)), ..default() }).with_children(|h| {
                 hint_row(h, &ga, controls.device, &[(Btn::A, "Wiederbeleben")]);
             });
