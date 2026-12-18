@@ -9,3 +9,4 @@ android/local.properties
 /screenshots/tmp
 /assets/_preview
 .claude/worktrees/
+/target-check
