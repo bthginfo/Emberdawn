@@ -40,6 +40,10 @@ pub enum Difficulty {
     Heroic,
     /// the ember path, at a level
     Path(u32),
+    /// (Emberdawn) harder from the start: more life and harder blows, more experience and finer spoils
+    Hard,
+    /// (Emberdawn) the torments, 1 to 4, from level 20: foes at the hero's level, much harder, much richer
+    Torment(u32),
 }
 
 impl Difficulty {
@@ -48,6 +52,18 @@ impl Difficulty {
             Difficulty::Normal => "Normal".into(),
             Difficulty::Heroic => "Heroisch".into(),
             Difficulty::Path(n) => format!("Glutpfad {n}"),
+            Difficulty::Hard => "Hart".into(),
+            Difficulty::Torment(n) => format!("Qual {}", ["I", "II", "III", "IV"][(n.clamp(1, 4) - 1) as usize]),
+        }
+    }
+    /// How much more experience and how much better a chance at fine spoils (Emberdawn).
+    pub fn bonus(self) -> (f32, f32) {
+        match self {
+            Difficulty::Normal => (1.0, 1.0),
+            Difficulty::Heroic => (1.2, 1.2),
+            Difficulty::Path(n) => (1.3, 1.3 + 0.05 * n as f32),
+            Difficulty::Hard => (1.3, 1.4),
+            Difficulty::Torment(n) => (1.0 + 0.6 * n as f32, 1.0 + 0.6 * n as f32),
         }
     }
     /// how much more life and harder blows the foes have
@@ -56,6 +72,8 @@ impl Difficulty {
             Difficulty::Normal => (1.0, 1.0),
             Difficulty::Heroic => (1.3, 1.1),
             Difficulty::Path(n) => (1.3 * 1.09f32.powi(n as i32), 1.1 * 1.07f32.powi(n as i32)),
+            Difficulty::Hard => (1.5, 1.25),
+            Difficulty::Torment(n) => (2.2 * 1.5f32.powi(n as i32 - 1), 1.5 * 1.2f32.powi(n as i32 - 1)),
         }
     }
 }
@@ -96,7 +114,13 @@ fn record_mut(c: &mut Character, id: DungeonId) -> &mut DungeonRecord {
 
 /// Which ways in are open to the hero.
 pub fn choices(c: &Character, d: &DungeonDef) -> Vec<Difficulty> {
-    let mut v = vec![Difficulty::Normal];
+    let mut v = vec![Difficulty::Normal, Difficulty::Hard];
+    // (Emberdawn: a torment more with every ten levels from the twentieth)
+    for n in 1..=4u32 {
+        if c.level >= 10 + 10 * n {
+            v.push(Difficulty::Torment(n));
+        }
+    }
     if c.level >= 30 {
         v.push(Difficulty::Heroic);
         let r = record(c, d.id);
@@ -193,6 +217,28 @@ pub struct Run {
     quake: f32,
     volcano: f32,
     veil: f32,
+}
+
+/// The experience and magic find of the way the hero is on right now (1.0 both out in the world), for the spoils
+/// and experience of each kill (Emberdawn).
+pub static BONUS: std::sync::RwLock<(f32, f32)> = std::sync::RwLock::new((1.0, 1.0));
+
+pub fn bonus() -> (f32, f32) {
+    BONUS.read().map(|b| *b).unwrap_or((1.0, 1.0))
+}
+
+fn keep_bonus(run: Option<Res<Run>>) {
+    // (deeper down a little more of both)
+    let want = run.map(|r| {
+        let (x, f) = r.diff.bonus();
+        let k = 1.0 + 0.1 * r.depth.saturating_sub(1) as f32;
+        (x * k, f * k)
+    }).unwrap_or((1.0, 1.0));
+    if bonus() != want {
+        if let Ok(mut b) = BONUS.write() {
+            *b = want;
+        }
+    }
 }
 
 /// The depth the next visit starts at (set by a rift to the level below; 0: the top).
@@ -371,6 +417,8 @@ fn elite_ai(
                     g.delay = 1.7;
                     g.telegraph = Some(vfx::telegraph(&mut commands, &vfxa, &mut meshes, at, Shape::Circle, 2.6, 1.7));
                     commands.spawn((g, DespawnOnExit(AppState::Playing)));
+                    // (blue frost writing over the warning: one sees at once which champion it is)
+                    vfx::ground_sigil(&mut commands, &vfxa, at, 2.6, School::Frost, 2.0);
                 }
                 sfx.write(Sfx::at("telegraph", tp));
             }
@@ -742,6 +790,17 @@ fn build(commands: &mut Commands, ra: &mut Raise, colliders: &mut Colliders, d: 
     let mut torch = 0u32;
     for (ri, room) in d.rooms.iter().enumerate() {
         let rc = room.centre();
+        // (Emberdawn: the Aschentiefen: embers drift up in every great hall)
+        let sz = room.size();
+        if sz.x * sz.y >= 400.0 {
+            commands.spawn((
+                Transform::from_xyz(o.x + rc.x, o.y + 0.4, o.z + rc.y),
+                Visibility::default(),
+                vfx::AshDrift { half: sz * 0.45, rate: (sz.x * sz.y / 60.0).clamp(4.0, 20.0) },
+                DungeonPiece,
+                DespawnOnExit(AppState::Playing),
+            ));
+        }
         let mut rocks = crate::world::meshgen::MeshBuf::default();
         for cx in room.x0..room.x1 {
             for cz in room.z0..room.z1 {
@@ -1094,6 +1153,8 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
     let top = crate::data::quests::MAX_LEVEL;
     let (lo, hi) = match diff {
         Difficulty::Normal => ((d.levels.0 + up).min(top), (d.levels.1 + up).min(top)),
+        // (Emberdawn: the harder ways grow with the hero)
+        Difficulty::Hard | Difficulty::Torment(_) => ((c.level.max(d.levels.0) + up).min(top), (c.level.max(d.levels.1) + up).min(top)),
         _ => ((hard_level(d, c) + up).min(top), (hard_level(d, c) + up).min(top)),
     };
     // (a hall is made for a hero and one follower (Emberdawn); one who comes alone has it a little easier)
@@ -1106,6 +1167,12 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
         let champions = (p.elite.is_none() && rng.chance(0.2)).then(|| *rng.pick(&EliteKind::CHAMPION));
         for (en, count) in p.mobs {
             for _ in 0..*count {
+                // (a pack of champions is fewer: three or four of it; the rest are never made, for a figure taken
+                // away at once would still have its model laid into it as it loads)
+                if champions.is_some() && i >= 4 {
+                    i += 1;
+                    continue;
+                }
                 let a = i as f32 / n as f32 * std::f32::consts::TAU + rng.range(-0.3, 0.3);
                 let r = if n > 1 { rng.range(1.8, 3.2) } else { 0.0 };
                 let mut at = p.at + Vec2::new(a.cos(), a.sin()) * r;
@@ -1115,15 +1182,10 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
                 let level = if lo == hi { lo } else { rng.int(lo as i32, hi as i32 - 1) as u32 };
                 let e = spawn_enemy(commands, server, pa, meshes, *en, level, d.world(at), usize::MAX);
                 let fort = if aff.contains(&Affix::Fortified) { 1.25 } else { 1.0 };
-                let (mh, md) = (hp * 0.7 * fort * group, dmg * 0.75 * (0.9 + 0.1 * party / 3.0));
+                let (mh, md) = (hp * 0.7 * fort * group, dmg * (0.9 + 0.1 * party));
                 commands.entity(e).insert((DungeonMob { boss: None }, DungeonPiece));
-                // (a pack of champions is fewer: three or four of it)
                 if let Some(kind) = champions {
-                    if i < 4 {
-                        make_champion(commands, e, *en, kind, mh, md, &mut rng);
-                    } else {
-                        commands.entity(e).despawn();
-                    }
+                    make_champion(commands, e, *en, kind, mh, md, &mut rng);
                 } else {
                     commands.entity(e).insert(Scaled { hp: mh, dmg: md, elite: None });
                 }
@@ -1237,11 +1299,18 @@ fn come_and_go(
             if !aff.is_empty() {
                 toasts.write(Toast::info(&format!("Launen des Glutpfads: {}", aff.iter().map(|a| a.name()).collect::<Vec<_>>().join(", "))));
             }
-            let level = (if diff == Difficulty::Normal { d.levels.1 } else { hard_level(d, &character) } + depth_scale(depth).2).min(crate::data::quests::MAX_LEVEL);
+            let base = match diff {
+                Difficulty::Normal => d.levels.1,
+                Difficulty::Hard | Difficulty::Torment(_) => character.level.max(d.levels.1),
+                _ => hard_level(d, &character),
+            };
+            let level = (base + depth_scale(depth).2).min(crate::data::quests::MAX_LEVEL);
             commands.insert_resource(Run { id: d.id, diff, affixes: aff, t: 0.0, deaths: 0, killed: [false; 8], done: false, quake: 20.0, volcano: 8.0, veil: 35.0, level, depth });
         }
-        // (out of one hall and straight into another, or out into the world: the hall, its foes and the party go)
-        (Some(d), Some(r)) if r.id != d.id => {
+        // (out of one hall and straight into another, or out into the world, or a new visit of the same hall begun
+        // while the last was still under way, as from its gate's keeper without a step outside between (Emberdawn:
+        // the hall is laid out anew): the hall, its foes and the party go)
+        (Some(d), Some(r)) if r.id != d.id || plan.0.is_some_and(|x| x.0 == d.id) => {
             for e in &pieces {
                 commands.entity(e).despawn();
             }
@@ -1419,6 +1488,8 @@ fn on_deaths(
                         Difficulty::Normal => (10, 1),
                         Difficulty::Heroic => (20, 2),
                         Difficulty::Path(n) => (20 + 5 * n, 2 + n / 3),
+                        Difficulty::Hard => (14, 1),
+                        Difficulty::Torment(n) => (16 + 4 * n, 1 + n),
                     };
                     let before = c.spec_points();
                     {
@@ -1466,6 +1537,8 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
     }
     let mut marks = match run.diff {
         Difficulty::Normal => 10,
+        Difficulty::Hard => 14,
+        Difficulty::Torment(n) => 16 + 4 * n,
         Difficulty::Heroic => 20,
         Difficulty::Path(n) => 20 + 5 * n,
     };
@@ -1488,6 +1561,7 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
                     lines.push("Der Glutpfad ist offen (Stufe 1)".into());
                 }
             }
+            Difficulty::Hard | Difficulty::Torment(_) => r.normal += 1,
             Difficulty::Path(n) => {
                 let par = d.par;
                 let up = if run.t <= par * 0.6 {
@@ -1522,7 +1596,8 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
     }
     // ember crystals, for the finest crafting
     let crystals = match run.diff {
-        Difficulty::Normal => 1,
+        Difficulty::Normal | Difficulty::Hard => 1,
+        Difficulty::Torment(n) => 1 + n,
         Difficulty::Heroic => 2,
         Difficulty::Path(n) => 2 + n / 3,
     };
@@ -1581,16 +1656,12 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
 /// Walking into the rift: down to the next level of the hall, laid out anew.
 #[allow(clippy::too_many_arguments)]
 fn descend(
-    mut commands: Commands,
     rifts: Query<&Transform, (With<Descent>, Without<Player>)>,
     player: Query<&Transform, With<Player>>,
     run: Option<Res<Run>>,
     mut plan: ResMut<Plan>,
     mut travel: ResMut<PendingTravel>,
     mut next_depth: ResMut<NextDepth>,
-    pieces: Query<Entity, With<DungeonPiece>>,
-    floors: Query<Entity, With<DungeonFloor>>,
-    comps: Query<Entity, With<Companion>>,
     mut fade: ResMut<crate::ui::ScreenFade>,
     mut sfx: MessageWriter<crate::audio::Sfx>,
 ) {
@@ -1599,16 +1670,9 @@ fn descend(
     if travel.0.is_some() || !rifts.iter().any(|r| r.translation.xz().distance(p.translation.xz()) < 1.6) {
         return;
     }
-    for e in &pieces {
-        commands.entity(e).despawn();
-    }
-    for e in &floors {
-        commands.entity(e).despawn();
-    }
-    party::despawn_party(&mut commands, &comps);
+    // (the visit begun anew takes the old hall down: see `come_and_go`)
     next_depth.0 = run.depth + 1;
     enter(&mut plan, &mut travel, run.id, run.diff);
-    commands.remove_resource::<Run>();
     fade.start(0.8);
     sfx.write(crate::audio::Sfx::ui("portal"));
 }
@@ -1623,6 +1687,17 @@ fn spoil_at_least(c: &Character, diff: Difficulty, d: &DungeonDef, rng: &mut Rng
     let slot = items::random_slot(rng);
     let (level, rarity) = match diff {
         Difficulty::Normal => (c.level.min(d.levels.1 + 1), Rarity::Rare),
+        Difficulty::Hard => (c.level, if rng.chance(0.15) { Rarity::Epic } else { Rarity::Rare }),
+        Difficulty::Torment(n) => {
+            let r = if rng.chance(0.04 * n as f32) {
+                Rarity::Legendary
+            } else if rng.chance(0.25 * n as f32) {
+                Rarity::Epic
+            } else {
+                Rarity::Rare
+            };
+            (c.level, r)
+        }
         // (heroic and the Glutpfad give gear for the level fought at: 28 for a hero of 30, 48 for one of 50)
         Difficulty::Heroic => (hard_level(d, c).saturating_sub(2).max(28), Rarity::Epic),
         Difficulty::Path(n) => {
@@ -3121,7 +3196,7 @@ impl Plugin for DungeonPlugin {
                     .run_if(in_state(AppState::Playing).and_then(sim_running)),
             )
             .add_systems(Update, on_deaths.in_set(crate::combat::CombatSet::React).run_if(in_state(AppState::Playing)))
-            .add_systems(Update, (run_panel, cull_pieces, descend).run_if(in_state(AppState::Playing)));
+            .add_systems(Update, (run_panel, cull_pieces, descend, keep_bonus).run_if(in_state(AppState::Playing)));
     }
 }
 

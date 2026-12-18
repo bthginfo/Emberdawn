@@ -23,6 +23,16 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v0.3.0 – Wege und Qualen
+- **Schwierigkeitsgrade:** Am Dungeontor jetzt „Hart“ (für alle) und ab Stufe 20/30/40/50 „Qual I–IV“. Gegner kämpfen auf Eurer Stufe und sind deutlich stärker; dafür mehr Erfahrung, mehr magisches Finden (bis +240 %), öfter episch und legendär, mehr Glutmarken und Glutkristalle.
+- **Wegpunkte:** Jede erreichte Stadt ist ein Wegpunkt. In der Karte eine Stadt unter das goldene Fadenkreuz schieben und A drücken: Ihr reist hin (nicht im Kampf).
+- **Tiefen:** Die tiefste bezwungene Ebene steht am Dungeontor; drei neue Erfolge für Tiefe 3, 7 und 12. Je Tiefe +10 % Erfahrung und magisches Finden.
+- **Aschentiefen:** In großen Hallen steigt Glut aus dem Boden; das Titelbild blickt über die Aschenöde.
+- **Splitscreen:** Jede Bildschirmhälfte bekommt automatisch ein breiteres Sichtfeld, damit seitlich genug zu sehen ist.
+- **Kampf lesbarer:** Namensleisten nur noch über dem Ziel, verwundeten Gegnern und Elite/Champions, nie unter der oberen Leiste. Frost-Champions zeichnen blaue Frostkreise.
+- **Mehr Druck:** Normale Dungeon-Gegner treffen etwa ein Drittel härter.
+- **Fehler behoben:** Champion-Rudel lösten beim Betreten die Meldung „Entity despawned“ aus. Wer über den Torwächter direkt wieder hineinging, landete im alten Lauf statt in einem neu ausgewürfelten Dungeon.
+
 ### v0.2.0 – Beute und Tiefe
 - **Beute mit Zufallswerten:** Ausrüstung würfelt Zusatzwerte aus (kritischer Schaden, Leben pro Treffer, Lebensregeneration, Laufgeschwindigkeit, Schaden gegen Elite, Abklingzeit, magisches Finden, Schaden in Prozent). Magisch (blau) 1–2, selten (gelb) 3–4, episch 4–5, legendär 5–6 Werte; seltene Stücke bekommen eigene Namen. Lichtsäulen zeigen legendäre (Glut) und epische (Arkan) Funde schon von weitem.
 - **Gesundheitskugeln:** Besiegte Gegner lassen manchmal rote Kugeln fallen, Elite und Bosse immer. Drüberlaufen heilt 20 % – auch den zweiten Helden in der Nähe.
@@ -33,6 +43,7 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 - **Ein Begleiter statt drei:** Im Dungeon geht ein Gefährte mit, zu zweit im Splitscreen keiner. Gegner sind darauf abgestimmt.
 - **Lesbarer HUD:** Fertigkeitsplätze ohne nutzbare Fertigkeit und leere Ringe verschwinden. Ein goldener Ring (zweiter Held: blau) zeigt, wo der eigene Held steht.
 - **Splitscreen:** Kamera etwas weiter weg, weil jede Hälfte nur halb so breit ist.
+- **Leistung:** Gegner und Bauteile außerhalb des Bildes werden im Dungeon früher ausgeblendet und angehalten (48 m statt 85 m).
 
 ### v0.1.0 – Die erste Tiefe
 - **Neue Kamera:** feste Schrägsicht von oben (ca. 54°), Blick aus Südost, Zoom 11–27 m. Draußen dreht der rechte Stick um den Helden, in Dungeons bleibt die Richtung fest.

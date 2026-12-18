@@ -919,7 +919,7 @@ impl Plugin for MagicPlugin {
             .add_systems(Startup, setup_magic)
             .add_systems(OnExit(AppState::Playing), clear_magic)
             .add_systems(OnEnter(AppState::Playing), warm_magic)
-            .add_systems(Update, (spells::fly_trails, spells::emitters, spells::dash_fx, spells::auras, update_magic).chain().after(crate::combat::CombatSet::React).run_if(in_state(AppState::Playing)))
+            .add_systems(Update, (spells::fly_trails, spells::emitters, spells::ash_drift, spells::dash_fx, spells::auras, update_magic).chain().after(crate::combat::CombatSet::React).run_if(in_state(AppState::Playing)))
             .add_systems(Update, (seal::tick_seals, bolt::tick_strokes).run_if(in_state(AppState::Playing)))
             .add_systems(PostUpdate, (seal::write_seals, bolt::write_strokes).after(bevy::transform::TransformSystems::Propagate));
     }

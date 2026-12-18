@@ -28,8 +28,8 @@ Emberdawn ist ein Offline-Action-RPG im Stil klassischer Hack-and-Slay-Spiele: f
 ## Bauen und testen
 
 - `cargo test --lib` (u. a. `rerolled_halls_hold_together`: 34 Dungeons × 40 Seeds zusammenhängend und begehbar).
-- Bot: `EMBERDAWN_AUTOTEST=<szenario>` mit `EMBERDAWN_SHOTS=<ordner>`, im Container unter `xvfb-run` mit `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json` und `BEVY_ASSET_ROOT=<repo>`. Szenario `crawl` spielt einen Dungeon ohne Hilfe durch (Wegfindung, Tränke) und schreibt `AUTOTEST crawl:` ins Log. Handy am Rechner: `EMBERDAWN_PHONE=1`, Android-Wege: `EMBERDAWN_ANDROID=1`.
-- APKs nur über den Workflow (Tag oder `workflow_dispatch`).
+- Bot: `EMBERDAWN_AUTOTEST=<szenario>` mit `EMBERDAWN_SHOTS=<ordner>`, im Container unter `xvfb-run` (Fenster 960x600, `EMBERDAWN_WINDOW=960x600`) mit `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json` (sonst `/usr/share/vulkan/icd.d/lvp_icd.json`), `MESA_SHADER_CACHE_DIR=<ordner>`, `BEVY_ASSET_ROOT=<repo>`, `EMBERDAWN_QUALITY=low`, `EMBERDAWN_RENDER_SCALE=0.6`; `EMBERDAWN_PERF=1` schreibt Bildzeiten ins Log. Ein Durchlauf `crawl` dauert im Container 10–15 min. Profiling: `cargo build --features profile` (Chrome-Trace). Szenario `crawl` spielt einen Dungeon ohne Hilfe durch (Wegfindung, Tränke) und schreibt `AUTOTEST crawl:` ins Log. Handy am Rechner: `EMBERDAWN_PHONE=1`, Android-Wege: `EMBERDAWN_ANDROID=1`.
+- APKs nur über den Workflow (Tag oder `workflow_dispatch`). Aus Cloud-Sitzungen lassen sich keine Tags pushen: dort `gh api -X POST repos/bthginfo/emberdawn/actions/workflows/android.yml/dispatches -f ref=main` starten; die APKs liegen dann als Artefakt am Lauf.
 
 ## Aufbau des Codes
 

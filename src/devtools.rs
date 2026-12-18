@@ -14,6 +14,9 @@ pub struct AutoTest {
     pub stuck_at: Vec2,
     pub stuck_t: f32,
     pub unstick: f32,
+    /// (crawl: foes left when last one fell, and seconds since: a minute without one is a failure)
+    pub left_seen: usize,
+    pub stall: f32,
     pub scenario: String,
     pub class: Class,
     pub t: f32,
@@ -63,7 +66,7 @@ fn setup(mut commands: Commands, mut settings: ResMut<crate::settings::Settings>
     info!("AUTOTEST scenario={s} class={class:?} shots={shots}");
     // (the blows and bolts between spells would be taken for what a tested spell did, and cloud its pictures)
     settings.auto_attack = !matches!(s.as_str(), "selfcheck" | "forms" | "fxsheet" | "specs" | "spells");
-    commands.insert_resource(AutoTest { stuck_at: Vec2::ZERO, stuck_t: 0.0, unstick: 0.0, scenario: s, class, t: 0.0, step: 0, shots, hold: vec![], move_axis: Vec2::ZERO, run_dir: None, look_axis: Vec2::ZERO, log: vec![], step_t: 0.0, fight_t: 0.0, fight_i: 0, touch_up: vec![], drag: None, drag_step: None, slot: None, lineup: None, dummy: None, aerial: None });
+    commands.insert_resource(AutoTest { stuck_at: Vec2::ZERO, stuck_t: 0.0, unstick: 0.0, left_seen: 0, stall: 0.0, scenario: s, class, t: 0.0, step: 0, shots, hold: vec![], move_axis: Vec2::ZERO, run_dir: None, look_axis: Vec2::ZERO, log: vec![], step_t: 0.0, fight_t: 0.0, fight_i: 0, touch_up: vec![], drag: None, drag_step: None, slot: None, lineup: None, dummy: None, aerial: None });
 }
 
 /// Inject virtual input after real input was gathered.
@@ -415,7 +418,9 @@ fn drive(
                         let p = Vec2::new(d.entrance.x + 2.0, d.entrance.y - 4.0);
                         tf.translation = Vec3::new(p.x, crate::world::terrain::ground_height(ter, p.x, p.y), p.y);
                     }
-                    commands.insert_resource(crate::npc::DialogueState { npc, view: crate::npc::DView::Dungeon(id, 0), cursor: 2 });
+                    // (EMBERDAWN_CRAWL_DIFF: which of the ways in, 0 Normal, 1 Hart, 2 on the torments)
+                    let sel = std::env::var("EMBERDAWN_CRAWL_DIFF").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+                    commands.insert_resource(crate::npc::DialogueState { npc, view: crate::npc::DView::Dungeon(id, sel), cursor: 2 });
                     extra.next_play.set(crate::states::PlayState::Dialogue);
                     done = true;
                 }
@@ -507,7 +512,18 @@ fn drive(
                         // (up again at the start of the hall)
                         press(&mut at, Btn::A);
                     }
-                    if at.step_t > secs || cleared || (alive.is_empty() && hall.is_some()) {
+                    if alive.len() != at.left_seen {
+                        at.left_seen = alive.len();
+                        at.stall = 0.0;
+                    } else {
+                        at.stall += dt;
+                    }
+                    let stalled = at.stall > 60.0 && !cleared;
+                    if stalled {
+                        error!("AUTOTEST crawl STALL: no foe fell for 60 s at {:.1},{:.1}", ppos.x, ppos.z);
+                    }
+                    if at.step_t > secs || cleared || stalled || (alive.is_empty() && hall.is_some()) {
+                        at.stall = 0.0;
                         at.move_axis = Vec2::ZERO;
                         if let Some(r) = extra.run.as_ref() {
                             let lvl = character.as_ref().map(|c| c.level).unwrap_or(0);

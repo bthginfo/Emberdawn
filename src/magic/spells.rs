@@ -1539,6 +1539,25 @@ pub fn dash_fx(time: Res<Time>, q: Query<(&Transform, &crate::player::Mover)>, m
 }
 
 /// Fires (campfires, braziers) and other things that give off magic of their own.
+/// The embers of the great halls: slow sparks rising from anywhere on their floor, near enough to be seen.
+pub fn ash_drift(time: Res<Time>, cam: Query<&GlobalTransform, (With<Camera3d>, Without<crate::coop::CoopCam>)>, q: Query<(&GlobalTransform, &crate::vfx::AshDrift, &InheritedVisibility)>, mut fx: ResMut<MagicFx>) {
+    let dt = time.delta_secs();
+    let eye = cam.iter().next().map(|c| c.translation()).unwrap_or(Vec3::ZERO);
+    let mut g: G = fx.g();
+    for (gt, a, vis) in &q {
+        let p = gt.translation();
+        if !vis.get() || p.distance(eye) > 70.0 {
+            continue;
+        }
+        for _ in 0..g.per(a.rate, dt) {
+            let at = p + Vec3::new(g.r(a.half.x), 0.1, g.r(a.half.y));
+            let life = 3.5 + 2.5 * g.f();
+            fx.spawn(Mark::new(SPARK, at).vel(Vec3::new(g.r(0.25), 0.35 + 0.5 * g.f(), g.r(0.25))).life(life).size(0.045, 0.015).col([1.0, 0.55, 0.15]).wind(0.3).drag(0.1));
+        }
+    }
+    fx.put(g);
+}
+
 pub fn emitters(time: Res<Time>, cam: Query<&GlobalTransform, (With<Camera3d>, Without<crate::coop::CoopCam>)>, q: Query<(&GlobalTransform, &crate::vfx::Emitter)>, mut fx: ResMut<MagicFx>) {
     let dt = time.delta_secs();
     let eye = cam.iter().next().map(|c| c.translation()).unwrap_or(Vec3::ZERO);

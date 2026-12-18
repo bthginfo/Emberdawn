@@ -28,7 +28,8 @@ fn view() -> (Vec2, Vec2) {
             return (Vec2::new(n[0], n[1]), Vec2::new(n[2], n[3]));
         }
     }
-    (Vec2::new(-150.0, 300.0), Vec2::new(-330.0, 150.0))
+    // (Emberdawn: the title looks out over the ash lands about the Glutfeste)
+    (Vec2::new(345.0, 330.0), Vec2::new(205.0, 185.0))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -75,7 +76,7 @@ fn spawn_vista(
         IsDefaultUiCamera,
         VistaPart,
     ));
-    commands.insert_resource(CurrentZone(ZoneId::Meadow));
+    commands.insert_resource(CurrentZone(ZoneId::Ashen));
 }
 
 /// The eye drifts: a slow sway along and a little toward what it looks at.

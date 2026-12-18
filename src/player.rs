@@ -776,7 +776,10 @@ pub fn rig_camera(
     }
     cam.fov_kick *= (1.0 - 4.0 * dt).max(0.0);
     if let Projection::Perspective(p) = proj {
-        p.fov = ISO_FOV.to_radians() + cam.fov_kick * 0.5;
+        // (a narrow view, as each half of a shared screen: as much to either side as on a whole screen of 16:10)
+        let narrow = (1.6 / p.aspect_ratio.max(0.3)).clamp(1.0, 2.2);
+        let fov = 2.0 * ((ISO_FOV.to_radians() * 0.5).tan() * narrow.sqrt()).atan();
+        p.fov = fov + cam.fov_kick * 0.5;
     }
 }
 

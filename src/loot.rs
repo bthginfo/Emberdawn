@@ -86,7 +86,7 @@ pub fn roll_loot_ranked(c: &Character, enemy: crate::data::enemies::En, level: u
     };
     // (Emberdawn: more and better spoils, the rarer kinds the more likely with magic find; a legendary piece now and
     // then from anyone, more often from the strong)
-    let find = 1.0 + c.equipment.iter().flatten().map(|it| it.stats.find).sum::<f32>().min(300.0) / 100.0;
+    let find = (1.0 + c.equipment.iter().flatten().map(|it| it.stats.find).sum::<f32>().min(300.0) / 100.0) * crate::dungeon::bonus().1;
     let legendary = |rng: &mut Rng, p: f32| rng.chance(p * find);
     match rank {
         Rank::Normal => {
@@ -208,7 +208,7 @@ fn on_enemy_died(
         } else {
             1.0 + diff as f32 * 0.06
         };
-        let amount = quests::mob_xp(u.level) * u.rank.xp_mult() * mult;
+        let amount = quests::mob_xp(u.level) * u.rank.xp_mult() * mult * crate::dungeon::bonus().0;
         if amount > 0.0 {
             xp.write(GainXp { amount: amount as u32, at: Some(tf.translation + Vec3::Y * u.height) });
         }

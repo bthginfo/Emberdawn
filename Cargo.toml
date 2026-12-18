@@ -1,6 +1,6 @@
 [package]
 name = "emberdawn"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 description = "Emberdawn - an offline single-player action RPG"
 publish = false
@@ -37,6 +37,8 @@ panic = "unwind"
 default = []
 # Developer build: readable ECS names in error messages.
 dev = ["bevy/debug"]
+# Profiling build: a Chrome trace of every system (EMBERDAWN tests only; trace-*.json in the working directory).
+profile = ["bevy/trace_chrome", "bevy/debug"]
 
 # wgpu-hal with one change (src/vulkan/descriptor.rs, marked "Emberdawn"): a descriptor set that a driver refuses with
 # VK_ERROR_FRAGMENTED_POOL or VK_ERROR_OUT_OF_POOL_MEMORY is taken from a new pool instead of panicking (the Mali-G68

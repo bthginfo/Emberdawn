@@ -268,6 +268,13 @@ pub struct Emitter {
     pub smoke: bool,
 }
 
+/// Embers drifting up out of the floor over a wide place (Emberdawn: the great halls of the Aschentiefen).
+#[derive(Component)]
+pub struct AshDrift {
+    pub half: Vec2,
+    pub rate: f32,
+}
+
 #[derive(Component)]
 pub struct Spin(pub f32);
 

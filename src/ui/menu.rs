@@ -329,6 +329,29 @@ fn menu_input(
     if ms.tab == Tab::Map {
         let hero = player.iter().find(|p| p.4 == second).map(|p| p.2.translation);
         map_input(&mut controls, &mut ms, hero, time.delta_secs());
+        // (Emberdawn: every town once reached is a waypoint; A travels to the one in the middle of the map)
+        if controls.take(Btn::A) {
+            let reach = crate::world::layout::WORLD_HALF * 0.25 / ms.map_zoom.max(0.5);
+            let pick = crate::world::layout::HUBS
+                .iter()
+                .filter(|h| c.hubs.contains(&h.id))
+                .map(|h| (h, h.pos.distance(ms.map_center)))
+                .filter(|(_, d)| *d < reach.max(40.0))
+                .min_by(|a, b| a.1.total_cmp(&b.1))
+                .map(|(h, _)| h);
+            let fighting = player.iter().any(|p| p.0.in_combat());
+            match pick {
+                _ if second => ms.message = Some(("Reisen kann nur Spieler 1 – Ihr reist mit.".into(), 2.5)),
+                None => ms.message = Some(("Schiebt eine bekannte Stadt in die Kartenmitte, dann A: Reisen.".into(), 3.0)),
+                Some(_) if fighting => ms.message = Some(("Im Kampf nicht möglich.".into(), 2.0)),
+                Some(h) => {
+                    travel.0 = Some((Vec3::new(h.pos.x + 3.0, 0.0, h.pos.y + 3.0), 0.0, "hearth"));
+                    ms.message = Some((format!("Reise nach {}", h.name), 2.0));
+                    next.set(PlayState::World);
+                }
+            }
+            ms.dirty = true;
+        }
         return;
     }
     let nav = controls.take_nav();
@@ -1148,7 +1171,7 @@ fn draw_menu(
                             Tab::Quests => vec![(Btn::X, "Verfolgen"), (Btn::Y, if ms.confirm.is_some() { "Wirklich abbrechen?" } else { "Abbrechen" })],
                             Tab::Craft => vec![(Btn::A, "Herstellen"), (Btn::Y, "5× herstellen")],
                             Tab::Mounts => vec![(Btn::A, "Satteln"), (Btn::L3, "Reittier rufen (in der Welt)")],
-                            Tab::Map => if touch { vec![(Btn::Y, "Zu mir"), (Btn::X, if ms.map_legend { "Legende aus" } else { "Legende" })] } else { vec![(Btn::LT, "Kleiner"), (Btn::RT, "Größer"), (Btn::Y, "Zu mir"), (Btn::X, "Legende")] },
+                            Tab::Map => if touch { vec![(Btn::A, "Reisen"), (Btn::Y, "Zu mir"), (Btn::X, if ms.map_legend { "Legende aus" } else { "Legende" })] } else { vec![(Btn::A, "Reisen"), (Btn::LT, "Kleiner"), (Btn::RT, "Größer"), (Btn::Y, "Zu mir"), (Btn::X, "Legende")] },
                             Tab::Options => vec![(Btn::Left, "Wert ändern"), (Btn::A, "Auswählen")],
                         };
                         hint_row(f, &ga, device, &hints);
@@ -2127,6 +2150,12 @@ fn draw_map(body: &mut ChildSpawnerCommands, ga: &GameAssets, c: &Character, map
         crate::touch::Draggable,
     ))
     .with_children(|v| {
+        // (Emberdawn: the waypoint sight in the middle: the town under it is where A travels)
+        v.spawn((
+            Node { position_type: PositionType::Absolute, left: percent(50), top: percent(50), margin: UiRect { left: px(-11), top: px(-11), ..default() }, width: px(22), height: px(22), border: UiRect::all(px(2)), border_radius: BorderRadius::MAX, ..default() },
+            BorderColor::all(GOLD_HI.with_alpha(0.9)),
+            ZIndex(20),
+        ));
         v.spawn((Node { position_type: PositionType::Absolute, left: px(left), top: px(top), width: px(size), height: px(size), ..default() }, MapCanvas)).with_children(|m| {
             m.spawn((ImageNode::new(map.0.clone()), Node { width: percent(100), height: percent(100), ..default() }));
             // quest areas (round where the open objectives really are; they grow with the map)

@@ -79,6 +79,10 @@ fn has_rarity(c: &Character, r: Rarity) -> bool {
 
 pub static ACHIEVEMENTS: &[AchievementDef] = &[
     AchievementDef { id: "first_quest", name: "Der erste Funke", desc: "Schließt Eure erste Quest ab.", check: |c| !c.done.is_empty() },
+    // (Emberdawn: the depths below the halls)
+    AchievementDef { id: "depth3", name: "Durch den Glutriss", desc: "Bezwingt einen Dungeon in Tiefe 3.", check: |c| c.dungeons.iter().any(|r| r.deepest >= 3) },
+    AchievementDef { id: "depth7", name: "Wo die Asche glüht", desc: "Bezwingt einen Dungeon in Tiefe 7.", check: |c| c.dungeons.iter().any(|r| r.deepest >= 7) },
+    AchievementDef { id: "depth12", name: "Herz der Aschentiefen", desc: "Bezwingt einen Dungeon in Tiefe 12.", check: |c| c.dungeons.iter().any(|r| r.deepest >= 12) },
     AchievementDef { id: "lvl10", name: "Halber Weg", desc: "Erreicht Stufe 10.", check: |c| c.level >= 10 },
     AchievementDef { id: "lvl20", name: "Glutgeweiht", desc: "Erreicht Stufe 20.", check: |c| c.level >= 20 },
     AchievementDef { id: "lvl30", name: "Meister der Glut", desc: "Erreicht Stufe 30.", check: |c| c.level >= 30 },

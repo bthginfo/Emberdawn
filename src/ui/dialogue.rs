@@ -759,14 +759,19 @@ fn draw_dialogue(
                                 let diff = ch.get(*sel).copied().unwrap_or(crate::dungeon::Difficulty::Normal);
                                 let rec = crate::dungeon::record(c, *id);
                                 p.spawn(text(&ga, dd.name, FontKind::Title, 23.0, EMBER));
-                                p.spawn(text(&ga, format!("{} · Stufe {}–{} · für eine Gruppe von vier", dd.zone, dd.levels.0, dd.levels.1), FontKind::Ui, 15.0, PARCH_DIM));
+                                p.spawn(text(&ga, format!("{} · Stufe {}–{} · für einen Helden mit Begleiter oder zwei Helden", dd.zone, dd.levels.0, dd.levels.1), FontKind::Ui, 15.0, PARCH_DIM));
                                 p.spawn(text(&ga, dd.lore, FontKind::Body, body_size - 1.0, PARCH));
                                 let bosses: Vec<&str> = dd.bosses.iter().map(|b| crate::data::enemies::def(b.0).name).collect();
                                 p.spawn(text(&ga, format!("Bosse: {}", bosses.join(" · ")), FontKind::Ui, 15.0, PARCH));
+                                if rec.deepest > 0 {
+                                    p.spawn(text(&ga, format!("Tiefste bezwungene Ebene: Tiefe {} · Nach dem letzten Boss führt ein Glutriss tiefer.", rec.deepest), FontKind::Ui, 15.0, EMBER));
+                                }
                                 let how = match diff {
                                     crate::dungeon::Difficulty::Normal => format!("Normal: Gegner Stufe {}–{}. Belohnung: seltene Beute, 10 Glutmarken.", dd.levels.0, dd.levels.1),
                                     crate::dungeon::Difficulty::Heroic => format!("Heroisch: alle Gegner Stufe {} und härter. Belohnung: epische Beute (Gegenstandsstufe {}), 20 Glutmarken, öffnet den Glutpfad.", crate::dungeon::hard_level(dd, c), crate::dungeon::hard_level(dd, c).saturating_sub(2).max(28)),
                                     crate::dungeon::Difficulty::Path(n) => format!("Glutpfad {n}: härter mit jeder Stufe, gegen die Uhr ({} min). Beute bis Gegenstandsstufe {}, {} Glutmarken. In der Zeit öffnen sich höhere Stufen.", (dd.par / 60.0) as u32, crate::dungeon::hard_level(dd, c).saturating_sub(4).max(26) + 2 + 2 * n.min(40), 20 + 5 * n),
+                                    crate::dungeon::Difficulty::Hard => format!("Hart: Gegner auf Eurer Stufe ({}), 50 % mehr Leben, 25 % härtere Schläge. Belohnung: +30 % Erfahrung, +40 % magisches Finden, 14 Glutmarken.", c.level.max(dd.levels.1)),
+                                    crate::dungeon::Difficulty::Torment(n) => format!("{}: Gegner auf Eurer Stufe ({}), viel stärker. Belohnung: +{} % Erfahrung und magisches Finden, öfter episch und legendär, {} Glutmarken.", diff.name(), c.level.max(dd.levels.1), 60 * n, 16 + 4 * n),
                                 };
                                 p.spawn(text(&ga, how, FontKind::Ui, 15.0, GOLD_HI));
                                 let aff = crate::dungeon::affixes(diff, crate::dungeon::today());

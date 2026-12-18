@@ -1915,7 +1915,9 @@ fn nameplates(
         let d = gt.translation().distance(ptf.translation());
         let is_target = target.0 == Some(e);
         let show = visible && !u.dead && match u.faction {
-            Faction::Hostile => d < 45.0 && (is_target || u.in_combat() || d < 26.0),
+            // (Emberdawn: from above, a plate over every foe of a pack is a wall of text: a plain foe shows one only
+            // when targeted or wounded, the strong ones always)
+            Faction::Hostile => d < 40.0 && (is_target || u.rank >= Rank::Elite || (u.hp_frac() < 0.999 && d < 30.0)),
             Faction::Friendly => d < 18.0 && npc.is_some(),
             _ => d < 25.0,
         };
@@ -1924,6 +1926,10 @@ fn nameplates(
         }
         let Ok(v) = cam.world_to_viewport(ctf, gt.translation() + Vec3::Y * (u.height + 0.5)) else { continue };
         let v = v / ui_scale.0;
+        // (none under the top bar, the map or the list of masters)
+        if v.y < 64.0 {
+            continue;
+        }
         keep.push(e);
         let col = match u.faction {
             Faction::Hostile => difficulty_color(u.level, character.level),
