@@ -370,7 +370,7 @@ pub fn spawn_stick(root: &mut ChildSpawnerCommands) {
             border_radius: BorderRadius::MAX,
             ..default()
         },
-        BackgroundColor(Color::srgba(0.05, 0.04, 0.12, 0.2)),
+        BackgroundColor(Color::srgba(0.096, 0.079, 0.067, 0.2)),
         BorderColor::all(Color::srgba(0.95, 0.8, 0.5, 0.45)),
         Pickable::IGNORE,
         StickBase,

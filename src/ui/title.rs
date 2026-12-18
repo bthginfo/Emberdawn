@@ -83,7 +83,7 @@ fn spawn_boot(mut commands: Commands) {
     commands
         .spawn((
             Node { width: percent(100), height: percent(100), justify_content: JustifyContent::Center, align_items: AlignItems::Center, flex_direction: FlexDirection::Column, row_gap: px(10), ..default() },
-            BackgroundColor(Color::srgb(0.03, 0.02, 0.06)),
+            BackgroundColor(Color::srgb(0.048, 0.039, 0.034)),
             DespawnOnExit(AppState::Boot),
         ))
         .with_children(|p| {
@@ -275,13 +275,13 @@ fn draw_title(
             Node { width: percent(100), height: percent(100), flex_direction: FlexDirection::Column, align_items: AlignItems::Center, justify_content: JustifyContent::Center, row_gap: px(if crate::platform::is_phone() { 12 } else { 18 }), ..default() },
             BackgroundGradient(vec![
                 Gradient::Linear(LinearGradient::to_bottom(vec![
-                    ColorStop::auto(Color::srgba(0.02, 0.02, 0.08, 0.18)),
-                    ColorStop::auto(Color::srgba(0.04, 0.03, 0.12, 0.3)),
-                    ColorStop::auto(Color::srgba(0.05, 0.03, 0.1, 0.78)),
+                    ColorStop::auto(Color::srgba(0.064, 0.052, 0.045, 0.18)),
+                    ColorStop::auto(Color::srgba(0.096, 0.079, 0.067, 0.3)),
+                    ColorStop::auto(Color::srgba(0.08, 0.066, 0.056, 0.78)),
                 ])),
                 Gradient::Radial(RadialGradient::new(UiPosition::CENTER, RadialGradientShape::FarthestCorner, vec![
-                    ColorStop::auto(Color::srgba(0.03, 0.02, 0.08, 0.35)),
-                    ColorStop::auto(Color::srgba(0.03, 0.02, 0.08, 0.0)),
+                    ColorStop::auto(Color::srgba(0.064, 0.052, 0.045, 0.35)),
+                    ColorStop::auto(Color::srgba(0.064, 0.052, 0.045, 0.0)),
                 ])),
             ]),
             GlobalZIndex(0),
@@ -291,7 +291,7 @@ fn draw_title(
         .with_children(|p| {
             let phone = crate::platform::is_phone();
             p.spawn((text(&ga, "EMBERDAWN", FontKind::Title, if phone { 74.0 } else { 92.0 }, Color::srgb(1.0, 0.66, 0.26)), TextShadow { offset: Vec2::new(0.0, 4.0), color: Color::srgba(0.25, 0.06, 0.0, 0.9) }));
-            p.spawn((text(&ga, "Die Aschentiefen", FontKind::Body, 26.0, PARCH), TextShadow { offset: Vec2::new(0.0, 2.0), color: Color::srgba(0.0, 0.0, 0.05, 0.8) }));
+            p.spawn((text(&ga, "Die Aschentiefen", FontKind::Body, 26.0, PARCH), TextShadow { offset: Vec2::new(0.0, 2.0), color: Color::srgba(0.04, 0.033, 0.028, 0.8) }));
             p.spawn(Node { height: px(if phone { 4 } else { 20 }), ..default() });
             // (alone or two together at one screen: two tabs above the slots)
             if two_possible() {
@@ -304,7 +304,7 @@ fn draw_title(
                         let on = ts.coop == k;
                         t.spawn((
                             Node { width: px(170), height: px(44), justify_content: JustifyContent::Center, align_items: AlignItems::Center, border: UiRect::all(px(if on { 2.0 } else { 1.0 })), border_radius: BorderRadius::all(px(22)), ..default() },
-                            BackgroundColor(if on { Color::srgba(0.32, 0.18, 0.08, 0.95) } else { Color::srgba(0.08, 0.05, 0.14, 0.85) }),
+                            BackgroundColor(if on { Color::srgba(0.32, 0.18, 0.08, 0.95) } else { Color::srgba(0.112, 0.092, 0.078, 0.85) }),
                             BorderColor::all(if on { GOLD_HI } else { GOLD.with_alpha(0.35) }),
                             crate::touch::Tappable::Choose(crate::touch::TapScope::TitleMode, k as usize),
                         ))
@@ -321,7 +321,7 @@ fn draw_title(
                 let sel = i == ts.cursor;
                 p.spawn((
                     Node { width: px(560), flex_direction: FlexDirection::Row, align_items: AlignItems::Center, column_gap: px(16), padding: UiRect::axes(px(18), px(10)), border: UiRect::all(px(1.5)), border_radius: BorderRadius::all(px(40)), ..default() },
-                    BackgroundColor(if sel { Color::srgba(0.2, 0.12, 0.25, 0.92) } else { INDIGO_SOFT }),
+                    BackgroundColor(if sel { Color::srgba(0.3, 0.15, 0.07, 0.92) } else { INDIGO_SOFT }),
                     BorderColor::all(if sel { GOLD_HI } else { GOLD.with_alpha(0.4) }),
                     BoxShadow::new(if sel { Color::srgba(1.0, 0.5, 0.1, 0.35) } else { Color::NONE }, px(0), px(0), px(2), px(18)),
                     crate::touch::Tappable::Select(crate::touch::TapScope::Title, i),
@@ -438,7 +438,7 @@ fn draw_title(
         commands
             .spawn((
                 Node { position_type: PositionType::Absolute, width: percent(100), height: percent(100), justify_content: JustifyContent::Center, align_items: AlignItems::Center, ..default() },
-                BackgroundColor(Color::srgba(0.0, 0.0, 0.02, 0.72)),
+                BackgroundColor(Color::srgba(0.016, 0.013, 0.011, 0.72)),
                 GlobalZIndex(20),
                 TitleRoot,
                 DespawnOnExit(AppState::Title),
@@ -752,7 +752,7 @@ fn draw_create(
     commands
         .spawn((
             Node { width: percent(100), height: percent(100), flex_direction: FlexDirection::Column, align_items: AlignItems::Center, justify_content: JustifyContent::Center, row_gap: px(18), ..default() },
-            BackgroundGradient::from(LinearGradient::to_bottom(vec![ColorStop::auto(Color::srgba(0.03, 0.02, 0.09, 0.35)), ColorStop::auto(Color::srgba(0.06, 0.03, 0.1, 0.75))])),
+            BackgroundGradient::from(LinearGradient::to_bottom(vec![ColorStop::auto(Color::srgba(0.072, 0.059, 0.05, 0.35)), ColorStop::auto(Color::srgba(0.08, 0.066, 0.056, 0.75))])),
             CreateRoot,
             DespawnOnExit(AppState::CharCreate),
         ))
@@ -786,7 +786,7 @@ fn draw_create(
             let class = Class::ALL[cs.class_idx];
             p.spawn((
                 Node { width: px(820), flex_direction: FlexDirection::Row, column_gap: px(20), padding: UiRect::all(px(18)), border: UiRect::all(px(1.5)), border_radius: BorderRadius::all(px(14)), ..default() },
-                BackgroundColor(Color::srgba(0.08, 0.05, 0.14, 0.92)),
+                BackgroundColor(Color::srgba(0.112, 0.092, 0.078, 0.92)),
                 BorderColor::all(class.color().with_alpha(0.7)),
             ))
             .with_children(|d| {
@@ -818,14 +818,14 @@ fn draw_looks(commands: &mut Commands, cs: &CreateState, ga: &GameAssets, device
     commands
         .spawn((
             Node { width: percent(100), height: percent(100), flex_direction: FlexDirection::Row, align_items: AlignItems::Center, padding: UiRect::left(percent(if phone { 3 } else { 6 })), ..default() },
-            BackgroundGradient::from(LinearGradient::to_right(vec![ColorStop::auto(Color::srgba(0.03, 0.02, 0.09, 0.7)), ColorStop::auto(Color::srgba(0.03, 0.02, 0.09, 0.1))])),
+            BackgroundGradient::from(LinearGradient::to_right(vec![ColorStop::auto(Color::srgba(0.072, 0.059, 0.05, 0.7)), ColorStop::auto(Color::srgba(0.072, 0.059, 0.05, 0.1))])),
             CreateRoot,
             DespawnOnExit(AppState::CharCreate),
         ))
         .with_children(|root| {
             root.spawn((
                 Node { width: px(if phone { 600.0 } else { 620.0 }), flex_direction: FlexDirection::Column, row_gap: px(if phone { 6.0 } else { 10.0 }), padding: UiRect::all(px(22)), border: UiRect::all(px(1.5)), border_radius: BorderRadius::all(px(18)), ..default() },
-                BackgroundColor(Color::srgba(0.06, 0.035, 0.11, 0.93)),
+                BackgroundColor(Color::srgba(0.088, 0.072, 0.062, 0.93)),
                 BorderColor::all(class.color().with_alpha(0.7)),
                 BoxShadow::new(Color::srgba(0.0, 0.0, 0.0, 0.55), px(0), px(6), px(0), px(18)),
             ))
@@ -900,7 +900,7 @@ fn enter_loading(mut commands: Commands, ga: Res<GameAssets>, mut timer: ResMut<
     commands
         .spawn((
             Node { width: percent(100), height: percent(100), flex_direction: FlexDirection::Column, align_items: AlignItems::Center, justify_content: JustifyContent::Center, row_gap: px(16), ..default() },
-            BackgroundColor(Color::srgb(0.03, 0.02, 0.06)),
+            BackgroundColor(Color::srgb(0.048, 0.039, 0.034)),
             GlobalZIndex(200),
             DespawnOnExit(AppState::Loading),
         ))

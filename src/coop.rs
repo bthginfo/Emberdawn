@@ -320,14 +320,13 @@ fn coop_keep(
     }
 }
 
-/// The second player's camera: behind their companion, turned by their right stick.
-fn coop_camera(time: Res<Time<Real>>, coop: Res<Coop>, input: Res<CoopInput>, heroes: Query<&Transform, (With<CoopHero>, Without<CoopCam>)>, mut cams: Query<(&mut CoopCam, &mut Transform), Without<CoopHero>>, terrain: Res<Terrain>) {
+/// The second player's camera: over their hero, at the same fixed slant as the first player's.
+fn coop_camera(time: Res<Time<Real>>, coop: Res<Coop>, heroes: Query<&Transform, (With<CoopHero>, Without<CoopCam>)>, mut cams: Query<(&mut CoopCam, &mut Transform), Without<CoopHero>>, terrain: Res<Terrain>) {
     let (Some(h), Some(c)) = (coop.hero, coop.cam) else { return };
     let (Ok(htf), Ok((mut cam, mut tf))) = (heroes.get(h), cams.get_mut(c)) else { return };
     let dt = time.delta_secs().min(0.05);
-    if input.look.x.abs() > 0.2 && htf.translation.x < 1200.0 {
-        cam.yaw -= input.look.x * 1.6 * dt;
-    }
+    // (3.1: the same fixed view as the first player's)
+    cam.yaw = crate::player::ISO_YAW;
     cam.pitch = crate::player::ISO_PITCH;
     let focus = htf.translation + Vec3::Y * 0.9;
     let back = Quat::from_euler(EulerRot::YXZ, cam.yaw, cam.pitch, 0.0) * Vec3::Z * 22.0;

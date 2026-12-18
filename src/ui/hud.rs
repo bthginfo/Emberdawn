@@ -315,7 +315,7 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                                 overflow: Overflow::clip(),
                                 ..default()
                             },
-                            BackgroundColor(Color::srgba(0.05, 0.05, 0.1, 0.85)),
+                            BackgroundColor(Color::srgba(0.08, 0.066, 0.056, 0.85)),
                             BorderColor::all(Color::srgb(0.55, 0.38, 0.2)),
                         ))
                         .with_children(|b| {
@@ -357,7 +357,7 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                             align_items: AlignItems::Center,
                             ..default()
                         },
-                        BackgroundColor(Color::srgb(0.08, 0.06, 0.16)),
+                        BackgroundColor(Color::srgb(0.128, 0.105, 0.09)),
                         BorderColor::all(GOLD.with_alpha(0.6)),
                         TargetPortrait,
                         children![(text(&ga, "", FontKind::Title, 20.0, PARCH), TargetLevelNum)],
@@ -375,7 +375,7 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                 col.spawn((Node { flex_direction: FlexDirection::Column, display: Display::None, row_gap: px(2), ..default() }, TargetCast)).with_children(|c| {
                     c.spawn((
                         Node { width: px(250), height: px(12), border: UiRect::all(px(1)), border_radius: BorderRadius::all(px(4)), overflow: Overflow::clip(), ..default() },
-                        BackgroundColor(Color::srgba(0.1, 0.05, 0.15, 0.9)),
+                        BackgroundColor(Color::srgba(0.12, 0.098, 0.084, 0.9)),
                         BorderColor::all(GOLD.with_alpha(0.6)),
                     ))
                     .with_children(|b| {
@@ -437,7 +437,7 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                         align_items: AlignItems::Center,
                         ..default()
                     },
-                    BackgroundColor(Color::srgba(0.08, 0.06, 0.16, 0.85)),
+                    BackgroundColor(Color::srgba(0.128, 0.105, 0.09, 0.85)),
                     BorderColor::all(GOLD),
                     crate::touch::TouchBtn::Press(Btn::Start),
                     UiTransform::default(),
@@ -478,7 +478,7 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                     .with_children(|c| {
                         c.spawn((
                             Node { width: px(340), height: px(16), border: UiRect::all(px(1.5)), border_radius: BorderRadius::all(px(6)), overflow: Overflow::clip(), ..default() },
-                            BackgroundColor(Color::srgba(0.06, 0.04, 0.12, 0.92)),
+                            BackgroundColor(Color::srgba(0.096, 0.079, 0.067, 0.92)),
                             BorderColor::all(GOLD),
                         ))
                         .with_children(|b| {
@@ -519,7 +519,7 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                 bottom
                     .spawn((
                         Node { display: Display::None, padding: UiRect::axes(px(12), px(3)), border_radius: BorderRadius::all(px(10)), ..default() },
-                        BackgroundColor(Color::srgba(0.06, 0.04, 0.12, 0.8)),
+                        BackgroundColor(Color::srgba(0.096, 0.079, 0.067, 0.8)),
                         FormLabel,
                     ))
                     .with_children(|l| {
@@ -534,7 +534,7 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                         row.spawn((Node { width: px(SLOT * 3.0 + 14.0), flex_direction: FlexDirection::Column, align_items: AlignItems::End, row_gap: px(4), margin: UiRect::bottom(px(14)), ..default() }, BarSetPanel)).with_children(|b| {
                             b.spawn((
                                 Node { padding: UiRect::axes(px(12), px(3)), border: UiRect::all(px(1)), border_radius: BorderRadius::all(px(10)), ..default() },
-                                BackgroundColor(Color::srgba(0.06, 0.04, 0.12, 0.75)),
+                                BackgroundColor(Color::srgba(0.096, 0.079, 0.067, 0.75)),
                                 BorderColor::all(GOLD.with_alpha(0.4)),
                             ))
                             .with_children(|l| {
@@ -591,7 +591,7 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                                             // cooldown sweep (fills from top)
                                             s.spawn((
                                                 Node { position_type: PositionType::Absolute, left: px(4), right: px(4), top: px(4), height: percent(0), border_radius: BorderRadius::all(px(26)), ..default() },
-                                                BackgroundColor(Color::srgba(0.02, 0.01, 0.05, 0.72)),
+                                                BackgroundColor(Color::srgba(0.04, 0.033, 0.028, 0.72)),
                                                 SlotCd(slot),
                                             ));
                                             s.spawn(Node { position_type: PositionType::Absolute, width: percent(100), height: percent(100), justify_content: JustifyContent::Center, align_items: AlignItems::Center, ..default() })
@@ -618,7 +618,7 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                 bottom.spawn(Node { flex_direction: FlexDirection::Column, align_items: AlignItems::Center, row_gap: px(2), ..default() }).with_children(|x| {
                     x.spawn((
                         Node { width: px(if phone { 420 } else { 560 }), height: px(7), border: UiRect::all(px(1)), border_radius: BorderRadius::all(px(4)), overflow: Overflow::clip(), ..default() },
-                        BackgroundColor(Color::srgba(0.05, 0.03, 0.1, 0.85)),
+                        BackgroundColor(Color::srgba(0.08, 0.066, 0.056, 0.85)),
                         BorderColor::all(GOLD.with_alpha(0.5)),
                     ))
                     .with_children(|b| {
@@ -671,7 +671,7 @@ fn spawn_touch_arc(root: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut
             // the druid's animal shape, above the buttons that are now that animal's
             arc.spawn((
                 Node { position_type: PositionType::Absolute, right: px(8), top: px(2), display: Display::None, padding: UiRect::axes(px(14), px(4)), border_radius: BorderRadius::all(px(12)), ..default() },
-                BackgroundColor(Color::srgba(0.06, 0.04, 0.12, 0.8)),
+                BackgroundColor(Color::srgba(0.096, 0.079, 0.067, 0.8)),
                 FormLabel,
             ))
             .with_children(|l| {
@@ -698,7 +698,7 @@ fn spawn_touch_arc(root: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut
                     s.spawn((ImageNode::default(), Node { width: percent(100), height: percent(100), ..default() }, SlotIcon(slot)));
                     s.spawn((
                         Node { position_type: PositionType::Absolute, left: px(size * 0.1), right: px(size * 0.1), top: px(size * 0.1), height: percent(0), border_radius: BorderRadius::all(px(size * 0.4)), ..default() },
-                        BackgroundColor(Color::srgba(0.02, 0.01, 0.05, 0.72)),
+                        BackgroundColor(Color::srgba(0.04, 0.033, 0.028, 0.72)),
                         SlotCd(slot),
                     ));
                     s.spawn(Node { position_type: PositionType::Absolute, width: percent(100), height: percent(100), justify_content: JustifyContent::Center, align_items: AlignItems::Center, ..default() })
@@ -754,7 +754,7 @@ fn spawn_touch_arc(root: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut
                         border_radius: BorderRadius::MAX,
                         ..default()
                     },
-                    BackgroundColor(Color::srgba(0.06, 0.04, 0.12, 0.8)),
+                    BackgroundColor(Color::srgba(0.096, 0.079, 0.067, 0.8)),
                     BorderColor::all(GOLD.with_alpha(0.7)),
                     TouchBtn::BarSet,
                     UiTransform::default(),
@@ -1261,7 +1261,7 @@ fn update_minimap(
     let half = span_m * 0.5 * px_per_m;
     for mut i in &mut img {
         i.rect = Some(Rect::new(cx - half, cz - half, cx + half, cz + half));
-        i.color = if in_crypt { Color::srgb(0.1, 0.08, 0.14) } else { Color::WHITE };
+        i.color = if in_crypt { Color::srgb(0.112, 0.092, 0.078) } else { Color::WHITE };
     }
     for mut a in &mut arrow {
         a.rotation = Rot2::radians(-mv.yaw + std::f32::consts::PI);
@@ -1575,7 +1575,7 @@ fn update_tracker(
             // (the head: how many quests, and a tap folds or unfolds the list)
             r.spawn((
                 Node { flex_direction: FlexDirection::Row, align_items: AlignItems::Center, column_gap: px(10), padding: UiRect::axes(px(16), px(8)), border_radius: BorderRadius::all(px(18)), border: UiRect::all(px(1.5)), ..default() },
-                BackgroundColor(Color::srgba(0.06, 0.04, 0.12, 0.9)),
+                BackgroundColor(Color::srgba(0.096, 0.079, 0.067, 0.9)),
                 BorderColor::all(GOLD.with_alpha(0.65)),
                 crate::touch::Tappable::Choose(crate::touch::TapScope::Tracker, 0),
             ))
@@ -1814,7 +1814,7 @@ fn update_banners(mut commands: Commands, time: Res<Time<Real>>, mut cache: ResM
                     border_radius: BorderRadius::all(px(18)),
                     ..default()
                 },
-                BackgroundColor(Color::srgba(0.03, 0.02, 0.06, 0.62)),
+                BackgroundColor(Color::srgba(0.048, 0.039, 0.034, 0.62)),
                 Fading { life: 0.0, max: dur, rise: 0.0 },
                 UiTransform::default(),
             ))

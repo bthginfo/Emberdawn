@@ -197,7 +197,7 @@ fn draw(
     commands
         .spawn((
             Node { position_type: PositionType::Absolute, width: percent(100), height: percent(100), justify_content: JustifyContent::Center, align_items: AlignItems::Center, ..default() },
-            BackgroundColor(Color::srgba(0.0, 0.0, 0.02, 0.72)),
+            BackgroundColor(Color::srgba(0.016, 0.013, 0.011, 0.72)),
             GlobalZIndex(52),
             SpecRoot,
             DespawnOnExit(PlayState::Specs),
@@ -216,7 +216,7 @@ fn draw(
                     row_gap: px(10),
                     ..default()
                 },
-                BackgroundColor(Color::srgba(0.05, 0.032, 0.1, 0.97)),
+                BackgroundColor(Color::srgba(0.08, 0.066, 0.056, 0.97)),
                 BorderColor::all(GOLD.with_alpha(0.75)),
                 BoxShadow::new(Color::srgba(0.0, 0.0, 0.0, 0.6), px(0), px(6), px(0), px(18)),
             ))
@@ -288,7 +288,7 @@ fn draw(
                         } else if can {
                             Color::srgba(0.42, 0.26, 0.08, 0.92)
                         } else {
-                            Color::srgba(0.1, 0.07, 0.18, 0.92)
+                            Color::srgba(0.144, 0.118, 0.101, 0.92)
                         }),
                         BorderColor::all(if can { GOLD_HI } else { GOLD.with_alpha(0.4) }),
                         crate::touch::Tappable::Press(Btn::A),

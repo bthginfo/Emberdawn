@@ -467,9 +467,10 @@ fn respawn_system(
     }
 }
 
-/// How many foes a camp holds (Emberdawn: a third more than in Emberwake, and at least two where there were two).
+/// How many foes a camp holds (Emberdawn 3.1: two thirds more than in Emberwake, so that the land is full of packs; a
+/// lone one stays alone).
 pub fn camp_count(camp: &crate::data::spawns::Camp) -> u32 {
-    if camp.count <= 1 { camp.count } else { camp.count + camp.count.div_ceil(3) }
+    if camp.count <= 1 { camp.count } else { camp.count + (camp.count * 2).div_ceil(3) }
 }
 
 /// Pick the unit an enemy should attack: player or the player's pet.

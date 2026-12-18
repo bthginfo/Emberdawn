@@ -69,7 +69,7 @@ fn spawn_bar(mut commands: Commands, ga: Res<GameAssets>) {
                 col.spawn((Node { flex_direction: FlexDirection::Column, align_items: AlignItems::Center, row_gap: px(2), display: Display::None, ..default() }, BossCast)).with_children(|c| {
                     c.spawn((
                         Node { width: px(W), height: px(16), border: UiRect::all(px(2)), border_radius: BorderRadius::all(px(5)), overflow: Overflow::clip(), ..default() },
-                        BackgroundColor(Color::srgba(0.1, 0.05, 0.15, 0.92)),
+                        BackgroundColor(Color::srgba(0.12, 0.098, 0.084, 0.92)),
                         BorderColor::all(Color::srgb(1.0, 0.6, 0.2)),
                         BoxShadow::new(Color::srgba(1.0, 0.55, 0.15, 0.45), Val::Px(0.0), Val::Px(0.0), Val::Px(2.0), Val::Px(12.0)),
                     ))

@@ -695,8 +695,8 @@ pub fn update_camera(
     shake.trauma = (shake.trauma - 2.2 * dt).max(0.0);
 }
 
-/// A hero's camera for the frame: turned by the right stick (`look`), R3 to set it behind them again and change how
-/// far back it stands, held over their shoulder, kept out of tree crowns, dungeon walls and the ground.
+/// A hero's camera for the frame: fixed in its slant (the right stick no longer turns it), R3 to change how far back it
+/// stands, held over their shoulder, kept out of tree crowns, dungeon walls and the ground.
 #[allow(clippy::too_many_arguments)]
 pub fn rig_camera(
     dt: f32,
@@ -714,21 +714,13 @@ pub fn rig_camera(
     crowns: Option<&crate::world::props::Crowns>,
 ) {
     // Emberdawn: the camera of an action RPG of the old kind. It hangs high over the hero at a fixed slant and looks
-    // down at them from the south-east; in the open world the right stick may turn it about them, in the halls
-    // underground it always looks from the same side (there the walls toward it are built low, see `dungeon::build`).
-    let _ = settings.invert_y;
+    // down at them from the south-east, in the open land as in the halls underground (3.1: it no longer turns with
+    // the right stick; one view of the world everywhere, so that north is always up-right and the map reads the same).
+    let _ = (settings.invert_y, settings.camera_sensitivity, look);
     let underground = ptf.translation.x > 1200.0;
-    let sens = settings.camera_sensitivity * 1.6;
-    if look.x.abs() > 0.2 && !underground {
-        cam.yaw -= look.x * sens * dt;
-        cam.idle_look = 0.0;
-    } else {
-        cam.idle_look += dt;
-    }
-    if underground {
-        let diff = wrap_angle(ISO_YAW - cam.yaw);
-        cam.yaw += diff * (5.0 * dt).min(1.0);
-    }
+    cam.idle_look += dt;
+    let diff = wrap_angle(ISO_YAW - cam.yaw);
+    cam.yaw += diff * (5.0 * dt).min(1.0);
     cam.pitch += (ISO_PITCH - cam.pitch) * (6.0 * dt).min(1.0);
     if recenter {
         cam.yaw = ISO_YAW;

@@ -826,7 +826,7 @@ fn menu_input(
         }
         Tab::Map => {}
         Tab::Options => {
-            let rows = 15;
+            let rows = 12;
             if let Some(nv) = nav {
                 match nv {
                     Nav::Up => moved(&mut ms, cur.saturating_sub(1)),
@@ -837,17 +837,15 @@ fn menu_input(
                         match cur {
                             0 => s.music_volume = (s.music_volume + d * 0.1).clamp(0.0, 1.0),
                             1 => s.sfx_volume = (s.sfx_volume + d * 0.1).clamp(0.0, 1.0),
-                            2 => s.camera_sensitivity = (s.camera_sensitivity + d * 0.1).clamp(0.3, 2.5),
-                            3 => s.invert_y = !s.invert_y,
-                            4 => s.camera_auto_follow = !s.camera_auto_follow,
-                            5 => s.damage_numbers = !s.damage_numbers,
-                            6 => s.auto_attack = !s.auto_attack,
-                            7 => s.screen_shake = (s.screen_shake + d * 0.25).clamp(0.0, 1.5),
-                            8 => s.ui_scale = (s.ui_scale + d * 0.05).clamp(0.75, 1.5),
-                            9 => s.quality = if d > 0.0 { s.quality.next() } else { s.quality.prev() },
-                            10 => s.show_fps = !s.show_fps,
-                            11 => s.rumble = !s.rumble,
-                            12 => s.render_path = (s.render_path + if d > 0.0 { 1 } else { 2 }) % 3,
+                            // (3.1: the camera is fixed: its three rows are gone)
+                            2 => s.damage_numbers = !s.damage_numbers,
+                            3 => s.auto_attack = !s.auto_attack,
+                            4 => s.screen_shake = (s.screen_shake + d * 0.25).clamp(0.0, 1.5),
+                            5 => s.ui_scale = (s.ui_scale + d * 0.05).clamp(0.75, 1.5),
+                            6 => s.quality = if d > 0.0 { s.quality.next() } else { s.quality.prev() },
+                            7 => s.show_fps = !s.show_fps,
+                            8 => s.rumble = !s.rumble,
+                            9 => s.render_path = (s.render_path + if d > 0.0 { 1 } else { 2 }) % 3,
                             _ => {}
                         }
                         s.save();
@@ -858,12 +856,12 @@ fn menu_input(
             }
             if a {
                 match cur {
-                    13 => {
+                    10 => {
                         save.write(SaveNow);
                         ms.message = Some(("Spiel gespeichert.".into(), 2.0));
                         ms.dirty = true;
                     }
-                    14 => {
+                    11 => {
                         // save & return to title (in a game for two both heroes)
                         for (u, _, tf, mv, two) in &player {
                             match other.as_deref_mut() {
@@ -1092,7 +1090,7 @@ fn draw_menu(
     commands
         .spawn((
             Node { position_type: PositionType::Absolute, width: percent(100), height: percent(100), justify_content: JustifyContent::Center, align_items: AlignItems::Center, ..default() },
-            BackgroundColor(Color::srgba(0.0, 0.0, 0.02, 0.7)),
+            BackgroundColor(Color::srgba(0.016, 0.013, 0.011, 0.7)),
             GlobalZIndex(50),
             MenuRoot,
             DespawnOnExit(PlayState::Menu),
@@ -1112,7 +1110,7 @@ fn draw_menu(
                     column_gap: px(18),
                     ..default()
                 },
-                BackgroundColor(Color::srgba(0.05, 0.032, 0.1, 0.96)),
+                BackgroundColor(Color::srgba(0.08, 0.066, 0.056, 0.96)),
                 BorderColor::all(GOLD.with_alpha(0.75)),
                 BoxShadow::new(Color::srgba(0.0, 0.0, 0.0, 0.6), px(0), px(6), px(0), px(18)),
             ))
@@ -2224,7 +2222,7 @@ fn draw_map(body: &mut ChildSpawnerCommands, ga: &GameAssets, c: &Character, map
                     // (on a soft dark band: white names on the snow of the north and the sand of the waste were lost)
                     l.spawn((
                         Node { flex_direction: FlexDirection::Column, align_items: AlignItems::Center, padding: UiRect::axes(px(10), px(2)), border_radius: BorderRadius::all(px(10)), ..default() },
-                        BackgroundColor(Color::srgba(0.03, 0.02, 0.05, 0.38)),
+                        BackgroundColor(Color::srgba(0.04, 0.033, 0.028, 0.38)),
                     ))
                     .with_children(|band| {
                         band.spawn((text(ga, zc.zone.name(), FontKind::Title, zone_font(zoom), PARCH.with_alpha(0.95)), shadow, ZoneName));
@@ -2301,7 +2299,7 @@ fn draw_map(body: &mut ChildSpawnerCommands, ga: &GameAssets, c: &Character, map
                 for (label, b) in [("+", Btn::RT), ("−", Btn::LT), ("◎", Btn::Y)] {
                     z.spawn((
                         Node { width: px(50), height: px(50), border_radius: BorderRadius::MAX, border: UiRect::all(px(1.5)), justify_content: JustifyContent::Center, align_items: AlignItems::Center, ..default() },
-                        BackgroundColor(Color::srgba(0.06, 0.035, 0.12, 0.9)),
+                        BackgroundColor(Color::srgba(0.096, 0.079, 0.067, 0.9)),
                         BorderColor::all(GOLD.with_alpha(0.8)),
                         crate::touch::Tappable::Press(b),
                     ))
@@ -2336,7 +2334,7 @@ fn draw_map(body: &mut ChildSpawnerCommands, ga: &GameAssets, c: &Character, map
                     border_radius: BorderRadius::all(px(12)),
                     ..default()
                 },
-                BackgroundColor(Color::srgba(0.04, 0.02, 0.08, 0.82)),
+                BackgroundColor(Color::srgba(0.064, 0.052, 0.045, 0.82)),
             ))
             .with_children(|l| {
                 let mut item = |m: Mark, what: &str| {
@@ -2526,9 +2524,6 @@ fn draw_options(body: &mut ChildSpawnerCommands, ga: &GameAssets, s: &Settings, 
     let rows: Vec<(&str, String)> = vec![
         ("Musik", pct(s.music_volume)),
         ("Effekte & Umgebung", pct(s.sfx_volume)),
-        ("Kameraempfindlichkeit", crate::util::dec1(s.camera_sensitivity)),
-        ("Y-Achse invertieren", onoff(s.invert_y)),
-        ("Kamera folgt automatisch", onoff(s.camera_auto_follow)),
         ("Schadenszahlen", onoff(s.damage_numbers)),
         ("Automatischer Angriff", onoff(s.auto_attack)),
         ("Bildschirmwackeln", pct(s.screen_shake)),

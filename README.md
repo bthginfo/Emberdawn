@@ -17,11 +17,17 @@ Beide lassen sich neben Emberwake installieren; Spielstände sind getrennt.
 Updates lassen sich über ältere Versionen installieren (gleicher Signaturschlüssel).
 
 ## Steuerung
-**Controller:** linker Stick laufen · rechter Stick Kamera drehen (nur draußen) · R3 Kamera zurück und Zoomstufe · RT/X/Y/B Fähigkeiten (LT halten: zweite Reihe) · LB Ausweichrolle · RB Ziel wechseln · Steuerkreuz ↑/↓ Tränke · A sprechen/plündern · Start Menü · Select Karte.
+**Controller:** linker Stick laufen · R3 Zoomstufe (die Kamera ist fest) · RT/X/Y/B Fähigkeiten (LT halten: zweite Reihe) · LB Ausweichrolle · RB Ziel wechseln · Steuerkreuz ↑/↓ Tränke · A sprechen · über Beute laufen = aufheben · Start Menü · Select Karte.
 
-**Touch:** linke Hälfte ziehen = laufen · rechte Hälfte wischen = Kamera drehen, zwei Finger = Zoom · Fähigkeiten im Bogen unten rechts.
+**Touch:** linke Hälfte ziehen = laufen · zwei Finger = Zoom · Fähigkeiten im Bogen unten rechts · über Beute laufen = aufheben.
 
 ## Änderungen
+
+### v3.1.0 – Eigener Look, Beute auf dem Boden
+- **Beute fällt auf den Boden:** Besiegte Gegner verstreuen Gold und Gegenstände um sich. Über jedem Fund steht sein Name in der Farbe seiner Seltenheit, ab „Selten“ steigt eine Lichtsäule auf. Gold sammelt Ihr im Vorbeilaufen ein, Gegenstände beim Drauftreten. Leichen werden nicht mehr geplündert.
+- **Feste Kamera überall:** Auch draußen dreht sich die Kamera nicht mehr. Norden ist immer oben rechts, die Karte liest sich wie die Welt. Die drei Kamera-Optionen sind weg.
+- **Eigener Look:** Fenster und Menüs in Aschschwarz mit Kupferrand statt Indigo und Gold; über allen Gebieten liegt eine warme Aschetönung, das Licht ist gedämpfter.
+- **Mehr Gegner:** Rudel in der offenen Welt sind um zwei Drittel größer als in Emberwake (vorher ein Drittel).
 
 ### v3.0.0 – Fertig zum Spielen
 - **Kopfgelder gehen nicht mehr verloren:** Ein erfüllter, noch nicht eingelöster Auftrag bleibt über Nacht offen und lässt sich an der Tafel einlösen („Erfüllt an früheren Tagen“). Der Spieltag wechselt früh am Morgen (4 Uhr Winterzeit, 5 Uhr Sommerzeit), nicht um Mitternacht, damit ein Abend ein Tag bleibt.

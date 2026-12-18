@@ -98,7 +98,7 @@ fn spawn_partner_hud(mut commands: Commands, ga: Res<GameAssets>, partner: Optio
         ))
         .with_children(|root| {
             // the seam between the halves
-            root.spawn((Node { position_type: PositionType::Absolute, left: px(-2), width: px(4), height: percent(100), ..default() }, BackgroundColor(Color::srgba(0.05, 0.03, 0.08, 0.95))));
+            root.spawn((Node { position_type: PositionType::Absolute, left: px(-2), width: px(4), height: percent(100), ..default() }, BackgroundColor(Color::srgba(0.064, 0.052, 0.045, 0.95))));
             // ------------------------------------------------ their frame
             root.spawn((
                 Node {
@@ -227,7 +227,7 @@ fn spawn_partner_hud(mut commands: Commands, ga: Res<GameAssets>, partner: Optio
                 bottom.spawn((Node { flex_direction: FlexDirection::Column, align_items: AlignItems::Center, row_gap: px(2), display: Display::None, ..default() }, P2Node::CastBar)).with_children(|c| {
                     c.spawn((
                         Node { width: px(300), height: px(14), border: UiRect::all(px(1.5)), border_radius: BorderRadius::all(px(6)), overflow: Overflow::clip(), ..default() },
-                        BackgroundColor(Color::srgba(0.06, 0.04, 0.12, 0.92)),
+                        BackgroundColor(Color::srgba(0.096, 0.079, 0.067, 0.92)),
                         BorderColor::all(GOLD),
                     ))
                     .with_children(|b| {
@@ -255,7 +255,7 @@ fn spawn_partner_hud(mut commands: Commands, ga: Res<GameAssets>, partner: Optio
                                     s.spawn((ImageNode::default(), Node { width: percent(100), height: percent(100), ..default() }, P2Icon(slot)));
                                     s.spawn((
                                         Node { position_type: PositionType::Absolute, left: px(4), right: px(4), top: px(4), height: percent(0), border_radius: BorderRadius::all(px(22)), ..default() },
-                                        BackgroundColor(Color::srgba(0.02, 0.01, 0.05, 0.72)),
+                                        BackgroundColor(Color::srgba(0.04, 0.033, 0.028, 0.72)),
                                         P2Node::Sweep(slot),
                                     ));
                                     s.spawn(Node { position_type: PositionType::Absolute, width: percent(100), height: percent(100), justify_content: JustifyContent::Center, align_items: AlignItems::Center, ..default() })
@@ -273,7 +273,7 @@ fn spawn_partner_hud(mut commands: Commands, ga: Res<GameAssets>, partner: Optio
                 bottom.spawn(Node { flex_direction: FlexDirection::Column, align_items: AlignItems::Center, row_gap: px(2), ..default() }).with_children(|x| {
                     x.spawn((
                         Node { width: px(420), height: px(8), border: UiRect::all(px(1)), border_radius: BorderRadius::all(px(4)), overflow: Overflow::clip(), ..default() },
-                        BackgroundColor(Color::srgba(0.05, 0.03, 0.1, 0.85)),
+                        BackgroundColor(Color::srgba(0.08, 0.066, 0.056, 0.85)),
                         BorderColor::all(GOLD.with_alpha(0.5)),
                     ))
                     .with_children(|b| {

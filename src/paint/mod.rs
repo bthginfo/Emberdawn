@@ -753,7 +753,41 @@ fn l3(c: u32, k: f32) -> Vec3 {
     hex(c).truncate() * k
 }
 
+/// Emberdawn's own air over every zone (3.1): the colours drawn toward a warm ash-grey, the shade deeper, the haze a
+/// little thicker, so that the whole land reads as one smouldering country rather than Emberwake's bright one. The
+/// halls underground (Crypt) keep their own light.
 pub fn palette(zone: ZoneId) -> Palette {
+    let p = palette_base(zone);
+    if zone == ZoneId::Crypt {
+        return p;
+    }
+    ash_grade(p)
+}
+
+/// Draw a palette toward ash: each colour partly to its own brightness in a warm grey, the shade light (`sky`, the
+/// ambient) and the clouds darker.
+pub fn ash_grade(p: Palette) -> Palette {
+    let warm = Vec3::new(1.1, 0.97, 0.84);
+    let g = |v: Vec3, k: f32| {
+        let lum = v.dot(Vec3::new(0.3, 0.59, 0.11));
+        v.lerp(warm * lum, k)
+    };
+    Palette {
+        sun: g(p.sun, 0.3) * 0.95,
+        sky: g(p.sky, 0.45) * 0.74,
+        haze: g(p.haze, 0.5) * 0.86,
+        haze_sun: g(p.haze_sun, 0.35),
+        density: p.density * 1.15,
+        zenith: g(p.zenith, 0.5) * 0.8,
+        horizon: g(p.horizon, 0.45) * 0.88,
+        cloud: g(p.cloud, 0.5) * 0.84,
+        cloud_mid: g(p.cloud_mid, 0.5) * 0.8,
+        cloud_shade: g(p.cloud_shade, 0.4) * 0.75,
+        cloudiness: (p.cloudiness + 0.12).min(0.85),
+    }
+}
+
+fn palette_base(zone: ZoneId) -> Palette {
     match zone {
         // ------------------------------------------------------------ the Dämmermark
         // the Gezeitengrund: sea light, bright and green-blue, the air thick with spray, a low pearl sun

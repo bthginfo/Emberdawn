@@ -1,16 +1,17 @@
-//! Visual language: deep indigo panels, thin gold rims, parchment text, serif type.
+//! Visual language (Emberdawn 3.1): charred, ash-dark panels, thin rims of glowing copper, ash-white text, serif type.
+//! (The names INDIGO… are kept from Emberwake; the colours are Emberdawn's own.)
 
 use crate::assets::GameAssets;
 use crate::input::{Btn, Device};
 use bevy::prelude::*;
 
-pub const INDIGO: Color = Color::srgba(0.043, 0.027, 0.086, 0.92);
-pub const INDIGO_SOFT: Color = Color::srgba(0.075, 0.05, 0.15, 0.82);
-pub const INDIGO_DEEP: Color = Color::srgba(0.02, 0.012, 0.05, 0.96);
-pub const PARCH: Color = Color::srgb(0.965, 0.918, 0.816);
+pub const INDIGO: Color = Color::srgba(0.069, 0.056, 0.048, 0.92);
+pub const INDIGO_SOFT: Color = Color::srgba(0.12, 0.098, 0.084, 0.82);
+pub const INDIGO_DEEP: Color = Color::srgba(0.04, 0.033, 0.028, 0.96);
+pub const PARCH: Color = Color::srgb(0.93, 0.89, 0.83);
 pub const PARCH_DIM: Color = Color::srgb(0.75, 0.7, 0.62);
 pub const MUTED: Color = Color::srgb(0.55, 0.52, 0.5);
-pub const GOLD: Color = Color::srgb(0.784, 0.588, 0.247);
+pub const GOLD: Color = Color::srgb(0.82, 0.44, 0.19);
 pub const GOLD_HI: Color = Color::srgb(0.945, 0.851, 0.643);
 pub const RED: Color = Color::srgb(0.851, 0.169, 0.169);
 pub const GREEN: Color = Color::srgb(0.35, 0.85, 0.35);
@@ -167,7 +168,7 @@ pub fn badge(parent: &mut ChildSpawnerCommands, ga: &GameAssets, b: Btn, device:
                 border_radius: if round { BorderRadius::MAX } else { BorderRadius::all(px(size * 0.3)) },
                 ..default()
             },
-            BackgroundColor(if device == Device::Gamepad { btn_color(b) } else { Color::srgb(0.2, 0.18, 0.26) }),
+            BackgroundColor(if device == Device::Gamepad { btn_color(b) } else { Color::srgb(0.22, 0.19, 0.17) }),
             BorderColor::all(Color::srgba(1.0, 1.0, 1.0, 0.35)),
         ))
         .with_children(|p| {
@@ -200,7 +201,7 @@ pub fn hint_row(parent: &mut ChildSpawnerCommands, ga: &GameAssets, device: Devi
                             align_items: AlignItems::Center,
                             ..default()
                         },
-                        BackgroundColor(if primary { Color::srgba(0.42, 0.26, 0.08, 0.92) } else { Color::srgba(0.1, 0.07, 0.18, 0.92) }),
+                        BackgroundColor(if primary { Color::srgba(0.42, 0.26, 0.08, 0.92) } else { Color::srgba(0.144, 0.118, 0.101, 0.92) }),
                         BorderColor::all(if primary { GOLD_HI } else { GOLD.with_alpha(0.6) }),
                         crate::touch::Tappable::Press(*b),
                     ))

@@ -965,7 +965,7 @@ fn draw_dialogue(
                         if touch {
                             h.spawn((
                                 Node { width: px(48), height: px(48), flex_shrink: 0.0, justify_content: JustifyContent::Center, align_items: AlignItems::Center, border: UiRect::all(px(1.5)), border_radius: BorderRadius::MAX, ..default() },
-                                BackgroundColor(Color::srgba(0.1, 0.07, 0.18, 0.95)),
+                                BackgroundColor(Color::srgba(0.144, 0.118, 0.101, 0.95)),
                                 BorderColor::all(GOLD.with_alpha(0.6)),
                                 crate::touch::Tappable::Press(Btn::B),
                             ))
@@ -1265,7 +1265,7 @@ fn draw_dialogue(
                                         border_radius: BorderRadius::all(px(30)),
                                         ..default()
                                     },
-                                    BackgroundColor(if primary { Color::srgba(0.46, 0.29, 0.08, if sel { 1.0 } else { 0.85 }) } else { Color::srgba(0.12, 0.08, 0.2, if sel { 1.0 } else { 0.9 }) }),
+                                    BackgroundColor(if primary { Color::srgba(0.46, 0.29, 0.08, if sel { 1.0 } else { 0.85 }) } else { Color::srgba(0.15, 0.11, 0.09, if sel { 1.0 } else { 0.9 }) }),
                                     BorderColor::all(if sel { GOLD_HI } else if primary { GOLD } else { GOLD.with_alpha(0.45) }),
                                     crate::touch::Tappable::Choose(crate::touch::TapScope::Dialogue, i),
                                 ))
@@ -1592,7 +1592,7 @@ fn trade_button(p: &mut ChildSpawnerCommands, ga: &GameAssets, label: &str, cost
             flex_shrink: 0.0,
             ..default()
         },
-        BackgroundColor(if !can { Color::srgba(0.2, 0.18, 0.22, 0.8) } else if primary { Color::srgba(0.46, 0.29, 0.08, 1.0) } else { Color::srgba(0.12, 0.08, 0.2, 0.95) }),
+        BackgroundColor(if !can { Color::srgba(0.2, 0.18, 0.22, 0.8) } else if primary { Color::srgba(0.46, 0.29, 0.08, 1.0) } else { Color::srgba(0.16, 0.131, 0.112, 0.95) }),
         BorderColor::all(if !can { MUTED.with_alpha(0.5) } else if primary { GOLD_HI } else { GOLD.with_alpha(0.55) }),
         crate::touch::Tappable::Press(b),
     ))
@@ -1662,7 +1662,7 @@ fn draw_vendor(
     commands
         .spawn((
             Node { position_type: PositionType::Absolute, width: percent(100), height: percent(100), justify_content: JustifyContent::Center, align_items: AlignItems::Center, ..default() },
-            BackgroundColor(Color::srgba(0.0, 0.0, 0.02, 0.62)),
+            BackgroundColor(Color::srgba(0.016, 0.013, 0.011, 0.62)),
             GlobalZIndex(45),
             VendorRoot,
             DespawnOnExit(PlayState::Vendor),
@@ -1724,7 +1724,7 @@ fn draw_vendor(
                     if touch {
                         hd.spawn((
                             Node { width: px(46), height: px(46), margin: UiRect::left(px(6)), flex_shrink: 0.0, justify_content: JustifyContent::Center, align_items: AlignItems::Center, border: UiRect::all(px(1.5)), border_radius: BorderRadius::MAX, ..default() },
-                            BackgroundColor(Color::srgba(0.1, 0.07, 0.18, 0.95)),
+                            BackgroundColor(Color::srgba(0.144, 0.118, 0.101, 0.95)),
                             BorderColor::all(GOLD.with_alpha(0.6)),
                             crate::touch::Tappable::Press(Btn::B),
                         ))
@@ -1831,7 +1831,7 @@ fn draw_vendor(
                     if junk > 0 {
                         f.spawn((
                             Node { flex_direction: FlexDirection::Row, column_gap: px(8), align_items: AlignItems::Center, padding: UiRect::axes(px(14), px(7)), border: UiRect::all(px(1.5)), border_radius: BorderRadius::all(px(20)), ..default() },
-                            BackgroundColor(Color::srgba(0.12, 0.08, 0.2, 0.95)),
+                            BackgroundColor(Color::srgba(0.16, 0.131, 0.112, 0.95)),
                             BorderColor::all(GOLD.with_alpha(0.55)),
                             crate::touch::Tappable::Press(Btn::Y),
                         ))
@@ -1947,7 +1947,7 @@ fn spawn_victory(mut commands: Commands, ga: Res<GameAssets>, controls: Res<Cont
     commands
         .spawn((
             Node { position_type: PositionType::Absolute, width: percent(100), height: percent(100), flex_direction: FlexDirection::Column, justify_content: JustifyContent::Center, align_items: AlignItems::Center, row_gap: px(14), padding: UiRect::all(px(60)), ..default() },
-            BackgroundColor(Color::srgba(0.02, 0.01, 0.05, 0.8)),
+            BackgroundColor(Color::srgba(0.04, 0.033, 0.028, 0.8)),
             GlobalZIndex(70),
             VictoryRoot,
             DespawnOnExit(PlayState::Victory),

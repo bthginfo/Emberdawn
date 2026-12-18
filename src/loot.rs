@@ -182,15 +182,13 @@ fn on_enemy_died(
     mut xp: MessageWriter<GainXp>,
     vfxa: Res<VfxAssets>,
     mut quest_ev: MessageWriter<crate::quests::QuestEvent>,
-    settings: Res<crate::settings::Settings>,
-    ptf: Query<&Transform, With<Player>>,
     second: Query<(), With<crate::combat::PlayerTwo>>,
     mut partner: Option<ResMut<crate::save::Partner>>,
     mut notes: MessageWriter<crate::partner::P2Note>,
     orb_assets: Option<Res<OrbAssets>>,
+    ground: Option<Res<crate::ground::GroundAssets>>,
 ) {
     let Ok(pe) = player.single() else { return };
-    let ppos = ptf.single().map(|t| t.translation).unwrap_or(Vec3::ZERO);
     for d in died.read() {
         let Ok((en, u, tf)) = enemies.get(d.entity) else { continue };
         // (in a game for two the second player's kill is the party's as well)
@@ -244,38 +242,15 @@ fn on_enemy_died(
             }
         }
         let loot = roll_loot_ranked(&character, en.id, u.level, u.rank, &mut rng);
+        // (Emberdawn 3.1: the spoils fall onto the ground about the fallen, every piece on its own)
         if !loot.is_empty() {
-            let best = loot.items.iter().map(|i| i.rarity).max().unwrap_or(Rarity::Common);
-            commands.entity(d.entity).try_insert(loot);
-            let sparkle = vfx::fx_quad(&mut commands, &vfxa, vfxa.sparkle.clone(), tf.translation + Vec3::Y * 0.6, Quat::IDENTITY, 999.0, 1.0, 1.0, 1.5, true);
-            commands.entity(sparkle).try_insert((LootSparkle, crate::vfx::Bob { base: tf.translation.y + 0.9, amp: 0.15, speed: 3.0 }));
-            commands.entity(d.entity).add_child(sparkle);
-            commands.entity(sparkle).try_insert(Transform::from_xyz(0.0, 0.9, 0.0).with_scale(Vec3::splat(if best >= Rarity::Rare { 1.6 } else { 1.0 })));
-            if best >= Rarity::Rare {
-                // light pillar in rarity colour
-                let col = best.color().to_linear();
-                let school = match best {
-                    Rarity::Legendary => crate::data::School::Fire,
-                    Rarity::Epic => crate::data::School::Arcane,
-                    _ => crate::data::School::Holy,
-                };
-                // (a rare find's column gold, not the near-white of holy light's brightest step)
-                let mat = vfxa.glow[crate::combat::school_index(school)][if best == Rarity::Rare { 2 } else { 1 }].clone();
-                let beam = commands
-                    .spawn((
-                        Mesh3d(vfxa.quad.clone()),
-                        MeshMaterial3d(mat),
-                        Transform::from_xyz(0.0, 3.0, 0.0).with_scale(Vec3::new(0.9, 7.0, 1.0)),
-                        crate::vfx::Billboard,
-                        LootSparkle,
-                        bevy::light::NotShadowCaster,
-                    ))
-                    .id();
-                commands.entity(d.entity).add_child(beam);
-                let _ = col;
-            }
-            if settings.auto_loot && tf.translation.distance(ppos) < 40.0 {
-                commands.entity(d.entity).try_insert(AutoLoot(0.7));
+            if let Some(ga) = ground.as_ref() {
+                let laid = crate::ground::spill(&mut commands, ga, &vfxa, tf.translation, loot, &mut rng);
+                if tf.translation.x > 1200.0 {
+                    for e in laid {
+                        commands.entity(e).try_insert(crate::dungeon::DungeonPiece);
+                    }
+                }
             }
         }
     }

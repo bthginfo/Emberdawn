@@ -32,8 +32,8 @@ const HINTS: &[HintDef] = &[
     HintDef {
         id: "move",
         title: "Willkommen in Aldmere",
-        lines: &[(Btn::L3, "Linker Stick: Bewegen"), (Btn::R3, "Rechter Stick: Kamera · R3: zentrieren")],
-        touch: &["Linke Bildschirmhälfte: Daumen ziehen zum Laufen", "Rechte Hälfte wischen: Kamera drehen · zwei Finger: Zoom"],
+        lines: &[(Btn::L3, "Linker Stick: Bewegen"), (Btn::R3, "R3: Kamera näher oder weiter")],
+        touch: &["Linke Bildschirmhälfte: Daumen ziehen zum Laufen", "Zwei Finger: Kamera näher oder weiter"],
     },
     HintDef {
         id: "talk",
@@ -47,7 +47,7 @@ const HINTS: &[HintDef] = &[
         lines: &[(Btn::RB, "Ziel wählen (Fähigkeiten wählen auch automatisch)"), (Btn::RT, "RT · X · Y · B: Fähigkeiten, dazwischen greift Ihr von selbst an")],
         touch: &["Großer Knopf unten rechts: Fähigkeit 1", "Runde Knöpfe daneben: weitere Fähigkeiten · Knopf „1/3“: andere Leiste", "Dazwischen greift Ihr von selbst an (abschaltbar in den Optionen)", "Auge-Knopf: nächstes Ziel"],
     },
-    HintDef { id: "loot", title: "Beute!", lines: &[(Btn::A, "Funkelnde Gegner plündern")], touch: &["Zu funkelnden Gegnern laufen und „Plündern“ antippen"] },
+    HintDef { id: "loot", title: "Beute!", lines: &[(Btn::A, "Über die Beute laufen: aufheben")], touch: &["Über leuchtende Beute laufen, Gold sammelt sich von selbst"] },
     HintDef {
         id: "potion",
         title: "Gefahr!",

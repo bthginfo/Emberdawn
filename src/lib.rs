@@ -16,6 +16,7 @@ pub mod events;
 pub mod icons;
 pub mod input;
 pub mod loot;
+pub mod ground;
 pub mod models;
 pub mod npc;
 pub mod pacing;
@@ -147,7 +148,7 @@ pub fn main() {
     .add_plugins((
         combat::CombatPlugin,
         player::PlayerPlugin,
-        loot::LootPlugin,
+        (loot::LootPlugin, ground::GroundPlugin),
         quests::QuestsPlugin,
         npc::NpcPlugin,
         progression::ProgressionPlugin,
