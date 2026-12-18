@@ -84,28 +84,48 @@ pub fn roll_loot_ranked(c: &Character, enemy: crate::data::enemies::En, level: u
         }
         loot.items.push(it);
     };
+    // (Emberdawn: more and better spoils, the rarer kinds the more likely with magic find; a legendary piece now and
+    // then from anyone, more often from the strong)
+    let find = 1.0 + c.equipment.iter().flatten().map(|it| it.stats.find).sum::<f32>().min(300.0) / 100.0;
+    let legendary = |rng: &mut Rng, p: f32| rng.chance(p * find);
     match rank {
         Rank::Normal => {
             let r = rng.f();
-            if r < 0.012 {
+            if legendary(rng, 0.0015) {
+                drop(Rarity::Legendary, &mut loot, rng);
+            } else if r < 0.03 * find {
                 drop(Rarity::Rare, &mut loot, rng);
-            } else if r < 0.10 {
+            } else if r < 0.15 * find.sqrt() + 0.03 * find {
                 drop(Rarity::Uncommon, &mut loot, rng);
-            } else if r < 0.15 {
+            } else if r < 0.24 {
                 drop(Rarity::Common, &mut loot, rng);
             }
         }
         Rank::Elite => {
-            drop(if rng.chance(0.3) { Rarity::Rare } else { Rarity::Uncommon }, &mut loot, rng);
+            drop(if rng.chance((0.45 * find).min(0.9)) { Rarity::Rare } else { Rarity::Uncommon }, &mut loot, rng);
+            if rng.chance(0.5) {
+                drop(Rarity::Uncommon, &mut loot, rng);
+            }
+            if legendary(rng, 0.012) {
+                drop(Rarity::Legendary, &mut loot, rng);
+            }
         }
         Rank::Rare => {
             drop(Rarity::Rare, &mut loot, rng);
-            drop(Rarity::Uncommon, &mut loot, rng);
-        }
-        Rank::Boss => {
-            drop(if rng.chance(0.45) { Rarity::Epic } else { Rarity::Rare }, &mut loot, rng);
             drop(Rarity::Rare, &mut loot, rng);
             drop(Rarity::Uncommon, &mut loot, rng);
+            if legendary(rng, 0.04) {
+                drop(Rarity::Legendary, &mut loot, rng);
+            }
+        }
+        Rank::Boss => {
+            drop(if rng.chance(0.5) { Rarity::Epic } else { Rarity::Rare }, &mut loot, rng);
+            drop(Rarity::Rare, &mut loot, rng);
+            drop(Rarity::Rare, &mut loot, rng);
+            drop(Rarity::Uncommon, &mut loot, rng);
+            if legendary(rng, 0.12) {
+                drop(Rarity::Legendary, &mut loot, rng);
+            }
         }
     }
     // (the great beasts of the Splitterlande, out in the open: a piece of the finest, now and then a legendary one,
@@ -167,6 +187,7 @@ fn on_enemy_died(
     second: Query<(), With<crate::combat::PlayerTwo>>,
     mut partner: Option<ResMut<crate::save::Partner>>,
     mut notes: MessageWriter<crate::partner::P2Note>,
+    orb_assets: Option<Res<OrbAssets>>,
 ) {
     let Ok(pe) = player.single() else { return };
     let ppos = ptf.single().map(|t| t.translation).unwrap_or(Vec3::ZERO);
@@ -192,6 +213,27 @@ fn on_enemy_died(
             xp.write(GainXp { amount: amount as u32, at: Some(tf.translation + Vec3::Y * u.height) });
         }
         quest_ev.write(crate::quests::QuestEvent::Kill(en.id));
+        // (Emberdawn: globes of life, now and then from the common, always from the strong)
+        if let Some(oa) = orb_assets.as_ref() {
+            let n = match u.rank {
+                Rank::Normal => rng.chance(0.13) as u32,
+                Rank::Elite => 1 + rng.chance(0.4) as u32,
+                Rank::Rare => 2,
+                Rank::Boss => 3,
+            };
+            for _ in 0..n {
+                let off = rng.in_circle(1.6);
+                let at = tf.translation + Vec3::new(off.x, 0.5, off.y);
+                commands.spawn((
+                    Mesh3d(oa.mesh.clone()),
+                    MeshMaterial3d(oa.mat.clone()),
+                    Transform::from_translation(at).with_scale(Vec3::splat(0.32)),
+                    HealthOrb { t: 0.0, base: at.y },
+                    bevy::light::NotShadowCaster,
+                    DespawnOnExit(AppState::Playing),
+                ));
+            }
+        }
         // (the second player's spoils are rolled for their own hero, and go straight into their bags: the corpse
         // keeps the first player's)
         if let Some(p) = partner.as_deref_mut() {
@@ -212,7 +254,12 @@ fn on_enemy_died(
             if best >= Rarity::Rare {
                 // light pillar in rarity colour
                 let col = best.color().to_linear();
-                let mat = vfxa.glow[crate::combat::school_index(if best >= Rarity::Epic { crate::data::School::Arcane } else { crate::data::School::Frost })][1].clone();
+                let school = match best {
+                    Rarity::Legendary => crate::data::School::Fire,
+                    Rarity::Epic => crate::data::School::Arcane,
+                    _ => crate::data::School::Holy,
+                };
+                let mat = vfxa.glow[crate::combat::school_index(school)][1].clone();
                 let beam = commands
                     .spawn((
                         Mesh3d(vfxa.quad.clone()),
@@ -421,11 +468,83 @@ fn auto_loot(
     }
 }
 
+// ---------------------------------------------------------------- globes of life (Emberdawn)
+
+/// A red globe of life on the ground: whoever of the heroes runs over it heals a fifth of their life, and so does the
+/// other hero if near. It floats a little, is drawn in by a hero close by, and fades after a minute.
+#[derive(Component)]
+pub struct HealthOrb {
+    pub t: f32,
+    pub base: f32,
+}
+
+#[derive(Resource)]
+pub struct OrbAssets {
+    pub mesh: Handle<Mesh>,
+    pub mat: Handle<StandardMaterial>,
+}
+
+fn orb_assets(mut commands: Commands, mut meshes: ResMut<Assets<Mesh>>, mut mats: ResMut<Assets<StandardMaterial>>) {
+    commands.insert_resource(OrbAssets {
+        mesh: meshes.add(Sphere::new(1.0).mesh().ico(2).unwrap()),
+        mat: mats.add(StandardMaterial { base_color: Color::srgb(0.9, 0.08, 0.06), emissive: LinearRgba::rgb(3.2, 0.25, 0.15), ..default() }),
+    });
+}
+
+/// How much of their life a globe gives back.
+pub const ORB_HEAL: f32 = 0.2;
+
+fn health_orbs(
+    mut commands: Commands,
+    time: Res<Time>,
+    mut orbs: Query<(Entity, &mut HealthOrb, &mut Transform)>,
+    mut heroes: Query<(&Transform, &mut Unit), (Or<(With<Player>, With<crate::combat::PlayerTwo>)>, Without<HealthOrb>)>,
+    mut sfx: MessageWriter<Sfx>,
+) {
+    let dt = time.delta_secs();
+    for (e, mut o, mut tf) in &mut orbs {
+        o.t += dt;
+        if o.t > 60.0 {
+            commands.entity(e).despawn();
+            continue;
+        }
+        // (the nearest living hero draws it in from a few steps away)
+        let near = heroes.iter().filter(|(_, u)| !u.dead).map(|(h, _)| h.translation).min_by(|a, b| a.distance(tf.translation).partial_cmp(&b.distance(tf.translation)).unwrap());
+        let mut taken = false;
+        if let Some(h) = near {
+            let flat = Vec3::new(h.x, tf.translation.y, h.z);
+            let d = flat.distance(tf.translation);
+            if d < 1.3 {
+                taken = true;
+            } else if d < 4.5 {
+                let step = (flat - tf.translation).normalize_or_zero() * (14.0 * dt).min(d);
+                tf.translation += step;
+            }
+        }
+        if taken {
+            let at = tf.translation;
+            for (h, mut u) in &mut heroes {
+                if !u.dead && h.translation.distance(at) < 18.0 {
+                    u.hp = (u.hp + u.max_hp * ORB_HEAL).min(u.max_hp);
+                }
+            }
+            sfx.write(Sfx::at("heal", at));
+            commands.entity(e).despawn();
+            continue;
+        }
+        tf.translation.y = o.base + (o.t * 3.0).sin() * 0.12;
+        let pulse = 0.3 + (o.t * 6.0).sin() * 0.03;
+        tf.scale = Vec3::splat(pulse * (1.0 - ((o.t - 57.0) / 3.0).clamp(0.0, 1.0)));
+    }
+}
+
 pub struct LootPlugin;
 
 impl Plugin for LootPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<PotionCooldown>()
+            .add_systems(Startup, orb_assets)
+            .add_systems(Update, health_orbs.run_if(in_state(AppState::Playing).and_then(sim_running)))
             .add_systems(
                 Update,
                 (on_enemy_died, auto_loot).in_set(crate::combat::CombatSet::React).run_if(in_state(AppState::Playing).and_then(sim_running)),

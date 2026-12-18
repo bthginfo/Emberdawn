@@ -217,6 +217,22 @@ fn stat_lines(it: &Item) -> Vec<(String, Color)> {
     if s.haste > 0.0 {
         v.push((format!("Anlegen: +{:.1} % Tempo", s.haste), GREEN));
     }
+    // (Emberdawn: the rolled properties, in the blue of magic)
+    let blue = Color::srgb(0.55, 0.72, 1.0);
+    for (val, text) in [
+        (s.crit_dmg, format!("+{:.0} % kritischer Schaden", s.crit_dmg)),
+        (s.life_hit as f32, format!("+{} Leben pro Treffer", s.life_hit)),
+        (s.regen as f32, format!("+{} Leben pro Sekunde", s.regen)),
+        (s.speed, format!("+{:.0} % Lauftempo", s.speed)),
+        (s.elite_dmg, format!("+{:.0} % Schaden gegen Elite und Meister", s.elite_dmg)),
+        (s.cdr, format!("−{:.1} % Abklingzeiten", s.cdr)),
+        (s.find, format!("+{:.0} % Chance auf magische Gegenstände", s.find)),
+        (s.all_dmg, format!("+{:.1} % Schaden", s.all_dmg)),
+    ] {
+        if val > 0.0 {
+            v.push((text, blue));
+        }
+    }
     v
 }
 

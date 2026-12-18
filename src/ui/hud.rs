@@ -1011,8 +1011,9 @@ fn update_action_bar(
     mut slot_icons: Query<(&SlotIcon, &mut ImageNode)>,
     mut cds: Query<(&SlotCd, &mut Node)>,
     mut cd_texts: Query<(&SlotCdText, &mut Text)>,
-    locks: Query<(&SlotLock, &Children)>,
+    locks: Query<(&SlotLock, &Children, &ChildOf)>,
     mut lock_texts: Query<&mut Text, Without<SlotCdText>>,
+    mut slot_vis: Query<&mut Visibility>,
     mut clusters: Query<(&Cluster, &mut UiTransform, &mut Node), Without<SlotCd>>,
     mut form_label: Query<(&mut Node, &Children), (With<FormLabel>, Without<SlotCd>, Without<Cluster>)>,
 ) {
@@ -1097,7 +1098,19 @@ fn update_action_bar(
         };
         put(&mut t, shown);
     }
-    for (sl, children) in &locks {
+    // (Emberdawn: a place without a skill the hero can use yet is not shown at all, nor a ring with none in it)
+    let mut ring_used = [false; 3];
+    for (sl, children, parent) in &locks {
+        let usable = bar[sl.0].is_some_and(|a| def(a).level <= character.level && character.knows(a));
+        if usable {
+            ring_used[(sl.0 / 4).min(2)] = true;
+        }
+        if let Ok(mut v) = slot_vis.get_mut(parent.parent()) {
+            let want = if usable { Visibility::Inherited } else { Visibility::Hidden };
+            if *v != want {
+                *v = want;
+            }
+        }
         for c in children.iter() {
             if let Ok(mut t) = lock_texts.get_mut(c) {
                 let shown: String = match bar[sl.0] {
@@ -1113,6 +1126,10 @@ fn update_action_bar(
     let rb = controls.pressed(Btn::RB);
     let held = if rb { 2 } else if lt { 1 } else { 0 };
     for (c, mut tf, mut n) in &mut clusters {
+        let want = if c.0 == 0 || ring_used[c.0.min(2)] { Display::Flex } else { Display::None };
+        if n.display != want {
+            n.display = want;
+        }
         let active = c.0 == held;
         tf.scale = Vec2::splat(if active { 1.06 } else { 0.9 });
         n.margin = UiRect::bottom(px(if active { 6.0 } else { 0.0 }));

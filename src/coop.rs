@@ -330,7 +330,7 @@ fn coop_camera(time: Res<Time<Real>>, coop: Res<Coop>, input: Res<CoopInput>, he
     }
     cam.pitch = crate::player::ISO_PITCH;
     let focus = htf.translation + Vec3::Y * 0.9;
-    let back = Quat::from_euler(EulerRot::YXZ, cam.yaw, cam.pitch, 0.0) * Vec3::Z * 18.0;
+    let back = Quat::from_euler(EulerRot::YXZ, cam.yaw, cam.pitch, 0.0) * Vec3::Z * 22.0;
     let mut eye = focus + back;
     let ground = ground_height(&terrain, eye.x, eye.z) + 0.8;
     eye.y = eye.y.max(ground);

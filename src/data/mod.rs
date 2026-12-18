@@ -177,8 +177,8 @@ impl Rarity {
         match self {
             Rarity::Poor => Color::srgb_u8(0x9d, 0x9d, 0x9d),
             Rarity::Common => Color::srgb_u8(0xf6, 0xf0, 0xe4),
-            Rarity::Uncommon => Color::srgb_u8(0x2e, 0xe0, 0x3a),
-            Rarity::Rare => Color::srgb_u8(0x3a, 0x8c, 0xff),
+            Rarity::Uncommon => Color::srgb_u8(0x5c, 0x9a, 0xff),
+            Rarity::Rare => Color::srgb_u8(0xff, 0xdd, 0x40),
             Rarity::Epic => Color::srgb_u8(0xb4, 0x5c, 0xff),
             Rarity::Legendary => Color::srgb_u8(0xff, 0x8c, 0x1a),
         }
@@ -187,7 +187,7 @@ impl Rarity {
         match self {
             Rarity::Poor => "Schlecht",
             Rarity::Common => "Gewöhnlich",
-            Rarity::Uncommon => "Ungewöhnlich",
+            Rarity::Uncommon => "Magisch",
             Rarity::Rare => "Selten",
             Rarity::Epic => "Episch",
             Rarity::Legendary => "Legendär",

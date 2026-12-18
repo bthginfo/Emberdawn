@@ -182,6 +182,13 @@ pub fn compute_stats(c: &Character, auras: &Auras) -> (Stats, f32, f32) {
     s.weapon_speed = weapon.2;
     s.spell_base = 8.0 + 3.2 * l + s.power * 0.55;
     s.regen_mult = regen;
+    // (Emberdawn: the rolled properties of the gear)
+    s.crit_dmg = gear.crit_dmg;
+    s.life_hit = gear.life_hit as f32;
+    s.regen_flat = gear.regen as f32;
+    s.elite_dmg = gear.elite_dmg;
+    s.dmg_mult += gear.all_dmg / 100.0;
+    s.speed_mult *= 1.0 + gear.speed.min(40.0) / 100.0;
     let max_hp = (40.0 + l * 12.0 + sta * 6.0) * hp_mult;
     let max_res = match c.class.resource() {
         ResourceKind::Mana => 60.0 + l * 15.0 + int * 8.0,
@@ -419,14 +426,15 @@ fn regen(time: Res<Time>, mut q: Query<(&mut Unit, &Stats), With<Caster>>) {
         }
         let ooc = !u.in_combat();
         let hp_rate = if ooc { 0.06 } else { 0.004 };
-        u.hp = (u.hp + u.max_hp * hp_rate * dt).min(u.max_hp);
+        u.hp = (u.hp + (u.max_hp * hp_rate + s.regen_flat) * dt).min(u.max_hp);
         match u.res_kind {
             ResourceKind::Mana => {
-                let r = if ooc { 0.07 } else { 0.015 } * s.regen_mult;
+                // (Emberdawn: more in a fight, for the brisker casting)
+                let r = if ooc { 0.07 } else { 0.03 } * s.regen_mult;
                 u.res = (u.res + u.max_res * r * dt).min(u.max_res);
             }
             ResourceKind::Focus => {
-                u.res = (u.res + 11.0 * s.regen_mult * (1.0 + s.haste / 100.0) * dt).min(u.max_res);
+                u.res = (u.res + 15.0 * s.regen_mult * (1.0 + s.haste / 100.0) * dt).min(u.max_res);
             }
             ResourceKind::Rage => {
                 if ooc {
@@ -997,6 +1005,32 @@ fn safety_net(terrain: Res<Terrain>, mut q: Query<(&mut Transform, &Mover), Or<(
 
 pub struct PlayerPlugin;
 
+/// The glowing ring under a hero (Emberdawn: from high above the hero has to be found at a glance among the foes):
+/// gold for the first, blue for the second.
+#[derive(Component)]
+pub struct HeroRing;
+
+fn hero_ring(
+    mut commands: Commands,
+    heroes: Query<(Entity, Has<crate::combat::PlayerTwo>), Or<(Added<Player>, Added<crate::combat::PlayerTwo>)>>,
+    mut meshes: ResMut<Assets<Mesh>>,
+    mut mats: ResMut<Assets<StandardMaterial>>,
+) {
+    for (e, second) in &heroes {
+        let col = if second { Color::srgba(0.35, 0.7, 1.0, 0.75) } else { Color::srgba(1.0, 0.78, 0.3, 0.75) };
+        let ring = commands
+            .spawn((
+                Mesh3d(meshes.add(Annulus::new(0.62, 0.78).mesh().resolution(40).build())),
+                MeshMaterial3d(mats.add(StandardMaterial { base_color: col, emissive: LinearRgba::from(col) * 1.5, unlit: true, alpha_mode: AlphaMode::Blend, ..default() })),
+                Transform::from_xyz(0.0, 0.06, 0.0).with_rotation(Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2)),
+                bevy::light::NotShadowCaster,
+                HeroRing,
+            ))
+            .id();
+        commands.entity(e).add_child(ring);
+    }
+}
+
 impl Plugin for PlayerPlugin {
     fn build(&self, app: &mut App) {
         app.add_message::<RefreshPlayerLook>()
@@ -1009,6 +1043,7 @@ impl Plugin for PlayerPlugin {
                     .run_if(in_state(AppState::Playing).and_then(crate::states::sim_running)),
             )
             .add_systems(Update, drive_steed.run_if(in_state(AppState::Playing)))
+            .add_systems(Update, hero_ring)
             .add_systems(PostUpdate, update_camera.before(bevy::transform::TransformSystems::Propagate).run_if(in_state(AppState::Playing)));
         let _ = in_world;
     }

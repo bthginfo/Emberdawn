@@ -91,6 +91,14 @@ pub struct Stats {
     pub regen_mult: f32,
     /// talents that make one ability stronger: (ability, +fraction)
     pub ab_bonus: Vec<(crate::data::abilities::Ab, f32)>,
+    /// Emberdawn, from gear: % more damage on a critical hit
+    pub crit_dmg: f32,
+    /// life gained with every hit that lands
+    pub life_hit: f32,
+    /// life gained each second
+    pub regen_flat: f32,
+    /// % more damage against elites, champions and masters
+    pub elite_dmg: f32,
 }
 
 impl Default for Stats {
@@ -110,6 +118,10 @@ impl Default for Stats {
             spell_base: 10.0,
             regen_mult: 1.0,
             ab_bonus: Vec::new(),
+            crit_dmg: 0.0,
+            life_hit: 0.0,
+            regen_flat: 0.0,
+            elite_dmg: 0.0,
         }
     }
 }
@@ -237,8 +249,11 @@ fn apply_damage(
     rolling: Query<&crate::player::Mover>,
 ) {
     let list: Vec<DamageMsg> = msgs.read().copied().collect();
+    let mut life_back: Vec<(Entity, f32)> = Vec::new();
     for m in list {
         let src_info = m.src.and_then(|s| units.get(s).ok()).map(|(u, _, a)| (u.level, u.alive(), a.map(|a| a.dmg_mult()).unwrap_or(1.0)));
+        // (Emberdawn: what a hero's gear adds to their blows: harder crits, more against the strong, life drawn back)
+        let hero_src = m.src.filter(|s| heroes.contains(*s)).and_then(|s| units.get(s).ok()).map(|(_, st, _)| (st.crit_dmg, st.elite_dmg, st.life_hit));
         let src_level = src_info.map(|x| x.0).unwrap_or(1);
         let src_alive = src_info.map(|x| x.1).unwrap_or(true);
         // (what weakens or strengthens whoever strikes: a roar that cows the foes, a pet's frenzy; the hero's own is in
@@ -270,6 +285,19 @@ fn apply_damage(
         // through, a companion's shield wall; the hero's own is in their stats already)
         let aura_taken = if heroes.contains(m.dst) { 1.0 } else { auras.as_ref().map(|a| a.taken_mult()).unwrap_or(1.0) };
         let mut amount = m.amount * stats.taken_mult * src_mult * aura_taken;
+        if let Some((cd, ed, lh)) = hero_src.filter(|_| m.kind != DmgKind::Heal) {
+            if m.crit {
+                amount *= 1.0 + cd / 100.0;
+            }
+            if unit.rank >= Rank::Elite {
+                amount *= 1.0 + ed / 100.0;
+            }
+            if lh > 0.0 && m.kind != DmgKind::Periodic {
+                if let Some(s) = m.src {
+                    life_back.push((s, lh));
+                }
+            }
+        }
         if m.school == School::Physical {
             amount *= 1.0 - armor_reduction(stats.armor, src_level);
         }
@@ -315,6 +343,14 @@ fn apply_damage(
             unit.hp = 0.0;
             unit.dead = true;
             died.write(Died { entity: m.dst, killer: m.src });
+        }
+    }
+    // (Emberdawn: life drawn back by the blows that landed, quietly, without a number for each)
+    for (e, lh) in life_back {
+        if let Ok((mut u, _, _)) = units.get_mut(e) {
+            if !u.dead {
+                u.hp = (u.hp + lh).min(u.max_hp);
+            }
         }
     }
 }

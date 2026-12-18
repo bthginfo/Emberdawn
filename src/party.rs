@@ -311,7 +311,8 @@ impl Role {
 #[allow(clippy::too_many_arguments)]
 pub fn spawn_party(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes: &mut Assets<Mesh>, c: &Character, at: Vec3, yaw: f32, party: &[Comp]) -> Vec<Entity> {
     let mut out = Vec::new();
-    for (slot, id) in party.iter().take(3).enumerate() {
+    // (Emberdawn: one follower walks with the hero; the others wait in town)
+    for (slot, id) in party.iter().take(1).enumerate() {
         let d = def(*id);
         let k = kit(*id, c);
         let (mut stats, mut max_hp, _) = crate::player::compute_stats(&k, &Auras::default());

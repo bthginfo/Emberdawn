@@ -22,7 +22,10 @@ use bevy::ecs::system::SystemParam;
 use bevy::platform::collections::HashMap;
 use bevy::prelude::*;
 
-pub const GCD: f32 = 1.2;
+/// (Emberdawn: a brisker fight than Emberwake's 1.2 s)
+pub const GCD: f32 = 0.8;
+/// Emberdawn: cast times are this share of those in the ability data.
+pub const CAST_TEMPO: f32 = 0.6;
 
 #[derive(Clone, Debug)]
 pub struct Cast {
@@ -91,11 +94,13 @@ pub fn talent_cast_reduction(c: &Character, ab: Ab) -> f32 {
 }
 
 pub fn effective_cooldown(c: &Character, ab: Ab) -> f32 {
-    (def(ab).cooldown - talent_cd_reduction(c, ab)).max(0.0)
+    // (Emberdawn: shorter cooldowns from gear, at most a third off)
+    let cdr: f32 = c.equipment.iter().flatten().map(|it| it.stats.cdr).sum::<f32>().min(33.0);
+    ((def(ab).cooldown - talent_cd_reduction(c, ab)) * (1.0 - cdr / 100.0)).max(0.0)
 }
 
 pub fn effective_cast(c: &Character, ab: Ab, stats: &Stats) -> f32 {
-    ((def(ab).cast - talent_cast_reduction(c, ab)).max(0.0)) * stats.haste_mult()
+    ((def(ab).cast - talent_cast_reduction(c, ab)).max(0.0)) * CAST_TEMPO * stats.haste_mult()
 }
 
 /// Resource cost in absolute units.

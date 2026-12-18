@@ -122,6 +122,34 @@ pub enum EliteKind {
     Mender,
     /// lays shields on the pack: kill it first
     Shielder,
+    // ---- Emberdawn: the ways of champions
+    /// leaves burning ground where it walks
+    Molten,
+    /// sets rings of frost about its prey, which burst after a moment
+    Frozen,
+    /// lays pools of shadow under its prey
+    Desecrator,
+    /// fast and furious from the start
+    Swift,
+}
+
+impl EliteKind {
+    /// What a champion of this kind is called after (Emberdawn): "Wolf der Glut".
+    pub fn champion_title(self) -> &'static str {
+        match self {
+            EliteKind::Cleave => "der Klinge",
+            EliteKind::Nova => "des Bebens",
+            EliteKind::Warcry => "des Zorns",
+            EliteKind::Mender => "der Heilung",
+            EliteKind::Shielder => "des Schildes",
+            EliteKind::Molten => "der Glut",
+            EliteKind::Frozen => "des Frosts",
+            EliteKind::Desecrator => "der Schändung",
+            EliteKind::Swift => "der Raserei",
+        }
+    }
+    /// The ways a pack of champions may have.
+    pub const CHAMPION: [EliteKind; 7] = [EliteKind::Molten, EliteKind::Frozen, EliteKind::Desecrator, EliteKind::Swift, EliteKind::Nova, EliteKind::Cleave, EliteKind::Shielder];
 }
 
 #[derive(Clone, Copy, Debug)]

@@ -76,17 +76,20 @@ pub struct DungeonRecord {
     pub best: u32,
     #[serde(default)]
     pub best_time: f32,
+    /// the deepest level of it reached (Emberdawn)
+    #[serde(default)]
+    pub deepest: u32,
 }
 
 pub fn record(c: &Character, id: DungeonId) -> DungeonRecord {
-    c.dungeons.iter().find(|r| r.id == id).cloned().unwrap_or(DungeonRecord { id, normal: 0, heroic: 0, key: 0, best: 0, best_time: 0.0 })
+    c.dungeons.iter().find(|r| r.id == id).cloned().unwrap_or(DungeonRecord { id, normal: 0, heroic: 0, key: 0, best: 0, best_time: 0.0, deepest: 0 })
 }
 
 fn record_mut(c: &mut Character, id: DungeonId) -> &mut DungeonRecord {
     if let Some(i) = c.dungeons.iter().position(|r| r.id == id) {
         &mut c.dungeons[i]
     } else {
-        c.dungeons.push(DungeonRecord { id, normal: 0, heroic: 0, key: 0, best: 0, best_time: 0.0 });
+        c.dungeons.push(DungeonRecord { id, normal: 0, heroic: 0, key: 0, best: 0, best_time: 0.0, deepest: 0 });
         c.dungeons.last_mut().unwrap()
     }
 }
@@ -184,10 +187,27 @@ pub struct Run {
     pub done: bool,
     /// the level of its foes
     pub level: u32,
+    /// how deep down: 1 the hall as one comes in, each rift below it one more (Emberdawn)
+    pub depth: u32,
     /// seconds for the moods' strikes
     quake: f32,
     volcano: f32,
     veil: f32,
+}
+
+/// The depth the next visit starts at (set by a rift to the level below; 0: the top).
+#[derive(Resource, Default)]
+pub struct NextDepth(pub u32);
+
+/// The rift down to the next level of a hall, opened when its last master falls: walking into it lays the hall out
+/// anew, a level deeper, with stronger foes and better spoils.
+#[derive(Component)]
+pub struct Descent;
+
+/// How much stronger the foes are at a depth (life, blows) and how many levels higher.
+pub fn depth_scale(depth: u32) -> (f32, f32, u32) {
+    let k = depth.saturating_sub(1) as i32;
+    (1.12f32.powi(k), 1.07f32.powi(k), k as u32)
 }
 
 /// Every piece of a hall (taken down when the hero leaves).
@@ -249,6 +269,13 @@ fn apply_scaling(mut commands: Commands, mut q: Query<(Entity, &Scaled, &mut Uni
         }
         commands.entity(e).remove::<Scaled>();
     }
+}
+
+/// Make a foe one of a pack of champions (Emberdawn): tougher, worth more, and with a way of its kind. `hp` and `dmg`
+/// are the pack's own scaling, which this multiplies.
+pub fn make_champion(commands: &mut Commands, e: Entity, en: crate::data::enemies::En, kind: EliteKind, hp: f32, dmg: f32, rng: &mut Rng) {
+    let name: &'static str = Box::leak(format!("{} {}", crate::data::enemies::def(en).name, kind.champion_title()).into_boxed_str());
+    commands.entity(e).insert((Elite { kind, cd: rng.range(2.0, 5.0), cried: false }, Scaled { hp: hp * 2.4, dmg: dmg * 1.2, elite: Some((name, Rank::Elite, 1.12)) }));
 }
 
 /// A pack's leader, or a rare master: what it does, and when next.
@@ -324,6 +351,41 @@ fn elite_ai(
                 en.cast = Some(crate::combat::ai::EnemyCast { name: "Heilung der Schar", elapsed: 0.0, time: 2.6, kind: crate::combat::ai::CastKind::GroupHeal });
                 anim.hold = Some(crate::assets::Anim::CastLoop);
                 vfx::hand_sigil_on(&mut commands, e, Vec3::new(0.0, u.height * 0.65, 0.75), School::Nature, 2.2, 2.8, 1.2);
+            }
+            EliteKind::Molten if el.cd <= 0.0 => {
+                el.cd = 1.4;
+                let mut g = GroundEffect::new(e, Faction::Hostile, pos, 2.1, hit * 0.3, School::Fire);
+                g.delay = 0.7;
+                g.ticks = 6;
+                g.interval = 0.6;
+                g.telegraph = Some(vfx::telegraph(&mut commands, &vfxa, &mut meshes, pos, Shape::Circle, 2.1, 0.7));
+                commands.spawn((g, DespawnOnExit(AppState::Playing)));
+                vfx::ground_sigil(&mut commands, &vfxa, pos, 2.1, School::Fire, 4.3);
+            }
+            EliteKind::Frozen if el.cd <= 0.0 && tp.distance(pos) < 22.0 => {
+                el.cd = 7.0;
+                for k in 0..3 {
+                    let a = k as f32 * 2.1 + el.cd;
+                    let at = tp + Vec3::new(a.cos(), 0.0, a.sin()) * if k == 0 { 0.0 } else { 3.2 };
+                    let mut g = GroundEffect::new(e, Faction::Hostile, at, 2.6, hit * 1.5, School::Frost);
+                    g.delay = 1.7;
+                    g.telegraph = Some(vfx::telegraph(&mut commands, &vfxa, &mut meshes, at, Shape::Circle, 2.6, 1.7));
+                    commands.spawn((g, DespawnOnExit(AppState::Playing)));
+                }
+                sfx.write(Sfx::at("telegraph", tp));
+            }
+            EliteKind::Desecrator if el.cd <= 0.0 && tp.distance(pos) < 22.0 => {
+                el.cd = 5.5;
+                let mut g = GroundEffect::new(e, Faction::Hostile, tp, 2.6, hit * 0.4, School::Shadow);
+                g.delay = 0.9;
+                g.ticks = 7;
+                g.interval = 0.5;
+                g.telegraph = Some(vfx::telegraph(&mut commands, &vfxa, &mut meshes, tp, Shape::Circle, 2.6, 0.9));
+                commands.spawn((g, DespawnOnExit(AppState::Playing)));
+                vfx::ground_sigil(&mut commands, &vfxa, tp, 2.6, School::Shadow, 4.4);
+            }
+            EliteKind::Swift => {
+                en.enraged = true;
             }
             EliteKind::Shielder if el.cd <= 0.0 => {
                 el.cd = 13.0;
@@ -732,11 +794,19 @@ fn build(commands: &mut Commands, ra: &mut Raise, colliders: &mut Colliders, d: 
                         for t in [-0.5f32, 0.5] {
                             let sz = rng.range(1.5, 2.2);
                             let at = Vec2::new(ex, ez) + along * (t * 2.0 + rng.range(-0.4, 0.4)) + out * (sz * 0.8 + 1.1);
-                            rock_facing(&mut rocks, Vec3::new(at.x - rc.x, 2.0 + sz * 0.5, at.y - rc.y), Vec3::new(sz * 1.2, sz * 1.1, sz * 0.8), rock_col * rng.range(0.78, 1.0), yaw, &mut rng);
+                            rock_facing(&mut rocks, Vec3::new(at.x - rc.x, 1.4 + sz * 0.35, at.y - rc.y), Vec3::new(sz * 1.2, sz * 0.8, sz * 0.8), rock_col * rng.range(0.78, 1.0), yaw, &mut rng);
                         }
                     } else {
                         let w = k.wall[((cx * 3 + cz * 5 + nx).rem_euclid(31) as usize) % k.wall.len()];
-                        put(commands, w, ex, ez, yaw, 0.0);
+                        let scene: Handle<bevy::world_serialization::WorldAsset> = server.load(GltfAssetLabel::Scene(0).from_asset(w));
+                        commands.spawn((
+                            WorldAssetRoot(scene),
+                            Transform::from_xyz(o.x + ex, o.y, o.z + ez).with_rotation(Quat::from_rotation_y(yaw)),
+                            crate::world::towns::WorldModel,
+                            DungeonPiece,
+                            TallWall,
+                            DespawnOnExit(AppState::Playing),
+                        ));
                         torch += 1;
                         if torch % 3 == 0 {
                             let inward = -out * 0.4;
@@ -753,6 +823,7 @@ fn build(commands: &mut Commands, ra: &mut Raise, colliders: &mut Colliders, d: 
                 Transform::from_xyz(o.x + rc.x, o.y, o.z + rc.y),
                 bevy::light::NotShadowCaster,
                 DungeonPiece,
+                RoomRocks { x0: o.x + room.x0 as f32 * 4.0, z0: o.z + room.z0 as f32 * 4.0, x1: o.x + room.x1 as f32 * 4.0, z1: o.z + room.z1 as f32 * 4.0 },
                 DespawnOnExit(AppState::Playing),
             ));
         }
@@ -1014,19 +1085,25 @@ pub fn hard_level(d: &DungeonDef, c: &Character) -> u32 {
 }
 
 /// People a hall: its packs about their places, and its three masters.
-fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes: &mut Assets<Mesh>, d: &DungeonDef, diff: Difficulty, aff: &[Affix], c: &Character) {
-    let mut rng = Rng::new(d.id as u64 * 31 + crate::save::now_secs());
+#[allow(clippy::too_many_arguments)]
+fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes: &mut Assets<Mesh>, d: &DungeonDef, diff: Difficulty, aff: &[Affix], c: &Character, depth: u32) {
+    let mut rng = Rng::new(d.id as u64 * 31 + crate::save::now_secs() + d.seed);
     let (hp, dmg) = diff.scale();
+    let (dh, dd, up) = depth_scale(depth);
+    let (hp, dmg) = (hp * dh, dmg * dd);
+    let top = crate::data::quests::MAX_LEVEL;
     let (lo, hi) = match diff {
-        Difficulty::Normal => d.levels,
-        _ => (hard_level(d, c), hard_level(d, c)),
+        Difficulty::Normal => ((d.levels.0 + up).min(top), (d.levels.1 + up).min(top)),
+        _ => ((hard_level(d, c) + up).min(top), (hard_level(d, c) + up).min(top)),
     };
-    // (a hall is for a party of four: its foes are made for one; a hero who comes alone has them a little easier)
-    let party = c.party.len().min(3) as f32;
+    // (a hall is made for a hero and one follower (Emberdawn); one who comes alone has it a little easier)
+    let party = c.party.len().min(1) as f32;
     let group = 0.55 + 0.15 * party;
     for p in d.packs {
         let n: u32 = p.mobs.iter().map(|m| m.1).sum();
         let mut i = 0;
+        // (Emberdawn: one pack in five, without a leader of its own, is a pack of champions)
+        let champions = (p.elite.is_none() && rng.chance(0.2)).then(|| *rng.pick(&EliteKind::CHAMPION));
         for (en, count) in p.mobs {
             for _ in 0..*count {
                 let a = i as f32 / n as f32 * std::f32::consts::TAU + rng.range(-0.3, 0.3);
@@ -1038,7 +1115,18 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
                 let level = if lo == hi { lo } else { rng.int(lo as i32, hi as i32 - 1) as u32 };
                 let e = spawn_enemy(commands, server, pa, meshes, *en, level, d.world(at), usize::MAX);
                 let fort = if aff.contains(&Affix::Fortified) { 1.25 } else { 1.0 };
-                commands.entity(e).insert((DungeonMob { boss: None }, DungeonPiece, Scaled { hp: hp * 0.7 * fort * group, dmg: dmg * 0.75 * (0.9 + 0.1 * party / 3.0), elite: None }));
+                let (mh, md) = (hp * 0.7 * fort * group, dmg * 0.75 * (0.9 + 0.1 * party / 3.0));
+                commands.entity(e).insert((DungeonMob { boss: None }, DungeonPiece));
+                // (a pack of champions is fewer: three or four of it)
+                if let Some(kind) = champions {
+                    if i < 4 {
+                        make_champion(commands, e, *en, kind, mh, md, &mut rng);
+                    } else {
+                        commands.entity(e).despawn();
+                    }
+                } else {
+                    commands.entity(e).insert(Scaled { hp: mh, dmg: md, elite: None });
+                }
                 i += 1;
             }
         }
@@ -1057,10 +1145,7 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
         }
     }
     for (i, (en, at)) in d.bosses.iter().enumerate() {
-        let level = match diff {
-            Difficulty::Normal => d.levels.1,
-            _ => hard_level(d, c),
-        };
+        let level = hi;
         let e = spawn_enemy(commands, server, pa, meshes, *en, level, d.world(*at), usize::MAX);
         let ty = if aff.contains(&Affix::Tyrannical) { (1.3, 1.15) } else { (1.0, 1.0) };
         // (the throne's masters are a raid's: tougher, and they hit harder)
@@ -1097,6 +1182,7 @@ fn come_and_go(
     mut built: ResMut<BuiltHalls>,
     mut fade: ResMut<crate::ui::ScreenFade>,
     coop: Option<Res<crate::coop::Coop>>,
+    mut next_depth: ResMut<NextDepth>,
 ) {
     let Ok((mut tf, mut mv)) = player.single_mut() else { return };
     let p = Vec2::new(tf.translation.x, tf.translation.z);
@@ -1130,7 +1216,9 @@ fn come_and_go(
                 built.0.push(d.id);
             }
             let aff = affixes(diff, today());
-            people(&mut commands, &b.server, &b.pa, &mut b.meshes, d, diff, &aff, &character);
+            let depth = next_depth.0.max(1);
+            next_depth.0 = 0;
+            people(&mut commands, &b.server, &b.pa, &mut b.meshes, d, diff, &aff, &character, depth);
             let start = d.world(d.start);
             // (with a second player, their companion takes a place in the party, and no companion comes twice)
             let mut party_list = character.party.clone();
@@ -1138,17 +1226,19 @@ fn come_and_go(
                 let theirs = co.companion();
                 if let Some(i) = party_list.iter().position(|c| *c == theirs) {
                     party_list.remove(i);
-                } else if party_list.len() >= 3 {
+                } else if !party_list.is_empty() {
+                    // (two heroes go without a follower)
                     party_list.pop();
                 }
             }
             party::spawn_party(&mut commands, &b.server, &b.pa, &mut b.meshes, &character, start, std::f32::consts::PI, &party_list);
-            toasts.write(Toast::zone(d.name, &format!("Dungeon · {}", diff.name())));
+            let deep = if depth > 1 { format!(" · Tiefe {depth}") } else { String::new() };
+            toasts.write(Toast::zone(d.name, &format!("Dungeon · {}{deep}", diff.name())));
             if !aff.is_empty() {
                 toasts.write(Toast::info(&format!("Launen des Glutpfads: {}", aff.iter().map(|a| a.name()).collect::<Vec<_>>().join(", "))));
             }
-            let level = if diff == Difficulty::Normal { d.levels.1 } else { hard_level(d, &character) };
-            commands.insert_resource(Run { id: d.id, diff, affixes: aff, t: 0.0, deaths: 0, killed: [false; 8], done: false, quake: 20.0, volcano: 8.0, veil: 35.0, level });
+            let level = (if diff == Difficulty::Normal { d.levels.1 } else { hard_level(d, &character) } + depth_scale(depth).2).min(crate::data::quests::MAX_LEVEL);
+            commands.insert_resource(Run { id: d.id, diff, affixes: aff, t: 0.0, deaths: 0, killed: [false; 8], done: false, quake: 20.0, volcano: 8.0, veil: 35.0, level, depth });
         }
         // (out of one hall and straight into another, or out into the world: the hall, its foes and the party go)
         (Some(d), Some(r)) if r.id != d.id => {
@@ -1388,6 +1478,7 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
     let mut lines = vec![format!("+{marks} Glutmarken{}", if first_today { " (Tagesbonus ×2)" } else { "" })];
     {
         let r = record_mut(c, d.id);
+        r.deepest = r.deepest.max(run.depth);
         match run.diff {
             Difficulty::Normal => r.normal += 1,
             Difficulty::Heroic => {
@@ -1437,7 +1528,7 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
     };
     c.add_mat(crate::data::crafting::Mat::EmberCrystal, crystals);
     lines.push(format!("+{crystals} Glutkristall"));
-    for id in c.party.clone() {
+    for id in c.party.iter().take(1).copied().collect::<Vec<_>>() {
         let before = party::bond_level(c, id);
         party::add_bond(c, id);
         let after = party::bond_level(c, id);
@@ -1452,6 +1543,13 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
     if !matches!(run.diff, Difficulty::Normal) && rng.chance(0.35) {
         loot.items.push(spoil(c, run.diff, d, rng));
     }
+    // (Emberdawn: the deeper, the fuller the chest; from the third depth down one piece in it is epic)
+    for k in 1..run.depth.min(5) {
+        if rng.chance(0.6) {
+            loot.items.push(spoil_at_least(c, run.diff, d, rng, if k >= 2 { Rarity::Epic } else { Rarity::Rare }));
+        }
+    }
+    loot.gold += (loot.gold as f32 * 0.5 * run.depth.saturating_sub(1) as f32) as u64;
     let chest_at = at + Vec3::new(0.0, 0.0, 3.0);
     let scene: Handle<bevy::world_serialization::WorldAsset> = server.load(GltfAssetLabel::Scene(0).from_asset("models/dungeon/chest_gold.glb"));
     let chest = commands
@@ -1469,10 +1567,59 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
     let seal = crate::magic::seal::Seal::new(School::Holy, 1.5, 1.6, f32::INFINITY).spin(0.35).strength(0.95);
     let s = crate::magic::seal::spawn(commands, seal, Transform::from_translation(out + Vec3::Y * 1.7), None);
     commands.entity(s).insert(DungeonPiece);
+    // (Emberdawn: and on the other side a rift down, into the hall laid out anew one level deeper)
+    if !d.id.is_raid() {
+        let down = at + Vec3::new(-4.0, 0.0, 0.0);
+        commands.spawn((Transform::from_translation(down), Visibility::default(), Descent, DungeonPiece, DespawnOnExit(AppState::Playing)));
+        let rift = crate::magic::seal::Seal::new(School::Fire, 1.5, 1.6, f32::INFINITY).spin(-0.5).strength(1.0).on_ground();
+        let s = crate::magic::seal::spawn(commands, rift, Transform::from_translation(down + Vec3::Y * 0.05), None);
+        commands.entity(s).insert(DungeonPiece);
+        toasts.write(Toast::info(&format!("Ein Glutriss öffnet sich: hinein geht es zur Tiefe {}", run.depth + 1)));
+    }
+}
+
+/// Walking into the rift: down to the next level of the hall, laid out anew.
+#[allow(clippy::too_many_arguments)]
+fn descend(
+    mut commands: Commands,
+    rifts: Query<&Transform, (With<Descent>, Without<Player>)>,
+    player: Query<&Transform, With<Player>>,
+    run: Option<Res<Run>>,
+    mut plan: ResMut<Plan>,
+    mut travel: ResMut<PendingTravel>,
+    mut next_depth: ResMut<NextDepth>,
+    pieces: Query<Entity, With<DungeonPiece>>,
+    floors: Query<Entity, With<DungeonFloor>>,
+    comps: Query<Entity, With<Companion>>,
+    mut fade: ResMut<crate::ui::ScreenFade>,
+    mut sfx: MessageWriter<crate::audio::Sfx>,
+) {
+    let Some(run) = run else { return };
+    let Ok(p) = player.single() else { return };
+    if travel.0.is_some() || !rifts.iter().any(|r| r.translation.xz().distance(p.translation.xz()) < 1.6) {
+        return;
+    }
+    for e in &pieces {
+        commands.entity(e).despawn();
+    }
+    for e in &floors {
+        commands.entity(e).despawn();
+    }
+    party::despawn_party(&mut commands, &comps);
+    next_depth.0 = run.depth + 1;
+    enter(&mut plan, &mut travel, run.id, run.diff);
+    commands.remove_resource::<Run>();
+    fade.start(0.8);
+    sfx.write(crate::audio::Sfx::ui("portal"));
 }
 
 /// A piece of gear from the chest: better the harder the way.
 fn spoil(c: &Character, diff: Difficulty, d: &DungeonDef, rng: &mut Rng) -> Item {
+    spoil_at_least(c, diff, d, rng, Rarity::Rare)
+}
+
+/// A piece of gear from the chest, at least this fine.
+fn spoil_at_least(c: &Character, diff: Difficulty, d: &DungeonDef, rng: &mut Rng, floor: Rarity) -> Item {
     let slot = items::random_slot(rng);
     let (level, rarity) = match diff {
         Difficulty::Normal => (c.level.min(d.levels.1 + 1), Rarity::Rare),
@@ -1491,7 +1638,7 @@ fn spoil(c: &Character, diff: Difficulty, d: &DungeonDef, rng: &mut Rng) -> Item
     } else {
         (level, rarity)
     };
-    let mut it = items::generate_equipment(level, rarity, slot, c.class, rng);
+    let mut it = items::generate_equipment(level, rarity.max(floor), slot, c.class, rng);
     it.req_level = it.req_level.min(crate::data::quests::MAX_LEVEL);
     // (a piece of the dungeon's set: its look is the dungeon's, on every way through it)
     it.look = items::set_of(d.id);
@@ -1542,14 +1689,41 @@ pub fn upgrade(it: &mut Item) {
 
 /// Only the near part of a hall is drawn: its pieces further than this from the hero are hidden (the walls between
 /// hide them anyway, and the GPU of a tablet is spared drawing a thousand of them).
-const DRAW_NEAR: f32 = 64.0;
+const DRAW_NEAR: f32 = 48.0;
+
+/// A wall of a hall built at full height (on the sides away from the camera): hidden while it stands between the
+/// camera and the hero (Emberdawn).
+#[derive(Component)]
+pub struct TallWall;
+
+/// The rocks along the walls of one room of a cave (world box of the room): hidden while the room lies between the
+/// camera and the hero.
+#[derive(Component)]
+pub struct RoomRocks {
+    pub x0: f32,
+    pub z0: f32,
+    pub x1: f32,
+    pub z1: f32,
+}
+
+/// Does something at `p` stand between the camera and a hero at `hero` (the camera looks from `ISO_YAW`)? `along` is
+/// how far in front of the hero it may begin, `wide` how far to the side it may be.
+fn before_hero(p: Vec2, hero: Vec2, along_min: f32, wide: f32) -> bool {
+    let y = crate::player::ISO_YAW;
+    let toward_eye = Vec2::new(y.sin(), y.cos());
+    let d = p - hero;
+    let along = d.dot(toward_eye);
+    let side = (d - toward_eye * along).length();
+    along > along_min && along < 16.0 && side < wide
+}
 
 fn cull_pieces(
     time: Res<Time>,
     mut acc: Local<f32>,
     run: Option<Res<Run>>,
     player: Query<&Transform, With<Player>>,
-    mut pieces: Query<(&Transform, &mut Visibility), (With<DungeonPiece>, Without<Player>, Without<Unit>)>,
+    mut pieces: Query<(&Transform, &mut Visibility, Has<TallWall>, Option<&RoomRocks>), (With<DungeonPiece>, Without<Player>, Without<Unit>)>,
+    second: Query<&Transform, (With<crate::combat::PlayerTwo>, Without<DungeonPiece>)>,
 ) {
     if run.is_none() {
         return;
@@ -1558,12 +1732,25 @@ fn cull_pieces(
     if *acc > 0.0 {
         return;
     }
-    *acc = 0.3;
+    *acc = 0.15;
     let Ok(p) = player.single() else { return };
     let here = Vec2::new(p.translation.x, p.translation.z);
-    for (tf, mut v) in &mut pieces {
-        let near = Vec2::new(tf.translation.x, tf.translation.z).distance(here) < DRAW_NEAR;
-        let want = if near { Visibility::Inherited } else { Visibility::Hidden };
+    let heroes: Vec<Vec2> = std::iter::once(here).chain(second.iter().map(|t| Vec2::new(t.translation.x, t.translation.z))).collect();
+    for (tf, mut v, tall, rocks) in &mut pieces {
+        let at = Vec2::new(tf.translation.x, tf.translation.z);
+        let near = heroes.iter().any(|h| at.distance(*h) < DRAW_NEAR);
+        // (Emberdawn: what stands between the camera and a hero is taken away while it does)
+        let hides = (tall && heroes.iter().any(|h| before_hero(at, *h, 1.5, 7.0)))
+            || rocks.is_some_and(|r| {
+                heroes.iter().any(|h| {
+                    let inside = h.x >= r.x0 - 1.0 && h.x <= r.x1 + 1.0 && h.y >= r.z0 - 1.0 && h.y <= r.z1 + 1.0;
+                    let c = Vec2::new((r.x0 + r.x1) * 0.5, (r.z0 + r.z1) * 0.5);
+                    // (the room's nearest corner toward the hero lies in front of them)
+                    let nearest = Vec2::new(h.x.clamp(r.x0, r.x1), h.y.clamp(r.z0, r.z1));
+                    !inside && before_hero(nearest, *h, 0.5, 9.0) && before_hero(c, *h, -6.0, 30.0)
+                })
+            });
+        let want = if near && !hides { Visibility::Inherited } else { Visibility::Hidden };
         if *v != want {
             *v = want;
         }
@@ -1594,7 +1781,7 @@ fn run_panel(
         return;
     };
     let d = dungeons::def(run.id);
-    let mut lines = vec![format!("{} · {}", d.name, run.diff.name())];
+    let mut lines = vec![if run.depth > 1 { format!("{} · {} · Tiefe {}", d.name, run.diff.name(), run.depth) } else { format!("{} · {}", d.name, run.diff.name()) }];
     if let Difficulty::Path(_) = run.diff {
         let left = d.par - run.t;
         let (m, s) = ((left.abs() / 60.0) as u32, (left.abs() % 60.0) as u32);
@@ -2900,6 +3087,8 @@ fn fill_party(mut character: ResMut<Character>) {
         character.party = default_party(&character);
         character.party_set = true;
     }
+    // (Emberdawn: one follower; a party of three from an older save keeps its first)
+    character.party.truncate(1);
 }
 
 pub struct DungeonPlugin;
@@ -2919,6 +3108,7 @@ fn forget_run(mut commands: Commands, mut plan: ResMut<Plan>, mut built: ResMut<
 impl Plugin for DungeonPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<Plan>()
+            .init_resource::<NextDepth>()
             .init_resource::<BuiltHalls>()
             .add_systems(OnExit(AppState::Playing), forget_run)
             .init_resource::<GateStream>()
@@ -2931,7 +3121,7 @@ impl Plugin for DungeonPlugin {
                     .run_if(in_state(AppState::Playing).and_then(sim_running)),
             )
             .add_systems(Update, on_deaths.in_set(crate::combat::CombatSet::React).run_if(in_state(AppState::Playing)))
-            .add_systems(Update, (run_panel, cull_pieces).run_if(in_state(AppState::Playing)));
+            .add_systems(Update, (run_panel, cull_pieces, descend).run_if(in_state(AppState::Playing)));
     }
 }
 

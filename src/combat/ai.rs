@@ -385,10 +385,18 @@ fn stream_camps(
     for (_, ci) in want.into_iter().take(3) {
         let camp = &CAMPS[ci];
         let alive = foes.iter().filter(|f| f.1.camp == ci && !f.2.dead).count() as u32;
-        for _ in alive..camp.count {
+        // (Emberdawn: the open land fuller, and now and then a camp of champions)
+        let count = camp_count(camp);
+        let champions = (camp.count > 1 && alive == 0 && rng.chance(0.08)).then(|| *rng.pick(&crate::data::dungeons::EliteKind::CHAMPION));
+        for k in alive..count {
             let pos = camp_position(camp, &terrain, &mut rng);
             let level = rng.int(camp.level.0 as i32, camp.level.1 as i32) as u32;
-            spawn_enemy(&mut commands, &server, &pa, &mut meshes, camp.enemy, level, pos, ci);
+            let e = spawn_enemy(&mut commands, &server, &pa, &mut meshes, camp.enemy, level, pos, ci);
+            if let Some(kind) = champions {
+                if k < 3 {
+                    crate::dungeon::make_champion(&mut commands, e, camp.enemy, kind, 1.0, 1.0, &mut rng);
+                }
+            }
         }
         respawns.0.retain(|r| r.0 != ci);
         stream.loaded[ci] = true;
@@ -457,6 +465,11 @@ fn respawn_system(
         let level = rng.int(camp.level.0 as i32, camp.level.1 as i32) as u32;
         spawn_enemy(&mut commands, &server, &pa, &mut meshes, camp.enemy, level, pos, ci);
     }
+}
+
+/// How many foes a camp holds (Emberdawn: a third more than in Emberwake, and at least two where there were two).
+pub fn camp_count(camp: &crate::data::spawns::Camp) -> u32 {
+    if camp.count <= 1 { camp.count } else { camp.count + camp.count.div_ceil(3) }
 }
 
 /// Pick the unit an enemy should attack: player or the player's pet.

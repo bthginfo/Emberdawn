@@ -1691,7 +1691,7 @@ pub struct Far(pub bool);
 fn unit_lod(
     time: Res<Time<Real>>,
     mut acc: Local<f32>,
-    cam: Query<&GlobalTransform, (With<Camera3d>, Without<crate::coop::CoopCam>)>,
+    cams: Query<&GlobalTransform, With<Camera3d>>,
     mut units: Query<(&GlobalTransform, &mut Visibility, Option<&GltfAnimator>, Option<&mut Far>, Entity), With<AnimCtl>>,
     mut players: Query<&mut AnimationPlayer>,
     mut commands: Commands,
@@ -1702,15 +1702,21 @@ fn unit_lod(
         return;
     }
     *acc = 0.0;
-    let Ok(cam) = cam.single() else { return };
-    let c = cam.translation();
-    let far_dist = match settings.quality {
-        crate::settings::Quality::Low => 85.0,
-        crate::settings::Quality::Medium => 110.0,
-        crate::settings::Quality::High => 150.0,
+    let eyes: Vec<Vec3> = cams.iter().map(|c| c.translation()).collect();
+    if eyes.is_empty() {
+        return;
+    }
+    // (Emberdawn: from high above, in a hall, nothing farther than this is ever in the picture)
+    let below = eyes[0].x > 1200.0;
+    let far_dist = match (below, settings.quality) {
+        (true, _) => 48.0,
+        (_, crate::settings::Quality::Low) => 85.0,
+        (_, crate::settings::Quality::Medium) => 110.0,
+        (_, crate::settings::Quality::High) => 150.0,
     };
     for (gt, mut vis, anim, far, e) in &mut units {
-        let is_far = gt.translation().distance(c) > far_dist;
+        let p = gt.translation();
+        let is_far = eyes.iter().all(|c| p.distance(*c) > far_dist);
         let changed = far.as_ref().map(|f| f.0 != is_far).unwrap_or(true);
         if !changed {
             continue;

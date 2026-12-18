@@ -118,7 +118,7 @@ fn trigger_hints(
     let mut want: Option<&'static str> = None;
     if !done(c, "move") {
         want = Some("move");
-    } else if !done(c, "talk") && c.quests.is_empty() && c.done.is_empty() && st.elapsed > 9.0 {
+    } else if !done(c, "talk") && c.quests.is_empty() && c.done.is_empty() && st.elapsed > 9.0 && crate::data::dungeons::at(Vec2::new(p.x, p.z)).is_none() {
         if npcs.iter().any(|(t, tag)| t.translation.distance(p) < 25.0 && !crate::quests::offers(c, tag.0).is_empty()) {
             want = Some("talk");
         }

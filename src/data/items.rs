@@ -98,6 +98,23 @@ pub struct StatBlock {
     pub crit: f32,
     pub haste: f32,
     pub armor: i32,
+    // ---- Emberdawn: the rolled properties of magic, rare and better gear (all 0 on old saves)
+    /// % more damage on a critical hit
+    pub crit_dmg: f32,
+    /// life gained with every hit that lands
+    pub life_hit: i32,
+    /// life gained each second
+    pub regen: i32,
+    /// % faster on foot
+    pub speed: f32,
+    /// % more damage against elites, champions and masters
+    pub elite_dmg: f32,
+    /// % shorter cooldowns
+    pub cdr: f32,
+    /// % better chance of magic and better items from foes
+    pub find: f32,
+    /// % more damage of every kind
+    pub all_dmg: f32,
 }
 
 impl StatBlock {
@@ -109,6 +126,14 @@ impl StatBlock {
         self.crit += o.crit;
         self.haste += o.haste;
         self.armor += o.armor;
+        self.crit_dmg += o.crit_dmg;
+        self.life_hit += o.life_hit;
+        self.regen += o.regen;
+        self.speed += o.speed;
+        self.elite_dmg += o.elite_dmg;
+        self.cdr += o.cdr;
+        self.find += o.find;
+        self.all_dmg += o.all_dmg;
     }
     /// Rough desirability score for a class (used for comparisons and "upgrade" arrows).
     pub fn score(&self, class: Class) -> f32 {
@@ -117,7 +142,19 @@ impl StatBlock {
             Class::Ranger => self.agi,
             _ => self.int,
         } as f32;
-        primary * 1.0 + self.sta as f32 * 0.7 + self.crit * 2.2 + self.haste * 2.0 + self.armor as f32 * 0.02
+        primary * 1.0
+            + self.sta as f32 * 0.7
+            + self.crit * 2.2
+            + self.haste * 2.0
+            + self.armor as f32 * 0.02
+            + self.crit_dmg * 0.35
+            + self.life_hit as f32 * 0.3
+            + self.regen as f32 * 0.25
+            + self.speed * 1.2
+            + self.elite_dmg * 0.6
+            + self.cdr * 1.8
+            + self.find * 0.25
+            + self.all_dmg * 2.4
     }
 }
 
@@ -344,6 +381,87 @@ pub fn weapon_dps(ilvl: u32) -> f32 {
     3.2 + ilvl as f32 * 1.55
 }
 
+/// The first halves of the names of rare and better gear (Emberdawn): "Aschenwacht-Stiefel".
+const RARE_HEADS: [&str; 24] = [
+    "Aschen", "Dämmer", "Grabes", "Glut", "Schlund", "Blut", "Sturm", "Nacht", "Knochen", "Eisen", "Rauch", "Funken", "Schatten", "Krähen",
+    "Wolfs", "Dorn", "Runen", "Frost", "Sonnen", "Moder", "Hexen", "Wyrm", "Klagen", "Tiefen",
+];
+const RARE_TAILS: [&str; 16] = ["wacht", "biss", "ruf", "schwur", "zorn", "fang", "sang", "last", "hauch", "kralle", "flucht", "mal", "glanz", "herz", "pakt", "wende"];
+
+/// One rolled property of a piece of gear (Emberdawn). `ilvl` scales those that are flat numbers.
+fn roll_affix(k: u32, ilvl: u32, slot: Slot, st: &mut StatBlock, rng: &mut Rng) {
+    let l = ilvl as f32;
+    let r = |rng: &mut Rng, a: f32, b: f32| (rng.range(a, b) * 10.0).round() / 10.0;
+    match k {
+        0 => st.crit += r(rng, 1.0, 3.5 + l * 0.03),
+        1 => st.haste += r(rng, 1.0, 3.5 + l * 0.03),
+        2 => st.crit_dmg += r(rng, 6.0, 18.0 + l * 0.25).round(),
+        3 => st.life_hit += (rng.range(1.0, 2.5) * (2.0 + l * 0.6)).round() as i32,
+        4 => st.regen += (rng.range(1.0, 2.5) * (1.0 + l * 0.5)).round() as i32,
+        5 => st.speed += r(rng, 3.0, if matches!(slot, Slot::Feet) { 12.0 } else { 7.0 }).round(),
+        6 => st.elite_dmg += r(rng, 4.0, 12.0 + l * 0.08).round(),
+        7 => st.cdr += r(rng, 2.0, 5.0 + l * 0.04),
+        8 => st.find += r(rng, 5.0, 20.0).round(),
+        9 => st.all_dmg += r(rng, 2.0, 4.5 + l * 0.04),
+        10 => st.sta += (rng.range(0.6, 1.2) * (2.0 + l * 0.9)).round() as i32,
+        _ => st.armor += (rng.range(0.5, 1.0) * (6.0 + l * 4.0)).round() as i32,
+    }
+}
+
+/// How many properties a piece of gear of a rarity rolls (Emberdawn: magic one or two, rare three or four, epic four
+/// or five, legendary five or six).
+pub fn affix_count(rarity: Rarity, rng: &mut Rng) -> u32 {
+    match rarity {
+        Rarity::Poor | Rarity::Common => 0,
+        Rarity::Uncommon => rng.int(1, 2) as u32,
+        Rarity::Rare => rng.int(3, 4) as u32,
+        Rarity::Epic => rng.int(4, 5) as u32,
+        Rarity::Legendary => rng.int(5, 6) as u32,
+    }
+}
+
+/// Roll the properties onto a generated piece of gear: different ones each, the strongest kinds rarer (and the swift
+/// step most often on boots).
+pub fn roll_affixes(it: &mut Item, rng: &mut Rng) {
+    let Some(slot) = it.slot() else { return };
+    let n = affix_count(it.rarity, rng);
+    // (weights of the twelve kinds: crit, haste, crit damage, life per hit, life per second, speed, elite damage,
+    // cooldowns, magic find, all damage, stamina, armour)
+    let mut w: [f32; 12] = [1.0, 1.0, 0.9, 0.8, 0.8, 0.3, 0.7, 0.5, 0.7, 0.45, 1.1, 0.9];
+    if slot == Slot::Feet {
+        w[5] = 2.0;
+    }
+    if matches!(slot, Slot::MainHand | Slot::OffHand) {
+        w[2] = 1.6;
+        w[3] = 1.3;
+    }
+    if matches!(slot, Slot::Neck | Slot::Ring | Slot::Trinket) {
+        w[9] = 0.9;
+        w[2] = 1.3;
+    }
+    for _ in 0..n {
+        let total: f32 = w.iter().sum();
+        if total <= 0.0 {
+            break;
+        }
+        let mut x = rng.f() * total;
+        let mut k = 0;
+        for (i, wi) in w.iter().enumerate() {
+            if x < *wi {
+                k = i;
+                break;
+            }
+            x -= wi;
+        }
+        w[k] = 0.0;
+        roll_affix(k as u32, it.ilvl, slot, &mut it.stats, rng);
+    }
+    if it.rarity >= Rarity::Rare && !it.key.starts_with("named_") {
+        let base = it.name.split(' ').nth(1).unwrap_or("Stück").to_string();
+        it.name = format!("{}{}-{}", rng.pick(&RARE_HEADS), rng.pick(&RARE_TAILS), base);
+    }
+}
+
 /// Generate an equipment piece.
 pub fn generate_equipment(level: u32, rarity: Rarity, slot: Slot, class: Class, rng: &mut Rng) -> Item {
     let bonus = match rarity {
@@ -417,7 +535,7 @@ pub fn generate_equipment(level: u32, rarity: Rarity, slot: Slot, class: Class, 
     };
     let value = ((ilvl as f32).powf(1.6) * 6.0 * rarity_mult(rarity) * (1.0 + slot.budget())).round() as u32 + 5;
     let weapon_class = if matches!(slot, Slot::MainHand | Slot::OffHand) { Some(class) } else { None };
-    Item {
+    let mut it = Item {
         key: format!("gen_{:?}_{}", slot, rng.next_u32()),
         name,
         kind: ItemKind::Equip(slot),
@@ -434,7 +552,9 @@ pub fn generate_equipment(level: u32, rarity: Rarity, slot: Slot, class: Class, 
         class: weapon_class,
         power: 0.0,
         look: 0,
-    }
+    };
+    roll_affixes(&mut it, rng);
+    it
 }
 
 /// Named unique item (boss loot / quest reward) built on top of generation.

@@ -10,6 +10,10 @@ use bevy::render::view::screenshot::{save_to_disk, Screenshot};
 
 #[derive(Resource)]
 pub struct AutoTest {
+    /// (crawl: where the hero stood when last checked, how long ago, and how long to take the plain next cell)
+    pub stuck_at: Vec2,
+    pub stuck_t: f32,
+    pub unstick: f32,
     pub scenario: String,
     pub class: Class,
     pub t: f32,
@@ -59,7 +63,7 @@ fn setup(mut commands: Commands, mut settings: ResMut<crate::settings::Settings>
     info!("AUTOTEST scenario={s} class={class:?} shots={shots}");
     // (the blows and bolts between spells would be taken for what a tested spell did, and cloud its pictures)
     settings.auto_attack = !matches!(s.as_str(), "selfcheck" | "forms" | "fxsheet" | "specs" | "spells");
-    commands.insert_resource(AutoTest { scenario: s, class, t: 0.0, step: 0, shots, hold: vec![], move_axis: Vec2::ZERO, run_dir: None, look_axis: Vec2::ZERO, log: vec![], step_t: 0.0, fight_t: 0.0, fight_i: 0, touch_up: vec![], drag: None, drag_step: None, slot: None, lineup: None, dummy: None, aerial: None });
+    commands.insert_resource(AutoTest { stuck_at: Vec2::ZERO, stuck_t: 0.0, unstick: 0.0, scenario: s, class, t: 0.0, step: 0, shots, hold: vec![], move_axis: Vec2::ZERO, run_dir: None, look_axis: Vec2::ZERO, log: vec![], step_t: 0.0, fight_t: 0.0, fight_i: 0, touch_up: vec![], drag: None, drag_step: None, slot: None, lineup: None, dummy: None, aerial: None });
 }
 
 /// Inject virtual input after real input was gathered.
@@ -96,6 +100,28 @@ fn inject(mut at: Option<ResMut<AutoTest>>, mut c: ResMut<Controls>, time: Res<T
 
 /// The way through a hall's rooms from one place to another (world xz), over its cells: how long it is, and the
 /// farthest point along it that can be walked to straight from here (for the bot, which has no other way-finding).
+/// The centre of the next cell on the way (for a hero who got stuck going straight).
+pub fn crawl_step(d: &crate::data::dungeons::DungeonDef, from: Vec2, to: Vec2) -> Option<Vec2> {
+    let o = Vec2::new(d.origin.x, d.origin.z);
+    let cell = |p: Vec2| (((p.x - o.x) / 4.0).floor() as i32, ((p.y - o.y) / 4.0).floor() as i32);
+    let (s, g) = (cell(from), cell(to));
+    let mut prev: std::collections::HashMap<(i32, i32), (i32, i32)> = std::collections::HashMap::from([(g, g)]);
+    let mut q = std::collections::VecDeque::from([g]);
+    while let Some(c) = q.pop_front() {
+        if c == s {
+            let n = prev[&s];
+            return Some(o + Vec2::new(n.0 as f32 * 4.0 + 2.0, n.1 as f32 * 4.0 + 2.0));
+        }
+        for n in [(c.0 + 1, c.1), (c.0 - 1, c.1), (c.0, c.1 + 1), (c.0, c.1 - 1)] {
+            if d.floor(n.0, n.1) && !prev.contains_key(&n) && prev.len() < 20000 {
+                prev.insert(n, c);
+                q.push_back(n);
+            }
+        }
+    }
+    None
+}
+
 pub fn crawl_path(d: &crate::data::dungeons::DungeonDef, from: Vec2, to: Vec2) -> Option<(f32, Vec2)> {
     let o = Vec2::new(d.origin.x, d.origin.z);
     let cell = |p: Vec2| (((p.x - o.x) / 4.0).floor() as i32, ((p.y - o.y) / 4.0).floor() as i32);
@@ -127,13 +153,28 @@ pub fn crawl_path(d: &crate::data::dungeons::DungeonDef, from: Vec2, to: Vec2) -
     }
     path.reverse();
     let len = path.len() as f32 * 4.0;
-    // (the farthest cell along the way still in plain sight; the goal itself when it is)
+    // (the farthest cell along the way that a hero can walk straight to, with room to the walls on both sides; the
+    // goal itself when it is)
+    let hall = d;
+    let clear = |a: Vec2, b: Vec2| {
+        let d = b - a;
+        let l = d.length();
+        if l < 0.01 {
+            return true;
+        }
+        let side = Vec2::new(-d.y, d.x) / l * 0.55;
+        let n = (l / 0.8).ceil() as i32;
+        (1..=n).all(|i| {
+            let p = a.lerp(b, i as f32 / n as f32);
+            hall.walkable(p) && hall.walkable(p + side) && hall.walkable(p - side)
+        })
+    };
     let mut next = to;
-    if !crate::world::in_sight(Vec3::new(from.x, 0.0, from.y), Vec3::new(to.x, 0.0, to.y)) {
+    if !clear(from, to) {
         next = centre(path[path.len().min(2) - 1]);
         for c in path.iter().skip(1) {
             let p = centre(*c);
-            if crate::world::in_sight(Vec3::new(from.x, 0.0, from.y), Vec3::new(p.x, 0.0, p.y)) {
+            if clear(from, p) {
                 next = p;
             } else {
                 break;
@@ -188,6 +229,7 @@ struct DevExtra<'w, 's> {
     player_e: Query<'w, 's, Entity, With<Player>>,
     next_play: ResMut<'w, NextState<crate::states::PlayState>>,
     run: Option<Res<'w, crate::dungeon::Run>>,
+    rifts: Query<'w, 's, &'static Transform, (With<crate::dungeon::Descent>, Without<Player>)>,
     ui_roots: Query<'w, 's, &'static mut Visibility, (With<Node>, Without<ChildOf>, Without<crate::crashlog::LiveBox>)>,
     /// (the abilities' self-check: what the hero and the foes bear, what fights for the hero, whom the foes are held to)
     probe: ResMut<'w, SkillProbe>,
@@ -428,7 +470,20 @@ fn drive(
                         let reach = if matches!(at.class, Class::Warrior) { 2.6 } else { 14.0 };
                         let sees = crate::world::in_sight(ppos, e);
                         if e.distance(ppos) > reach || !sees {
-                            walk_to(&mut at, next, 0.5);
+                            // (stuck for two seconds: take the plain next cell of the way for a while)
+                            let here = Vec2::new(ppos.x, ppos.z);
+                            at.stuck_t += dt;
+                            at.unstick -= dt;
+                            if here.distance(at.stuck_at) > 0.6 {
+                                at.stuck_at = here;
+                                at.stuck_t = 0.0;
+                            } else if at.stuck_t > 2.0 {
+                                at.unstick = 1.5;
+                                at.stuck_t = 0.0;
+                                info!("AUTOTEST crawl stuck at {:.1},{:.1}", here.x, here.y);
+                            }
+                            let step = if at.unstick > 0.0 { hall.and_then(|d| crawl_step(d, here, Vec2::new(e.x, e.z))).unwrap_or(next) } else { next };
+                            walk_to(&mut at, step, 0.5);
                         } else {
                             at.move_axis = Vec2::ZERO;
                         }
@@ -458,6 +513,17 @@ fn drive(
                             let lvl = character.as_ref().map(|c| c.level).unwrap_or(0);
                             info!("AUTOTEST crawl: {:?} {} seed {} masters {:?} left {} t {:.0}s deaths {} level {}", r.id, r.diff.name(), hall.map(|d| d.seed).unwrap_or(0), r.killed, alive.len(), r.t, r.deaths, lvl);
                         }
+                        done = true;
+                    }
+                }
+                Step::Descend(secs) => {
+                    let deeper = extra.run.as_ref().is_some_and(|r| r.depth >= 2);
+                    if let Some(r) = extra.rifts.iter().next() {
+                        walk_to(&mut at, Vec2::new(r.translation.x, r.translation.z), 0.2);
+                    }
+                    if deeper || at.step_t > secs {
+                        at.move_axis = Vec2::ZERO;
+                        info!("AUTOTEST descend: depth {} rifts {}", extra.run.as_ref().map(|r| r.depth).unwrap_or(0), extra.rifts.iter().count());
                         done = true;
                     }
                 }
@@ -978,7 +1044,7 @@ fn drive(
                 Step::Endgame => {
                     // (every hall cleared on heroic, the Glutpfad done to its tenth level: all the endgame's points)
                     if let Some(c) = character.as_mut() {
-                        c.dungeons = crate::data::dungeons::DUNGEONS.iter().map(|d| crate::dungeon::DungeonRecord { id: d.id, normal: 1, heroic: 1, key: 11, best: 10, best_time: 600.0 }).collect();
+                        c.dungeons = crate::data::dungeons::DUNGEONS.iter().map(|d| crate::dungeon::DungeonRecord { id: d.id, normal: 1, heroic: 1, key: 11, best: 10, best_time: 600.0, deepest: 1 }).collect();
                         info!("AUTOTEST endgame: {} specialisation points", c.spec_points());
                     }
                     done = true;
@@ -1395,6 +1461,8 @@ pub enum Step {
     /// play a hall through as a player would (Emberdawn): find the way through its rooms to the nearest foe, fight with
     /// the whole bar, drink a potion when low, no help from the bot; logs kills, deaths and time (AUTOTEST crawl)
     Crawl(f32),
+    /// walk into the rift to the next depth (done when the visit below has begun, or after the seconds)
+    Descend(f32),
     /// keep running this way (world x, z; the length is how hard the stick is pushed; 0, 0 stops)
     RunDir(f32, f32),
     /// equip generated gear of a rarity for the current level
@@ -1729,7 +1797,7 @@ fn scenario(name: &str) -> Vec<Step> {
             let id = crate::data::dungeons::DungeonId::WolfDen;
             vec![
                 Wait(2.0), Level(lvl), Gear(gear), Wait(0.5), Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("c1_inside"),
-                Crawl(25.0), Shot("c2_fight"), Crawl(90.0), Shot("c3_deeper"), Crawl(400.0), Shot("c4_end"),
+                Crawl(25.0), Shot("c2_fight"), Crawl(90.0), Shot("c3_deeper"), Crawl(400.0), Shot("c4_end"), Wait(4.0), Descend(20.0), Wait(5.0), Shot("c4b_depth2"), Crawl(60.0), Shot("c4c_depth2_fight"), Gate(crate::data::dungeons::DungeonId::WolfDen), Wait(3.0),
                 Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("c5_second_visit"), Crawl(40.0), Shot("c6_second_fight"), Exit,
             ]
         }

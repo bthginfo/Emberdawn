@@ -109,7 +109,7 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
             let names: Vec<&str> = c.party.iter().map(|p| crate::party::def(*p).short).collect();
             let who = if names.is_empty() { "allein".to_string() } else { names.join(", ") };
             vec![
-                (Opt::Party, format!("Gruppe: {who}  (ändern)")),
+                (Opt::Party, format!("Begleiter: {who}  (ändern)")),
                 (Opt::Difficulty, format!("Schwierigkeit:  ◀ {} ▶", diff.name())),
                 (Opt::Enter, "Betreten".into()),
                 (Opt::Journal, "Taktiken der Bosse".into()),
@@ -370,9 +370,9 @@ fn dialogue_input(
             character.party_set = true;
             if let Some(i) = character.party.iter().position(|x| *x == p) {
                 character.party.remove(i);
-            } else if character.party.len() >= 3 {
-                toasts.write(Toast::error("Höchstens drei Gefährten. Nehmt erst jemanden heraus."));
             } else {
+                // (Emberdawn: one follower at a time; choosing another sends the first back to town)
+                character.party.clear();
                 character.party.push(p);
             }
         }

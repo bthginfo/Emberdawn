@@ -23,6 +23,17 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v0.2.0 – Beute und Tiefe
+- **Beute mit Zufallswerten:** Ausrüstung würfelt Zusatzwerte aus (kritischer Schaden, Leben pro Treffer, Lebensregeneration, Laufgeschwindigkeit, Schaden gegen Elite, Abklingzeit, magisches Finden, Schaden in Prozent). Magisch (blau) 1–2, selten (gelb) 3–4, episch 4–5, legendär 5–6 Werte; seltene Stücke bekommen eigene Namen. Lichtsäulen zeigen legendäre (Glut) und epische (Arkan) Funde schon von weitem.
+- **Gesundheitskugeln:** Besiegte Gegner lassen manchmal rote Kugeln fallen, Elite und Bosse immer. Drüberlaufen heilt 20 % – auch den zweiten Helden in der Nähe.
+- **Champion-Rudel:** Jedes fünfte Rudel ist ein Champion-Rudel (3–4 Gegner mit Titel und Kraft): „der Glut“ (Feuerpfützen), „des Frosts“ (Frostkreise), „der Schändung“ (Schattenboden), „der Raserei“ (schnell) und mehr. Auch draußen in der Welt treffen sich Champions.
+- **Glutriss – Tiefen:** Nach dem letzten Boss öffnet sich neben dem Ausgang ein Glutriss. Hinein geht es in denselben Dungeon, neu ausgewürfelt, eine Tiefe weiter: Gegner +1 Stufe und stärker je Tiefe, die Truhe voller (ab Tiefe 3 episch).
+- **Schnelleres Kampftempo:** globale Abklingzeit 0,8 s (vorher 1,2), Zauber 40 % schneller gewirkt, mehr Mana im Kampf.
+- **Freie Sicht:** Hohe Wände und Felsen, die zwischen Kamera und Held stehen, werden ausgeblendet; Höhlenfelsen sind niedriger.
+- **Ein Begleiter statt drei:** Im Dungeon geht ein Gefährte mit, zu zweit im Splitscreen keiner. Gegner sind darauf abgestimmt.
+- **Lesbarer HUD:** Fertigkeitsplätze ohne nutzbare Fertigkeit und leere Ringe verschwinden. Ein goldener Ring (zweiter Held: blau) zeigt, wo der eigene Held steht.
+- **Splitscreen:** Kamera etwas weiter weg, weil jede Hälfte nur halb so breit ist.
+
 ### v0.1.0 – Die erste Tiefe
 - **Neue Kamera:** feste Schrägsicht von oben (ca. 54°), Blick aus Südost, Zoom 11–27 m. Draußen dreht der rechte Stick um den Helden, in Dungeons bleibt die Richtung fest.
 - **Schnittansicht in Dungeons:** Die Wände zur Kamera hin sind nur eine niedrige Kante, so verdeckt nichts den Helden.
