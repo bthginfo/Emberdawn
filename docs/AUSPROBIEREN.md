@@ -2,6 +2,15 @@
 
 (neuester Eintrag oben)
 
+## 4.0.0 (mit 3.1–3.3)
+- Neuen Helden anlegen: Startet Ihr im aschgrauen Glimmtal in Kohlstatt? Führt die dritte Quest („Der erste Abstieg“ bei Hauptmann Varn) in den ersten Minuten in die Mühlengruft, und ist sie mit Stufe 2–3 machbar?
+- Menü → Fertigkeiten: Punkte vergeben (A), ab Rang 3 eine Ausprägung (X/Y), alles zurücksetzen (RT). Menü → Leiste: Fertigkeiten auf Plätze legen. Fühlt sich der Wechsel aus Glut erzeugen und verbrauchen gut an, oder fehlt Glut/Essenz?
+- Beute auf dem Boden: Lesen sich die Namen über den Funden auf dem Handy? Hebt Drauftreten zuverlässig auf, auch zu zweit?
+- Feste Kamera draußen und im Dungeon: Fehlt das Drehen irgendwo (Wände, Bäume verdecken den Helden)?
+- Alter Spielstand aus 3.0: Lädt er, sind die Punkte im neuen Baum verteilt, sind entdeckte Orte noch entdeckt?
+- Zu zweit (zwei Xbox-Controller): beide Helden mit eigenem Fertigkeitsbaum; die Beute von Spieler 2 landet direkt in seinen Taschen.
+- Bildrate auf dem Tablet mit den größeren Rudeln (×1,67) und den Bodenfunden.
+
 ## 3.0.0
 - Zu zweit (zwei Xbox-Controller, Titelbild RB): gemeinsam in einen Dungeon, Tiefe 2 schaffen. Bleibt Spieler 2 dabei, laufen beide Hälften flüssig?
 - Draußen auf einen Aschenriss warten (etwa alle vier Minuten): Ist er spürbar fordernder als in 2.0, aber machbar?

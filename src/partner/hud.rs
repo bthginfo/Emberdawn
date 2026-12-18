@@ -152,7 +152,8 @@ fn spawn_partner_hud(mut commands: Commands, ga: Res<GameAssets>, partner: Optio
                 bar(t, &ga, 230.0, 15.0, Color::srgb(0.75, 0.2, 0.15), P2Node::TargetFill, Some((P2Text::TargetHp, 11.5)));
             });
             // ------------------------------------------------ what they found, what went wrong
-            root.spawn(Node { position_type: PositionType::Absolute, right: px(14), top: px(14), flex_direction: FlexDirection::Column, align_items: AlignItems::End, row_gap: px(3), max_width: px(300), ..default() })
+            // (below the height of their frame: at the top they ran over its name and bars in a half 640 wide)
+            root.spawn(Node { position_type: PositionType::Absolute, right: px(14), top: px(104), flex_direction: FlexDirection::Column, align_items: AlignItems::End, row_gap: px(3), max_width: px(300), ..default() })
                 .with_children(|n| {
                     for i in 0..NOTES {
                         n.spawn((text(&ga, "", FontKind::Bold, 15.0, PARCH), shadow(), P2Text::Note(i)));

@@ -1,13 +1,13 @@
 # Emberdawn – Die Aschentiefen
 
-Ein **Offline-Action-RPG im Stil klassischer Hack-and-Slay-Spiele** – feste Schrägsicht von oben, Rudel von Gegnern, Beute, Fertigkeiten und Talente, eine große offene Welt und **Dungeons, die bei jedem Betreten neu ausgewürfelt werden**. Gebaut mit **Bevy 0.20 (Rust)** auf der Grundlage von Emberwake.
+Ein **Offline-Action-RPG im Stil klassischer Hack-and-Slay-Spiele** – feste Schrägsicht von oben, Rudel von Gegnern, Beute, sechs eigene Klassen mit Fertigkeitsbaum, eine große offene Welt und **Dungeons, die bei jedem Betreten neu ausgewürfelt werden**. Gebaut mit **Bevy 0.20 (Rust)** auf der Grundlage von Emberwake.
 
 - **Emberdawn** (Tablet, z. B. Galaxy Tab S9 FE+) mit **Xbox-Controller**, auch **zu zweit im geteilten Bildschirm** – `Emberdawn-Tablet-*.apk`, Paket `com.emberdawn.game`
 - **Emberdawn Mobile** (Smartphone, z. B. Galaxy S24 Ultra) mit **Touch** – `Emberdawn-Phone-*.apk`, Paket `com.emberdawn.game.phone`
 
 Beide lassen sich neben Emberwake installieren; Spielstände sind getrennt.
 
-> Hundert Jahre nach dem Glutgeweckten brennt die Weltenglut von Aldmere wieder – doch ihr Licht wirft Schatten nach unten. Unter dem Land haben sich die **Aschentiefen** aufgetan: Gänge und Hallen, die sich bei jedem Abstieg neu ordnen.
+> In Ascharon glimmt die Weltenglut nur noch, und Ihr seid einer der wenigen Glutgeweckten, die sie noch spüren. Unter dem Land haben sich die **Aschentiefen** aufgetan: Gänge und Hallen, die sich bei jedem Abstieg neu ordnen.
 
 ## Installation
 1. Unter **Releases** die neueste `Emberdawn-Tablet-x.y.z.apk` bzw. `Emberdawn-Phone-x.y.z.apk` herunterladen.
@@ -22,6 +22,14 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 **Touch:** linke Hälfte ziehen = laufen · zwei Finger = Zoom · Fähigkeiten im Bogen unten rechts · über Beute laufen = aufheben.
 
 ## Änderungen
+
+### v4.0.0 – Eigenständig
+Zusammen mit 3.1–3.3 das erste Emberdawn, das sich nicht mehr wie Emberwake spielt. Nach dem Testpanel:
+- **Glut im Rhythmus:** Normale Hiebe bringen nur noch 3 Glut (vorher 9), erlittene Treffer höchstens 6 (vorher 20). Glut füllt sich durch die Grundfertigkeiten und wird von den Kernfertigkeiten verbraucht, statt in jedem Kampf voll zu stehen. Fokus-Gewinn profitiert jetzt auch von „Fluss“ und ähnlichen Boni.
+- **Eigene Namen und Farben:** Klassenfarben neu (Glutrot, Funkengold, Aschgrün, Sturmtürkis, Moosbernstein, Knochenflieder). Fertigkeiten mit zu bekannten Namen heißen jetzt Aschenwehr, Funkenstich, Glutbalsam, Kohlenhaut, Keimglut, Windsog, Himmelsfeuer und Knochenhaken; die Passiven Glutadern und Flammenherz. Neue Beute trägt eigene Beinamen („des Ambosses“, „der Schlacke“, „des Funkenflugs“ …).
+- **Hinweise passen zum neuen System:** Der Hinweis auf freie Punkte zeigt auf Fertigkeiten und Leiste. Alte Spielstände bekommen einmal die Meldung, dass ihre Punkte im neuen Baum verteilt wurden. Die Hinweise auf Spezialisierung und Aufstieg sind weg.
+- **Beuteschilder** liegen nicht mehr über Lebensbalken, Minikarte, Fertigkeiten und Tränken.
+- **Splitscreen:** Meldungen von Spieler 2 stehen unter seinem Rahmen statt darauf.
 
 ### v3.3.0 – Eigene Welt, eigener Anfang
 - **Die Welt heißt Ascharon:** Alle Länder und Städte haben eigene Namen, etwa Glimmtal, Rußwald, Schlackenöde, Brandküste, Kohlstatt (Startstadt), Rußwacht, Schlackenfeste und Brandhafen. Die Leute der Startstadt heißen anders (Asra, Hauptmann Varn, Kolja, Ysolde, Hedda, Torben). Der Gegner heißt Rußkult, sein Herr Aschenfürst.

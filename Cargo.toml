@@ -1,6 +1,6 @@
 [package]
 name = "emberdawn"
-version = "3.3.0"
+version = "4.0.0"
 edition = "2024"
 description = "Emberdawn - an offline single-player action RPG"
 publish = false

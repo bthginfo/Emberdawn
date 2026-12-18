@@ -73,13 +73,14 @@ impl Class {
         }
     }
     pub fn color(self) -> Color {
+        // (Emberdawn's own: ember red, spark gold, ash green, storm teal, moss amber, bone lilac)
         match self {
-            Class::Warrior => Color::srgb(0.78, 0.61, 0.43),
-            Class::Mage => Color::srgb(0.41, 0.8, 0.94),
-            Class::Ranger => Color::srgb(0.67, 0.83, 0.45),
-            Class::Shaman => Color::srgb(0.2, 0.52, 0.98),
-            Class::Druid => Color::srgb(1.0, 0.55, 0.12),
-            Class::Necromancer => Color::srgb(0.62, 0.36, 0.86),
+            Class::Warrior => Color::srgb(0.88, 0.42, 0.24),
+            Class::Mage => Color::srgb(0.98, 0.8, 0.42),
+            Class::Ranger => Color::srgb(0.6, 0.72, 0.5),
+            Class::Shaman => Color::srgb(0.36, 0.76, 0.78),
+            Class::Druid => Color::srgb(0.76, 0.6, 0.3),
+            Class::Necromancer => Color::srgb(0.78, 0.72, 0.92),
         }
     }
     pub fn is_ranged(self) -> bool {

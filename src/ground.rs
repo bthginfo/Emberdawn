@@ -275,7 +275,15 @@ fn drop_labels(
                 break;
             }
         }
-        if v.y < 64.0 {
+        // (never over the HUD: the hero's frame and the minimap at the top, the bar of skills and potions bottom right,
+        // the experience bar along the bottom)
+        let size = cam.logical_viewport_size().unwrap_or(Vec2::new(1280.0, 800.0)) / ui_scale.0;
+        let hud = v.y < 64.0
+            || v.y > size.y - 70.0
+            || (v.x < 470.0 && v.y < 110.0)
+            || (v.x > size.x - 300.0 && v.y < 270.0)
+            || (v.x > size.x - 420.0 && v.y > size.y - 240.0);
+        if hud {
             continue;
         }
         placed.push(v);

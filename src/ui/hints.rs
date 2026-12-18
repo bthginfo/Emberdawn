@@ -61,8 +61,9 @@ const HINTS: &[HintDef] = &[
         touch: &["Feder-Knopf: Ausweichen! Rote Flächen kündigen starke Angriffe an."],
     },
     HintDef { id: "quest_ready", title: "Quest erfüllt", lines: &[(Btn::Select, "Gelbes ? = abgeben. Die Karte zeigt, wo.")], touch: &["Gelbes ? = abgeben. Minikarte antippen: Karte"] },
-    HintDef { id: "menu", title: "Ausrüstung & Fähigkeiten", lines: &[(Btn::Start, "Menü: Taschen, Zauberbuch, Talente, Quests")], touch: &["Menü-Knopf oben rechts (drei Striche): Taschen, Zauberbuch, Talente, Quests"] },
-    HintDef { id: "talent", title: "Talentpunkt verfügbar", lines: &[(Btn::Start, "Menü → Talente: Euren Stil formen")], touch: &["Menü → Talente: Euren Stil formen"] },
+    HintDef { id: "menu", title: "Ausrüstung & Fähigkeiten", lines: &[(Btn::Start, "Menü: Taschen, Leiste, Fertigkeiten, Quests")], touch: &["Menü-Knopf oben rechts (drei Striche): Taschen, Leiste, Fertigkeiten, Quests"] },
+    HintDef { id: "talent", title: "Fertigkeitspunkt frei", lines: &[(Btn::Start, "Menü → Fertigkeiten: eine neue Fertigkeit lernen, dann unter Leiste auf einen Platz legen")], touch: &["Menü → Fertigkeiten: eine neue Fertigkeit lernen, dann unter Leiste auf einen Platz legen"] },
+    HintDef { id: "skilltree_told", title: "Neuer Fertigkeitsbaum", lines: &[(Btn::Start, "Eure Punkte wurden im neuen Baum verteilt. Menü → Fertigkeiten: frei neu setzen (RT setzt alles zurück, kostenlos)")], touch: &["Eure Punkte wurden im neuen Baum verteilt. Menü → Fertigkeiten: frei neu setzen, kostenlos"] },
     HintDef { id: "mount", title: "Glutross", lines: &[(Btn::L3, "Reittier rufen (außerhalb des Kampfes)")], touch: &["Pfoten-Knopf unten: Reittier rufen (außerhalb des Kampfes)"] },
     HintDef {
         id: "spec",
@@ -154,17 +155,15 @@ fn trigger_hints(
         want = Some("quest_ready");
     } else if !done(c, "menu") && c.done.len() >= 2 {
         want = Some("menu");
-    } else if !done(c, "talent") && c.level >= 5 && c.talent_points_spent() == 0 {
+    } else if c.tutorial_done.iter().any(|x| x == "skilltree_regiven") && !done(c, "skilltree_told") {
+        // (an old save given the skill tree: said once; `skilltree_told` marks it as said)
+        want = Some("skilltree_told");
+    } else if !done(c, "talent") && c.level >= 3 && c.skill_points_left() > 0 {
         want = Some("talent");
     } else if !done(c, "mount") && c.has_mount {
         want = Some("mount");
-    } else if !done(c, "spec") && c.spec_ready() {
-        want = Some("spec");
-    } else if !done(c, "ascent") && c.ascent_ready() {
-        want = Some("ascent");
-    } else if !done(c, "spec_points") && c.spec.is_some() && c.spec_points_spent() == 0 && c.spec_points_left() > 0 {
-        want = Some("spec_points");
     }
+    // (Emberdawn 3.2: specialisations and ascents are gone, and so are their hints)
     if let Some(id) = want {
         c.tutorial_done.push(id.to_string());
         st.current = Some((id, if id == "move" { 9.0 } else { 7.5 }));

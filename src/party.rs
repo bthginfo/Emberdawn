@@ -117,7 +117,7 @@ pub static COMPANIONS: [CompDef; 5] = [
         class: Class::Mage,
         model: CharModel::Mage,
         adj: "Geweiht",
-        suffix: "der Eule",
+        suffix: "der Weisen Glut",
         blurb: "Heilt, wer am schwersten verwundet ist, legt Schilde auf den Bedrängten und heilt im Kreis, wenn alle bluten.",
     },
     CompDef {
@@ -129,7 +129,7 @@ pub static COMPANIONS: [CompDef; 5] = [
         class: Class::Ranger,
         model: CharModel::RogueHooded,
         adj: "Moosbedeckt",
-        suffix: "des Falken",
+        suffix: "des Funkenflugs",
         blurb: "Schießt aus der Ferne auf Euer Ziel, mit Salven auf viele und gezielten Schüssen auf die Starken.",
     },
     CompDef {

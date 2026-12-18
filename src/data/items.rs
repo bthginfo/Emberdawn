@@ -355,11 +355,11 @@ const ADJ_BY_TIER: [&[&str]; 4] = [
 
 fn suffix(primary: char, secondary: char) -> &'static str {
     match (primary, secondary) {
-        ('s', 'v') => "des Bären",
-        ('a', 'v') => "des Wolfes",
-        ('i', 'v') => "der Eule",
-        ('s', 'c') => "des Tigers",
-        ('a', 'c') => "des Falken",
+        ('s', 'v') => "des Ambosses",
+        ('a', 'v') => "des Rußläufers",
+        ('i', 'v') => "der Weisen Glut",
+        ('s', 'c') => "der Schlacke",
+        ('a', 'c') => "des Funkenflugs",
         ('i', 'c') => "der Flamme",
         ('s', 'h') => "des Sturms",
         ('a', 'h') => "des Windes",

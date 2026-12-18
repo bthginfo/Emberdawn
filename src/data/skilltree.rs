@@ -74,7 +74,7 @@ pub static WARRIOR: &[Sk] = &[
     sk(Charge, 2, "Ansturm", G, 20.0, None, "Ihr stürmt zum Ziel (8–25 m): {dmg} Schaden, 1,5 Sek. betäubt, 20 Glut. Unterbricht Zauber."),
     sk(HeroicLeap, 2, "Aschensprung", None, 0.0, None, "Ihr springt zum Zielort: {dmg} Schaden an allem im Umkreis von 6 m, 1 Sek. betäubt."),
     sk(ThunderClap, 2, "Donnerschlag", Some(15.0), 0.0, None, "Der Boden bebt: {dmg} Schaden im Umkreis von 7 m, 40 % langsamer für 6 Sek."),
-    sk(ShieldWall, 3, "Schildwall", None, 0.0, None, "8 Sek. lang 60 % weniger erlittener Schaden."),
+    sk(ShieldWall, 3, "Aschenwehr", None, 0.0, None, "8 Sek. lang 60 % weniger erlittener Schaden."),
     sk(Enrage, 3, "Kampfrausch", G, 20.0, None, "12 Sek. lang +20 % Schaden und Tempo. Erzeugt sofort 20 Glut."),
     sk(IronCall, 3, "Eiserner Ruf", G, 20.0, None, "Alle Gegner im Umkreis von 10 m greifen 6 Sek. lang nur Euch an. Erzeugt 20 Glut."),
     sk(EarthenSpires, 4, "Erdspitzen", Some(20.0), 0.0, None, "Felsspitzen fahren 14 m weit vor Euch aus dem Boden: {dmg} Schaden an jedem Gegner in der Linie."),
@@ -86,7 +86,7 @@ pub static WARRIOR: &[Sk] = &[
 
 /// The Funkenwirker (mage): sparks that gather Essenz, and fire, frost and stars it is spent on.
 pub static MAGE: &[Sk] = &[
-    sk(FireBlast, 0, "Funkenschlag", G, 4.0, Some(0.0), "Ein Funke schlägt ins Ziel: {dmg} Feuerschaden, +25 % Krit. Erzeugt 4 % Essenz."),
+    sk(FireBlast, 0, "Funkenstich", G, 4.0, Some(0.0), "Ein Funke schlägt ins Ziel: {dmg} Feuerschaden, +25 % Krit. Erzeugt 4 % Essenz."),
     sk(Frostbolt, 0, "Frostsplitter", G, 4.0, None, "Ein Splitter aus Eis: {dmg} Frostschaden, 40 % langsamer für 5 Sek. Erzeugt 4 % Essenz."),
     sk(VoidBolt, 0, "Leerenfunke", G, 4.0, None, "Ein Funke aus der Leere: {dmg} Schattenschaden, er springt auf einen weiteren Gegner. Erzeugt 4 % Essenz."),
     sk(Fireball, 1, "Glutball", Some(12.0), 0.0, None, "Ein Ball aus Glut: {dmg} Feuerschaden, das Ziel brennt 6 Sek. für {dot}. Kostet 12 % Essenz."),
@@ -117,7 +117,7 @@ pub static RANGER: &[Sk] = &[
     sk(SpikeTrap, 2, "Stachelfalle", None, 0.0, None, "Eine Falle am Zielort schnappt zu, sobald ein Gegner hineintritt: {dmg} Schaden."),
     sk(EntanglingRoots, 2, "Wurzelfalle", None, 0.0, None, "Ranken halten das Ziel 6 Sek. fest: {dmg} Naturschaden pro Sekunde. Unterbricht Zauber."),
     sk(SpiritWolf, 3, "Aschenwolf", None, 0.0, None, "Ein Wolf aus Asche kämpft an Eurer Seite, bis er fällt."),
-    sk(Rejuvenation, 3, "Verjüngung", None, 0.0, None, "Heilt Euch und Euren Begleiter über 12 Sek. um {heal}."),
+    sk(Rejuvenation, 3, "Glutbalsam", None, 0.0, None, "Heilt Euch und Euren Begleiter über 12 Sek. um {heal}."),
     sk(DeathMark, 3, "Todesmal", None, 0.0, None, "Das Ziel erleidet 15 Sek. lang 15 % mehr Schaden."),
     sk(ThornVolley, 4, "Dornenhagel", None, 0.0, None, "Ein Hagel aus Dornen: 6-mal {dmg} Schaden im Umkreis von 8 m."),
     sk(Barrage, 4, "Sperrfeuer", None, 0.0, None, "2 Sek. lang acht Pfeile auf das Ziel und alles um es: je {dmg} Schaden."),
@@ -158,14 +158,14 @@ pub static DRUID: &[Sk] = &[
     sk(Entangle, 2, "Wucherwurzeln", None, 0.0, None, "Wurzeln halten das Ziel 8 Sek. fest: {dmg} Naturschaden pro Sekunde."),
     sk(FeralCharge, 2, "Wilder Ansturm", None, 0.0, None, "Als Tier: Ihr stürmt zum Ziel (8–25 m), {dmg} Schaden, 1,5 Sek. betäubt."),
     sk(Dash, 2, "Spurt", None, 0.0, None, "Als Wolf: 6 Sek. lang +60 % Bewegungstempo."),
-    sk(Barkskin, 3, "Baumrinde", None, 0.0, None, "10 Sek. lang 40 % weniger erlittener Schaden, in jeder Gestalt."),
-    sk(Regrowth, 3, "Nachwachsen", None, 0.0, Some(8.0), "Heilt Euch sofort um {heal} und um {dot} über 12 Sek."),
+    sk(Barkskin, 3, "Kohlenhaut", None, 0.0, None, "10 Sek. lang 40 % weniger erlittener Schaden, in jeder Gestalt."),
+    sk(Regrowth, 3, "Keimglut", None, 0.0, Some(8.0), "Heilt Euch sofort um {heal} und um {dot} über 12 Sek."),
     sk(FrenziedRegeneration, 3, "Wilde Regeneration", None, 0.0, None, "Als Tier: 6 Sek. lang regeneriert Ihr 25 % Eurer Gesundheit."),
     sk(Hurricane, 4, "Hurrikan", None, 0.0, None, "Ein Sturm tobt 4 Sek. am Zielort: viermal {dmg} Naturschaden."),
-    sk(Typhoon, 4, "Taifun", None, 0.0, None, "Ein Wirbel aus Wind: {dmg} Naturschaden an allem bis 10 m vor Euch, die Gegner fliegen weit zurück."),
+    sk(Typhoon, 4, "Windsog", None, 0.0, None, "Ein Wirbel aus Wind: {dmg} Naturschaden an allem bis 10 m vor Euch, die Gegner fliegen weit zurück."),
     sk(MoonSickle, 4, "Sichelmond", None, 0.0, None, "Eine Sichel aus Mondlicht fliegt 30 m weit durch alle Gegner: {dmg} Arkanschaden."),
     sk(ForceOfNature, 5, "Macht der Natur", None, 0.0, None, "Drei Baumhirten erwachen und kämpfen 20 Sek. an Eurer Seite."),
-    sk(Starfall, 5, "Sternenregen", None, 0.0, None, "8 Sek. lang stürzt jede Sekunde ein Stern auf einen Gegner um Euch."),
+    sk(Starfall, 5, "Himmelsfeuer", None, 0.0, None, "8 Sek. lang stürzt jede Sekunde ein Stern auf einen Gegner um Euch."),
 ];
 
 /// The Knochenbinder (necromancer): shadow and bone, plague and the risen dead.
@@ -177,7 +177,7 @@ pub static NECRO: &[Sk] = &[
     sk(SoulHarvest, 1, "Seelenernte", Some(12.0), 0.0, Some(2.0), "Reißt den Gegnern um Euch die Seele aus dem Leib: {dmg} Schattenschaden. Kostet 12 % Essenz."),
     sk(PlagueSeed, 1, "Seuchenkeim", Some(10.0), 0.0, None, "Ein Keim nistet sich im Ziel ein: {dmg} Naturschaden über 12 Sek.; stirbt es, springt er weiter. Kostet 10 % Essenz."),
     sk(Fear, 2, "Todesangst", None, 0.0, None, "Das Ziel erstarrt 4 Sek. vor Angst. Unterbricht Zauber."),
-    sk(DeathGrip, 2, "Todesgriff", None, 0.0, None, "Eine Hand aus Schatten reißt das Ziel zu Euch: {dmg} Schattenschaden."),
+    sk(DeathGrip, 2, "Knochenhaken", None, 0.0, None, "Eine Hand aus Schatten reißt das Ziel zu Euch: {dmg} Schattenschaden."),
     sk(BoneWall, 2, "Knochenwall", None, 0.0, None, "Eine Mauer aus Knochen bricht am Zielort hervor und hält 8 Sek. die Gegner auf."),
     sk(RaiseSkeleton, 3, "Skelett erwecken", None, 0.0, None, "Ein Skelettkrieger kämpft für Euch; bis zu drei folgen Euch."),
     sk(BoneArmor, 3, "Knochenpanzer", None, 0.0, None, "Knochen fangen 30 Sek. lang bis zu 25 % Eurer Gesundheit an Schaden ab."),
@@ -192,7 +192,7 @@ pub static NECRO: &[Sk] = &[
 pub static PASSIVES_WARRIOR: &[Pa] = &[
     pa("ed:p:w1", "Glutblut", Health(4.0), 3, "+4 % Gesundheit pro Rang."),
     pa("ed:p:w2", "Schwere Hand", SchoolDamage(School::Physical, 5.0), 3, "+5 % körperlicher Schaden pro Rang."),
-    pa("ed:p:w3", "Zornesquell", Regen(12.0), 3, "+12 % Glut aus allen Quellen pro Rang."),
+    pa("ed:p:w3", "Glutadern", Regen(12.0), 3, "+12 % Glut aus allen Quellen pro Rang."),
     pa("ed:p:w4", "Unbeugsam", Armor(3.0), 3, "−3 % erlittener Schaden pro Rang."),
     pa("ed:p:w5", "Kriegsschritt", Speed(4.0), 3, "+4 % Bewegungstempo pro Rang."),
     pa("ed:p:w6", "Blutrausch", Flag(TalentFlag::BloodFrenzy), 1, "Im Kampfrausch heilt Euch jeder Treffer um 2 % Eurer Gesundheit."),
@@ -215,7 +215,7 @@ pub static PASSIVES_RANGER: &[Pa] = &[
 ];
 pub static PASSIVES_SHAMAN: &[Pa] = &[
     pa("ed:p:s1", "Sturmkraft", SchoolDamage(School::Nature, 5.0), 3, "+5 % Naturschaden pro Rang."),
-    pa("ed:p:s2", "Glutkraft", SchoolDamage(School::Fire, 5.0), 3, "+5 % Feuerschaden pro Rang."),
+    pa("ed:p:s2", "Flammenherz", SchoolDamage(School::Fire, 5.0), 3, "+5 % Feuerschaden pro Rang."),
     pa("ed:p:s3", "Ahnenblut", Health(4.0), 3, "+4 % Gesundheit pro Rang."),
     pa("ed:p:s4", "Quellwasser", Regen(12.0), 3, "+12 % Essenz-Regeneration pro Rang."),
     pa("ed:p:s5", "Erdhaut", Armor(3.0), 3, "−3 % erlittener Schaden pro Rang."),

@@ -77,10 +77,15 @@ pub fn finish(it: &Item) -> Finish {
     // (whose it is: the trim)
     let accent = match () {
         _ if n.contains("des Bären") => 0x7a4a2a,
+        _ if n.contains("des Ambosses") => 0x7a4a2a,
         _ if n.contains("des Wolfes") => 0x8c8c94,
+        _ if n.contains("des Rußläufers") => 0x8c8c94,
         _ if n.contains("der Eule") => 0xa8804e,
+        _ if n.contains("der Weisen Glut") => 0xa8804e,
         _ if n.contains("des Tigers") => 0xe07a20,
+        _ if n.contains("der Schlacke") => 0xe07a20,
         _ if n.contains("des Falken") => 0x9a5a30,
+        _ if n.contains("des Funkenflugs") => 0x9a5a30,
         _ if n.contains("der Flamme") => 0xe0401a,
         _ if n.contains("des Sturms") => 0x3a7ae0,
         _ if n.contains("des Windes") => 0x88d0d0,

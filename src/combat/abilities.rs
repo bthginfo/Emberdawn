@@ -622,7 +622,8 @@ fn cast_for<F: QueryFilter>(
                                 });
                                 anim.trigger(*fx.rng.pick(&[Anim::AttackA, Anim::AttackB, Anim::AttackC]));
                                 fx.sfx.write(Sfx::at(if fx.rng.chance(0.5) { "swing_1" } else { "swing_2" }, ptf.translation));
-                                gain_resource(&mut unit, 9.0, stats);
+                                // (Emberdawn 4.0: a plain blow brings little Glut; the basic skills are what fill it)
+                                gain_resource(&mut unit, 3.0, stats);
                                 // (Ember Wrath's burning: in `hit_reactions`, for every melee blow alike)
                             }
                         }
@@ -971,7 +972,8 @@ fn auto_bolt_sound(school: School) -> &'static str {
 }
 
 fn gain_resource(unit: &mut Unit, amount: f32, stats: &Stats) {
-    let amount = if unit.res_kind == ResourceKind::Rage { amount * stats.regen_mult } else { amount };
+    // (Glut and Fokus alike: what raises the gain from all sources counts for both)
+    let amount = if matches!(unit.res_kind, ResourceKind::Rage | ResourceKind::Focus) { amount * stats.regen_mult } else { amount };
     if amount > 0.0 && matches!(unit.res_kind, ResourceKind::Rage | ResourceKind::Focus) {
         unit.res = (unit.res + amount).min(unit.max_res);
     }
@@ -1744,7 +1746,8 @@ fn resource_reactions(mut done: MessageReader<DamageDone>, mut q: Query<(Entity,
     for d in done.read() {
         let Ok((_, mut u, stats)) = q.get_mut(d.dst) else { continue };
         if d.kind != DmgKind::Heal && u.res_kind == ResourceKind::Rage {
-            let gain = (d.amount / u.max_hp.max(1.0) * 80.0).min(20.0) * stats.regen_mult;
+            // (Emberdawn 4.0: less from blows taken, so that Glut is earned by the basic skills, not by standing in a pack)
+            let gain = (d.amount / u.max_hp.max(1.0) * 30.0).min(6.0) * stats.regen_mult;
             u.res = (u.res + gain).min(u.max_res);
         }
     }

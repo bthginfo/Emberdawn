@@ -468,6 +468,12 @@ fn drive(
                     }
                 }
                 Step::Crawl(secs) => {
+                    // (points of levels gained on the way are spent, as a player would between two halls)
+                    if let Some(c) = character.as_mut() {
+                        if c.skill_points_left() > 0 {
+                            crate::data::skilltree::auto_spend(c);
+                        }
+                    }
                     if let Ok((_, u)) = player.single() {
                         if !u.dead {
                             at.min_hp = at.min_hp.min(u.hp_frac());
@@ -3053,6 +3059,9 @@ fn coop2(
             0 if ready(3.0) => {
                 character.level = 10;
                 partner.0.level = 10;
+                // (the points of ten levels spent, as the game does for a second hero led by itself)
+                spend_talents(character);
+                spend_talents(&mut partner.0);
                 cx.settings.auto_attack = true;
                 if let (Some((_, mut tf, ..)), Some(ter)) = (heroes.iter_mut().find(|h| !h.5), cx.terrain.as_ref()) {
                     tf.translation = Vec3::new(-150.0, crate::world::terrain::ground_height(ter, -150.0, 262.0), 262.0);
@@ -3145,8 +3154,11 @@ fn coop2(
         0 if ready(3.0) => {
             character.level = 10;
             partner.0.level = 10;
+            // (Emberdawn 3.2: every skill is learned in the tree; ten levels' points spent, two learned ones cast)
+            spend_talents(character);
+            spend_talents(&mut partner.0);
             let spells: Vec<&crate::data::abilities::AbilityDef> = class_abilities(p2_class)
-                .filter(|a| a.target == TargetMode::Enemy && a.level <= 10 && crate::data::talents::granted_by(a.id).is_none() && a.range >= 4.0 && a.cooldown < 20.0)
+                .filter(|a| a.target == TargetMode::Enemy && partner.0.knows(a.id) && a.range >= 4.0 && a.cooldown < 20.0)
                 .take(2)
                 .collect();
             for (i, a) in spells.iter().enumerate() {
@@ -3378,7 +3390,7 @@ fn coop2(
         }
         18 if ready(1.5) => {
             let tab = cx.ms.as_ref().map(|m| m.tab);
-            info!("AUTOTEST p2 menu page: {:?}, talents to spend {} ({})", tab, crate::data::talents::points_for_level(partner.0.level).saturating_sub(partner.0.talent_points_spent()), if tab == Some(crate::ui::menu::Tab::Talents) { "ok" } else { "FAIL" });
+            info!("AUTOTEST p2 menu page: {:?}, talents to spend {} ({})", tab, partner.0.skill_points_left(), if tab == Some(crate::ui::menu::Tab::Talents) { "ok" } else { "FAIL" });
             shot(&mut commands, &at, "p2_08_menu_talents");
             press(&mut at, Btn::B);
             next = true;

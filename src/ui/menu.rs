@@ -1739,7 +1739,8 @@ fn draw_skill_tree(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut
             if d.cost > 0.0 {
                 facts.push(format!("Kostet {}{pct} {}", crate::util::dec1(d.cost), c.class.resource().name()));
             }
-            if d.gain > 0.0 {
+            // (most texts already say what a skill brings; said once is enough)
+            if d.gain > 0.0 && !d.desc.contains("Erzeugt") {
                 facts.push(format!("Erzeugt {}{pct} {}", crate::util::dec1(d.gain), c.class.resource().name()));
             }
             if d.cooldown > 0.0 {
