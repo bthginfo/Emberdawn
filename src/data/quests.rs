@@ -611,1661 +611,1661 @@ pub static QUESTS: &[QuestDef] = &[
     // ==================================================================== Morgentau-Tal
     QuestDef {
         story: true, xp_mult: 0.6, gold: 10,
-        text: "Ihr seid erwacht, Kind der Glut. Ich spüre den Funken in Euch – derselbe Funke, der einst die Weltenglut entfachte. Doch sie erlischt, seit der Rußkult die Glutkrone zerschlug.\n\nLegt Eure Hand auf den Glutschrein hinter mir. Er wird Euch erkennen … und Euch stärken.",
-        summary: "Berührt den Glutschrein in Kohlstatt.",
-        progress: "Der Schrein wartet. Habt keine Angst vor seiner Wärme.",
-        complete: "Habt Ihr es gespürt? Die Glut hat Euch angenommen. Ihr seid ein Glutgeweckter – der erste seit drei Generationen.",
-        objs: &[Obj::Gather { node: NodeKind::EmberShrine, count: 1, label: "Glutschrein berührt" }],
+        text: "Ruhig. Der Aschenriss hat gestern das halbe Feld verschluckt und Euch dazu – wir zogen Euch für tot heraus. Nun atmet Ihr, und unter Eurer Haut glimmt es. Die Weltenglut ist vor drei Generationen in die Tiefe gesackt; ein Funke von ihr steckt jetzt in Euch.\n\nDer Glutschrein hinter mir zeigt, ob ich recht habe. Legt die Hand darauf.",
+        summary: "Legt die Hand auf den Glutschrein in Kohlstatt.",
+        progress: "Er beißt nicht. Er ist das Letzte hier, das noch warm ist.",
+        complete: "Er hat geantwortet. Dann seid Ihr ein Glutgeweckter, der erste im Glimmtal seit drei Generationen. Manche hier werden hoffen, andere die Tür verriegeln – beide haben ihre Gründe.",
+        objs: &[Obj::Gather { node: NodeKind::EmberShrine, count: 1, label: "Hand auf Glutschrein gelegt" }],
         area: area(-240.0, 294.0, 8.0),
-        ..q(Q::Awakening, "Das Erwachen", 1, Meadow, Npc::Maren, Npc::Maren)
+        ..q(Q::Awakening, "Funke im Leib", 1, Meadow, Npc::Maren, Npc::Maren)
     },
     QuestDef {
         story: true, xp_mult: 0.5, gold: 10, prereq: &[Q::Awakening],
-        text: "Die Glut allein schützt Kohlstatt nicht mehr. Hauptmann Varn am Nordtor braucht jede Klinge und jeden Zauber.\n\nGeht zu ihm. Sagt ihm, Asra schickt Euch.",
-        summary: "Sprecht mit Hauptmann Varn am Nordtor von Kohlstatt.",
+        text: "Müßig lässt Kohlstatt keinen, auch Euch nicht. Seit die Asche fällt, wird das Getier wild, und Hauptmann Garrik fehlen die Leute.\n\nEr steht am Nordtor. Nennt ihm meinen Namen, dann hört er zu.",
+        summary: "Meldet Euch bei Hauptmann Garrik am Nordtor von Kohlstatt.",
         progress: "",
-        complete: "Asra schickt Euch? Dann seid Ihr mehr wert als zehn meiner Rekruten. Willkommen in der Wache, Glutgeweckter.",
-        objs: &[Obj::Talk { npc: Npc::Roderick, label: "Mit Hauptmann Varn gesprochen" }],
+        complete: "Der aus dem Riss, ja? Die Älteste bürgt für Euch, das reicht mir fürs Erste. Verrußt mir nicht, dann kommen wir miteinander aus.",
+        objs: &[Obj::Talk { npc: Npc::Roderick, label: "Bei Hauptmann Garrik gemeldet" }],
         area: area(-240.0, 222.0, 8.0),
-        ..q(Q::ReportNorthGate, "Meldung am Nordtor", 1, Meadow, Npc::Maren, Npc::Roderick)
+        ..q(Q::ReportNorthGate, "Ein Funke für die Wache", 1, Meadow, Npc::Maren, Npc::Roderick)
     },
     QuestDef {
         story: true, prereq: &[Q::ReportNorthGate], gold: 50, xp_mult: 1.2, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Head]),
-        text: "Ihr kommt gerade recht. Unter der alten Mühle im Osten ist der Boden aufgebrochen. Seit drei Nächten quillt Asche aus der Gruft darunter, und mit ihr kommen Dinge, die längst begraben waren.\n\nSteigt hinab, ehe es mehr werden. Die Gänge dort unten verschieben sich bei jedem Abstieg; verlasst Euch nicht auf Karten, nur auf Eure Klinge. Bringt mir Gewissheit, dass ihr Herr gefallen ist.",
-        summary: "Räumt die Mühlengruft östlich von Kohlstatt.",
-        progress: "Steigt noch Asche aus der Mühle?",
-        complete: "Ihr lebt, und die Asche ist versiegt. Mehr Glutgeweckte wie Euch, und Kohlstatt hätte keine Angst vor der Nacht. Nehmt Euch, was Ihr braucht.",
-        objs: &[Obj::Clear { dungeon: Some(super::dungeons::DungeonId::MillCrypt), heroic: false, count: 1, label: "Mühlengruft geräumt" }],
+        text: "Gut, dass Ihr da seid. Unter der alten Mühle im Osten ist der Boden aufgebrochen. Seit drei Nächten quillt Asche aus der Gruft darunter, und die Toten der Müllersleute liegen nicht mehr still.\n\nSteigt hinab, ehe es mehr werden. Die Glut knetet dort unten den Fels: Die Gänge ordnen sich bei jedem Abstieg neu, also traut keiner Karte. Kommt wieder, wenn die Gruft geräumt ist.",
+        summary: "Räumt die Mahlsteingruft unter der alten Mühle östlich von Kohlstatt.",
+        progress: "Qualmt die Mühle noch?",
+        complete: "Ihr lebt, und aus der Mühle steigt keine Asche mehr. Dann taugt der Funke in Euch zu etwas. Nehmt Euch, was Ihr braucht.",
+        objs: &[Obj::Clear { dungeon: Some(super::dungeons::DungeonId::MillCrypt), heroic: false, count: 1, label: "Mahlsteingruft geräumt" }],
         area: area(-24.0, 256.0, 10.0),
         min_level: 1,
         ..q(Q::FirstDescent, "Der erste Abstieg", 3, Meadow, Npc::Roderick, Npc::Roderick)
     },
     QuestDef {
         prereq: &[Q::ReportNorthGate], gold: 40, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Legs]),
-        text: "Die Borstenschweine sind wild geworden – sie zertrampeln Koljas Goldähren-Felder östlich des Dorfes. Bauer Kolja hat schon den halben Weizen verloren.\n\nErlegt sechs dieser Biester. Das ist eine gute erste Übung für Euch.",
-        summary: "Erlegt 6 Borstenschweine auf den Goldähren-Feldern.",
-        progress: "Sind die Felder sicher?",
-        complete: "Ausgezeichnet. Kolja wird Euch ein Bier ausgeben – und ich eine anständige Ausrüstung.",
+        text: "Auf den Goldähren-Feldern östlich des Dorfes wühlen Borstenschweine das Korn um. Früher lief so ein Tier vor jedem Hütejungen davon. Jetzt haben sie Ruß im Fell und keine Furcht mehr.\n\nSechs davon müssen weg. Zeigt mir, was der Funke in Euch taugt.",
+        summary: "Erlegt 6 Borstenschweine auf den Goldähren-Feldern östlich von Kohlstatt.",
+        progress: "Kolja zählt seine Ähren. Zählt Ihr die Schweine.",
+        complete: "Sechs weniger. Kolja wird trotzdem jammern, nur leiser. Nehmt Euch, was Ihr brauchen könnt.",
         objs: &[Obj::Kill { enemies: &[Boar], count: 6, label: "Borstenschweine erlegt" }],
         area: area(-165.0, 300.0, 40.0),
-        ..q(Q::BristlePlague, "Borstige Plage", 2, Meadow, Npc::Roderick, Npc::Roderick)
+        ..q(Q::BristlePlague, "Ruß im Borstenkleid", 2, Meadow, Npc::Roderick, Npc::Roderick)
     },
     QuestDef {
         min_level: 1, gold: 35, reward: Reward::Potions(3),
-        text: "Sonnenblüten wachsen überall im Tal – kleine goldene Blumen, die nach Honig duften. Aus ihnen brühe ich meine Heiltränke.\n\nSeit die Glut schwächer wird, gehen mir die Tränke aus, und die Wache braucht sie dringender denn je. Bringt mir sechs Blüten, ja?",
-        summary: "Sammelt 6 Sonnenblüten im Glimmtal.",
-        progress: "Sonnenblüten leuchten leicht golden. Ihr könnt sie nicht verfehlen.",
-        complete: "Wunderbar, die sind frisch! Hier, nehmt ein paar Tränke für unterwegs – Ihr werdet sie brauchen.",
-        objs: &[Obj::Gather { node: NodeKind::SunBloom, count: 6, label: "Sonnenblüten gesammelt" }],
+        text: "Wo noch ein Rest Wärme im Boden sitzt, wachsen Sonnenblüten, gelb wie Glut. Jedes Jahr werden es weniger, und ohne sie koche ich nur bitteres Wasser.\n\nDie Wache schleppt mir täglich Gebissene herein, und mein Regal ist leer. Sechs Blüten aus dem Tal, mehr verlange ich nicht.",
+        summary: "Pflückt 6 Sonnenblüten im Glimmtal.",
+        progress: "Haltet nach Gelb Ausschau. Viel anderes Gelb gibt es im Tal nicht mehr.",
+        complete: "Sechs, und keine zerdrückt. Das gibt einen vollen Kessel. Nehmt mit, was Ihr braucht – Ihr seht mir aus wie jemand, der bald gebissen wird.",
+        objs: &[Obj::Gather { node: NodeKind::SunBloom, count: 6, label: "Sonnenblüten gepflückt" }],
         area: area(-205.0, 205.0, 50.0),
-        ..q(Q::SunBlooms, "Sonnenblüten für Ysolde", 2, Meadow, Npc::Helga, Npc::Helga)
+        ..q(Q::SunBlooms, "Gelb im Grau", 2, Meadow, Npc::Helga, Npc::Helga)
     },
     QuestDef {
         prereq: &[Q::BristlePlague], gold: 60, reward: Reward::Choice(&[Slot::Chest, Slot::Shoulders, Slot::MainHand]),
-        text: "Im Wolfshain westlich des Dorfes rottet sich ein Rudel Graupelzwölfe zusammen. Letzte Nacht haben sie zwei Schafe gerissen. Nächste Woche ist es ein Kind.\n\nDünnt das Rudel aus und bringt mir fünf Pelze als Beweis. Die Gerberin zahlt gut dafür.",
-        summary: "Tötet 8 Graupelzwölfe im Wolfshain und sammelt 5 Wolfspelze.",
-        progress: "Das Heulen hört nicht auf …",
-        complete: "Gute Pelze – und keine Bisswunden an Euch? Ihr lernt schnell.",
+        text: "Westlich des Dorfes liegt der Wolfshain, und die Graupelzwölfe darin kommen inzwischen bei Tag bis an die Zäune. Hunger ist das nicht. Sie fürchten kein Feuer mehr.\n\nErlegt acht von ihnen und bringt mir fünf Wolfspelze. Ich will sehen, wie tief der Ruß im Fell sitzt.",
+        summary: "Tötet 8 Graupelzwölfe im Wolfshain westlich von Kohlstatt und bringt 5 Wolfspelze.",
+        progress: "Heute Nacht standen sie wieder am Zaun.",
+        complete: "Grau bis auf die Haut. Also ist es der Ruß und kein harter Winter. Und Ihr habt noch alle Finger – das merke ich mir.",
         objs: &[
             Obj::Kill { enemies: &[Wolf], count: 8, label: "Graupelzwölfe getötet" },
             Obj::Collect { key: "q_wolfpelt", name: "Wolfspelz", glyph: Glyph::Paw, count: 5, from: &[Wolf], chance: 0.6 },
         ],
         area: area(-330.0, 170.0, 42.0),
-        ..q(Q::WolfPlague, "Wolfsplage", 3, Meadow, Npc::Roderick, Npc::Roderick)
+        ..q(Q::WolfPlague, "Zähne am Zaun", 3, Meadow, Npc::Roderick, Npc::Roderick)
     },
     QuestDef {
         min_level: 2, gold: 45, reward: Reward::Choice(&[Slot::Head, Slot::Ring, Slot::Neck]),
-        text: "Mein Brunnen! Der am Feldrand, oben an der Schlammsenke! Irgendwas Grünes, Glibberiges ist aus der Senke heraufgekrochen und hat ihn verstopft. Jetzt schwappen diese Moorschleime überall herum!\n\nIhr seht stark aus. Haut sie platt – acht Stück sollten reichen – und dann holt mir den Glibber aus dem Schacht. Aber Vorsicht: Die Biester teilen sich, wenn man sie erschlägt!",
-        summary: "Vernichtet 8 Moorschleime in der Schlammsenke und räumt Koljas Brunnen am Feldrand frei.",
-        progress: "Riecht Ihr das? Das ist mein Brunnen.",
-        complete: "Ihr seid ja voller Schleim! Hahaha! Danke, Freund. Das Wasser wird wieder klar.",
+        text: "Der Brunnen am Feldrand, oben an der Schlammsenke – mein Großvater hat ihn gegraben, und das Wasser hat nie nach etwas anderem geschmeckt als nach Stein. Jetzt kommt der Eimer grün herauf. Moorschleime kriechen aus der Senke, seit der Boden dort kalt ist, und der Schacht ist voll von ihrem Zeug.\n\nAcht müssen weg, sonst ist er morgen wieder zu. Danach räumt mir den Brunnen frei. Und gebt acht: Aus einem werden zwei, wenn man ihn zerhaut.",
+        summary: "Erschlagt 8 Moorschleime in der Schlammsenke und macht Koljas Brunnen oben am Feldrand frei.",
+        progress: "Ich zieh den Eimer gar nicht erst hoch.",
+        complete: "So seht Ihr also aus, wenn Ihr gearbeitet habt. Der Eimer kommt klar herauf – das vergess ich Euch nicht.",
         objs: &[
-            Obj::Kill { enemies: &[Slime], count: 8, label: "Moorschleime vernichtet" },
+            Obj::Kill { enemies: &[Slime], count: 8, label: "Moorschleime erschlagen" },
             Obj::Use { x: -188.0, z: 193.0, verb: "Brunnen freiräumen", label: "Brunnen freigeräumt", look: SpotLook::SlimedWell },
         ],
         area: area(-160.0, 175.0, 40.0),
-        ..q(Q::WellTrouble, "Ärger am Brunnen", 3, Meadow, Npc::Tobin, Npc::Tobin)
+        ..q(Q::WellTrouble, "Was im Schacht sitzt", 3, Meadow, Npc::Tobin, Npc::Tobin)
     },
     QuestDef {
         prereq: &[Q::BorderStones], gold: 80, reward: Reward::Choice(&[Slot::Legs, Slot::Hands, Slot::OffHand]),
-        text: "Hinter der Schlammsenke hausen die Schlammlinge – kleine, gierige Kreaturen, die früher harmlos waren. Seit Kurzem haben sie Schamanen, die mit dem Schlamm selbst sprechen. Irgendjemand hat sie aufgewiegelt.\n\nZerschlagt ihr Lager. Acht Krieger und drei Schamanen.",
-        summary: "Tötet 8 Schlammlinge und 3 Schlammling-Schamanen.",
-        progress: "Die Schlammlinge werden mutiger.",
-        complete: "Das wird sie lehren. Aber jemand hat ihnen Mut gemacht … ein Anführer.",
+        text: "Hinter der Schlammsenke lagern Schlammlinge. Die haben früher Reusen geplündert und sind vor jedem Hofhund gerannt. Jetzt stehen Schamanen bei ihnen, die sich Ruß ins Gesicht schmieren, und das Pack rennt nicht mehr.\n\nVon selbst kommt so etwas nicht. Räumt das Lager auf: acht Schlammlinge, drei Schlammling-Schamanen.",
+        summary: "Tötet 8 Schlammlinge und 3 Schlammling-Schamanen im Lager hinter der Schlammsenke.",
+        progress: "Ihr Lager qualmt noch. Also seid Ihr nicht fertig.",
+        complete: "Keiner ist gerannt, sagt Ihr? Das haben sie sich nicht selbst beigebracht. Irgendwer steht über ihnen.",
         objs: &[
-            Obj::Kill { enemies: &[Mudling], count: 8, label: "Schlammlinge getötet" },
-            Obj::Kill { enemies: &[MudShaman], count: 3, label: "Schamanen getötet" },
+            Obj::Kill { enemies: &[Mudling], count: 8, label: "Schlammlinge erschlagen" },
+            Obj::Kill { enemies: &[MudShaman], count: 3, label: "Schamanen erschlagen" },
         ],
         area: area(-128.0, 150.0, 38.0),
-        ..q(Q::Mudlings, "Schlammlinge!", 4, Meadow, Npc::Roderick, Npc::Roderick)
+        ..q(Q::Mudlings, "Ruß im Gesicht", 4, Meadow, Npc::Roderick, Npc::Roderick)
     },
     QuestDef {
         prereq: &[Q::WellTrouble], gold: 70, reward: Reward::Choice(&[Slot::Feet, Slot::Trinket, Slot::Shoulders]),
-        text: "Diese Schlammlinge haben meine Saatbeutel gestohlen! Die ganze Wintersaat! Ohne die gibt es nächstes Jahr kein Brot in Kohlstatt.\n\nHolt sie zurück. Sechs Beutel. Die kleinen Diebe tragen sie bestimmt mit sich herum.",
-        summary: "Holt 6 Saatbeutel von den Schlammlingen zurück.",
-        progress: "Ohne Saat kein Brot …",
-        complete: "Meine Saat! Ihr habt ganz Kohlstatt gerettet – na ja, zumindest das Brot.",
+        text: "Der Boden gibt jedes Jahr weniger her, also heb ich das beste Korn für die Aussaat auf. Sechs Saatbeutel, und die Schlammlinge haben sie mir nachts aus der Scheune getragen. Alle sechs!\n\nNehmt sie ihnen wieder ab, sonst steht im Frühjahr nur Asche auf dem Acker.",
+        summary: "Nehmt den Schlammlingen 6 Saatbeutel wieder ab.",
+        progress: "Ich zähl jeden Abend nach. Es bleiben null Beutel.",
+        complete: "Lasst sehen … trocken, nichts angefressen. Dann wird gesät, Asche hin oder her. Habt Dank, ehrlich.",
         objs: &[Obj::Collect { key: "q_seed", name: "Saatbeutel", glyph: Glyph::Bag, count: 6, from: &[Mudling, MudShaman], chance: 0.55 }],
         area: area(-128.0, 150.0, 38.0),
-        ..q(Q::StolenSeed, "Gestohlene Saat", 4, Meadow, Npc::Tobin, Npc::Tobin)
+        ..q(Q::StolenSeed, "Wintersaat", 4, Meadow, Npc::Tobin, Npc::Tobin)
     },
     QuestDef {
         prereq: &[Q::Mudlings], story: true, gold: 150, xp_mult: 1.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Trinket]),
-        text: "Meine Späher haben ihn gesehen: Grubbel, der sich selbst Schlammkönig nennt. Ein Riese von einem Schlammling, und er trägt ein Amulett, das schwarz-violett glimmt. Schleiermagie.\n\nIn Grubbels Pfuhl, östlich der Senke, hält er Hof. Nehmt Euch in Acht vor seinen Schlammwürfen – weicht aus, wenn der Boden rot glüht!",
-        summary: "Besiegt Grubbel den Schlammkönig in Grubbels Pfuhl.",
-        progress: "Lebt der Schlammkönig noch?",
-        complete: "Ihr habt ihn besiegt! Und dieses Amulett … Asra muss es sehen. Der Rußkult ist zurück.",
+        text: "Meine Späher haben den gefunden, der über den Schlammlingen steht: Grubbel, doppelt so groß wie sie und selbsternannter Schlammkönig. Um den Hals trägt er ein Amulett, schwarz, mit einem Glimmen in der Mitte.\n\nEr sitzt in Grubbels Pfuhl, östlich der Senke. Er schleudert Schlamm: Wo der Boden rot aufglüht, steht Ihr besser nicht mehr.",
+        summary: "Besiegt Grubbel den Schlammkönig in Grubbels Pfuhl östlich der Schlammsenke.",
+        progress: "Solange er in seinem Pfuhl sitzt, kommen neue nach.",
+        complete: "Eine schwarze Hand mit glühendem Handteller. Das hat kein Schlammling geschnitzt, das ist das Zeichen der Rußigen. Die Älteste muss das sehen.",
         objs: &[Obj::Kill { enemies: &[Grubbel], count: 1, label: "Grubbel besiegt" }],
         area: area(-110.0, 120.0, 22.0),
-        ..q(Q::Grubbel, "Grubbel der Schlammkönig", 5, Meadow, Npc::Roderick, Npc::Roderick)
+        ..q(Q::Grubbel, "Die Hand im Schlamm", 5, Meadow, Npc::Roderick, Npc::Roderick)
     },
     QuestDef {
         min_level: 4, gold: 140, xp_mult: 1.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Trinket, Slot::Ring, Slot::Neck]),
-        text: "Schon mal von Altgrimm gehört? Ein Bär, so groß wie mein Schankraum, mit einem Fell grau wie Asche. Lebt in der Höhle im Südwesten. Mein Großvater hat ihn schon gesehen – und sein Großvater auch!\n\nWer Altgrimm erlegt, über den singt man in Kohlstatt noch in hundert Jahren. Aber seid gewarnt: Wenn er sich aufrichtet, tretet zur Seite.",
-        summary: "Erlegt den legendären Bären Altgrimm in seiner Höhle.",
-        progress: "Na? Lebt der alte Brummbär noch?",
-        complete: "Bei allen Fässern … Ihr habt es wirklich getan! Heute Abend trinkt ganz Kohlstatt auf Euch!",
+        text: "Setzt Euch, die Geschichte kostet nichts. Im Südwesten haust ein Bär in seiner Höhle, Altgrimm. Er soll schon gebrummt haben, als die Glut noch oben war, und mit jedem Aschewinter wird sein Pelz grauer und er selbst größer. Sagt man. Ich sage es auch, es verkauft Bier.\n\nNur kommen die Köhler von dort nicht mehr alle heim. Wenn er sich auf die Hinterbeine stellt, dann steht nicht davor.",
+        summary: "Erlegt den alten Bären Altgrimm in seiner Höhle im Südwesten des Glimmtals.",
+        progress: "Ihr seid noch in einem Stück. Dann wart Ihr noch nicht bei ihm.",
+        complete: "Altgrimm, tot? Dreißig Jahre erzähle ich von ihm und habe ihn nie gesehen. Ab heute erzähle ich von Euch – das Ende ist besser.",
         objs: &[Obj::Kill { enemies: &[Altgrimm], count: 1, label: "Altgrimm erlegt" }],
         area: area(-342.0, 300.0, 22.0),
-        ..q(Q::Altgrimm, "Die Legende von Altgrimm", 6, Meadow, Npc::Wenzel, Npc::Wenzel)
+        ..q(Q::Altgrimm, "Aschgrauer Pelz", 6, Meadow, Npc::Wenzel, Npc::Wenzel)
     },
     QuestDef {
         prereq: &[Q::Grubbel], story: true, gold: 60, min_level: 5, xp_mult: 0.8,
-        text: "Dieses Amulett … es trägt das Zeichen des Schleiers. Ich hatte gehofft, ich würde es nie wieder sehen.\n\nIm Norden, im Rußwald, wacht Sylva mit ihren Waldläufern. Sie hat mir von Schatten zwischen den Bäumen geschrieben. Folgt der Straße nach Norden bis Rußwacht. Die Glut wird Euch leiten.",
-        summary: "Folgt der Straße nach Norden und sprecht mit Waldhüterin Sylva in Rußwacht.",
+        text: "Die schwarze Hand. So zeichnet sich der Rußkult – Leute, die glauben, die Glut sei gerufen worden, und die ihr in die Tiefe folgen wollen. Dass Schlammlinge für sie laufen, ist neu.\n\nWaldhüterin Sylva schreibt mir von Rissen im Rußwald, die sich nachts auftun. Das passt zusammen. Nehmt die Straße nach Norden bis Rußwacht und erzählt ihr alles.",
+        summary: "Folgt der Straße nach Norden bis Rußwacht und sprecht mit Waldhüterin Sylva.",
         progress: "",
-        complete: "Asra schickt Euch? Dann ist es schlimmer, als ich dachte. Willkommen in Rußwacht, Glutgeweckter.",
+        complete: "Die Hand kenne ich. Sie ist in die Stämme gebrannt, überall, wo hier der Boden aufreißt. Ihr seid also der aus dem Riss – gut. Einen wie Euch können wir brauchen.",
         objs: &[Obj::Talk { npc: Npc::Sylva, label: "Mit Waldhüterin Sylva gesprochen" }],
         area: area(-212.0, -186.0, 10.0),
-        ..q(Q::CallOfTheForest, "Ruf des Waldes", 6, Meadow, Npc::Maren, Npc::Sylva)
+        ..q(Q::CallOfTheForest, "Das Zeichen der Rußigen", 6, Meadow, Npc::Maren, Npc::Sylva)
     },
     // ---- (v7: more quests, and more kinds of them)
     QuestDef {
         prereq: &[Q::WolfPlague], gold: 60, xp_mult: 1.3, reward: Reward::Choice(&[Slot::Head, Slot::Shoulders, Slot::Feet]),
-        text: "Bevor wir gegen die Schlammlinge ziehen, braucht die Senke ihre alten Wächter zurück. Rings um die Schlammsenke stehen drei Grenzsteine mit Glutrunen – Asras Vorgängerinnen haben sie gesetzt, damit nichts aus dem Schlamm ins Tal kriecht.\n\nDie Runen sind erloschen, und seitdem werden die Schlammlinge frech. Legt Eure Hand auf jeden Stein und weckt die Glut darin. Ihr tragt sie in Euch – das genügt.",
-        summary: "Erneuert die Glutrunen an den drei Grenzsteinen der Schlammsenke.",
-        progress: "Einer im Westen, einer im Norden, einer im Osten der Senke. Haltet die Hand drauf, bis es warm wird.",
-        complete: "Ich hab es vom Tor aus gesehen – drei Funken am Rand der Senke. Jetzt wissen die Schlammlinge, dass das Tal Zähne hat. Zeit, sie ihnen zu zeigen.",
+        text: "Um die Schlammsenke stehen drei Grenzsteine, einer im Westen, einer im Norden, einer im Osten. Die Ältesten vor Yrle haben Glutrunen hineingeschlagen, und solange die warm waren, blieb im Schlamm, was in den Schlamm gehört.\n\nMit der Glut sind auch die Runen erkaltet. Meine Leute können die Hand darauflegen, bis sie blau wird, es rührt sich nichts. Bei Euch sollte das anders sein. Erneuert alle drei, ehe wir uns die Schlammlinge vornehmen.",
+        summary: "Erneuert die Runen an den 3 Grenzsteinen rund um die Schlammsenke.",
+        progress: "Westen, Norden, Osten. Hand drauf und warten, bis der Stein antwortet.",
+        complete: "Drei Lichter am Rand der Senke, die Torwache hat mitgezählt. Das hat hier seit meinem Großvater keiner gesehen. Jetzt zu denen, die dahinter hausen.",
         objs: &[
-            Obj::Use { x: -202.0, z: 162.0, verb: "Rune erneuern", label: "Westlicher Grenzstein erneuert", look: SpotLook::RuneStone },
-            Obj::Use { x: -162.0, z: 128.0, verb: "Rune erneuern", label: "Nördlicher Grenzstein erneuert", look: SpotLook::RuneStone },
-            Obj::Use { x: -110.0, z: 182.0, verb: "Rune erneuern", label: "Östlicher Grenzstein erneuert", look: SpotLook::RuneStone },
+            Obj::Use { x: -202.0, z: 162.0, verb: "Rune erneuern", label: "Rune im Westen erneuert", look: SpotLook::RuneStone },
+            Obj::Use { x: -162.0, z: 128.0, verb: "Rune erneuern", label: "Rune im Norden erneuert", look: SpotLook::RuneStone },
+            Obj::Use { x: -110.0, z: 182.0, verb: "Rune erneuern", label: "Rune im Osten erneuert", look: SpotLook::RuneStone },
         ],
         area: area(-158.0, 160.0, 44.0),
-        ..q(Q::BorderStones, "Die Grenzsteine", 4, Meadow, Npc::Roderick, Npc::Roderick)
+        ..q(Q::BorderStones, "Kalte Runen", 4, Meadow, Npc::Roderick, Npc::Roderick)
     },
     QuestDef {
         prereq: &[Q::BristlePlague], gold: 50, xp_mult: 1.1, reward: Reward::Choice(&[Slot::Hands, Slot::Legs, Slot::Chest]),
-        text: "Dank Euch trauen sich meine Knechte wieder aufs Feld. Heute holen wir den Weizen ein – den ganzen Weizen, bevor der Regen kommt.\n\nAber die Borstenschweine riechen die Garben. Sobald der Wagen am Feldrand steht, brechen sie in Rotten aus dem Gebüsch. Stellt Euch zum Erntewagen und haltet sie fern, bis alles aufgeladen ist. Drei Rotten, schätze ich. Wenn's gut geht.",
-        summary: "Verteidigt den Erntewagen auf den Goldähren-Feldern gegen 3 Rotten Borstenschweine.",
-        progress: "Der Weizen wartet nicht. Die Schweine auch nicht.",
-        complete: "Voll bis obenhin! Und kein Schwein hat auch nur eine Ähre gekriegt. Heute Abend gibt's frisches Brot – und für Euch das hier.",
-        objs: &[Obj::Defend { x: -132.0, z: 322.0, radius: 12.0, foes: &[Boar], waves: 3, label: "Rotten zurückgeschlagen", guard: Guarded::HarvestWagon }],
+        text: "Seit Ihr unter den Schweinen aufgeräumt habt, gehen die Knechte wieder hinaus. Viel steht nicht auf dem Halm, die Ähren werden jedes Jahr kürzer, aber was da ist, muss heute auf den Wagen. Es riecht nach Aschefall.\n\nDie Borstenschweine kommen, sobald geschnitten wird. Stellt Euch auf den Goldähren-Feldern an den Erntewagen und haltet sie ab, bis geladen ist. Mit drei Rotten rechne ich.",
+        summary: "Haltet am Erntewagen auf den Goldähren-Feldern 3 Rotten Borstenschweine ab.",
+        progress: "Geschnitten wird erst, wenn Ihr am Wagen steht.",
+        complete: "Alles drauf, nichts zertrampelt. Kürzere Ähren als letztes Jahr, aber es sind unsere. Nehmt, verdient habt Ihr's.",
+        objs: &[Obj::Defend { x: -132.0, z: 322.0, radius: 12.0, foes: &[Boar], waves: 3, label: "Rotten abgewehrt", guard: Guarded::HarvestWagon }],
         area: area(-132.0, 322.0, 18.0),
-        ..q(Q::Harvest, "Erntezeit", 3, Meadow, Npc::Tobin, Npc::Tobin)
+        ..q(Q::Harvest, "Ein Wagen voll Korn", 3, Meadow, Npc::Tobin, Npc::Tobin)
     },
     QuestDef {
         min_level: 3, gold: 80, xp_mult: 1.2, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Hands]),
-        text: "An der Oststraße, hinter den Goldähren-Feldern, läuft ein Keiler herum, den die Bauern Eisenborste nennen. Seine Borsten sind so hart, dass Koljas Mistgabel daran zerbrochen ist. Ich will wissen, ob sie auch meinem Stahl standhalten.\n\nErlegt ihn und bringt mir eine Handvoll Borsten. Und wenn er den Kopf senkt und scharrt: zur Seite springen, nicht nach hinten.",
-        summary: "Erlegt den Keiler Eisenborste an der Oststraße hinter den Goldähren-Feldern.",
-        progress: "Und? Ist er so hart, wie alle sagen?",
-        complete: "Hm. Hm! Die Borsten stumpfen meine Feile ab. Daraus mache ich Bürsten für die Esse – und Euch etwas Besseres als Bürsten.",
+        text: "Die Bauern erzählen von einem Keiler an der Oststraße, hinter den Goldähren-Feldern. Eisenborste heißt er bei ihnen, weil an seinem Rücken schon eine Sense und zwei Spieße stumpf geworden sind. Ruß härtet Eisen, das weiß jede Schmiedin. Dass er auch Borsten härtet, will ich sehen.\n\nErlegt ihn. Scharrt er und senkt den Schädel, dann kommt er geradeaus – ein Schritt zur Seite, kein Zurückweichen.",
+        summary: "Spürt an der Oststraße hinter den Goldähren-Feldern den Keiler Eisenborste auf und erlegt ihn.",
+        progress: "Keine Scharte in der Klinge? Dann wart Ihr noch nicht bei ihm.",
+        complete: "Zeigt her. Tatsächlich, die Feile greift kaum. Ruß im Tier, wer hätte das gedacht. Dafür bekommt Ihr von mir etwas Ordentliches.",
         objs: &[Obj::Hunt { en: Boar, name: "Eisenborste", x: -88.0, z: 262.0, label: "Eisenborste erlegt" }],
         area: area(-90.0, 260.0, 26.0),
-        ..q(Q::IronBristle, "Eisenborste", 5, Meadow, Npc::Brunhild, Npc::Brunhild)
+        ..q(Q::IronBristle, "Wilruns Neugier", 5, Meadow, Npc::Brunhild, Npc::Brunhild)
     },
     QuestDef {
         prereq: &[Q::StolenSeed], excludes: &[Q::PunishSlickfinger], gold: 55, xp_mult: 1.1, reward: Reward::Choice(&[Slot::Hands, Slot::Neck, Slot::Head]),
-        text: "Habt Ihr ihn gesehen? Einen kleinen Schlammling, kaum größer als ein Kürbis, der sich am Ostrand der Senke im Schilf versteckt. Schlickfinger nennen ihn die Kinder. Er hat beim Saatraub mitgeschleppt, ja. Aber Grubbels Leute haben ihn davongejagt, und jetzt hat er Hunger und Angst.\n\nKolja will ihn erschlagen sehen. Ich sage: Legt ihm einen Laib Brot hin und lasst ihn leben. Wer satt ist, stiehlt nicht. Meistens.",
-        summary: "Legt Schlickfinger am Ostrand der Schlammsenke ein Brot hin – und lasst ihn leben.",
-        progress: "Leise. Er ist scheu.",
-        complete: "Er hat es genommen? Und ist nicht weggelaufen? Dann kommt er wieder. Vielleicht bringt er uns eines Tages sogar etwas zurück. Danke, dass Ihr auf mich gehört habt – Kolja wird es verwinden. Hier, das hat mir ein Händler einmal für einen Trank gegeben. Bei Euch ist es besser aufgehoben.",
-        objs: &[Obj::Use { x: -95.0, z: 180.0, verb: "Brot hinlegen", label: "Brot für Schlickfinger hingelegt", look: SpotLook::OfferingStump }],
+        text: "Am Ostrand der Schlammsenke hockt ein Schlammling im Schilf, nicht größer als ein Wassereimer. Die Kinder rufen ihn Schlickfinger. Er hat Koljas Saat mitgetragen, das streite ich nicht ab. Aber er trägt keinen Ruß im Gesicht, und dafür haben ihn die eigenen Leute aus dem Lager geprügelt.\n\nKolja will ihn tot sehen. Ich sehe einen, der noch Angst hat, und das ist in diesen Jahren beinahe ein gutes Zeichen. Legt ihm ein Brot hin und geht wieder.",
+        summary: "Legt am Ostrand der Schlammsenke ein Brot für Schlickfinger hin und verschont ihn.",
+        progress: "Tretet sacht auf. Der rennt schon, wenn ein Frosch hustet.",
+        complete: "Er hat es geholt, während Ihr noch hinsaht? Dann traut er Euch mehr als seinesgleichen. Kolja wird brummen und es überleben. Das hier liegt seit Jahren bei mir herum – Ihr könnt mehr damit anfangen.",
+        objs: &[Obj::Use { x: -95.0, z: 180.0, verb: "Brot hinlegen", label: "Brot für Schlickfinger abgelegt", look: SpotLook::OfferingStump }],
         area: area(-95.0, 180.0, 14.0),
-        ..q(Q::SpareSlickfinger, "Brot für Schlickfinger", 5, Meadow, Npc::Helga, Npc::Helga)
+        ..q(Q::SpareSlickfinger, "Ein Laib im Schilf", 5, Meadow, Npc::Helga, Npc::Helga)
     },
     QuestDef {
         prereq: &[Q::StolenSeed], excludes: &[Q::SpareSlickfinger], gold: 55, xp_mult: 1.1, reward: Reward::Choice(&[Slot::Feet, Slot::Ring, Slot::Legs]),
-        text: "Einer von den Dieben ist noch da. Schlickfinger – so ein kleiner, schleimiger Kerl, der sich am Ostrand der Senke im Schilf versteckt. Er hat meine Saatbeutel geschleppt, das hab ich mit eigenen Augen gesehen.\n\nYsolde sagt, er hat nur Hunger. Ich hab auch Hunger, wenn die Saat weg ist! Sorgt dafür, dass er nie wieder einen Beutel anrührt.",
-        summary: "Stellt den Saatdieb Schlickfinger am Ostrand der Schlammsenke.",
-        progress: "Er ist flinker, als er aussieht. Und gemeiner.",
-        complete: "Erledigt? Gut. Hart, aber gerecht – mein Vater hätte es genauso gemacht. Ysolde redet eine Woche nicht mit mir, aber das ist es wert. Hier, das hab ich für schlechte Zeiten zurückgelegt.",
+        text: "Einer fehlt mir noch. Schlickfinger rufen ihn die Kinder, als wär er ein Hofhund. Im Schilf am Ostrand der Senke sitzt er, und ich hab ihn in jener Nacht gesehen, meinen Beutel auf dem Buckel.\n\nSaskia meint, der Kleine sei harmlos. Meine Saat war auch harmlos! Wer einmal stiehlt, kommt wieder. Stellt ihn, und zwar so, dass er nicht wiederkommt.",
+        summary: "Stellt den Schlammling Schlickfinger im Schilf am Ostrand der Schlammsenke.",
+        progress: "Lasst Euch von seiner Größe nicht einwickeln. Der beißt.",
+        complete: "Vorbei? Gut. Schön ist das nicht, aber von schönen Dingen wird kein Hof satt. Saskia zeigt mir jetzt tagelang den Rücken. Nehmt das, ich hatte es für Notzeiten weggelegt – die sind ja nun da.",
         objs: &[Obj::Hunt { en: Mudling, name: "Schlickfinger", x: -95.0, z: 180.0, label: "Schlickfinger gestellt" }],
         area: area(-95.0, 180.0, 14.0),
-        ..q(Q::PunishSlickfinger, "Der Saatdieb", 5, Meadow, Npc::Tobin, Npc::Tobin)
+        ..q(Q::PunishSlickfinger, "Einer läuft noch frei", 5, Meadow, Npc::Tobin, Npc::Tobin)
     },
     QuestDef {
         min_level: 3, gold: 60, reward: Reward::Choice(&[Slot::Feet, Slot::Hands, Slot::Neck]),
-        text: "Meine Postkutsche nach Rußwacht ist nicht angekommen. Ein Bauer hat sie gefunden: umgestürzt an der Nordstraße, nicht weit vom Wolfshain, die Pferde fort, der Kutscher auf einen Baum geklettert. Er sitzt immer noch drauf, glaube ich.\n\nDie Graupelze streichen um den Wagen. Verjagt sie und holt den Postsack heraus – da sind Briefe für Rußwacht drin, und Asras Siegel ist auch dabei.",
-        summary: "Vertreibt 5 Graupelzwölfe an der Nordstraße und bergt den Postsack aus der umgestürzten Kutsche.",
-        progress: "Ohne Post wird es still zwischen Kohlstatt und Rußwacht. Zu still.",
-        complete: "Der Postsack! Ein bisschen angeknabbert, aber die Siegel sind heil. Und der Kutscher kommt auch wieder runter, sagt Ihr? Na, immerhin. Danke, Glutgeweckter.",
+        text: "Meine Kutsche nach Rußwacht ist überfällig, und heute früh kam eins der Pferde allein zurück, grau von Asche bis zum Widerrist. Ein Köhler sagt, der Wagen liegt auf der Seite an der Nordstraße, ein Stück vor dem Wolfshain. Den Kutscher hat er oben aus einer Eiche rufen hören.\n\nUnten warten Graupelzwölfe. Fünf müsst Ihr wohl vertreiben, ehe einer an den Wagen kommt. Dann holt den Postsack heraus – die Briefe der Ältesten sollen in keinem Wolfsmagen enden.",
+        summary: "Vertreibt 5 Graupelzwölfe an der Nordstraße beim Wolfshain und bergt den Postsack aus der Kutsche.",
+        progress: "Der Kutscher hält es da oben schon aus. Die Briefe nicht.",
+        complete: "Angenagt, aber verschnürt, und die Siegel sind ganz. Der Kutscher läuft zu Fuß heim? Geschieht ihm recht. Habt Dank, Glutgeweckter.",
         objs: &[
             Obj::Kill { enemies: &[Wolf], count: 5, label: "Graupelzwölfe vertrieben" },
             Obj::Use { x: -266.0, z: 126.0, verb: "Postsack bergen", label: "Postsack geborgen", look: SpotLook::OverturnedCoach },
         ],
         area: area(-274.0, 120.0, 28.0),
-        ..q(Q::OverturnedCoach, "Die umgestürzte Kutsche", 5, Meadow, Npc::JorinHerdmoor, Npc::JorinHerdmoor)
+        ..q(Q::OverturnedCoach, "Post für Rußwacht", 5, Meadow, Npc::JorinHerdmoor, Npc::JorinHerdmoor)
     },
     QuestDef {
         prereq: &[Q::SpareSlickfinger], gold: 45, xp_mult: 0.7, reward: Reward::Potions(3),
-        text: "Schlickfinger war wieder da! Heute früh, im Schilf am Ostrand der Senke, genau da, wo Ihr ihm das Brot hingelegt habt. Er hat mich angesehen, etwas fallen lassen und ist davongewatschelt.\n\nIch glaube, es ist ein Saatbeutel – einer von Koljas. Holt ihn und bringt ihn Kolja. Vielleicht glaubt er mir dann.",
-        summary: "Hebt auf, was Schlickfinger am Ostrand der Schlammsenke zurückgelassen hat, und bringt es Bauer Kolja.",
-        progress: "Na? Ist es ein Saatbeutel? Sagt, dass es ein Saatbeutel ist.",
-        complete: "Das ist … mein Saatbeutel. Der letzte, der noch fehlte. Und kein Loch drin. Na gut. Na gut! Dann soll der kleine Kerl eben sein Brot haben. Aber sagt Ysolde nicht, dass ich das gesagt habe.",
-        objs: &[Obj::Use { x: -95.0, z: 180.0, verb: "Beutel aufheben", label: "Schlickfingers Gabe gefunden", look: SpotLook::SeedBag }],
+        text: "Er war da, im Morgengrauen! Schlickfinger, am Ostrand der Senke, an dem Stumpf im Schilf, auf den Ihr das Brot gelegt habt. Er hat etwas abgestellt, ganz behutsam, und war fort, ehe ich rufen konnte.\n\nVon weitem sah es aus wie einer von Koljas Saatbeuteln. Hebt den Beutel auf und tragt ihn zu Kolja. Von mir nimmt der Sturkopf so etwas nicht an.",
+        summary: "Hebt Schlickfingers Beutel am Ostrand der Schlammsenke auf und bringt ihn Bauer Kolja.",
+        progress: "Nun lauft schon, ehe ihn sich ein anderer holt!",
+        complete: "Mein Knoten. Mein Sack. Und voll bis zum Rand … Hm. Dann hat der Kleine mehr Anstand als mancher im Dorf. Soll er sein Brot kriegen. Aber von mir habt Ihr das nicht gehört, und Saskia schon gar nicht.",
+        objs: &[Obj::Use { x: -95.0, z: 180.0, verb: "Beutel aufheben", label: "Schlickfingers Beutel aufgehoben", look: SpotLook::SeedBag }],
         area: area(-95.0, 180.0, 14.0),
-        ..q(Q::SlickfingersGift, "Schlickfingers Gabe", 6, Meadow, Npc::Helga, Npc::Tobin)
+        ..q(Q::SlickfingersGift, "Was der Kleine brachte", 6, Meadow, Npc::Helga, Npc::Tobin)
     },
     // ==================================================================== Flüsterwald
     QuestDef {
         prereq: &[Q::CallOfTheForest], gold: 120, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Head]),
-        text: "Östlich von hier, im Netzgrund, haben sich Netzspinnen eingenistet. Faszinierende Tiere! Leider fressen sie gerade die Waldläufer.\n\nTötet acht von ihnen und verbrennt fünf ihrer Eiernetze – sonst ist der ganze Wald in einem Monat eingesponnen.",
-        summary: "Tötet 8 Netzspinnen und verbrennt 5 Eiernetze im Netzgrund.",
-        progress: "Spinnen über Spinnen …",
-        complete: "Verbrannt und erledigt – genau so soll es sein. Äh, also wissenschaftlich gesehen.",
+        text: "Der Ruß hält die Gelege der Netzspinnen warm, kein Frost dünnt sie mehr aus. Dreimal so viele Schlüpflinge wie im Vorjahr, ich habe gezählt! Zwei Waldläufer fehlen seither auch.\n\nGeht nach Osten in den Netzgrund: acht Spinnen weniger, und fünf ihrer Eiernetze ins Feuer, ehe sie aufplatzen.",
+        summary: "Erlegt 8 Netzspinnen im Netzgrund östlich von Rußwacht und verbrennt 5 Eiernetze.",
+        progress: "Zählt mit, ja? Ich führe Buch.",
+        complete: "Acht und fünf, ich trage es ein. Schade um die Gelege, rein vom Forschen her – aber die Waldläufer sind mir dann doch lieber.",
         objs: &[
-            Obj::Kill { enemies: &[Spider], count: 8, label: "Netzspinnen getötet" },
+            Obj::Kill { enemies: &[Spider], count: 8, label: "Netzspinnen erlegt" },
             Obj::Gather { node: NodeKind::WebSac, count: 5, label: "Eiernetze verbrannt" },
         ],
         area: area(-140.0, -100.0, 42.0),
-        ..q(Q::WebHollow, "Netzgrund", 7, Forest, Npc::Moosbart, Npc::Moosbart)
+        ..q(Q::WebHollow, "Was im Netzgrund schlüpft", 7, Forest, Npc::Moosbart, Npc::Moosbart)
     },
     QuestDef {
         prereq: &[Q::CallOfTheForest], gold: 120, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::Shoulders]),
-        text: "Die Dornlinge im Moosgrund waren einst Hüter dieses Waldes – lebende Bäume, sanft und still. Jetzt sind ihre Herzen schwarz, und sie greifen jeden an, der sich nähert.\n\nEs schmerzt mich, das zu verlangen. Aber erlöst acht von ihnen.",
-        summary: "Erlöst 8 verderbte Dornlinge im Moosgrund.",
-        progress: "Der Wald stöhnt.",
-        complete: "Sie haben ihren Frieden gefunden. Danke. Doch was hat sie verdorben?",
-        objs: &[Obj::Kill { enemies: &[Treant], count: 8, label: "Dornlinge erlöst" }],
+        text: "Die Dornlinge im Moosgrund haben den Wald gehegt, ehe es Rußwacht gab. Ihre Wurzeln reichen zu tief: Sie haben von der abgesackten Glut getrunken. Nun ist ihr Kernholz schwarz, und sie schlagen nach allem, was atmet.\n\nAcht sind verloren. Fällt sie – ich bringe es nicht über mich.",
+        summary: "Fällt 8 Dornlinge im Moosgrund westlich von Rußwacht.",
+        progress: "Ich höre sie bis hierher knarren.",
+        complete: "Dann stehen sie jetzt still. Ich setze Schösslinge an ihre Stelle und hoffe, dass deren Wurzeln flacher bleiben.",
+        objs: &[Obj::Kill { enemies: &[Treant], count: 8, label: "Dornlinge gefällt" }],
         area: area(-320.0, -110.0, 42.0),
-        ..q(Q::Thornlings, "Verderbte Dornlinge", 7, Forest, Npc::Sylva, Npc::Sylva)
+        ..q(Q::Thornlings, "Verrußtes Kernholz", 7, Forest, Npc::Sylva, Npc::Sylva)
     },
     QuestDef {
         prereq: &[Q::CallOfTheForest], gold: 100, reward: Reward::Potions(4),
-        text: "Leuchtpilze! Sie wachsen nur dort, wo Magie in den Boden sickert – und ich glaube, sie wachsen gerade überall. Ein schlechtes Zeichen. Oder ein gutes Experiment!\n\nBringt mir acht. Sie leuchten blau-violett, Ihr könnt sie nicht übersehen.",
-        summary: "Sammelt 8 Leuchtpilze im Rußwald.",
-        progress: "Vorsicht beim Pflücken, sie kitzeln.",
-        complete: "Hmm, ja … ja! Die Magie in ihnen ist Schleiermagie. Wie ich befürchtet hatte. Hier, ein paar Tränke für Eure Mühe.",
+        text: "Leuchtpilze wachsen nur, wo Glutdunst aus der Erde steigt. Früher fand ich drei Stück im Jahr. Heute stolpere ich über sie! Entweder wird der Wald wärmer, oder jemand reißt ihn von unten auf.\n\nHolt mir acht davon. Blauviolett, sie schimmern noch am hellen Tag – Ihr findet sie.",
+        summary: "Pflückt 8 Leuchtpilze, die überall im Rußwald aus dem Boden schimmern.",
+        progress: "Nicht quetschen, sonst stäuben sie.",
+        complete: "Hm. Ruß in den Lamellen, bei jedem einzelnen! Die stehen nicht über Glutdunst, die stehen über frischen Rissen – da gräbt jemand unter unserem Wald. Nehmt Euch von meinen Tränken, was Ihr braucht.",
         objs: &[Obj::Gather { node: NodeKind::GlowShroom, count: 8, label: "Leuchtpilze gesammelt" }],
         area: area(-280.0, -60.0, 60.0),
-        ..q(Q::GlowShrooms, "Leuchtpilze", 8, Forest, Npc::Moosbart, Npc::Moosbart)
+        ..q(Q::GlowShrooms, "Was aus dem Boden leuchtet", 8, Forest, Npc::Moosbart, Npc::Moosbart)
     },
     QuestDef {
         prereq: &[Q::CallOfTheForest], min_level: 7, gold: 140, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Ring]),
-        text: "Am Banditenpass im Osten lauern Wegelagerer. Sie überfallen jede Karawane nach Rußwacht. Seit zwei Wochen kam kein Mehl mehr durch.\n\nZehn von ihnen. Und passt auf die Schützen auf – sie zielen gut.",
-        summary: "Tötet 10 Wegelagerer am Banditenpass.",
-        progress: "Die Straße ist noch nicht sicher.",
-        complete: "Das wird ihnen eine Lehre sein. Die Karawanen können wieder fahren.",
-        objs: &[Obj::Kill { enemies: &[Bandit, BanditArcher], count: 10, label: "Wegelagerer getötet" }],
+        text: "Seit die Äcker grau sind, holt sich mancher sein Brot mit der Axt. Am Banditenpass im Osten halten sie jeden Wagen nach Rußwacht an. Das letzte Mehl kam vor vierzehn Tagen.\n\nZehn müssen fallen. Zuerst ihre Schützen, die verfehlen selten.",
+        summary: "Erschlagt 10 Wegelagerer am Banditenpass im Osten des Rußwalds.",
+        progress: "Noch rollt kein Wagen.",
+        complete: "Zehn. Ich hab vom Kamm aus mitgezählt. Der Rest überlegt sich das mit dem Wegzoll, und die Fuhrleute spannen wieder an.",
+        objs: &[Obj::Kill { enemies: &[Bandit, BanditArcher], count: 10, label: "Wegelagerer erschlagen" }],
         area: area(-92.0, -250.0, 36.0),
-        ..q(Q::Highwaymen, "Wegelagerer", 8, Forest, Npc::Kael, Npc::Kael)
+        ..q(Q::Highwaymen, "Wegzoll am Banditenpass", 8, Forest, Npc::Kael, Npc::Kael)
     },
     QuestDef {
         prereq: &[Q::CallOfTheForest], min_level: 7, gold: 130, reward: Reward::Choice(&[Slot::Feet, Slot::Hands, Slot::Neck]),
-        text: "Die Banditen haben unsere Vorräte in ihr Lager geschleppt. Sechs Kisten voller Pfeile, Verbände und Pökelfleisch.\n\nHolt sie zurück, bevor sie alles verkaufen – oder auffressen.",
-        summary: "Bergt 6 Vorratskisten aus dem Banditenlager.",
-        progress: "Ohne Vorräte halten wir nicht lange durch.",
-        complete: "Pfeile, Verbände … und ein halbes Fass Pökelfleisch. Gut gemacht.",
+        text: "Was sie am Pass abgefangen haben, steht in ihrem Lager: sechs Kisten mit unserem Brandzeichen. Lampenöl, Bogensehnen, Leinen für die Verwundeten.\n\nTragt sie heraus, ehe das Zeug verschachert ist.",
+        summary: "Holt die 6 Vorratskisten der Rußwacht aus dem Banditenlager zurück.",
+        progress: "Edda zählt schon die Kerzenstummel.",
+        complete: "Alle sechs, das Brandzeichen noch drauf. Edda wird zum ersten Mal seit Wochen nicht fluchen.",
         objs: &[Obj::Gather { node: NodeKind::SupplyCrate, count: 6, label: "Vorratskisten geborgen" }],
         area: area(-92.0, -250.0, 36.0),
-        ..q(Q::StolenSupplies, "Gestohlene Vorräte", 8, Forest, Npc::Kael, Npc::Kael)
+        ..q(Q::StolenSupplies, "Der Brand von Rußwacht", 8, Forest, Npc::Kael, Npc::Kael)
     },
     QuestDef {
         prereq: &[Q::Highwaymen], story: true, gold: 90, xp_mult: 0.8,
-        text: "Mein Partner Wendel ist nicht zurückgekehrt. Er wollte den Hexenkreis im Norden auskundschaften – einen alten Steinkreis, an dem nachts violettes Licht flackert.\n\nGeht hin und seht nach. Aber geht nicht allein hinein, wenn Ihr dort Kutten seht.",
-        summary: "Erkundet den Hexenkreis im Norden des Rußwalds.",
+        text: "Wendel und ich kundschaften seit elf Wintern zusammen. Vor drei Nächten ging er zum Hexenkreis im Norden: alte Steine, um die der Boden neuerdings warm ist. Er wollte nur zählen, wer dort aus und ein geht.\n\nSeht für mich nach. Und stehen Kutten zwischen den Steinen, dann bleibt am Rand.",
+        summary: "Seht im Hexenkreis, dem Steinkreis im Norden des Rußwalds, nach Wendel.",
         progress: "",
-        complete: "Wendels Bogen … dann ist er tot. Und diese Kutten, dieses Zeichen. Der Rußkult. Ich muss es Sylva sagen.",
-        objs: &[Obj::Explore { x: -130.0, z: -330.0, radius: 18.0, label: "Hexenkreis erkundet" }],
+        complete: "Sein Bogen, die Sehne durchgeschmort. Und auf den Steinen eine schwarze Hand mit glühendem Handteller … Die Rußigen. Wendel kommt nicht wieder. Sylva muss das hören.",
+        objs: &[Obj::Explore { x: -130.0, z: -330.0, radius: 18.0, label: "Hexenkreis ausgekundschaftet" }],
         area: area(-130.0, -330.0, 18.0),
-        ..q(Q::WitchCircle, "Spuren im Hexenkreis", 9, Forest, Npc::Kael, Npc::Kael)
+        ..q(Q::WitchCircle, "Wendels letzte Fährte", 9, Forest, Npc::Kael, Npc::Kael)
     },
     QuestDef {
         prereq: &[Q::WitchCircle], story: true, gold: 160, reward: Reward::Choice(&[Slot::Head, Slot::Shoulders, Slot::Chest]),
-        text: "Der Rußkult. Akolythen in violetten Kutten, die Rituale im Hexenkreis abhalten. Sie verderben den Wald mit ihrer Magie – das erklärt die Dornlinge, die Pilze, alles.\n\nVertreibt sie. Acht Akolythen. Unterbrecht ihre Schattenblitze, wenn Ihr könnt, oder weicht hinter Bäume aus.",
-        summary: "Tötet 8 Schleier-Akolythen am Hexenkreis.",
-        progress: "Der Kult wächst jeden Tag.",
-        complete: "Ihr habt sie zerschlagen. Aber ihr Anführer lebt noch – ich spüre ihn.",
-        objs: &[Obj::Kill { enemies: &[Acolyte], count: 8, label: "Akolythen getötet" }],
+        text: "Ruß-Akolythen heißen sie bei uns, nach den Rußtüchern vor ihren Gesichtern. Im Hexenkreis reißen sie den Boden auf, damit die Glut noch tiefer sackt – daher die schwarzen Dornlinge, daher die Pilze.\n\nAcht müssen fallen. Sie schleudern Schattenblitze: Fallt ihnen ins Wort, oder bringt einen Stamm zwischen Euch und sie.",
+        summary: "Besiegt 8 Ruß-Akolythen am Hexenkreis im Norden des Rußwalds.",
+        progress: "Jede Nacht stehen mehr Kutten zwischen den Steinen.",
+        complete: "Acht weniger, und der Boden dort zittert trotzdem weiter. Einer hält den Riss offen. Einer, der mehr weiß als sie alle zusammen.",
+        objs: &[Obj::Kill { enemies: &[Acolyte], count: 8, label: "Akolythen besiegt" }],
         area: area(-130.0, -330.0, 32.0),
-        ..q(Q::VeilCult, "Der Rußkult", 9, Forest, Npc::Sylva, Npc::Sylva)
+        ..q(Q::VeilCult, "Schwarze Hände im Steinkreis", 9, Forest, Npc::Sylva, Npc::Sylva)
     },
     QuestDef {
         prereq: &[Q::RitualStones], story: true, gold: 260, xp_mult: 1.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Legs, Slot::Trinket]),
-        text: "Morthos. Einst ein Gelehrter in Kohlstatt, heute der Hexer des Schleiers. Er ist es, der die Rituale leitet.\n\nTretet ihm im Zentrum des Hexenkreises entgegen. Er ruft Schattenkreise herbei – bleibt nicht darin stehen. Und wenn er schwächer wird, wird er seine Jünger rufen.",
-        summary: "Besiegt Morthos den Hexer im Hexenkreis.",
-        progress: "Morthos lebt noch …",
-        complete: "Morthos ist tot. In seinen Notizen steht ein Ort: Die Rußgruft. Dort liegt der erste Splitter der Glutkrone.\n\nUnd ein Name, auf jeder Seite, wie ein Gebet: Malvoren. Der Schleiergeborene, der vor dreihundert Jahren die Krone zerschlug. Ich hielt ihn für ein Märchen, mit dem man Kinder ins Bett schickt. Morthos nicht.",
+        text: "Ich kenne Morthos. In Kohlstatt hat er die versiegten Brunnen vermessen und irgendwann nicht mehr gefragt, wie man die Glut hält, sondern wohin sie will. Nun hält er den Riss im Hexenkreis offen.\n\nStellt ihn in der Mitte der Steine. Aus seinen Schattenkreisen tretet sofort heraus. Geht es mit ihm zu Ende, schreit er nach seinen Jüngern.",
+        summary: "Besiegt Morthos den Hexer in der Mitte des Hexenkreises.",
+        progress: "Der Riss steht offen. Also atmet er noch.",
+        complete: "Der Riss im Hexenkreis fällt zu. Und das hier trug Morthos bei sich: Grabpläne. Die Rußigen suchen nach Splittern des Urfunkens, und einen vermuten sie unter der Rußgruft.\n\nAm Rand jeder Seite steht derselbe Name, hingekritzelt wie ein Stoßgebet: Tharvold. Das ist kein Hexer aus unserem Wald. Das ist der Mann, dem all diese Kutten gehorchen.",
         objs: &[Obj::Kill { enemies: &[Morthos], count: 1, label: "Morthos besiegt" }],
         area: area(-130.0, -335.0, 15.0),
         ..q(Q::Morthos, "Morthos der Hexer", 10, Forest, Npc::Sylva, Npc::Sylva)
     },
     QuestDef {
         prereq: &[Q::WebHollow], min_level: 8, gold: 220, xp_mult: 1.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Feet]),
-        text: "Die Spinnen haben eine Mutter. Natürlich haben sie das! Seidenmutter Ixra, so nennen die Waldläufer sie – ein Ungetüm im tiefsten Netzgrund, im Südosten.\n\nWenn wir sie nicht aufhalten, sind die Spinnen in einem Jahr wieder da. Seid vorsichtig: Sie spinnt Euch fest, wenn Ihr sie lasst.",
-        summary: "Tötet Seidenmutter Ixra im tiefen Netzgrund.",
-        progress: "Lebt sie noch?",
-        complete: "Unglaublich. Unglaublich! Darf ich … nein, natürlich nicht. Aber seht Euch ihre Eier an: viel zu klein für ein Tier wie sie. Ixra war nicht die Älteste. Unten im Netzschlund lebt eine ältere – Waldläuferin Brisa an seinem Tor sagt es schon lange. Danke, Freund.",
-        objs: &[Obj::Kill { enemies: &[WebQueen], count: 1, label: "Seidenmutter Ixra getötet" }],
+        text: "Ich habe die Eiernetze nachgemessen. So viele legt kein gewöhnliches Tier! Die Waldläufer reden von einer Seidenmutter Ixra, ganz hinten im Netzgrund, im Südosten, wo durch die Fäden kein Licht mehr fällt.\n\nSolange sie legt, verbrennen wir Netze bis ans Ende unserer Tage. Macht Schluss mit ihr. Und bleibt in Bewegung – wen sie einspinnt, der steht.",
+        summary: "Erlegt Seidenmutter Ixra tief im Netzgrund, im Südosten.",
+        progress: "Legt sie noch? Dann lebt sie noch.",
+        complete: "Tot! Und ich darf sie nicht einmal aufschneiden … Halt, ihr Hinterleib: viel zu schmal für solche Gelege. Ixra war eine Tochter, nicht die Stammmutter. Die Alte hockt im Gespinstschlund. Waldläuferin Brisa, die an seinem Eingang wacht, predigt das seit Jahren, und ich habe gelacht. Erzählt ihr das nicht.",
+        objs: &[Obj::Kill { enemies: &[WebQueen], count: 1, label: "Seidenmutter Ixra erlegt" }],
         area: area(-110.0, -55.0, 20.0),
-        ..q(Q::SilkMother, "Die Seidenmutter", 10, Forest, Npc::Moosbart, Npc::Moosbart)
+        ..q(Q::SilkMother, "Die Mutter der Gelege", 10, Forest, Npc::Moosbart, Npc::Moosbart)
     },
     QuestDef {
         prereq: &[Q::Morthos], story: true, gold: 500, xp_mult: 3.0, min_level: 9, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Head]),
-        text: "Die Rußgruft liegt im Nordwesten des Waldes, hinter einem alten Mausoleum. Drei Wächter des Schleiers ruhen dort: Knochenwächter Vardok, die Weinende Witwe und Gruftfürst Azrhan, der den ersten Splitter der Glutkrone hütet.\n\nDies ist der gefährlichste Ort, an den ich Euch je geschickt habe. Füllt Eure Tränke auf. Und kommt zurück.",
-        summary: "Dringt in die Rußgruft ein und besiegt ihre drei Wächter.",
-        progress: "Die Gruft wartet.",
-        complete: "Ihr lebt! Und dieser Splitter … er glüht wie ein kleines Herz. Der erste Teil der Glutkrone ist unser.",
+        text: "Im Nordwesten des Waldes, hinter dem alten Mausoleum, liegt die Rußgruft. Der Kult gräbt sich dorthin vor, und nun weiß ich, wonach: nach einem Splitter des Urfunkens, dem Kern der Weltenglut.\n\nDrei Tote halten ihn: Gebeinwächter Hordrik, die Schluchzende Witwe und Gruftherr Ozmund. Besiegt alle drei, ehe der Kult bei ihnen ist. Und nehmt Tränke mit.",
+        summary: "Steigt in die Rußgruft im Nordwesten des Rußwalds und besiegt Hordrik, die Witwe und Ozmund.",
+        progress: "Jede Nacht gräbt der Kult ein Stück weiter.",
+        complete: "Ihr seid zurück, und ich spüre die Wärme bis hierher. Ein Splitter des Urfunkens. Jetzt wissen wir, wonach der Kult gräbt – und dass dies nicht der einzige sein wird.",
         objs: &[
-            Obj::Kill { enemies: &[Vardok], count: 1, label: "Knochenwächter Vardok besiegt" },
-            Obj::Kill { enemies: &[Widow], count: 1, label: "Die Weinende Witwe besiegt" },
-            Obj::Kill { enemies: &[Azrhan], count: 1, label: "Gruftfürst Azrhan besiegt" },
+            Obj::Kill { enemies: &[Vardok], count: 1, label: "Gebeinwächter Hordrik besiegt" },
+            Obj::Kill { enemies: &[Widow], count: 1, label: "Die Schluchzende Witwe besiegt" },
+            Obj::Kill { enemies: &[Azrhan], count: 1, label: "Gruftherr Ozmund besiegt" },
         ],
         area: area(-338.0, -300.0, 14.0),
-        ..q(Q::HollowCrypt, "Die Rußgruft", 11, Crypt, Npc::Sylva, Npc::Sylva)
+        ..q(Q::HollowCrypt, "Der erste Splitter", 11, Crypt, Npc::Sylva, Npc::Sylva)
     },
     QuestDef {
         min_level: 10, gold: 0, reward: Reward::Mount, xp_mult: 0.8,
-        text: "Ihr reist viel, das sehe ich an Euren Stiefeln. Zeit für ein Reittier!\n\nIch züchte Glutrösser – Pferde mit einem Funken der Glut im Blut. Sie fressen nur Sternenhafer, der an Waldrändern wächst. Bringt mir fünf Büschel, dann gehört eines Euch.",
-        summary: "Sammelt 5 Büschel Sternenhafer am Waldrand.",
-        progress: "Sternenhafer glitzert ein wenig im Licht.",
-        complete: "Seht nur, wie es frisst! Es mag Euch. Ab jetzt ruft Ihr es jederzeit zu Euch. Gute Reise!",
+        text: "Wer so viel läuft wie Ihr, läuft sich die Sohlen durch. In meinem Stall steht ein Glutross ohne Reiter, gefohlt in der Nacht, als unter der Koppel der Riss aufging. Es scheut vor jedem. Vor Euch nicht, wette ich.\n\nEs frisst nur Sternenhafer vom Waldrand. Bringt fünf Büschel, und es geht mit Euch.",
+        summary: "Schneidet am Waldrand 5 Büschel Sternenhafer für das Glutross.",
+        progress: "Die Rispen glimmen blass. Im Aschefall sieht man sie am besten.",
+        complete: "Da, es frisst Euch aus der Hand! Bei mir hat es das nie getan. Ruft es, wann immer Ihr es braucht – es kommt.",
         objs: &[Obj::Gather { node: NodeKind::StarOat, count: 5, label: "Sternenhafer gesammelt" }],
         area: area(-235.0, 20.0, 60.0),
-        ..q(Q::EmberSteed, "Ein Ross aus Glut", 10, Forest, Npc::JorinDornwacht, Npc::JorinDornwacht)
+        ..q(Q::EmberSteed, "Hafer für ein Glutross", 10, Forest, Npc::JorinDornwacht, Npc::JorinDornwacht)
     },
     QuestDef {
         prereq: &[Q::HollowCrypt], story: true, gold: 100, xp_mult: 0.8, min_level: 10,
-        text: "Der zweite Splitter liegt in der Schlackenöde, weit im Osten. Doch bevor Ihr dorthin zieht: Unsere Späher melden, dass der Rußkult Glut aus dem Land schafft – auf Schmugglerschiffen, über die Brandküste im Westen.\n\nSeit dem Neumond ist dort das große Leuchtfeuer erloschen, und die Hafenmeisterin von Brandhafen bittet um Hilfe. Folgt der Weststraße bis ans Meer. Brina erwartet Euch.",
-        summary: "Reist nach Brandhafen an der Brandküste und sprecht mit Hafenmeisterin Brina.",
+        text: "Der Hexenkreis war nicht ihr einziges Grabloch. In den Plänen des Hexers stehen Frachtlisten: Hacken, Winden, Ketten – und Menschen, nach Köpfen gezählt. All das kommt übers Meer, an die Brandküste im Westen.\n\nDort ist seit dem Neumond das große Leuchtfeuer aus. Wo kein Licht brennt, sieht niemand, welche Schiffe anlegen. Hafenmeisterin Brina von Brandhafen hat um Hilfe geschickt. Nehmt die Weststraße, bis Ihr Salz riecht.",
+        summary: "Reist auf der Weststraße nach Brandhafen und sprecht mit Hafenmeisterin Brina.",
         progress: "",
-        complete: "Ihr seid der Glutgeweckte? Bei allen Gezeiten – Ihr kommt keinen Tag zu früh. Seht Euch um: halbe Netze, leere Kais, und nachts kein Licht am Kap.",
+        complete: "Die Rußwacht schickt einen Glutgeweckten? Dann nimmt man uns dort ernster als im eigenen Rat. Schaut Euch den Hafen an: Boote auf dem Trockenen, die Hälfte der Leute fort, und am Kap ist es nachts schwarz wie in einem Kohlensack.",
         objs: &[Obj::Talk { npc: Npc::Brina, label: "Mit Hafenmeisterin Brina gesprochen" }],
         area: area(-664.0, 48.0, 10.0),
-        ..q(Q::ToCinderhold, "Zur Brandküste", 11, Forest, Npc::Sylva, Npc::Brina)
+        ..q(Q::ToCinderhold, "Wo kein Licht mehr brennt", 11, Forest, Npc::Sylva, Npc::Brina)
     },
     // ---- (v7: more quests, and more kinds of them)
     QuestDef {
         prereq: &[Q::VeilCult], story: true, gold: 140, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Neck]),
-        text: "Wendel hat sich Notizen gemacht, bevor sie ihn erwischt haben. Ich hab sie in seinem Köcher gefunden. Drei Steine im Hexenkreis tragen Siegel des Schleiers – aus ihnen trinkt Morthos seine Kraft, Nacht für Nacht.\n\nSolange die Siegel halten, ist er kaum zu töten. Geht hin und brecht sie. Alle drei. Für Wendel.",
-        summary: "Brecht die Siegel an den drei Ritualsteinen des Hexenkreises.",
-        progress: "Die Steine summen, wenn man ihnen nahe kommt. Lasst Euch davon nicht aufhalten.",
-        complete: "Drei Siegel gebrochen. Ich hab das violette Licht von hier aus flackern und verlöschen sehen. Jetzt ist Morthos nur noch ein Mann in einer Kutte. Geht zu Sylva – sie wird wissen wollen, dass seine Zeit gekommen ist.",
+        text: "In Wendels Köcher steckte ein Stück Birkenrinde, vollgekritzelt. Drei Steine im Hexenkreis tragen das Siegel der schwarzen Hand. Durch sie saugt ihr Hexer, ein gewisser Morthos, Glut aus dem Riss in den eigenen Leib.\n\nSolange die Steine ihn nähren, steht er nach jedem Hieb wieder auf. Brecht alle drei Siegel. Wendel hat teuer bezahlt, damit wir das wissen.",
+        summary: "Brecht die 3 Siegel am Moosstein, Blutstein und Schattenstein im Hexenkreis.",
+        progress: "Die Steine brummen wie ein Wespennest. Brecht sie trotzdem.",
+        complete: "Alle drei. Ich hab vom Kamm aus gesehen, wie der Schein über den Steinen in sich zusammenfiel. Jetzt muss Morthos mit dem auskommen, was er im Leib hat. Meldet es Sylva – den Rest bestimmt sie.",
         objs: &[
             Obj::Use { x: -154.0, z: -326.0, verb: "Siegel brechen", label: "Siegel am Moosstein gebrochen", look: SpotLook::MossStone },
             Obj::Use { x: -106.0, z: -336.0, verb: "Siegel brechen", label: "Siegel am Blutstein gebrochen", look: SpotLook::BloodStone },
             Obj::Use { x: -128.0, z: -306.0, verb: "Siegel brechen", label: "Siegel am Schattenstein gebrochen", look: SpotLook::ShadowStone },
         ],
         area: area(-130.0, -325.0, 30.0),
-        ..q(Q::RitualStones, "Die Siegel des Hexenkreises", 9, Forest, Npc::Kael, Npc::Kael)
+        ..q(Q::RitualStones, "Drei Steine, drei Siegel", 9, Forest, Npc::Kael, Npc::Kael)
     },
     QuestDef {
         min_level: 10, gold: 120, xp_mult: 0.8, reward: Reward::Potions(5),
-        text: "Schnell, schnell! Eine Waldläuferin – Bren, die mit den Sternenhafer-Säcken – ist am Waldrand gebissen worden. Von einer Netzspinne, so groß wie ein Hund, sagt der Bote. Das Gift wandert langsam, aber es wandert.\n\nHier, das Gegengift. Frisch gemischt, es hält nicht lange. Reitet zum Waldrand bei den Sternenhaferwiesen, so schnell Ihr könnt. Und verschüttet nichts!",
-        summary: "Bringt das Gegengift zu Waldläuferin Bren am Waldrand, bevor die Zeit abläuft.",
-        progress: "Lauft! Oder besser: reitet!",
-        complete: "Sie lebt? Sie lebt! Bren hat einen Boten geschickt, noch bevor Ihr zurück wart: Sie schuldet Euch ein Fass Sternenhafer. Ich schulde Euch diese Tränke. Gut gemischt, wenn ich das sagen darf.",
+        text: "Gut, dass Ihr da seid! Eben kam ein Bote gerannt: Bren, die Waldläuferin, die den Sternenhafer schneidet, liegt gebissen am Waldrand. Eine Netzspinne, groß wie ein Jagdhund. Verrußtes Gift kriecht gemächlich, aber es kommt an.\n\nDas Fläschchen hier hilft, solange es warm ist – danach ist es Brühe. Zum Waldrand bei den Sternenhaferwiesen, im Galopp, und haltet es gerade!",
+        summary: "Bringt das Gegengift rechtzeitig zu Waldläuferin Bren am Waldrand bei den Sternenhaferwiesen.",
+        progress: "Was steht Ihr noch hier? Aufs Ross!",
+        complete: "Sie atmet? Sie flucht sogar? Vorzüglich, Fluchen ist ein gutes Zeichen! Ihr Bote war vor Euch wieder hier: Bren lässt ausrichten, sie stehe in Eurer Schuld. Ich auch – nun weiß ich, dass die Mischung wirkt.",
         objs: &[Obj::Courier { x: -238.0, z: -5.0, radius: 10.0, secs: 66.0, label: "Gegengift überbracht", to: Waiting::BittenRanger }],
         area: area(-238.0, -5.0, 12.0),
-        ..q(Q::Antidote, "Gegengift", 10, Forest, Npc::Moosbart, Npc::Moosbart)
+        ..q(Q::Antidote, "Ehe das Gift das Herz findet", 10, Forest, Npc::Moosbart, Npc::Moosbart)
     },
     QuestDef {
         prereq: &[Q::StolenSupplies], gold: 150, xp_mult: 0.7, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::OffHand]),
-        text: "Kohlstatt schickt uns endlich eine neue Karawane: Mehl, Pfeile, Lampenöl. Sie lagert heute Nacht an der Waldstraße, kurz vor dem Tor, weil die Ochsen nicht mehr können.\n\nDie Wegelagerer wissen das. Die wissen immer alles. Geht zum Lager und haltet es, bis die Wagen drin sind. Ich schätze, sie kommen in drei Haufen – erst die Mutigen, dann die Dummen, dann alle.",
-        summary: "Verteidigt das Karawanenlager an der Waldstraße gegen 3 Angriffe der Wegelagerer.",
-        progress: "Ohne diese Karawane hungern wir bis zum Frühling.",
-        complete: "Kein Sack verloren, kein Ochse geklaut. Die Karawanenführerin hat gefragt, ob Ihr zu verkaufen seid. Ich hab gesagt: nein. Aber das hier dürft Ihr behalten.",
+        text: "Die Wagen aus Kohlstatt sind fast da: Lampenöl, Pfeilschäfte, Graupen – das Letzte, was das Glimmtal entbehren kann. Nur ist den Ochsen an der Waldstraße die Luft ausgegangen, kurz vor unserem Tor. Zu viel Asche im Futter.\n\nDie Wegelagerer riechen so etwas. Stellt Euch ins Lager, bis die Wagen drin sind. Ich tippe auf drei Anläufe: Die Ersten wollen Beute, die Zweiten Rache, die Dritten wissen es nicht besser.",
+        summary: "Verteidigt das Karawanenlager an der Waldstraße vor Rußwacht gegen 3 Angriffe der Wegelagerer.",
+        progress: "Ich hab nachgezählt. Ohne diese Wagen reicht es bis zum ersten Frost.",
+        complete: "Alles drin, bis auf einen Sack Graupen, und den hat ein Ochse gefressen. Die Fuhrfrau wollte Euch gleich für den Rückweg anheuern. Ich hab gesagt, Ihr seid vergeben. Das hier ist für Euch.",
         objs: &[Obj::Defend { x: -236.0, z: -102.0, radius: 14.0, foes: &[Bandit, BanditArcher], waves: 3, label: "Angriffe abgewehrt", guard: Guarded::CaravanCamp }],
         area: area(-236.0, -102.0, 20.0),
-        ..q(Q::ForestCaravan, "Die Karawane aus Kohlstatt", 9, Forest, Npc::Edda, Npc::Edda)
+        ..q(Q::ForestCaravan, "Einen Steinwurf vor dem Tor", 9, Forest, Npc::Edda, Npc::Edda)
     },
     QuestDef {
         min_level: 7, gold: 130, xp_mult: 0.9, reward: Reward::Choice(&[Slot::Ring, Slot::Trinket, Slot::Shoulders]),
-        text: "Jede Nacht, wenn ich das Feuer schüre, hör ich ihn: ein Heulen, tiefer als das der anderen. Die Waldläufer nennen ihn Nachtfang. Ein Wolf mit einem Fell schwarz wie verkohltes Holz und Augen, die im Dunkeln glühen wie Kohlen.\n\nEr führt das Rudel an der Straße zur Gruft. Zwei Holzfäller hat er schon geholt. Holt Ihr ihn – dann schläft hier wieder jemand.",
-        summary: "Erlegt den Wolf Nachtfang an der Straße zur Rußgruft.",
-        progress: "Hört Ihr? Da ist er wieder.",
-        complete: "Nachtfang? Ihr habt ihn wirklich erwischt? Dann bekommt Ihr heute den besten Platz am Feuer. Und das hier – das haben die Holzfäller für den zusammengelegt, der ihn erlegt.",
+        text: "Wölfe scheuen das Feuer, darauf war immer Verlass. Auf einen nicht. Die Waldläufer rufen ihn Nachtfang: Pelz wie Holzkohle, Augen wie zwei Funken, und wenn er heult, drücken sich meine Hunde an den Boden. Der hat Ruß geschluckt und die Angst verloren.\n\nSein Rudel jagt an der Straße zur Rußgruft. Zwei Köhler sind nicht heimgekommen. Bringt ihn zur Strecke, dann lege ich nachts wieder ruhig Holz nach.",
+        summary: "Bringt Nachtfang zur Strecke, den schwarzen Leitwolf an der Straße zur Rußgruft.",
+        progress: "Still … Da. Das war er.",
+        complete: "Der Schwarze ist tot? Dann setzt Euch, heute rückt jeder für Euch zur Seite. Die Köhler haben zusammengelegt für den, der es schafft – viel ist es nicht, aber es kommt von Herzen.",
         objs: &[Obj::Hunt { en: Wolf, name: "Nachtfang", x: -305.0, z: -240.0, label: "Nachtfang erlegt" }],
         area: area(-300.0, -238.0, 26.0),
-        ..q(Q::Nightfang, "Nachtfang", 9, Forest, Npc::Ulf, Npc::Ulf)
+        ..q(Q::Nightfang, "Kohlenaugen", 9, Forest, Npc::Ulf, Npc::Ulf)
     },
     QuestDef {
         min_level: 6, gold: 100, xp_mult: 0.7, reward: Reward::Choice(&[Slot::Feet, Slot::Legs, Slot::Head]),
-        text: "Die Waldstraße frisst Räder. Wurzeln, Steine, Schlaglöcher – zwei Kutschen stehen bei mir mit gebrochenen Speichen, und das Holz aus Kohlstatt kommt nicht durch, solange die Wegelagerer am Pass sitzen.\n\nAm Weg zum Banditenpass liegen gefallene Eichen. Schlagt mir sechs gute Stücke Eichenholz. Daraus mache ich Speichen, die noch meine Enkel fahren.",
-        summary: "Schlagt 6 Stücke Eichenholz bei den gefallenen Eichen am Weg zum Banditenpass.",
-        progress: "Gerade gewachsen, ohne Astlöcher, wenn's geht.",
-        complete: "Schönes Holz! Das wird halten. Die Kutschen fahren bald wieder – und für Euch hab ich etwas Besseres als eine Freifahrt.",
+        text: "Zwei Kutschen stehen bei mir auf Böcken, die Speichen durch. Die Asche macht die Waldstraße glatt wie Seife, und darunter lauern Wurzeln. Radholz bekäme ich aus Kohlstatt, säßen am Pass nicht die Wegelagerer.\n\nAm Weg zum Banditenpass hat es Eichen umgelegt: die Wurzeln verrußt, die Stämme gesund. Schlagt mir sechs Stücke Eichenholz heraus. Eiche verzeiht viel, sogar diese Straße.",
+        summary: "Schlagt 6 Stücke Eichenholz aus den gefallenen Eichen am Weg zum Banditenpass.",
+        progress: "Klopft drauf. Klingt es dumpf, lasst es liegen.",
+        complete: "Das klingt hell, das taugt. In drei Tagen rollen beide Kutschen wieder. Und Ihr geht mir nicht mit leeren Händen vom Hof.",
         objs: &[Obj::Gather { node: NodeKind::OakLog, count: 6, label: "Eichenholz geschlagen" }],
         area: area(-150.0, -260.0, 30.0),
-        ..q(Q::WheelSpokes, "Speichen aus Eiche", 8, Forest, Npc::JorinDornwacht, Npc::JorinDornwacht)
+        ..q(Q::WheelSpokes, "Radholz", 8, Forest, Npc::JorinDornwacht, Npc::JorinDornwacht)
     },
     // ==================================================================== Aschenöde
     QuestDef {
         prereq: &[Q::ToGlutfeste], gold: 200, reward: Reward::Choice(&[Slot::Hands, Slot::Legs, Slot::Head]),
-        text: "Die Glutspalten westlich der Feste speien Glutlinge aus – kleine Feuerelementare, wild und hungrig. Früher kamen sie einmal im Jahr. Jetzt jeden Tag.\n\nBekämpft Feuer mit Feuer – oder mit Stahl. Zehn Stück. Und geht nicht zu nah ran, wenn sie aufflammen!",
-        summary: "Löscht 10 Glutlinge in den Glutspalten.",
-        progress: "Es wird heißer, nicht wahr?",
-        complete: "Gut gemacht! Die Spalten beruhigen sich schon ein wenig.",
+        text: "Wo die Glut zu dicht unter dem Fels liegt, schwitzt der Boden sie aus. In den Glutspalten westlich der Feste kriechen Glutlinge hervor. Mein Großvater sah in seinem Leben drei. Ich zähle sie vor dem Frühstück.\n\nTretet zehn von ihnen aus. Und wird einer plötzlich hell, dann macht Platz – er platzt gleich.",
+        summary: "Löscht 10 Glutlinge in den Glutspalten westlich von Schlackenfeste.",
+        progress: "Zehn, hab ich gesagt. Die Spalten qualmen noch.",
+        complete: "Zehn weniger. Heute Nacht schlafen die Wachen an der Westmauer vielleicht mal durch. Nehmt, was Euch zusteht.",
         objs: &[Obj::Kill { enemies: &[Glutling], count: 10, label: "Glutlinge gelöscht" }],
         area: area(150.0, 120.0, 45.0),
-        ..q(Q::FireVsFire, "Feuer gegen Feuer", 16, Ashen, Npc::Brakk, Npc::Brakk)
+        ..q(Q::FireVsFire, "Kehraus an den Spalten", 16, Ashen, Npc::Brakk, Npc::Brakk)
     },
     QuestDef {
         prereq: &[Q::ToGlutfeste], gold: 190, reward: Reward::Potions(5),
-        text: "Aschenskorpione! Ihr Gift ist das Beste, was es für Tinkturen gibt. Und ich meine wirklich das Beste – es heilt fast alles, wenn man es richtig verdünnt. Und tötet fast alles, wenn nicht.\n\nIn der Skorpionsenke im Südosten gibt es genug davon. Sechs Giftdrüsen, bitte!",
-        summary: "Sammelt 6 Giftdrüsen von Aschenskorpionen.",
-        progress: "Nicht stechen lassen!",
-        complete: "Perfekt! Hier, nehmt ein paar meiner besten Tränke. Garantiert explosionsfrei. Fast.",
+        text: "Wisst Ihr, was in dieser Öde noch gedeiht? Die Aschenskorpione! Drei Tropfen ihres Gifts im Krug ziehen den Ruß aus jeder Wunde. Bei vier Tropfen erübrigt sich die Wunde.\n\nIn der Skorpionsenke im Südosten wimmelt es von ihnen. Schneidet mir sechs Giftdrüsen heraus – am Stachel anfassen, nicht am anderen Ende. Oder umgekehrt?",
+        summary: "Sammelt 6 Giftdrüsen von Aschenskorpionen in der Skorpionsenke im Südosten.",
+        progress: "Sechs Drüsen! Und möglichst wenig Löcher in Euch.",
+        complete: "Oh, die sind ja noch prall! Wunderbar. Greift ruhig ins Regal – die Fläschchen links sind erprobt. Die rechts erprobe ich noch.",
         objs: &[Obj::Collect { key: "q_venom", name: "Giftdrüse", glyph: Glyph::Drop, count: 6, from: &[Scorpion], chance: 0.6 }],
         area: area(330.0, 300.0, 45.0),
-        ..q(Q::ScorpionVenom, "Skorpiongift", 16, Ashen, Npc::Pip, Npc::Pip)
+        ..q(Q::ScorpionVenom, "Stich und Segen", 16, Ashen, Npc::Pip, Npc::Pip)
     },
     QuestDef {
         prereq: &[Q::ToGlutfeste], gold: 210, reward: Reward::Choice(&[Slot::OffHand, Slot::Shoulders, Slot::Feet]),
-        text: "Unsere alten Außenschmieden in den Glutspalten glühen über. Die Runen, die sie kühlen sollten, sind erloschen. Wenn eine davon platzt, fliegt die halbe Senke in die Luft.\n\nGeht hin und erneuert die Kühlrunen an fünf Essen. Einfach die Hand drauf – die Glut in Euch erledigt den Rest.",
+        text: "Draußen in den Glutspalten stehen unsere alten Außenessen. Die Glut drückt von unten nach, bis der Stein singt, und meine Kühlrunen daran sind ausgebrannt. Birst eine Esse, nimmt sie die nächste mit.\n\nFünf stehen kurz davor. Legt die Hand auf die Rune: Der Funke in Euch zieht die Hitze ab, und die Rune fasst wieder.",
         summary: "Kühlt 5 überhitzte Essen in den Glutspalten.",
-        progress: "Hört Ihr das Zischen? Das ist nicht gut.",
-        complete: "Ihr habt sie gekühlt! Die Glut gehorcht Euch wirklich. Hier, ein Stück aus meiner Esse.",
+        progress: "Wenn der Stein zu singen aufhört, rennt.",
+        complete: "Alle fünf kalt genug zum Anfassen? Dann stimmt, was man über Glutgeweckte sagt. Sucht Euch etwas von meiner Werkbank aus.",
         objs: &[Obj::Gather { node: NodeKind::EmberForge, count: 5, label: "Essen gekühlt" }],
         area: area(150.0, 120.0, 45.0),
-        ..q(Q::CoolTheForges, "Kühlrunen", 17, Ashen, Npc::Kara, Npc::Kara)
+        ..q(Q::CoolTheForges, "Fünf Essen vor dem Bersten", 17, Ashen, Npc::Kara, Npc::Kara)
     },
     QuestDef {
         prereq: &[Q::FireVsFire], story: true, gold: 260, reward: Reward::Choice(&[Slot::Chest, Slot::MainHand, Slot::Ring]),
-        text: "Der Aschenkult – Menschen, die das Feuer anbeten und den Schleier um Hilfe angerufen haben. Der Schleier hat ihnen etwas versprochen: Wenn die Weltenglut erlischt, gehört jedes Feuer, das übrig bleibt, ihnen. Ihr Lager liegt im Osten, und ihre Trommeln rufen jede Nacht neue Anhänger herbei.\n\nZerschlagt sie, bevor sie bereit sind. Zehn Kultisten oder Schläger – und zerschlagt ihre zwei großen Trommeln. Die Schläger schlagen hart – weicht ihren Hieben aus.",
-        summary: "Tötet 10 Anhänger des Aschenkults in ihrem Lager und zerschlagt ihre 2 Kulttrommeln.",
-        progress: "Die Trommeln des Kults schlagen lauter.",
-        complete: "Ihr habt ihr Lager in Asche gelegt, und die Trommeln schweigen. Passend. Doch ihr Herr lebt noch.",
+        text: "Eure Karte lügt nicht. Im Osten lagern die Rußigen – hier draußen nennen wir sie Aschenkultisten, weil Asche das Einzige ist, was sie hinterlassen. Sie glauben, die Glut sei hinabgerufen worden, und wollen hinterher. Hier liegt sie dicht unter dem Fels, also graben sie hier. Zwei große Trommeln rufen ihnen jede Nacht neue Verzweifelte aus der Öde zu.\n\nSchlagt zu, ehe ihr Lager eine Stadt wird. Zehn von ihnen, Kultisten oder Aschenschläger, und beide Trommeln in Stücke. Vor den Schlägern nehmt Euch in Acht: Holt einer aus, steht woanders.",
+        summary: "Tötet 10 Aschenkultisten oder Aschenschläger im Lager im Osten und zerschlagt die 2 Kulttrommeln.",
+        progress: "Ich höre sie noch bis auf die Mauer.",
+        complete: "Stille im Osten. Das erste Mal seit dem Sommer. Aber Gräber graben nicht für sich selbst – irgendwer sagt ihnen, wo. Den will ich kennen.",
         objs: &[
             Obj::Kill { enemies: &[AshCultist, AshBrute], count: 10, label: "Kultanhänger getötet" },
             Obj::Use { x: 332.0, z: 140.0, verb: "Kulttrommel zerschlagen", label: "Erste Kulttrommel zerschlagen", look: SpotLook::CultDrum },
             Obj::Use { x: 342.0, z: 165.0, verb: "Kulttrommel zerschlagen", label: "Zweite Kulttrommel zerschlagen", look: SpotLook::CultDrum },
         ],
         area: area(340.0, 150.0, 38.0),
-        ..q(Q::AshCult, "Der Aschenkult", 18, Ashen, Npc::Brakk, Npc::Brakk)
+        ..q(Q::AshCult, "Trommeln im Osten", 18, Ashen, Npc::Brakk, Npc::Brakk)
     },
     QuestDef {
         prereq: &[Q::CoolTheForges], gold: 230, reward: Reward::Choice(&[Slot::Legs, Slot::Hands, Slot::Trinket]),
-        text: "Eine unserer Karawanen wurde auf der Straße nach Norden überfallen. Die Kisten liegen verstreut im Geröll östlich der Straße.\n\nSammelt sechs davon ein. Wer weiß, was die Kultisten sonst damit anstellen.",
-        summary: "Bergt 6 verlorene Frachtkisten an der Nordstraße.",
-        progress: "Runenstahl ist zu wertvoll, um ihn zu verlieren.",
-        complete: "Alle sechs! Ihr habt Euch eine Belohnung verdient.",
+        text: "Mein Stahl für Weißwacht kam nicht weit. Der Zug wurde auf der Nordstraße überfallen, und die Kisten liegen östlich der Straße im Geröll.\n\nHolt mir sechs davon zurück. Die Rußigen schmelzen sonst Hacken daraus, und gegraben wird hier schon genug.",
+        summary: "Bergt 6 Frachtkisten im Geröll östlich der Nordstraße.",
+        progress: "In jeder Kiste steckt ein Monat an der Esse.",
+        complete: "Sechs Kisten, die Siegel noch heil. Ihr habt mir einen Winter Arbeit gerettet – nehmt Euch dafür etwas Ordentliches.",
         objs: &[Obj::Gather { node: NodeKind::CargoCrate, count: 6, label: "Frachtkisten geborgen" }],
         area: area(300.0, 50.0, 45.0),
-        ..q(Q::LostCargo, "Verlorene Fracht", 18, Ashen, Npc::Kara, Npc::Kara)
+        ..q(Q::LostCargo, "Runenstahl im Geröll", 18, Ashen, Npc::Kara, Npc::Kara)
     },
     QuestDef {
         prereq: &[Q::ScorpionVenom], min_level: 17, gold: 320, xp_mult: 1.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Trinket, Slot::Neck, Slot::Head]),
-        text: "Ich brauche … ähm … nur eine winzige Probe Lavawurmblut. Von Magmar. Dem größten Lavawurm, den die Öde je gesehen hat. Er gräbt sich im Süden durch die Lavafelder.\n\nKeine Sorge, er ist eigentlich ganz harmlos! Außer wenn er auftaucht. Oder Feuer spuckt. Oder Euch sieht.",
-        summary: "Erlegt Magmar den Lavawurm im Süden der Schlackenöde.",
-        progress: "Und? Und? Habt Ihr das Blut?",
-        complete: "Es brodelt noch! Fantastisch! Ihr seid der mutigste – oder verrückteste – Mensch, den ich kenne.",
+        text: "Darf ich um etwas … Größeres bitten? Im Süden, in den Lavafeldern, wühlt Magmar, ein Lavawurm, lang wie die Festungsmauer. Jeder seiner Gänge lässt mehr Glut nach oben, und die Späher brechen dort bis zur Hüfte ein.\n\nEr muss weg. Er ist auch gar nicht so schlimm! Solange er unten bleibt. Und nicht speit. Und Ihr leise auftretet.",
+        summary: "Erlegt Magmar den Lavawurm in den Lavafeldern im Süden der Schlackenöde.",
+        progress: "Lebt er noch? Ihr lebt noch, das ist schon mal die Hälfte!",
+        complete: "Er rührt sich nicht mehr? Wirklich? Dann sacken die Gänge zu und die Felder kühlen aus. Ihr seid sehr tapfer. Oder sehr schlecht im Zuhören. Beides nützt mir.",
         objs: &[Obj::Kill { enemies: &[Magmar], count: 1, label: "Magmar erlegt" }],
         area: area(70.0, 340.0, 25.0),
         ..q(Q::Magmar, "Magmar der Lavawurm", 19, Ashen, Npc::Pip, Npc::Pip)
     },
     QuestDef {
         prereq: &[Q::AshCult], story: true, gold: 150, xp_mult: 0.8,
-        text: "Die Kultisten sprachen von ihrem Herrn: Ignarok, Herzog der Asche. Ein Feuerriese, den der Schleier aus der Tiefe gerufen hat. Er trägt den zweiten Splitter in seiner Brust.\n\nSein Thron liegt im Süden, über dem Lavasee. Späht ihn aus – aber greift nicht allein an, bevor Ihr bereit seid.",
-        summary: "Erkundet den Thron des Ignarok im Süden.",
+        text: "Im Kultlager fiel ein Name: Glostrak, Herzog der Schlacke. Er war der Hüter des Lavasees und hielt einen Splitter des Urfunkens, damit die Öde warm blieb und nicht schmolz. Der Splitter hat ihn zerbrochen. Jetzt brennt er selbst, und die Rußigen graben auf sein Wort.\n\nSein Thron steht im Süden über dem Lavasee. Seht ihn Euch an, mehr nicht – noch nicht.",
+        summary: "Erkundet den Thron des Glostrak über dem Lavasee im Süden.",
         progress: "",
-        complete: "Ihr habt ihn gesehen? Dann wisst Ihr, was uns erwartet. Bereitet Euch vor, Glutgeweckter.",
-        objs: &[Obj::Explore { x: 150.0, z: 330.0, radius: 22.0, label: "Thron des Ignarok erkundet" }],
+        complete: "Ihr wart dort und steht noch. So groß also … Ruht Euch aus und schärft, was Ihr habt, Glutgeweckter. Das wird kein Kehraus.",
+        objs: &[Obj::Explore { x: 150.0, z: 330.0, radius: 22.0, label: "Thron des Glostrak erkundet" }],
         area: area(150.0, 340.0, 22.0),
-        ..q(Q::HeartOfFire, "Das Herz des Feuers", 19, Ashen, Npc::Brakk, Npc::Brakk)
+        ..q(Q::HeartOfFire, "Der Hüter am Lavasee", 19, Ashen, Npc::Brakk, Npc::Brakk)
     },
     QuestDef {
         prereq: &[Q::HeartOfFire], story: true, gold: 600, xp_mult: 2.5, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Legs, Slot::Shoulders]),
-        text: "Es ist Zeit. Ignarok wartet auf seinem Thron. Er wird Glut vom Himmel regnen lassen – wo der Boden rot leuchtet, schlägt Feuer ein. Und wenn er wütend wird, bleibt nicht vor ihm stehen.\n\nHolt Euch den Splitter, Glutgeweckter. Für Schlackenfeste. Für Ascharon.",
-        summary: "Besiegt Ignarok, Herzog der Asche, und bergt den zweiten Splitter.",
-        progress: "Der Thron des Ignarok glüht.",
-        complete: "Bei Bart und Esse – Ihr habt es geschafft! Der zweite Splitter … Schlackenfeste steht für immer in Eurer Schuld.",
-        objs: &[Obj::Kill { enemies: &[Ignarok], count: 1, label: "Ignarok besiegt" }],
+        text: "Länger warten heißt nur, dass der See steigt. Geht zu seinem Thron. Er wirft Glut in den Himmel, und sie kommt wieder herunter: Färbt sich der Fels unter Euch rot, dann weg da. Und gerät er in Zorn, stellt Euch ihm nicht vor die Brust.\n\nNehmt ihm den Splitter ab, Glutgeweckter. Er hat ihn lange genug getragen.",
+        summary: "Besiegt Glostrak, Herzog der Schlacke, auf seinem Thron und bergt den Splitter.",
+        progress: "Der Himmel im Süden ist noch rot.",
+        complete: "Der See sinkt, man sieht es von der Mauer! Und Ihr haltet den Splitter in der Hand, ohne zu brennen … Meine Feste trinkt heute auf Euch, und ich zuerst.",
+        objs: &[Obj::Kill { enemies: &[Ignarok], count: 1, label: "Glostrak besiegt" }],
         area: area(150.0, 345.0, 18.0),
-        ..q(Q::Ignarok, "Ignarok, Herzog der Asche", 20, Ashen, Npc::Brakk, Npc::Brakk)
+        ..q(Q::Ignarok, "Glostrak, Herzog der Schlacke", 20, Ashen, Npc::Brakk, Npc::Brakk)
     },
     QuestDef {
         prereq: &[Q::Ignarok], story: true, gold: 150, xp_mult: 0.8,
-        text: "Der letzte Splitter liegt im Norden, im ewigen Eis der Eiszacken. Jarl Hrodgar von Weißwacht hat nach Hilfe geschickt – eine Frostkönigin bedroht seine Stadt.\n\nNehmt die Straße nach Norden. Und packt warm ein.",
-        summary: "Reist nach Weißwacht und sprecht mit Jarl Hrodgar.",
+        text: "Hier lag die Glut zu nah. Im Norden, in den Eiszacken, fehlt sie ganz, und das Land friert. Jarl Hrodgar von Weißwacht hat einen Boten geschickt: Seine Stadt erfriert.\n\nFolgt der Nordstraße. Und nehmt einen Pelz mit, Euer Funke heizt nicht für zwei.",
+        summary: "Reist über die Nordstraße nach Weißwacht und sprecht mit Jarl Hrodgar.",
         progress: "",
-        complete: "Brakk schickt Euch? Gut. Wir brauchen jemanden, der Feuer im Herzen trägt.",
+        complete: "Von Brakk? Dann seid Ihr der mit dem Funken im Leib. Kommt ans Feuer, solange wir noch eines haben.",
         objs: &[Obj::Talk { npc: Npc::Hrodgar, label: "Mit Jarl Hrodgar gesprochen" }],
         area: area(220.0, -226.0, 10.0),
-        ..q(Q::ToRimeguard, "Nach Weißwacht", 20, Ashen, Npc::Brakk, Npc::Hrodgar)
+        ..q(Q::ToRimeguard, "Wo die Glut fehlt", 20, Ashen, Npc::Brakk, Npc::Hrodgar)
     },
     // ---- (v7: more quests, and more kinds of them)
     QuestDef {
         prereq: &[Q::ToGlutfeste], gold: 180, xp_mult: 0.7, reward: Reward::Potions(5),
-        text: "Brandsalbe! Die Späher kommen mit Blasen bis zu den Ellbogen von den Lavafeldern zurück, und meine Salbe ist alle. Ich brauche Feuerdorn – ein zähes kleines Kraut, das nur dort wächst, wo der Boden schon einmal gebrannt hat.\n\nZwischen der Feste und den Lavafeldern gibt es genug davon. Sechs Zweige. Und nicht die Dornen anfassen. Oder doch – dann wisst Ihr gleich, wofür die Salbe gut ist.",
+        text: "Mein Salbentiegel ist leer! Gestern kamen vier Späher von den Lavafeldern, die Arme voller Blasen, und der Fünfte hat den Rest bekommen. Für neue Salbe brauche ich Feuerdorn. Das Kraut wächst nur auf Boden, über den die Glut schon einmal gegangen ist – also neuerdings fast überall.\n\nZwischen der Feste und den Lavafeldern steht es dicht. Sechs Zweige genügen. Fasst sie am Holz an, nicht an den Dornen. Die brennen. Daher der Name, nehme ich an.",
         summary: "Sammelt 6 Zweige Feuerdorn zwischen Schlackenfeste und den Lavafeldern.",
-        progress: "Feuerdorn erkennt man daran, dass er zurückbeißt.",
-        complete: "Prachtvoll! Die riechen ja noch nach Rauch. Daraus koche ich die Salbe – und Ihr bekommt die ersten Tränke aus dem neuen Kessel. Garantiert explosionsfrei. Diesmal wirklich.",
+        progress: "Wenn es sticht und qualmt, ist es das richtige Kraut.",
+        complete: "Sechs Zweige, und Ihr habt noch alle Finger! Der Kessel steht schon auf dem Feuer. Nehmt Euch derweil ein paar Fläschchen – die sind von letzter Woche, die hat schon jemand überlebt.",
         objs: &[Obj::Gather { node: NodeKind::Firethorn, count: 6, label: "Feuerdorn gesammelt" }],
         area: area(180.0, 260.0, 30.0),
-        ..q(Q::Firethorn, "Feuerdorn", 16, Ashen, Npc::Pip, Npc::Pip)
+        ..q(Q::Firethorn, "Dornen gegen Blasen", 16, Ashen, Npc::Pip, Npc::Pip)
     },
     QuestDef {
         prereq: &[Q::Firethorn], gold: 200, xp_mult: 0.7, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Neck]),
-        text: "Die Salbe ist fertig – und gerade rechtzeitig. Ein Späher von Brakk liegt draußen am Rand der Lavafelder, verbrannt von Kopf bis Fuß. Seine Kameraden trauen sich nicht, ihn zu bewegen.\n\nDas Dumme ist: Die Salbe wirkt nur, solange sie kühl ist, und hier draußen ist nichts kühl. Nehmt den Tiegel und reitet, so schnell Ihr könnt. Wenn sie zerläuft, ist sie nur noch Fett.",
+        text: "Die Salbe ist geraten! Und sie wird gleich gebraucht: Am Rand der Lavafelder liegt einer von Brakks Spähern, durch die Kruste gebrochen, verbrannt bis unter die Achseln. Tragen kann man ihn so nicht.\n\nNun der Haken. Die Salbe hilft nur kalt, und kalt bleibt hier draußen gar nichts. Hier ist der Tiegel. Lauft, reitet, fliegt meinetwegen – ist sie erst flüssig, kann er sich damit bloß noch die Stiefel fetten.",
         summary: "Bringt Pips Brandsalbe zum verwundeten Späher am Rand der Lavafelder, bevor sie zerläuft.",
-        progress: "Lauft! Die Salbe schmilzt schon, wenn man sie nur ansieht!",
-        complete: "Er wird wieder? Ha! Ich wusste es. Na ja, ich hab es gehofft. Na ja, ich hab es mir sehr gewünscht. Hier, für Eure schnellen Beine.",
+        progress: "Was steht Ihr noch hier? Der Tiegel schwitzt schon!",
+        complete: "Er hat geflucht, als Ihr sie aufgetragen habt? Dann wirkt sie! Wer flucht, der bleibt. Greift zu, das habt Ihr Euch erlaufen.",
         objs: &[Obj::Courier { x: 200.0, z: 315.0, radius: 10.0, secs: 57.0, label: "Brandsalbe überbracht", to: Waiting::BurntScout }],
         area: area(200.0, 315.0, 12.0),
-        ..q(Q::BurnSalve, "Die Brandsalbe", 17, Ashen, Npc::Pip, Npc::Pip)
+        ..q(Q::BurnSalve, "Solange sie kühl ist", 17, Ashen, Npc::Pip, Npc::Pip)
     },
     QuestDef {
         prereq: &[Q::ScorpionVenom], gold: 190, xp_mult: 0.7, reward: Reward::Choice(&[Slot::Head, Slot::Hands, Slot::Shoulders]),
-        text: "Ohne gutes Wasser kein gutes Glutbier. Und ohne Glutbier keine guten Zwerge. Die einzige süße Quelle in der ganzen Öde sprudelt draußen auf halbem Weg zur Skorpionsenke – und der Aschenkult hat sie vergiftet. Seitdem trinken wir Regenwasser. Es regnet hier nie.\n\nPip hat aus Euren Giftdrüsen ein Gegenmittel gebraut. Gießt es in die Quelle. Dann braue ich Euch ein Fass, das Ihr nie vergesst.",
-        summary: "Gießt Pips Gegenmittel in die vergiftete Quelle auf dem Weg zur Skorpionsenke.",
-        progress: "Ein Zwerg ohne Bier ist wie eine Esse ohne Feuer. Traurig und kalt.",
-        complete: "Klar wie Bergkristall, sagt mein Lehrling! Das erste Fass setze ich heute noch an. Und weil Ihr nicht warten wollt, bis es fertig ist – nehmt das hier.",
+        text: "Wasser gibt es in der Öde genug – nur kocht es, oder es schmeckt nach Schwefel. Eine einzige Quelle taugt zum Trinken und zum Brauen, draußen auf halbem Weg zur Skorpionsenke. Die Rußigen haben etwas hineingekippt, damit wir die Feste aufgeben. Seit drei Wochen schenke ich Pfützen aus. Die Leute werden davon nicht freundlicher.\n\nPip hat aus Euren Giftdrüsen ein Gegenmittel gekocht. Kippt es in die Quelle, die ganze Flasche. Danach steht mein Keller Euch offen.",
+        summary: "Gießt Pips Gegenmittel in die vergiftete Quelle auf halbem Weg zur Skorpionsenke.",
+        progress: "Ich könnte Euch etwas anbieten. Ich rate ab.",
+        complete: "Sie läuft wieder klar? Dann wird heute Abend gemaischt, und in einem Mond gibt es Glutbier. So lange lasse ich Euch nicht warten – das hier ist aus dem alten Vorrat.",
         objs: &[Obj::Use { x: 280.0, z: 280.0, verb: "Gegenmittel eingießen", label: "Gegenmittel in die Quelle gegossen", look: SpotLook::FoulSpring }],
         area: area(280.0, 280.0, 14.0),
-        ..q(Q::PoisonedSpring, "Die vergiftete Quelle", 17, Ashen, Npc::Dorrin, Npc::Dorrin)
+        ..q(Q::PoisonedSpring, "Ein Brunnen für die Feste", 17, Ashen, Npc::Dorrin, Npc::Dorrin)
     },
     QuestDef {
         prereq: &[Q::LostCargo], gold: 240, xp_mult: 0.8, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::MainHand]),
-        text: "Die verlorene Fracht ist geborgen, dank Euch. Jetzt bringe ich sie nach Weißwacht – auf meinen Widdern, über die Nordstraße. Aber die Kultisten haben einmal zugeschlagen, und sie werden es wieder tun.\n\nMein Zug rastet an der Straße bei den Felsen, wo die Widder ein letztes Mal saufen. Haltet dort mit uns aus, bis die Herde getränkt ist. Und wenn die Kutten kommen: Zeigt ihnen, wem die Straße gehört.",
-        summary: "Verteidigt Holms Widderkarawane an der Nordstraße gegen 3 Angriffe des Aschenkults.",
-        progress: "Ein Widder ohne Wasser ist ein störrischer Widder. Und ein toter, wenn die Kultisten kommen.",
-        complete: "Getränkt, beladen, unterwegs! Der Zug ist schon hinter dem Hügel. Meine Widder sind Euch dankbar – und ich auch. Nehmt das, aus der Fracht. Kara wird es nicht vermissen.",
+        text: "Karas Kisten sind wieder beisammen, und ich soll sie nach Weißwacht schaffen. Auf Widdern, die Nordstraße hinauf, an genau der Stelle vorbei, wo die Rußigen uns letztes Mal aufgelauert haben. Die kommen wieder. Stahl graben sie nicht selbst aus.\n\nBei den Felsen an der Straße steht der Zug und tränkt, vorher bringe ich die Tiere keinen Schritt weiter. Stellt Euch dazu, bis der letzte Widder gesoffen hat. Und kommen die Kutten, dann sollen sie merken, dass diesmal keiner rennt.",
+        summary: "Verteidigt Holms Widderkarawane bei den Felsen an der Nordstraße gegen 3 Angriffe des Kults.",
+        progress: "Widder saufen langsam. Kutten laufen schnell. Rechnet selbst.",
+        complete: "Dreimal sind sie gekommen, dreimal gelaufen. Der Zug ist über die Kuppe, und kein Tier fehlt. Hier, das ist beim Umladen von einer Kiste gefallen. Sagt Kara nichts.",
         objs: &[Obj::Defend { x: 285.0, z: 95.0, radius: 14.0, foes: &[AshCultist, AshBrute], waves: 3, label: "Angriffe abgewehrt", guard: Guarded::RamTrain }],
         area: area(285.0, 95.0, 20.0),
-        ..q(Q::RamCaravan, "Die Widderkarawane", 18, Ashen, Npc::JorinGlutfeste, Npc::JorinGlutfeste)
+        ..q(Q::RamCaravan, "Rast an der Nordstraße", 18, Ashen, Npc::JorinGlutfeste, Npc::JorinGlutfeste)
     },
     QuestDef {
         prereq: &[Q::AshCult], gold: 260, xp_mult: 0.9, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Trinket]),
-        text: "Unter den Schlägern des Kults ist einer, den ich kenne. Grimm. Er war mein Lehrling, der beste, den ich je hatte – bis er sich am Amboss die Hand verbrannt hat und die Kultisten ihm versprachen, dass das Feuer ihm nie wieder wehtut.\n\nJetzt nennen sie ihn Narbenhauer. Er streift am Rand ihres Lagers umher und schlägt mit einem Hammer, den ich geschmiedet habe. Bringt ihn mir nicht zurück. Bringt mir den Hammer.",
-        summary: "Stellt Narbenhauer Grimm am Rand des Kultlagers der Asche.",
-        progress: "Ich habe ihm beigebracht, wie man zuschlägt. Passt auf.",
-        complete: "Das ist mein Hammer. Die Kerbe am Stiel, die hat er reingeschnitzt, am ersten Tag. … Danke. Nehmt das. Es ist das Beste, was diese Esse je verlassen hat – er hätte gewollt, dass es jemand trägt, der es verdient.",
+        text: "Bei den Schlägern im Kultlager ist einer, der an meinem Amboss gelernt hat. Grimm. Hände wie kein Zweiter. Dann ist ihm eine Esse übergekocht, wie sie es jetzt alle tun, und hat ihm den Arm bis zur Schulter verbrannt. Die Rußigen sagten ihm, wer der Glut folgt, den beißt sie nicht mehr. Das hat ihm gereicht.\n\nNarbenhauer heißt er dort. Er geht am Rand ihres Lagers um, mit einem Hammer aus meiner Esse. Ihn kann mir keiner wiederbringen. Den Hammer schon.",
+        summary: "Stellt Narbenhauer Grimm am Rand des Kultlagers im Osten.",
+        progress: "Er führt rechts. Und er täuscht vorher links an.",
+        complete: "Ja. Das ist er. Am Stiel steht noch sein Zeichen, er hat es am ersten Tag hineingebrannt und war so stolz. … Lasst mich einen Augenblick. Und nehmt das mit – es soll einer tragen, der bei sich geblieben ist.",
         objs: &[Obj::Hunt { en: AshBrute, name: "Narbenhauer Grimm", x: 368.0, z: 172.0, label: "Narbenhauer Grimm gestellt" }],
         area: area(360.0, 165.0, 22.0),
-        ..q(Q::Scarhewer, "Narbenhauer Grimm", 18, Ashen, Npc::Kara, Npc::Kara)
+        ..q(Q::Scarhewer, "Karas Lehrling", 18, Ashen, Npc::Kara, Npc::Kara)
     },
     QuestDef {
         prereq: &[Q::FireVsFire], gold: 250, xp_mult: 0.8, reward: Reward::Choice(&[Slot::Shoulders, Slot::Chest, Slot::Legs]),
-        text: "Nördlich der Feste, an der Straße nach Weißwacht, liegt die alte Mine meines Großvaters. Seit hundert Jahren leer – dachte ich. Gestern kam Rauch aus dem Stollen. Glutlinge, sagen die Späher, ein ganzes Nest.\n\nWenn sie sich dort vermehren, haben wir sie bald auf der Nordstraße. Seht nach, wie schlimm es ist, und löscht, was Ihr findet. Acht von den kleinen Biestern sollten den Rest lehren, wo sie hingehören.",
+        text: "An der Straße nach Weißwacht, nördlich der Feste, hat mein Großvater einst einen Stollen getrieben. Als die Glut absackte, gab die Ader nichts mehr her, und er hat ihn aufgegeben. Seit vorgestern qualmt das Mundloch. Die Späher sagen: Glutlinge, und nicht wenige.\n\nSo weit im Norden hatten wir die noch nie. Geht hin und seht Euch an, was dort unten nachdrückt. Und was um den Stollen herumkriecht, das löscht – acht Stück, dann überlegt sich der Rest den Weg zur Nordstraße.",
         summary: "Erkundet die alte Mine an der Nordstraße und löscht 8 Glutlinge darum herum.",
-        progress: "Mein Großvater hat in dieser Mine Gold gefunden. Ich will dort keine Glutlinge finden.",
-        complete: "Ein Nest, sagt Ihr? Und jetzt ein leeres Nest. Gut. Ich lasse den Stollen zumauern – mit einem Stein, auf dem Euer Name steht.",
+        progress: "Qualmt es noch? Dann seid Ihr nicht fertig.",
+        complete: "Die Glut steigt also auch dort. Das gefällt mir nicht, aber besser, ich weiß es. Ich lasse das Mundloch vermauern. Den Schlussstein dürft Ihr Euch aussuchen – und das hier auch.",
         objs: &[
             Obj::Explore { x: 305.0, z: 52.0, radius: 12.0, label: "Alte Mine erkundet" },
             Obj::Kill { enemies: &[Glutling], count: 8, label: "Glutlinge gelöscht" },
         ],
         area: area(312.0, 46.0, 30.0),
-        ..q(Q::OldMine, "Die alte Mine", 19, Ashen, Npc::Brakk, Npc::Brakk)
+        ..q(Q::OldMine, "Rauch aus Großvaters Stollen", 19, Ashen, Npc::Brakk, Npc::Brakk)
     },
     // ==================================================================== Frostgipfel
     QuestDef {
         prereq: &[Q::ToRimeguard], gold: 300, reward: Reward::Choice(&[Slot::Feet, Slot::Hands, Slot::Head]),
-        text: "Die Frostwölfe an den Heulenden Hängen jagen unsere Jäger. Normalerweise sind wir die Jäger und sie die Beute.\n\nStellt das Gleichgewicht wieder her. Zehn Wölfe.",
-        summary: "Erlegt 10 Frostwölfe an den Heulenden Hängen.",
-        progress: "Hört Ihr sie heulen?",
-        complete: "Gute Jagd! Die Hänge sind wieder sicherer.",
+        text: "Unter dem Schnee wächst nichts mehr, also hungert das Wild, also hungern die Frostwölfe. Jetzt holen sie sich an den Heulenden Hängen meine Fallensteller.\n\nZehn Wölfe weniger, und das Rudel zieht weiter.",
+        summary: "Dünnt das Rudel an den Heulenden Hängen um 10 Frostwölfe aus.",
+        progress: "Solange sie heulen, sind sie nicht satt.",
+        complete: "Zehn weniger, und meine Leute stellen wieder Fallen. Die Wölfe können nichts dafür – der Boden ist es, der sie hungern lässt.",
         objs: &[Obj::Kill { enemies: &[FrostWolf], count: 10, label: "Frostwölfe erlegt" }],
         area: area(130.0, -130.0, 45.0),
-        ..q(Q::HowlingSlopes, "Heulende Hänge", 21, Frost, Npc::Skadi, Npc::Skadi)
+        ..q(Q::HowlingSlopes, "Hunger am Hang", 21, Frost, Npc::Skadi, Npc::Skadi)
     },
     QuestDef {
         prereq: &[Q::ToRimeguard], gold: 300, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::Shoulders]),
-        text: "Yetifelle sind die wärmsten der Welt. Und Weißwacht friert. Die Yetis in den Höhlen im Osten sind zwar groß, aber nicht klug.\n\nSechs Felle. Und duckt Euch, wenn sie mit den Fäusten auf den Boden schlagen.",
-        summary: "Sammelt 6 Yetifelle in den Yetihöhlen.",
-        progress: "Es wird nicht wärmer.",
-        complete: "Prächtig! Die Kinder der Stadt werden diesen Winter nicht frieren.",
+        text: "Früher lagen in Weißwacht die Böden warm, da reichte eine Wolldecke. Heute erfriert, wer ohne Yetifell schläft. Die Yetis in den Höhlen im Osten haben Fell genug – und wenig Verstand.\n\nSechs Yetifelle brauche ich. Heben sie beide Fäuste, springt weg.",
+        summary: "Holt 6 Yetifelle von den Yetis in den Yetihöhlen im Osten.",
+        progress: "Die Nächte werden nicht kürzer.",
+        complete: "Dick wie mein Daumen, dieses Fell. Die gehen zuerst an die Häuser mit Kindern.",
         objs: &[Obj::Collect { key: "q_yetipelt", name: "Yetifell", glyph: Glyph::Paw, count: 6, from: &[Yeti], chance: 0.65 }],
         area: area(330.0, -150.0, 40.0),
-        ..q(Q::YetiPelts, "Yetifelle", 21, Frost, Npc::Skadi, Npc::Skadi)
+        ..q(Q::YetiPelts, "Fell gegen Frost", 21, Frost, Npc::Skadi, Npc::Skadi)
     },
     QuestDef {
         prereq: &[Q::ToRimeguard], gold: 310, reward: Reward::Potions(5),
-        text: "Im Gefrorenen See liegen Seelen gefangen – Jäger, Fischer, Kinder, die das Eis verschluckt hat, seit die Frostkönigin erwachte. Ich höre sie nachts.\n\nGeht hin. Legt Eure glühende Hand auf das Eis über ihnen und befreit sie. Sechs Seelen, Glutgeweckter.",
-        summary: "Befreit 6 gefrorene Seelen am Gefrorenen See.",
-        progress: "Sie rufen noch immer.",
-        complete: "Ich höre sie nicht mehr weinen. Ich höre sie … danken.",
+        text: "Die Glut ließ einst die Toten ruhen. Hier oben ist sie fort, und wen der Gefrorene See verschluckt, der findet keinen Schlaf: Fischer, Jäger, Kinder. Nachts klopfen sie von unten ans Eis.\n\nIhr tragt einen Funken im Leib, Glutgeweckter. Legt die Hand aufs Eis, wo sie liegen, und wärmt sie frei. Sechs Seelen.",
+        summary: "Wärmt am Gefrorenen See 6 gefrorene Seelen aus dem Eis frei.",
+        progress: "Heute Nacht klopfen sie wieder.",
+        complete: "Still. Kein Klopfen mehr … nur ein Seufzen, wie von jemandem, der sich endlich hinlegen darf.",
         objs: &[Obj::Gather { node: NodeKind::FrozenSoul, count: 6, label: "Seelen befreit" }],
         area: area(300.0, -320.0, 45.0),
-        ..q(Q::FrozenSouls, "Gefrorene Seelen", 22, Frost, Npc::Runa, Npc::Runa)
+        ..q(Q::FrozenSouls, "Stimmen unter dem Eis", 22, Frost, Npc::Runa, Npc::Runa)
     },
     QuestDef {
         prereq: &[Q::FrozenSouls], gold: 330, reward: Reward::Choice(&[Slot::Ring, Slot::OffHand, Slot::Neck]),
-        text: "Die Eisgeister sind die Diener der Frostkönigin. Sie bewachen den See und sammeln neue Seelen für sie.\n\nZerschlagt acht von ihnen. Feuer wirkt Wunder gegen sie – fast so gut wie gegen schlechte Laune.",
-        summary: "Zerschlagt 8 Eisgeister am Gefrorenen See.",
-        progress: "Ihre Kälte kriecht bis hierher.",
-        complete: "Der See ist still. Die Frostkönigin wird es spüren.",
+        text: "Eisgeister sind Kälte, die laufen gelernt hat. Die Firnkönigin schickt sie zum See; dort nehmen sie den Ertrunkenen das letzte bisschen Wärme und tragen es zu ihr.\n\nZerschlagt acht. Feuer mögen sie so wenig wie ich kalte Füße.",
+        summary: "Zerschlagt am Gefrorenen See 8 Eisgeister der Firnkönigin.",
+        progress: "Mein Atem gefriert schon in der Stube.",
+        complete: "Der See liegt ruhig. Sie wird merken, dass ihr niemand mehr Wärme zuträgt.",
         objs: &[Obj::Kill { enemies: &[IceWraith], count: 8, label: "Eisgeister zerschlagen" }],
         area: area(300.0, -320.0, 45.0),
-        ..q(Q::IceWraiths, "Eisgeister", 22, Frost, Npc::Runa, Npc::Runa)
+        ..q(Q::IceWraiths, "Wärmediebe", 22, Frost, Npc::Runa, Npc::Runa)
     },
     QuestDef {
         prereq: &[Q::HowlingSlopes], gold: 340, reward: Reward::Choice(&[Slot::MainHand, Slot::Hands, Slot::Trinket]),
-        text: "Reiftrolle! Sie haben sich im Westen festgesetzt und blockieren den Pass zum Kristallpalast. Riesige, dumme, gefährliche Brocken.\n\nSechs davon. Wir brauchen den Pass frei, wenn wir zur Königin wollen.",
-        summary: "Tötet 6 Reiftrolle am Westpass.",
-        progress: "Der Pass ist noch blockiert.",
-        complete: "Der Weg zum Palast ist frei. Jetzt gibt es kein Zurück mehr.",
+        text: "Reiftrolle hocken im Westen am Pass, seit der Frost sie aus den hohen Klüften getrieben hat. Dumm wie Geröll, doppelt so schwer – und genau auf dem Weg zum Kristallpalast.\n\nSechs müssen fallen. Vorher kommt dort keiner von uns durch.",
+        summary: "Räumt den Westpass: Tötet dort 6 Reiftrolle.",
+        progress: "Am Pass sitzen noch Trolle.",
+        complete: "Der Pass ist offen. Nun liegt zwischen uns und dem Palast nichts mehr als Schnee.",
         objs: &[Obj::Kill { enemies: &[FrostTroll], count: 6, label: "Reiftrolle getötet" }],
         area: area(95.0, -290.0, 40.0),
-        ..q(Q::FrostTrolls, "Reiftrolle", 22, Frost, Npc::Hrodgar, Npc::Hrodgar)
+        ..q(Q::FrostTrolls, "Der versperrte Pass", 22, Frost, Npc::Hrodgar, Npc::Hrodgar)
     },
     QuestDef {
         prereq: &[Q::FrostTrolls, Q::IceWraiths], story: true, gold: 200, xp_mult: 0.8,
-        text: "Der Kristallpalast ragt im Nordwesten aus dem Eis – ein Gefängnis aus gefrorenem Licht. Dort sitzt Ysolde, die Frostkönigin, auf einem Thron aus Splittern.\n\nGeht hin und seht ihn Euch an. Dann kommt zurück. Wir planen den Angriff gemeinsam.",
-        summary: "Erkundet den Kristallpalast.",
+        text: "Im Nordwesten steht der Kristallpalast. Als die Glut uns verließ, trug Hjelva einen Splitter des Urfunkens hinauf, um Weißwacht warm zu halten. Nun zieht der Splitter alle Wärme zu ihr, und das Land ringsum erfriert.\n\nSeht Euch den Palast an und kommt wieder. Ich schicke niemanden blind hinein.",
+        summary: "Erkundet den Kristallpalast im Nordwesten.",
         progress: "",
-        complete: "Ihr habt sie gesehen. Und sie Euch. Jetzt gibt es keinen Aufschub mehr.",
+        complete: "Dann habt Ihr das Leuchten gesehen. Das ist unsere Wärme, die dort oben im Eis steckt. Wir holen sie zurück.",
         objs: &[Obj::Explore { x: 150.0, z: -345.0, radius: 22.0, label: "Kristallpalast erkundet" }],
         area: area(150.0, -350.0, 22.0),
-        ..q(Q::CrystalPalace, "Der Kristallpalast", 23, Frost, Npc::Hrodgar, Npc::Hrodgar)
+        ..q(Q::CrystalPalace, "Wo die Wärme hinging", 23, Frost, Npc::Hrodgar, Npc::Hrodgar)
     },
     QuestDef {
         prereq: &[Q::CrystalPalace], story: true, gold: 800, xp_mult: 2.5, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::Chest, Slot::OffHand, Slot::Trinket]),
-        text: "Ysolde war einst Runas Schwester – eine Seherin wie sie. Der Schleier hat ihr den dritten Splitter ins Herz gepflanzt, und er hat sie in Eis verwandelt.\n\nBesiegt sie. Befreit sie. Weicht den Eisstürmen aus, und wenn sie ihre Nova vorbereitet: lauft.",
-        summary: "Besiegt Ysolde, die Frostkönigin, im Kristallpalast.",
-        progress: "Der Palast leuchtet kalt.",
-        complete: "Es ist vorbei. Runa weint – aber ich glaube, vor Erleichterung. Der dritte Splitter ist Euer.",
-        objs: &[Obj::Kill { enemies: &[Ysolde], count: 1, label: "Ysolde besiegt" }],
+        text: "Hjelva ist Runas Schwester, eine Seherin wie sie. Sie wollte den Splitter für uns hüten, und er hat sie ausgehöhlt: Je mehr Wärme sie rafft, desto kälter wird sie. Firnkönigin nennen wir sie, aus Furcht.\n\nBesiegt sie im Kristallpalast und nehmt ihr den Splitter. Meidet ihre Eisstürme, und sammelt sie Kälte: rennt.",
+        summary: "Bezwingt im Kristallpalast Hjelva, die Firnkönigin.",
+        progress: "Das Leuchten im Nordwesten wird heller.",
+        complete: "Der dritte Splitter, und er liegt warm in Eurer Hand. Vom Dach tropft es, zum ersten Mal seit Jahren. Runa sagt kein Wort – lasst ihr die Zeit.",
+        objs: &[Obj::Kill { enemies: &[Ysolde], count: 1, label: "Hjelva besiegt" }],
         area: area(150.0, -355.0, 18.0),
-        ..q(Q::Ysolde, "Ysolde, die Frostkönigin", 23, Frost, Npc::Hrodgar, Npc::Hrodgar)
+        ..q(Q::Ysolde, "Die Hüterin, die zerbrach", 23, Frost, Npc::Hrodgar, Npc::Hrodgar)
     },
     QuestDef {
         prereq: &[Q::Ysolde, Q::Ignarok, Q::HollowCrypt, Q::Vael], story: true, gold: 300, min_level: 28, xp_mult: 1.0,
-        text: "Drei Splitter – und Vaels Schlüssel. Ich kann die Splitter fühlen, selbst von hier. Sie singen.\n\nGeht zum Schwelsee in der Mitte der Welt. Glutwächterin Amalie hütet dort die Brücke zum Schleierturm. Mit den Splittern und dem Schlüssel könnt Ihr die Barriere durchschreiten.",
-        summary: "Bringt die drei Splitter zu Glutwächterin Amalie am Schwelsee.",
+        text: "Drei Splitter tragt Ihr, und Sevriks Schlüssel dazu. Ich spüre sie durch Euren Mantel wie Kohlen durch einen Sack. Sie drängen zueinander.\n\nBringt sie zum Schwelsee, in die Mitte des Landes. An der Brücke zum Rußturm wacht Glutwächterin Amalie über das Gefäß, in das sie gehören. Erst damit kommt Ihr durch die Sperre vor dem Turm.",
+        summary: "Bringt die 3 Splitter zu Glutwächterin Amalie an der Brücke am Schwelsee.",
         progress: "",
-        complete: "Die Splitter … sie formen sich zur Krone, in Euren Händen! Die Barriere fällt. Malvoren erwartet Euch, Glutgeweckter.",
+        complete: "Gebt her … nein, haltet sie selbst. Seht: Sie setzen sich ins Gefäß, einer neben den anderen, als hätten sie den Platz nie verlassen. Die Sperre vor dem Turm bricht – und Tharvold weiß nun, dass Ihr kommt.",
         objs: &[Obj::Talk { npc: Npc::EmberWarden, label: "Mit Glutwächterin Amalie gesprochen" }],
         area: area(6.0, 108.0, 10.0),
-        ..q(Q::TheEmberCrown, "Die Glutkrone", 30, Lake, Npc::Sela, Npc::EmberWarden)
+        ..q(Q::TheEmberCrown, "Das Urfunken-Gefäß", 30, Lake, Npc::Sela, Npc::EmberWarden)
     },
     QuestDef {
         prereq: &[Q::TheEmberCrown], story: true, gold: 2000, xp_mult: 4.0, min_level: 29, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Head, Slot::Chest]),
-        text: "Malvoren, der Schleiergeborene. Er zerschlug die Krone vor dreihundert Jahren und hat seitdem gewartet – im Turm, im Dunkeln, zwischen den Welten.\n\nEr wird Schatten werfen, Echos rufen und am Ende versuchen, alles Licht zu verschlingen. Wenn die Dunkelheit kommt: Sucht die Glutlichter. Steht im Licht.\n\nFür Ascharon.",
-        summary: "Besiegt Malvoren den Schleiergeborenen im Schleierturm.",
-        progress: "Der Turm wartet.",
-        complete: "Ihr habt es vollbracht. Die Weltenglut brennt wieder, und ganz Ascharon wird Euren Namen kennen, Glutgeweckter.\n\nDoch seht – über dem Turm steigen Lichter auf und ziehen davon, nach Norden. Kommt zu mir, wenn Ihr wieder bei Atem seid.",
-        objs: &[Obj::Kill { enemies: &[Malvoren], count: 1, label: "Malvoren besiegt" }],
+        text: "Rußturm heißt er, weil der Rauch aus dem Riss ihn verhängt. Darin sitzt Tharvold, den sie den Rußgeborenen nennen: zur Welt gekommen im ersten Aschefall. Jede schwarze Hand im Land hebt sich für ihn.\n\nEr wirft Rußschatten und ruft Echos seiner selbst. Zuletzt löscht er jedes Licht. Dann lauft zu den Glutlichtern und bleibt in ihrem Schein.\n\nGeht. Ich halte die Brücke.",
+        summary: "Besiegt Tharvold den Rußgeborenen im Rußturm am Schwelsee.",
+        progress: "Der Rauch über dem Turm wird dichter.",
+        complete: "Er ist gefallen, ich habe es bis in die Brücke gespürt. Und dann hat etwas aus dem Riss geantwortet. Tharvold hat die Glut nicht gerufen, Glutgeweckter – er wurde gerufen. Dort unten sitzt der Aschenfürst, und sein Diener war nur die Hand.\n\nSeht hinauf: Aus dem Turm stieben Funken und treiben nach Norden. Kommt zu mir, sobald Eure Hände wieder ruhig sind.",
+        objs: &[Obj::Kill { enemies: &[Malvoren], count: 1, label: "Tharvold besiegt" }],
         area: area(0.0, 0.0, 20.0),
-        ..q(Q::Malvoren, "Der Schleiergeborene", 30, Lake, Npc::EmberWarden, Npc::EmberWarden)
+        ..q(Q::Malvoren, "Über dem tiefsten Riss", 30, Lake, Npc::EmberWarden, Npc::EmberWarden)
     },
     QuestDef {
         prereq: &[Q::Malvoren], min_level: 29, gold: 200, xp_mult: 0.3,
-        text: "Bevor Ihr weiterzieht: In Kohlstatt wartet jemand auf diese Nachricht, seit Ihr bei ihr am Glutschrein erwacht seid: Älteste Asra. Wir Hüterinnen der Glut kennen einander: Sie hat das Zeichen des Schleiers auf Grubbels Amulett erkannt, lange bevor Ihr wusstet, was es bedeutet – und Euch trotzdem losgeschickt.\n\nGeht heim nach Kohlstatt. Sagt es ihr selbst. Das seid Ihr ihr schuldig.",
-        summary: "Kehrt nach Kohlstatt zurück und erzählt Ältester Asra von Malvorens Fall.",
+        text: "Ehe Ihr den Funken nachzieht: In Kohlstatt sitzt eine alte Frau am Glutschrein und zählt die Tage, seit Ihr dort aufgewacht seid. Älteste Yrle und ich schreiben einander, wie Hüterinnen es tun. Sie hat die schwarze Hand erkannt, als Ihr ihr brachtet, was Grubbel am Leib trug – und Euch dennoch in den Rußwald geschickt.\n\nGeht nach Kohlstatt. Ein Bote wäre schneller, aber diese Nachricht will sie von Euch hören.",
+        summary: "Kehrt nach Kohlstatt zurück und berichtet Ältester Yrle von Tharvolds Fall.",
         progress: "",
-        complete: "Ihr seid zurück. Ihr seid wirklich zurück … Setzt Euch. Ich schulde Euch eine Geschichte.\n\nAls ich ein Mädchen war, kam der Schleier schon einmal nach Kohlstatt – nicht mit Heeren, sondern mit einem Lächeln und einem Amulett wie dem, das Grubbel trug. Meine Lehrmeisterin nahm es an. Ein Jahr später war die Glut im Schrein fast erloschen, und sie mit ihr. Ich habe den Schrein mit eigenen Händen wieder angefacht und geschworen, dass dieses Zeichen nie wieder durch unser Tor kommt.\n\nAls Ihr mir Grubbels Amulett gebracht habt, wusste ich: Den Schwur konnte ich nicht halten. Nur Ihr. Danke, Kind der Glut.",
-        objs: &[Obj::Talk { npc: Npc::Maren, label: "Mit Ältester Asra gesprochen" }],
-        ..q(Q::HomeToHerdmoor, "Heimkehr nach Kohlstatt", 30, Lake, Npc::EmberWarden, Npc::Maren)
+        complete: "Ihr steht in der Tür, und Ihr steht aufrecht. Kommt ans Feuer. Es wird Zeit, dass ich Euch etwas beichte.\n\nIch war ein Kind, als die schwarze Hand zum ersten Mal nach Kohlstatt kam. Kein Überfall: ein freundlicher Mann mit einem Geschenk für meine Lehrmeisterin. Sie trug es ein Jahr. Dann war der Schrein kalt bis auf einen Funken, und sie wusste meinen Namen nicht mehr. Ich habe den Funken mit meinem Atem großgezogen und mir versprochen, dieses Zeichen käme nie wieder durch unser Tor.\n\nDann lagt Ihr vor meinem Schrein, und bald darauf lag das Zeichen in meiner Hand. Ich habe Euch losgeschickt, weil ich zu alt war, selbst zu gehen. Vergebt mir das. Und habt Dank.",
+        objs: &[Obj::Talk { npc: Npc::Maren, label: "Mit Ältester Yrle gesprochen" }],
+        ..q(Q::HomeToHerdmoor, "Ein Platz am Glutschrein", 30, Lake, Npc::EmberWarden, Npc::Maren)
     },
     // ---- (v7: more quests, and more kinds of them)
     QuestDef {
         prereq: &[Q::ToRimeguard], gold: 280, reward: Reward::Potions(6),
-        text: "Die Wachen am Westpass frieren sich seit drei Tagen die Bärte ab, während sie die Reiftrolle beobachten. Ich hab ihnen einen Kessel Met gewärmt – mit Honig und Glutpfeffer. Das hält einen Mann bis zum Morgen warm.\n\nAber nur, solange er heiß ist. Kalter Met ist hier oben nur Eis mit Geschmack. Bringt den Kessel zum Wachposten am Pass, bevor er auskühlt.",
-        summary: "Bringt den heißen Met zu den Wachen am Westpass, bevor er auskühlt.",
-        progress: "Schneller! Ich seh ihn noch dampfen – das heißt, er kühlt aus!",
-        complete: "Noch warm, sagen sie? Dann haben die Jungs heute Nacht etwas zum Singen. Und Ihr trinkt bei mir, solange Ihr in Weißwacht seid – auf Kosten des Hauses.",
+        text: "Am Westpass stehen Hrodgars Wachen im Schnee und zählen Trolle. Feuer dürfen sie keins machen, das lockt die Brocken an. Also koche ich ihnen Met mit Honig und Glutpfeffer, der wärmt von innen.\n\nNur muss er heiß ankommen. Der Boden gibt hier oben keine Wärme mehr her, und ein Kessel ist kalt, ehe man zweimal flucht. Tragt ihn zum Wachposten am Pass – und trödelt nicht.",
+        summary: "Tragt Sigruns heißen Met zum Wachposten am Westpass, ehe er kalt wird.",
+        progress: "Was steht Ihr noch hier? Der Kessel wird nicht wärmer!",
+        complete: "Er hat noch gedampft? Gut. Dann behalten die Burschen heute Nacht ihre Zehen. Setzt Euch ans Feuer, Euer Becher steht schon da.",
         objs: &[Obj::Courier { x: 140.0, z: -278.0, radius: 10.0, secs: 52.0, label: "Met überbracht", to: Waiting::PassWatch }],
         area: area(140.0, -278.0, 12.0),
-        ..q(Q::HotMead, "Heißer Met", 21, Frost, Npc::Sigrun, Npc::Sigrun)
+        ..q(Q::HotMead, "Ein Kessel für den Pass", 21, Frost, Npc::Sigrun, Npc::Sigrun)
     },
     QuestDef {
         prereq: &[Q::ToRimeguard], gold: 280, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::OffHand]),
-        text: "Meine Schlitten laufen auf Kufen aus Kiefer, und Kiefer bricht bei dieser Kälte wie Glas. Was ich brauche, ist Schattenholz: schwarz, zäh, und es wird nur härter, je kälter es ist.\n\nAn der Straße nach Schlackenfeste stehen ein paar alte Schattenholzstämme. Schlagt mir fünf. Dann fahren meine Schlitten bis zum Kristallpalast und wieder zurück.",
-        summary: "Schlagt 5 Schattenholzstämme an der Straße nach Schlackenfeste.",
-        progress: "Schattenholz klingt wie Eisen, wenn man draufklopft. Daran erkennt Ihr es.",
-        complete: "Das nenn ich Holz! Daraus werden Kufen, die noch über Euer Grab gleiten. Äh – das war als Kompliment gemeint. Hier, für Eure Mühe.",
+        text: "Früher fuhr man hier mit Rädern. Seit der Boden durchgefroren ist, fährt man auf Kufen oder gar nicht, und meine Kiefernkufen springen in dieser Kälte wie Glas. Schattenholz muss her: rußschwarz, zäh, und der Frost macht es nur härter.\n\nAn der Straße nach Schlackenfeste stehen noch alte Stämme. Schlagt mir fünf davon.",
+        summary: "Schlagt 5 Stämme Schattenholz an der Straße nach Schlackenfeste.",
+        progress: "Ihr erkennt es an der Rinde: schwarz, als hätte es gebrannt.",
+        complete: "Schwer wie Stein, das Zeug. Gut so. Mit solchen Kufen fahre ich Kranke und Korn, wenn sonst nichts mehr fährt. Nehmt das für die Schlepperei.",
         objs: &[Obj::Gather { node: NodeKind::ShadowLog, count: 5, label: "Schattenholz geschlagen" }],
         area: area(260.0, -120.0, 28.0),
-        ..q(Q::SledRunners, "Kufen aus Schattenholz", 21, Frost, Npc::JorinReifwacht, Npc::JorinReifwacht)
+        ..q(Q::SledRunners, "Holz, das Frost verträgt", 21, Frost, Npc::JorinReifwacht, Npc::JorinReifwacht)
     },
     QuestDef {
         prereq: &[Q::HowlingSlopes], gold: 320, reward: Reward::Choice(&[Slot::Legs, Slot::Chest, Slot::Feet]),
-        text: "Meine Jagdhütte an den Hängen ist das Erste, was die Wölfe riechen, wenn sie hungrig sind. Und sie sind immer hungrig. Diese Nacht kommt der Schneesturm, und mit ihm das Rudel – das spüre ich so sicher wie den Frost in den Zehen.\n\nIn der Hütte liegen die Felle eines ganzen Winters. Haltet sie mit mir. Vier Angriffe, schätze ich, bis der Sturm vorbei ist.",
-        summary: "Verteidigt Skadis Jagdhütte an den Heulenden Hängen gegen 4 Angriffe der Frostwölfe.",
-        progress: "Wer die Hütte verliert, verliert den Winter.",
-        complete: "Der Sturm ist durch, und die Hütte steht noch. Die Felle auch. Ihr kämpft wie eine von uns, Glutgeweckter – das ist das höchste Lob, das ich kenne.",
+        text: "In meiner Hütte an den Heulenden Hängen hängt das Dörrfleisch für halb Weißwacht. Seit auf den Feldern nichts mehr reift, ist das unser Winter. Die Frostwölfe riechen es bis ins Tal.\n\nHeute Nacht zieht ein Schneesturm auf, und im Sturm traut sich das Rudel bis an die Tür. Steht mit mir an der Hütte. Viermal werden sie anrennen, dann ist der Sturm durch.",
+        summary: "Haltet Skadis Jagdhütte an den Heulenden Hängen gegen 4 Angriffe der Frostwölfe.",
+        progress: "Fällt die Hütte, essen wir im Frühjahr Schnee.",
+        complete: "Der Wind legt sich, die Tür hält, das Fleisch hängt noch. Mit Euch gehe ich jederzeit wieder auf den Hang, Glutgeweckter.",
         objs: &[Obj::Defend { x: 140.0, z: -170.0, radius: 14.0, foes: &[FrostWolf], waves: 4, label: "Angriffe abgewehrt", guard: Guarded::HuntingLodge }],
         area: area(140.0, -170.0, 20.0),
-        ..q(Q::HuntersLodge, "Die Jagdhütte", 22, Frost, Npc::Skadi, Npc::Skadi)
+        ..q(Q::HuntersLodge, "Wintervorrat", 22, Frost, Npc::Skadi, Npc::Skadi)
     },
     QuestDef {
         prereq: &[Q::ToRimeguard], gold: 330, xp_mult: 1.2, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Head, Slot::Shoulders]),
-        text: "Ein Yeti ist in unser Vorratshaus eingebrochen. Nicht irgendeiner: Weißmähne, der Alte aus den Yetihöhlen. Er hat die Tür aus den Angeln gerissen, drei Fässer Stockfisch gefressen und einen Wachmann durch die Wand geworfen. Durch die Wand!\n\nDer Wachmann lebt. Der Stockfisch nicht. Geht zu den Höhlen und bringt mir Weißmähnes Fell. Weißwacht wird es über das Tor hängen, damit jeder weiß: Wir sind nicht das Vorratshaus der Berge.",
-        summary: "Erlegt den alten Yeti Weißmähne bei den Yetihöhlen.",
-        progress: "Drei Fässer Stockfisch. Drei!",
-        complete: "Bei den Ahnen, was für ein Fell! Es hängt noch heute Abend über dem Tor. Und Ihr bekommt einen Platz in der Halle, so nah am Feuer, wie Ihr wollt.",
+        text: "Die Yetis finden oben nichts mehr zu fressen, also kommen sie zu uns herunter. Einer besonders: Weißmähne, der Alte aus den Yetihöhlen. Letzte Nacht hat er das Tor des Vorratshauses eingedrückt, unser Räucherfleisch für einen Monat verschlungen und meinen Wachmann aufs Dach geworfen. Aufs Dach!\n\nDer Mann kommt wieder auf die Beine, das Fleisch nicht. Und wer einmal satt wurde, kommt wieder. Geht zu den Höhlen und erlegt ihn, ehe er uns den Winter wegfrisst.",
+        summary: "Spürt bei den Yetihöhlen den alten Yeti Weißmähne auf und erlegt ihn.",
+        progress: "Ein Monat Räucherfleisch. In einer Nacht!",
+        complete: "Erlegt? Gut. Der Wachmann will das Fell als Decke, und ich finde, er hat es sich verdient. Euch steht meine Halle offen, wann immer Ihr friert.",
         objs: &[Obj::Hunt { en: Yeti, name: "Weißmähne", x: 345.0, z: -165.0, label: "Weißmähne erlegt" }],
         area: area(340.0, -160.0, 24.0),
-        ..q(Q::Whitemane, "Weißmähne", 22, Frost, Npc::Hrodgar, Npc::Hrodgar)
+        ..q(Q::Whitemane, "Der Dieb im Vorratshaus", 22, Frost, Npc::Hrodgar, Npc::Hrodgar)
     },
     QuestDef {
         prereq: &[Q::FrozenSouls], gold: 300, xp_mult: 1.1, reward: Reward::Choice(&[Slot::Head, Slot::Shoulders, Slot::Trinket]),
-        text: "Die Runen zeigen mir drei Orte. Immer dieselben drei, jede Nacht, seit die Seelen frei sind: einen Opferstein, über dem das Eis singt, ein Hügelgrab, in dem die alten Jarle schlafen, und ein Tor aus Eis, das es nicht geben dürfte.\n\nIch weiß nicht, was sie bedeuten. Aber Ysolde weiß es, und das macht mir Angst. Geht hin – zu allen dreien – und erzählt mir, was Ihr seht.",
-        summary: "Sucht die drei Orte aus Runas Vision auf: den Opferstein, das Hügelgrab der Jarle und das Eistor.",
-        progress: "Die Runen lügen nicht. Aber sie sagen auch nie die ganze Wahrheit.",
-        complete: "Frostlinien im Fels, an allen drei Orten, und alle zeigen zum Palast? Dann zieht sie die Kälte aus dem ganzen Land zusammen. Ysolde sammelt Kraft … Gut, dass Ihr hier seid.",
+        text: "Dreimal habe ich die Runen geworfen, dreimal fielen sie gleich: ein Opferstein, an dem der Wind pfeift wie durch Zähne, das Hügelgrab der Jarle und ein Eistor, das auf keiner Karte steht.\n\nAn allen dreien stimmt etwas mit der Wärme nicht, mehr sagen die Steine nicht. Hjelva hätte es mir deuten können … früher. Geht für mich hin, zu jedem der drei, und seht nach, was der Schnee dort tut.",
+        summary: "Seht am Opferstein, am Hügelgrab der Jarle und am Eistor nach, was Runas Runen meinen.",
+        progress: "Runen reden wie alte Leute: viel, und nie zur Sache.",
+        complete: "Getauter Fels, in Streifen, und jeder Streifen weist zum Palast? Dann saugt der Splitter die letzte Wärme aus dem ganzen Land dorthin. Viel Zeit bleibt uns nicht.",
         objs: &[
             Obj::Explore { x: 260.0, z: -95.0, radius: 14.0, label: "Opferstein erkundet" },
             Obj::Explore { x: 110.0, z: -215.0, radius: 14.0, label: "Hügelgrab der Jarle erkundet" },
             Obj::Explore { x: 360.0, z: -260.0, radius: 14.0, label: "Eistor erkundet" },
         ],
-        ..q(Q::RuneVisions, "Was die Runen zeigen", 22, Frost, Npc::Runa, Npc::Runa)
+        ..q(Q::RuneVisions, "Drei Zeichen im Schnee", 22, Frost, Npc::Runa, Npc::Runa)
     },
     QuestDef {
         prereq: &[Q::Ysolde], gold: 260, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::Trinket]),
-        text: "Als wir Kinder waren, Ysolde und ich, sind wir zu dem Steinhügel über dem Palast hinaufgeklettert. Dort haben wir unsere Namen in den Fels geritzt und geschworen, dass uns nichts trennt. Nichts.\n\nIch kann nicht hingehen. Noch nicht. Bringt Ihr diese Frostlotusblüte hinauf und legt sie auf den Stein. Sagt ihr … nein. Legt sie einfach hin. Sie wird es wissen.",
-        summary: "Legt Runas Frostlotusblüte auf den Steinhügel über dem Kristallpalast.",
-        progress: "Sie hat immer gesagt, Frostlotus sei die einzige Blume, die den Winter nicht fürchtet.",
-        complete: "Ich habe es gespürt, als Ihr sie hingelegt habt. Wie eine warme Hand auf der Schulter. … Danke. Nehmt das. Es hat ihr gehört, und sie hätte gewollt, dass Ihr es tragt.",
+        text: "Über dem Palast liegt ein Steinhügel. Der Fels dort war früher handwarm, selbst im Winter. Hjelva und ich haben als Mädchen darauf gesessen, unsere Namen hineingekratzt und uns versprochen, gemeinsam zu hüten, was das Land warm hält.\n\nSie hat es versucht, auf ihre Art. Ich bringe es nicht über mich, hinaufzugehen. Nehmt diese Frostlotusblüte und legt sie für mich auf den Stein. Worte braucht es keine.",
+        summary: "Legt Runas Frostlotusblüte auf dem Steinhügel über dem Kristallpalast nieder.",
+        progress: "Frostlotus blüht nur, wo es friert. Sie fand das immer tröstlich.",
+        complete: "Ihr wart oben, ich weiß es. Mir war einen Atemzug lang warm, wie damals auf dem Fels. Das hier trug sie, bevor der Splitter sie nahm. Bei Euch ist es besser aufgehoben als in meiner Truhe.",
         objs: &[Obj::Use { x: 182.0, z: -318.0, verb: "Blüte niederlegen", label: "Frostlotus niedergelegt", look: SpotLook::NameCairn }],
         area: area(182.0, -318.0, 14.0),
-        ..q(Q::YsoldeGrave, "Eine Blüte für Ysolde", 24, Frost, Npc::Runa, Npc::Runa)
+        ..q(Q::YsoldeGrave, "Zwei Namen im Fels", 24, Frost, Npc::Runa, Npc::Runa)
     },
     // ==================================================================== Sturmküste
     QuestDef {
         prereq: &[Q::ToCinderhold], min_level: 10, gold: 180, xp_mult: 0.55, reward: Reward::Choice(&[Slot::Feet, Slot::Hands, Slot::Legs]),
-        text: "Seit das Leuchtfeuer erloschen ist, kommen die Krabben aus der Tiefe herauf – größer, als ich sie je gesehen habe. Sie zerschneiden die Netze, und gestern haben sie einen Fischer bis aufs Dach seiner Hütte gejagt.\n\nDer Krabbenstrand nordöstlich der Stadt ist schwarz von ihnen. Dünnt sie aus, bevor die nächste Springflut noch mehr heraufbringt.",
-        summary: "Erschlagt 10 Strandkrabben am Krabbenstrand.",
-        progress: "Klack, klack, klack. Hört Ihr das? Das sind sie. Nachts. Unter den Stegen.",
-        complete: "Weniger Klappern auf dem Kai. Die Fischer danken Euch – und ich auch.",
+        text: "Solange das Leuchtfeuer brannte, blieb das Krabbenvolk im tiefen Wasser. Jetzt ist es dunkel auf den Klippen, und sie kommen an Land – gierig auf alles, was nach Fisch riecht. Drei Netze diese Woche, und einem Fischer haben sie den Stiefel vom Fuß geschnitten.\n\nAm Krabbenstrand nordöstlich der Stadt sieht man vor Scheren den Sand nicht mehr. Schlagt dort eine Schneise hinein, ehe die Flut Nachschub bringt.",
+        summary: "Erschlagt 10 Strandkrabben am Krabbenstrand nordöstlich von Brandhafen.",
+        progress: "Die Fischer flicken schneller, als sie fangen. So geht das nicht weiter.",
+        complete: "Zehn weniger, und der Rest hat sich ins Wasser verzogen. Die Boote fahren morgen wieder aus. Nehmt das, vom Hafen.",
         objs: &[Obj::Kill { enemies: &[Crab], count: 10, label: "Strandkrabben erschlagen" }],
         area: area(-560.0, -210.0, 50.0),
-        ..q(Q::ShellsOnTheShore, "Scheren am Strand", 11, Coast, Npc::Brina, Npc::Brina)
+        ..q(Q::ShellsOnTheShore, "Geklapper unter den Stegen", 11, Coast, Npc::Brina, Npc::Brina)
     },
     QuestDef {
         prereq: &[Q::ToCinderhold], min_level: 10, gold: 140, xp_mult: 0.55, reward: Reward::Potions(4),
-        text: "Die Sturmnacht hat ein Handelsschiff auf die Klippen geworfen, unten in der Wrackbucht. Fässer und Kisten treiben seither an den Strand – Mehl, Salz, Tauwerk. Alles, was wir brauchen.\n\nBergt mir das Treibgut, bevor es die Flut wieder holt. Und, äh, falls Ihr dabei Ertrunkene seht: nicht stehen bleiben.",
+        text: "In der Wrackbucht ist wieder ein Händler zerschellt. Ohne Leuchtfeuer findet keiner die Einfahrt. Aber seine Ladung schwimmt, und im Hinterland wächst nur noch Asche statt Korn.\n\nFischt heraus, was antreibt, bevor das Wasser es zurücknimmt. Und, hm, wenn sich in der Brandung etwas aufrichtet, das kein Fass ist: weitergehen.",
         summary: "Bergt 8 Stück Treibgut in der Wrackbucht.",
-        progress: "Jedes Fass zählt. Diese Woche essen wir Salzfisch mit Salz.",
-        complete: "Mehl! Echtes Mehl! Heute Abend gibt es Brot in Brandhafen. Nehmt ein paar Tränke für die Mühe.",
+        progress: "Ich habe heute Fischsuppe. Gestern auch. Morgen auch.",
+        complete: "Zwieback, Graupen, ein halbes Fass Salz! Davon wird die halbe Gasse satt. Sucht Euch etwas aus dem Korb, Ihr habt es herangeschleppt.",
         objs: &[Obj::Gather { node: NodeKind::Flotsam, count: 8, label: "Treibgut geborgen" }],
         area: area(-688.0, -100.0, 34.0),
-        ..q(Q::Flotsam, "Treibgut", 11, Coast, Npc::Merle, Npc::Merle)
+        ..q(Q::Flotsam, "Was die See hergibt", 11, Coast, Npc::Merle, Npc::Merle)
     },
     QuestDef {
         prereq: &[Q::Flotsam], gold: 190, xp_mult: 0.55, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Trinket]),
-        text: "Wisst Ihr, warum die Krabben dieses Jahr so groß sind? Sie fressen die schwarzen Perlen, die die Flut vom Grund heraufspült. Wer eine Krabbe aufbricht, findet manchmal noch eine im Magen.\n\nBringt mir sechs. Ein Juwelier in Kohlstatt zahlt dafür ein Vermögen, und ich teile ehrlich.",
-        summary: "Sammelt 6 Schwarze Perlen von Strandkrabben.",
-        progress: "Kein Glück? Die großen alten Krabben haben sie öfter.",
-        complete: "Sechs Stück, und keine einzige zerkratzt! Ihr habt ein Händchen dafür. Hier, Euer ehrlicher Anteil.",
+        text: "Wovon die Krabben so fett werden? Ich hab eine ausgenommen. Im Magen lag eine Perle, schwarz wie Lampenruß und warm in der Hand. Der Grund vor der Küste muss voll davon sein, und die Biester schlucken sie wie Kiesel.\n\nHolt mir sechs heraus. Ein Händler aus Kohlstatt nimmt sie, ohne zu fragen, und wir teilen. Mein Wort als Fischweib.",
+        summary: "Sammelt 6 Schwarze Perlen aus Strandkrabben.",
+        progress: "Nicht jede hat eine im Bauch. Knackt einfach weiter.",
+        complete: "Sechs! Und noch warm, alle miteinander. Merkwürdiges Zeug … aber Geld ist Geld. Da, Eure Hälfte, bis auf den Heller.",
         objs: &[Obj::Collect { key: "q_pearl", name: "Schwarze Perle", glyph: Glyph::Gem, count: 6, from: &[Crab], chance: 0.45 }],
         area: area(-560.0, -210.0, 50.0),
-        ..q(Q::BlackPearls, "Schwarze Perlen", 12, Coast, Npc::Merle, Npc::Merle)
+        ..q(Q::BlackPearls, "Rußperlen", 12, Coast, Npc::Merle, Npc::Merle)
     },
     QuestDef {
         prereq: &[Q::ShellsOnTheShore], story: true, gold: 120, xp_mult: 0.55,
-        text: "Das Leuchtfeuer auf den Möwenklippen ist seit dem Neumond erloschen. Seitdem sind zwei Schiffe zerschellt – und von einem hat man keine Planke gefunden, keine Leiche, nichts.\n\nFenno, der Wärter, sitzt seitdem oben im Turm und redet mit der See. Geht hinauf und findet heraus, was geschehen ist.",
+        text: "Vor drei Wochen ging das Leuchtfeuer auf den Möwenklippen aus. Seither liegen zwei Schiffe auf den Felsen, und andere laufen nachts ohne Licht die Küste entlang.\n\nFenno, der Wärter, kommt nicht mehr herunter und redet nicht mit mir. Vielleicht redet er mit einem, der Glut im Leib hat. Steigt hinauf und fragt ihn, was war.",
         summary: "Sucht Leuchtturmwärter Fenno auf den Möwenklippen auf.",
         progress: "",
-        complete: "Ihr kommt von Brina? Gut. Gut. Dann glaubt mir wenigstens einer: Das Licht ging nicht aus. Jemand hat es ausgemacht.",
+        complete: "Brina schickt Euch? Dann hört zu, mir glaubt sonst keiner. Dieses Feuer ist nicht verloschen. Vier waren es, mit rußschwarzen Händen, und sie haben es ersäuft.",
         objs: &[Obj::Talk { npc: Npc::Fenno, label: "Mit Leuchtturmwärter Fenno gesprochen" }],
         area: area(-660.0, 190.0, 12.0),
-        ..q(Q::DarkLighthouse, "Das erloschene Leuchtfeuer", 12, Coast, Npc::Brina, Npc::Fenno)
+        ..q(Q::DarkLighthouse, "Dunkel auf den Möwenklippen", 12, Coast, Npc::Brina, Npc::Fenno)
     },
     QuestDef {
         prereq: &[Q::DarkLighthouse], gold: 200, xp_mult: 0.55, reward: Reward::Choice(&[Slot::Shoulders, Slot::Chest, Slot::Head]),
-        text: "Der große Spiegel ist zerschlagen, das kann ich nicht richten. Aber es gibt die alten Signalfeuer auf den Klippen. Wenn sie brennen, sehen die Schiffe die Felsen.\n\nJemand hat sie mit Seewasser gelöscht – absichtlich. Zündet sie wieder an. Mit dem, was in Euch glüht, sollte das ein Kinderspiel sein.",
+        text: "Die große Schale haben sie mir gespalten, die brennt so bald nicht wieder. Aber auf den Klippen stehen noch die alten Signalfeuer, vier Stück. Brennen die, sieht ein Steuermann wenigstens, wo der Fels anfängt.\n\nAuch die haben sie ertränkt, eimerweise. Das Holz ist nass bis ins Mark, mit Zunder kriege ich da nichts an. Ihr schon. Eurem Funken ist nass gleich.",
         summary: "Entzündet 4 Signalfeuer auf den Möwenklippen.",
-        progress: "Die See ist dunkel, solange die Klippen dunkel sind.",
-        complete: "Seht nur! Vier Feuer auf den Klippen – das erste Licht seit Wochen. Die See ist wieder still. Für heute.",
+        progress: "Ich zähle von hier oben. Noch sind es keine vier.",
+        complete: "Eins, zwei, drei, vier. Ich hatte vergessen, wie die Klippen bei Licht aussehen. Heute Nacht läuft keiner auf – dafür gebe ich Euch gern, was ich habe.",
         objs: &[Obj::Gather { node: NodeKind::SignalFire, count: 4, label: "Signalfeuer entzündet" }],
         area: area(-660.0, 210.0, 36.0),
-        ..q(Q::Beacons, "Signalfeuer", 12, Coast, Npc::Fenno, Npc::Fenno)
+        ..q(Q::Beacons, "Vier Lichter für die Einfahrt", 12, Coast, Npc::Fenno, Npc::Fenno)
     },
     QuestDef {
         prereq: &[Q::Beacons], story: true, gold: 220, xp_mult: 0.55, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::OffHand]),
-        text: "Ich habe nachgedacht. Wer will, dass die Schiffe zerschellen? Wer lebt davon, was an den Strand treibt? Schmuggler.\n\nIn der Höhle nördlich der Wrackbucht hausen welche, das weiß jeder. Nehmt ihnen ab, was sie bei sich tragen – Briefe, Befehle, irgendwas. Bringt es Brina. Sie wird wissen, was zu tun ist.",
-        summary: "Erbeutet 5 Schmugglerbriefe und bringt sie Hafenmeisterin Brina.",
-        progress: "Schmuggler schreiben nicht gern. Aber sie lesen Befehle.",
-        complete: "Bei allen Gezeiten … das Siegel des Schleiers. Die Schmuggler arbeiten für den Kult. Sie löschen die Lichter, plündern die Wracks – und laden Glut aus dem Hinterland auf ihre Schiffe. Rabenherz. Immer wieder dieser Name.",
+        text: "Die vier, die mein Feuer ersäuft haben, kamen mit dem Boot und kannten die Stiege. Leute von hier. Und wer an dieser Küste braucht dunkle Nächte? Die Schmuggler.\n\nIhr Nest ist die Höhle nördlich der Wrackbucht. So einer tut nichts ohne Order, und Order trägt man am Leib. Nehmt ihnen die Briefe ab und tragt sie zu Brina. Die kann Siegel lesen, ich nur Wetter.",
+        summary: "Erbeutet 5 Schmugglerbriefe und bringt sie Hafenmeisterin Brina in Brandhafen.",
+        progress: "Solange Ihr sucht, halte ich hier oben die Augen offen.",
+        complete: "Eine schwarze Hand mit glühendem Teller, auf jedem Brief. Der Rußkult. Die Schmuggler löschen ihm die Lichter, damit keiner sieht, was nachts anlandet: Hacken, Winden – und Leute in Ketten. Unterschrieben hat immer derselbe. Rabenherz.",
         objs: &[Obj::Collect { key: "q_letter", name: "Schmugglerbrief", glyph: Glyph::Scroll, count: 5, from: &[Smuggler, SmugglerArcher], chance: 0.5 }],
         area: area(-612.0, -248.0, 30.0),
-        ..q(Q::SmugglerLetters, "Wer löschte das Licht?", 13, Coast, Npc::Fenno, Npc::Brina)
+        ..q(Q::SmugglerLetters, "Hände voll Ruß", 13, Coast, Npc::Fenno, Npc::Brina)
     },
     QuestDef {
         prereq: &[Q::SmugglerLetters], gold: 240, xp_mult: 0.55, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Ring]),
-        text: "Die Schmuggler haben sich in der Höhle nördlich der Wrackbucht eingenistet. Sie haben Armbrüste, Messer und nichts zu verlieren.\n\nGeht hinein und räumt auf. Je weniger von ihnen übrig sind, desto weniger Männer hat Rabenherz, wenn wir ihn holen.",
-        summary: "Besiegt 8 Schmuggler und 5 Schmugglerschützen bei der Schmugglerhöhle.",
-        progress: "Die Höhle stinkt nach Teer und Verrat.",
-        complete: "Die Höhle ist leer, die Kisten gehören wieder dem Hafen. Und Rabenherz hat keine Mannschaft mehr. Nur noch sich selbst.",
+        text: "In der Höhle nördlich der Wrackbucht sitzt Rabenherz' Mannschaft: Messerleute vorn, Armbrüste dahinter, und alle wissen, was ihnen am Hafen blüht.\n\nGeht hinein und macht ihrer weniger. Acht von den Messern, fünf von den Schützen. Jeder, der dort liegen bleibt, rudert kein Kultboot mehr an meine Küste.",
+        summary: "Besiegt 8 Schmuggler und 5 Schmugglerschützen bei der Schmugglerhöhle nördlich der Wrackbucht.",
+        progress: "Noch brennt dort drüben nachts Licht. Das falsche.",
+        complete: "Dreizehn Ruder weniger. Was sie gehortet haben, lasse ich zurück in die Speicher tragen. Rabenherz kann sein Schiff jetzt allein bemannen.",
         objs: &[Obj::Kill { enemies: &[Smuggler], count: 8, label: "Schmuggler besiegt" }, Obj::Kill { enemies: &[SmugglerArcher], count: 5, label: "Schmugglerschützen besiegt" }],
         area: area(-612.0, -248.0, 30.0),
-        ..q(Q::SmugglersCove, "Die Schmugglerhöhle", 13, Coast, Npc::Brina, Npc::Brina)
+        ..q(Q::SmugglersCove, "Ausräuchern", 13, Coast, Npc::Brina, Npc::Brina)
     },
     QuestDef {
         prereq: &[Q::NoEscape], story: true, gold: 320, xp_mult: 0.8, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Trinket]),
-        text: "Rabenherz. Ich bin mit ihm gefahren, damals, als er noch Ehre im Leib hatte. Dann kam der Schleier und versprach ihm ein Schiff, das nie sinkt, und einen Hafen, der ihm allein gehört.\n\nEr hält sich hinten in der Höhle, bei seiner Beute. Er schlägt zu wie eine Sturzsee – wenn er ausholt, macht, dass Ihr wegkommt. Bringt ihn zur Strecke. Für die Männer, die er ertränkt hat.",
-        summary: "Besiegt Kapitän Rabenherz in der Schmugglerhöhle.",
-        progress: "Er wird nicht kapitulieren. Hat er nie.",
-        complete: "Rabenherz ist tot? Dann hat die See ihn endlich wieder. Bei seiner Beute lag eine Seekarte – mit einer Route quer durchs Land, bis nach Schlackenfeste. Der Kult will dort etwas holen. Aber zuerst …",
+        text: "Rabenherz und ich gingen einst dieselbe Wache. Ein guter Steuermann, bis ihm zweimal der Fang im Netz verrußte und er alles verlor. Da kamen die mit den schwarzen Händen und zahlten in Gold. Seither fährt er Menschen wie Ballast.\n\nIhr findet ihn hinten in der Höhle, bei den Kisten. Er haut wie ein Brecher, der übers Deck geht: Holt er aus, dann steht nicht mehr dort. Macht ein Ende. Die in seinen Laderäumen hatten auch Namen.",
+        summary: "Besiegt Kapitän Rabenherz hinten in der Schmugglerhöhle.",
+        progress: "Ergeben wird er sich nicht. Dazu ist er zu stolz und zu tief drin.",
+        complete: "So. Dann ist das auch vorbei. Zeigt her, was er bei sich hatte … eine Karte. Kein Kurs auf See – ein Weg über Land, vom Strand bis Schlackenfeste. Dorthin schaffen sie also ihr Grabzeug. Bringt das Brina. Nur fürchte ich, die Bucht ist noch nicht fertig mit uns …",
         objs: &[Obj::Kill { enemies: &[Ravenheart], count: 1, label: "Kapitän Rabenherz besiegt" }],
         area: area(-627.0, -266.0, 16.0),
         ..q(Q::Ravenheart, "Kapitän Rabenherz", 14, Coast, Npc::Orm, Npc::Orm)
     },
     QuestDef {
         prereq: &[Q::ToCinderhold], min_level: 12, gold: 230, xp_mult: 0.55, reward: Reward::Choice(&[Slot::Head, Slot::Hands, Slot::Neck]),
-        text: "Bei den Sirenenfelsen im Südosten singen die Seehexen. Früher haben sie nur gesungen. Jetzt singen sie Schiffe auf die Felsen und Fischer ins Wasser.\n\nJede von ihnen trägt ein Korallenamulett – damit rufen sie die Flut. Erschlagt sie und bringt mir die Amulette. Ich werfe sie ins tiefste Wasser, das ich kenne.",
-        summary: "Besiegt 6 Seehexen bei den Sirenenfelsen und sammelt 5 Korallenamulette.",
-        progress: "Stopft Euch Wachs in die Ohren. Glaubt mir.",
-        complete: "Ihr hört sie auch nicht mehr, oder? Dieses Summen. Es ist weg. Gute Arbeit.",
+        text: "Auf den Sirenenfelsen im Südosten hocken die Seehexen. Seit die Küste dunkel ist, singen sie anders. Vorige Woche stieg ein Junge vom Boot, mitten im Wasser, und lächelte dabei.\n\nJede trägt ein Korallenamulett, damit ziehen sie die Flut. Sechs von ihnen müssen verstummen, und fünf Amulette will ich auf diesem Tisch sehen. Ich versenke sie, wo kein Lot Grund findet.",
+        summary: "Besiegt 6 Seehexen bei den Sirenenfelsen im Südosten und sammelt 5 Korallenamulette.",
+        progress: "Wenn Ihr mitsummt, kehrt um und fangt von vorn an.",
+        complete: "Fünf Amulette. Kalt wie Fischaugen. Und draußen nur Wind, kein Ton darin … Das habt Ihr gut gemacht. Nehmt, was ein alter Kapitän entbehren kann.",
         objs: &[Obj::Kill { enemies: &[SeaWitch], count: 6, label: "Seehexen besiegt" }, Obj::Collect { key: "q_coral", name: "Korallenamulett", glyph: Glyph::Amulet, count: 5, from: &[SeaWitch], chance: 0.6 }],
         area: area(-520.0, 250.0, 40.0),
-        ..q(Q::SeaWitches, "Das Lied der Seehexen", 13, Coast, Npc::Orm, Npc::Orm)
+        ..q(Q::SeaWitches, "Wachs in den Ohren", 13, Coast, Npc::Orm, Npc::Orm)
     },
     QuestDef {
         prereq: &[Q::Beacons], gold: 210, xp_mult: 0.55, reward: Reward::Potions(5),
-        text: "Die Seeleute von den zerschellten Schiffen … sie sind nicht in der Tiefe geblieben. Sie kommen nachts aus der Brandung in der Wrackbucht und suchen nach ihrem Schiff, nach ihrem Hafen, nach irgendwem.\n\nGebt ihnen Ruhe. Es ist das Letzte, was man für einen Seemann tun kann.",
-        summary: "Gebt 10 Ertrunkenen in der Wrackbucht ihre Ruhe.",
-        progress: "Sie rufen Namen. Meinen kennen sie auch.",
-        complete: "Es ist still in der Bucht. Danke. Ich zünde heute ein Licht für jeden von ihnen an.",
+        text: "Die von den beiden Schiffen liegen nicht still. Bei Dunkelheit steigen sie in der Wrackbucht aus der Brandung und gehen den Strand ab, als suchten sie die Einfahrt.\n\nIch hätte ihnen leuchten müssen. Das mache ich nicht mehr gut. Aber Ihr könnt sie hinlegen, zehn von ihnen, damit sie liegen bleiben.",
+        summary: "Bringt 10 Ertrunkene in der Wrackbucht zur Ruhe.",
+        progress: "Ich höre sie bis hier herauf. Einer fragt nach dem Licht.",
+        complete: "Keiner ruft mehr. Zehn Kerzen stelle ich heute ins Fenster, eine für jeden. Und für Euch habe ich das hier beiseitegelegt.",
         objs: &[Obj::Kill { enemies: &[Drowned], count: 10, label: "Ertrunkene zur Ruhe gelegt" }],
         area: area(-680.0, -105.0, 34.0),
-        ..q(Q::Drowned, "Die Ertrunkenen", 14, Coast, Npc::Fenno, Npc::Fenno)
+        ..q(Q::Drowned, "Namen aus der Brandung", 14, Coast, Npc::Fenno, Npc::Fenno)
     },
     QuestDef {
         prereq: &[Q::Ravenheart, Q::SeaWitches], story: true, gold: 420, xp_mult: 0.9, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::MainHand]),
-        text: "Die Seehexen haben gesungen, Rabenherz hat die Lichter gelöscht – und wofür? Um etwas zu wecken. Etwas Altes, das in der Wrackbucht unter dem Sand geschlafen hat.\n\nDie Fischer nennen sie die Mutter der Brandung: eine Krabbe so groß wie ein Fischerboot. Wenn sie sich erhebt, bebt der Strand. Tötet sie, bevor sie den Hafen erreicht. Brandhafen zählt auf Euch.",
-        summary: "Besiegt die Mutter der Brandung in der Wrackbucht.",
-        progress: "Der Boden zittert, wenn die Flut kommt. Das ist sie.",
-        complete: "Die Mutter der Brandung ist tot! Die ganze Stadt hat vom Kai aus zugesehen. Brandhafen steht in Eurer Schuld, Glutgeweckter – und wird es nie vergessen.",
-        objs: &[Obj::Kill { enemies: &[SurfMother], count: 1, label: "Mutter der Brandung besiegt" }],
+        text: "Jetzt weiß ich, warum es in der Wrackbucht nie ruhig wird. Was der Kult dort nachts über Bord kippte, Schlacke, Ruß, Abraum aus seinen Gruben, hat etwas im Sand gemästet.\n\nDie Fischer sagen Mutter der Dünung dazu: eine Krabbe, breit wie ein Kutter. Hebt sie sich aus dem Sand, wackelt der Strand, und mit jeder Flut kriecht sie näher an den Hafen. Erschlagt sie in der Bucht. Am Kai hält sie keine Mauer auf.",
+        summary: "Besiegt die Mutter der Dünung in der Wrackbucht.",
+        progress: "Die Becher auf meinem Tisch klirren schon wieder.",
+        complete: "Ich stand auf der Mole und habe sie fallen sehen. Hinter mir stand die halbe Stadt. Brandhafen vergisst so etwas nicht, Glutgeweckter – und ich schon gar nicht.",
+        objs: &[Obj::Kill { enemies: &[SurfMother], count: 1, label: "Mutter der Dünung besiegt" }],
         area: area(-712.0, -162.0, 20.0),
-        ..q(Q::SurfMother, "Die Mutter der Brandung", 15, Coast, Npc::Brina, Npc::Brina)
+        ..q(Q::SurfMother, "Die Mutter der Dünung", 15, Coast, Npc::Brina, Npc::Brina)
     },
     QuestDef {
         prereq: &[Q::SurfMother], story: true, gold: 160, xp_mult: 0.55,
-        text: "Rabenherz' Seekarte zeigt die Route der Glut: von hier quer durchs Land bis nach Schlackenfeste in der Schlackenöde. Dort sitzt der Aschenkult – und dort liegt der zweite Splitter.\n\nThane Brakk Glutbart hält Schlackenfeste gegen sie. Bringt ihm die Karte. Nehmt die Kutsche bis Kohlstatt und dann die Oststraße, oder reitet, wenn Ihr könnt.",
-        summary: "Bringt Rabenherz' Seekarte zu Thane Brakk Glutbart nach Schlackenfeste.",
+        text: "Rabenherz' Karte sagt mehr als alle Briefe. Was an unserem Strand anlandete, Gerät und Gefangene, ging nach Osten in die Schlackenöde. Der Kult gräbt nicht blind – er gräbt nach den Splittern des Urfunkens.\n\nIn Schlackenfeste sitzt Thane Brakk Glutbart. Er muss diese Karte sehen. Die Kutsche fährt bis Kohlstatt, von dort führt die Oststraße weiter – oder Ihr sattelt selbst.",
+        summary: "Bringt Rabenherz' Karte zu Thane Brakk Glutbart nach Schlackenfeste.",
         progress: "",
-        complete: "Eine Seekarte? Von der Küste? Bei Bart und Esse – damit wissen wir, wo sie die Glut entlangschaffen! Willkommen in Schlackenfeste, Glutgeweckter. Wir können jede Hilfe gebrauchen.",
+        complete: "Von der Brandküste, zu Fuß durch die halbe Welt? Zeigt her. … Daher kommen sie also, und ich habe die Straße im Westen nie bewacht. Setzt Euch, Glutgeweckter. Einen wie Euch schicke ich nicht wieder fort.",
         objs: &[Obj::Talk { npc: Npc::Brakk, label: "Mit Thane Brakk gesprochen" }],
         area: area(232.0, 212.0, 10.0),
-        ..q(Q::ToGlutfeste, "Nach Schlackenfeste", 15, Coast, Npc::Brina, Npc::Brakk)
+        ..q(Q::ToGlutfeste, "Der Weg des Grabgeräts", 15, Coast, Npc::Brina, Npc::Brakk)
     },
     // ---- (v7: more quests, and more kinds of them)
     QuestDef {
         prereq: &[Q::SmugglersCove], story: true, gold: 200, xp_mult: 0.5, reward: Reward::Choice(&[Slot::Hands, Slot::Shoulders, Slot::Neck]),
-        text: "Rabenherz ist ein Fuchs. Wenn wir ihn in seiner Höhle stellen, wird er nicht kämpfen – er wird fliehen. Oben auf der Klippe hat er ein Signalfeuer, mit dem er sein Schiff ruft, und eine Strickleiter hängt über die Felswand bis hinunter ans Wasser.\n\nLöscht das Feuer und kappt die Leiter. Dann bleibt ihm nur noch eins: sich Euch zu stellen.",
+        text: "Rabenherz hat noch nie einen Kampf angenommen, den er umgehen konnte. Wird es in der Höhle eng, steigt er aus. Oben auf der Klippe unterhält er ein Signalfeuer, das holt ihm sein Schiff unter die Wand. Und an der Wand hängt eine Strickleiter bis aufs Wasser.\n\nErst das Feuer aus, dann die Leiter ab. Ein Steuermann ohne Schiff und ohne Weg dorthin muss stehen bleiben – und dann redet Ihr mit ihm.",
         summary: "Löscht das Signalfeuer der Schmuggler und kappt die Strickleiter an den Klippen der Schmugglerhöhle.",
-        progress: "Ein Fuchs hat immer zwei Ausgänge. Nehmt ihm beide.",
-        complete: "Kein Feuer, keine Leiter. Ich hab vom Kai aus gesehen, wie sein Schiff abgedreht hat – ohne ihn. Jetzt sitzt er in seiner Höhle wie eine Ratte im Fass.",
+        progress: "Beides, hört Ihr? Lasst Ihr ihm eins, nimmt er es.",
+        complete: "Sein Schiff lag vor der Klippe und hat gewartet. Kein Zeichen, da hat es die Segel gesetzt. Jetzt hockt er da drin und hat nur noch die Wände.",
         objs: &[
             Obj::Use { x: -600.0, z: -293.0, verb: "Feuer löschen", label: "Signalfeuer gelöscht", look: SpotLook::SignalFire },
             Obj::Use { x: -667.0, z: -239.0, verb: "Leiter kappen", label: "Strickleiter gekappt", look: SpotLook::RopeLadder },
         ],
         area: area(-628.0, -262.0, 34.0),
-        ..q(Q::NoEscape, "Kein Entkommen", 13, Coast, Npc::Orm, Npc::Orm)
+        ..q(Q::NoEscape, "Zwei Löcher im Bau", 13, Coast, Npc::Orm, Npc::Orm)
     },
     QuestDef {
         prereq: &[Q::SmugglerLetters], excludes: &[Q::JonteSeized], gold: 175, xp_mult: 0.5, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::Feet]),
-        text: "Ich muss Euch was gestehen. Mein Bruder Jonte … er fährt nachts ohne Zoll. Kein Kultgold, keine Glut, ich schwöre es bei der See! Heilkräuter aus dem Hinterland, Lampenöl, Salz für die Witwen am Kai – Dinge, die sich hier keiner leisten kann, wenn erst der Zoll draufliegt.\n\nGunnar hat Rabenherz' Briefe gelesen, und jetzt hält er jeden Schmuggler für einen Kultisten. Er schickt heute noch Leute zu Jontes Versteck in der kleinen Bucht vor den Sirenenfelsen. Reitet hin, bevor sie dort sind, und warnt ihn. Bitte.",
+        text: "Ihr sollt es von mir hören und nicht vom Kai. Jonte, mein Bruder, bringt nachts Ware an Land, am Zoll vorbei. Aber nichts für die Rußigen, bei meinem Leben! Seit im Hinterland nichts mehr wächst, kostet ein Bund Heilkraut so viel wie früher ein Schaf. Jonte holt es billig von weiter her, dazu Lampenöl und Salz für die, denen der Mann auf See geblieben ist.\n\nGunnar hat Rabenherz' Briefe gesehen und unterscheidet jetzt nicht mehr. Noch heute ziehen seine Leute zu Jontes Versteck in der kleinen Bucht vor den Sirenenfelsen. Seid vor ihnen dort. Sagt ihm, er soll ablegen.",
         summary: "Warnt Jonte in seinem Versteck vor den Sirenenfelsen, bevor Gunnars Leute dort sind.",
-        progress: "Schnell. Gunnar ist gründlich, wenn er wütend ist.",
-        complete: "Er ist fort? Mit dem Boot und allem? Den Gezeiten sei Dank. Gunnar wird schäumen – soll er. Jonte schuldet Euch was, und ich auch. Nehmt das – Jonte hat es mir für schlechte Zeiten dagelassen.",
+        progress: "Steht nicht bei mir herum! Sie sind schon unterwegs.",
+        complete: "Abgelegt, sagt Ihr, mit vollem Boot? Dann atme ich wieder. Soll Gunnar toben. Das hier hat Jonte bei mir versteckt, für den Fall, dass es eng wird – es war eng. Es gehört Euch.",
         objs: &[Obj::Courier { x: -469.0, z: 223.0, radius: 10.0, secs: 58.0, label: "Jonte gewarnt", to: Waiting::Jonte }],
         area: area(-469.0, 223.0, 12.0),
-        ..q(Q::JonteWarned, "Eine Warnung für Jonte", 13, Coast, Npc::Merle, Npc::Merle)
+        ..q(Q::JonteWarned, "Lampenöl und Witwensalz", 13, Coast, Npc::Merle, Npc::Merle)
     },
     QuestDef {
         prereq: &[Q::SmugglerLetters], excludes: &[Q::JonteWarned], gold: 175, xp_mult: 0.5, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Chest]),
-        text: "Die Briefe, die Ihr Rabenherz' Leuten abgenommen habt, haben mir die Augen geöffnet. Jeder Schmuggler an dieser Küste fährt am Ende für den Kult – ob er es weiß oder nicht. Glut hinaus, Gift herein.\n\nEiner von ihnen hat sein Versteck in der kleinen Bucht vor den Sirenenfelsen: Jonte, Merles Bruder. Ja, ich weiß. Gesetz ist Gesetz. Geht hin und beschlagnahmt, was er dort lagert, bevor er es fortschafft. Im Namen des Hafens.",
-        summary: "Beschlagnahmt Jontes Schmuggelgut in der Bucht vor den Sirenenfelsen.",
-        progress: "Wer keinen Zoll zahlt, zahlt am Ende mit etwas anderem.",
-        complete: "Heilkräuter, Lampenöl, Salz. Kein Kultgold, keine Glut. Gesetz ist Gesetz. Merle wird mir das nie verzeihen. Das ist der Preis.",
+        text: "Seit ich diese Briefe in der Hand hatte, schlafe ich schlecht. Ich habe Ketten für diesen Hafen geschmiedet und nicht gemerkt, wem sie umgelegt werden. Jedes Boot, das nachts ohne Marke fährt, kann dem Kult gehören. Ich prüfe das nicht mehr von Fall zu Fall.\n\nEins liegt in der kleinen Bucht vor den Sirenenfelsen. Der Mann heißt Jonte und ist Merles Bruder, spart Euch den Blick. Was er dort stapelt, wird eingezogen, heute, ehe er es verschwinden lässt. Brina hat es gebilligt.",
+        summary: "Beschlagnahmt Jontes Schmuggelgut in der kleinen Bucht vor den Sirenenfelsen.",
+        progress: "Zögert Ihr? Rabenherz hat auch klein angefangen.",
+        complete: "Kräuter. Öl. Salz. Keine schwarze Hand, kein Kettenglied. … Es bleibt eingezogen, sonst gilt morgen keine Marke mehr. Merle wird an meiner Esse vorbeigehen, ohne zu grüßen. Damit muss ich leben.",
         objs: &[Obj::Use { x: -469.0, z: 223.0, verb: "Beschlagnahmen", label: "Schmuggelgut beschlagnahmt", look: SpotLook::Contraband }],
         area: area(-469.0, 223.0, 12.0),
-        ..q(Q::JonteSeized, "Zoll ist Zoll", 13, Coast, Npc::Gunnar, Npc::Gunnar)
+        ..q(Q::JonteSeized, "Kein Boot ohne Zollmarke", 13, Coast, Npc::Gunnar, Npc::Gunnar)
     },
     QuestDef {
         prereq: &[Q::Beacons], gold: 180, xp_mult: 0.5, reward: Reward::Choice(&[Slot::Head, Slot::Shoulders, Slot::Legs]),
-        text: "Die Feuer brennen. Und die See weiß es. Letzte Nacht kamen sie aus der Brandung herauf – Ertrunkene, Krabben, alles, was das Licht nicht leiden kann – und haben versucht, das Feuer am Turm auszutreten.\n\nHeute Nacht kommen sie wieder, ich spür's in den Knochen. Stellt Euch zu mir an den Fuß des Turms und haltet sie vom Feuer fern, bis der Morgen graut.",
-        summary: "Haltet das Signalfeuer am Leuchtturm gegen 3 Wellen aus der Brandung.",
-        progress: "Solange das Licht brennt, ist die See nicht allein.",
-        complete: "Der Morgen! Und das Feuer brennt noch. Die See ist zurückgekrochen, wo sie hingehört. Ihr habt mehr Mut als ein ganzer Hafen voll Kapitäne, Glutgeweckter.",
+        text: "Seit die Klippen wieder leuchten, lässt mich das Wasser nicht in Frieden. Gestern Nacht krochen sie den Hang herauf, Ertrunkene und Krabben durcheinander, und wollten das Signalfeuer am Turm auseinanderscharren. Was verrußt ist, erträgt kein ehrliches Feuer.\n\nSie kommen heute wieder, das Knie sagt es mir. Stellt Euch mit mir an den Fuß des Turms und lasst keinen an die Flammen, bis es hell wird.",
+        summary: "Verteidigt das Signalfeuer am Fuß des Leuchtturms gegen 3 Wellen aus der Brandung.",
+        progress: "Sie kommen in Schüben, wie die Flut. Zählt mit.",
+        complete: "Es dämmert, und es brennt. Drei Schübe, und nicht ein Scheit haben sie erwischt. Ich habe viele Kapitäne gekannt, Glutgeweckter. Keiner von denen wäre geblieben.",
         objs: &[Obj::Defend { x: -636.0, z: 192.0, radius: 12.0, foes: &[Drowned, Crab], waves: 3, label: "Wellen zurückgeschlagen", guard: Guarded::LighthouseFire }],
         area: area(-636.0, 192.0, 18.0),
-        ..q(Q::BeaconNight, "Die lange Nacht am Leuchtturm", 13, Coast, Npc::Fenno, Npc::Fenno)
+        ..q(Q::BeaconNight, "Wache am Feuer", 13, Coast, Npc::Fenno, Npc::Fenno)
     },
     QuestDef {
         min_level: 10, gold: 150, xp_mult: 0.5, reward: Reward::Choice(&[Slot::Feet, Slot::Hands, Slot::Trinket]),
-        text: "Seit einer Woche lahmt die Hälfte meiner Pferde. Auf der Weststraße wartet ein Wolf auf die Kutsche, ein grauer, salzverkrusteter Riese – die Fuhrleute nennen ihn Salzpelz. Er springt aus dem Ginster, beißt die Pferde in die Fesseln und ist wieder fort, bevor einer die Peitsche hebt.\n\nEr haust mit seinem Rudel auf dem Hügel über der Straße. Erlegt ihn, bevor er einem Kutscher an die Kehle geht.",
-        summary: "Erlegt den Wolf Salzpelz auf dem Hügel an der Weststraße.",
-        progress: "Meine Pferde scheuen schon, wenn sie Salz riechen.",
-        complete: "Salzpelz? Tot? Dann fahren meine Kutschen morgen wieder ohne Geleitschutz. Hier, das hat die Fuhrmannsgilde auf ihn ausgesetzt – und einen Schluck aus meiner Flasche, wenn Ihr wollt.",
+        text: "Drei meiner Gäule stehen im Stall und können nicht auftreten. An der Weststraße lauert ein Graupelzwolf, groß wie ein Kalb, das Fell weiß verkrustet vom Salz. Salzpelz sagen die Fuhrleute. Im Hinterland findet er nichts mehr, da liegt nur Asche, also hat er die Kutsche für sich entdeckt. Schießt aus dem Ginster, schnappt nach den Fesseln und ist weg.\n\nSein Rudel liegt auf dem Hügel über der Straße. Holt ihn Euch dort oben, bevor er herausfindet, dass Kutscher langsamer sind als Pferde.",
+        summary: "Erlegt den Wolf Salzpelz auf dem Hügel über der Weststraße.",
+        progress: "Ich fahre nur noch bei Tag. Und ungern.",
+        complete: "Erledigt? Dann spanne ich morgen wieder vierspännig an. Die Fuhrleute haben für sein Fell zusammengelegt, das steht Euch zu. Und der Krug hier geht auf mich.",
         objs: &[Obj::Hunt { en: Wolf, name: "Salzpelz", x: -478.0, z: 90.0, label: "Salzpelz erlegt" }],
         area: area(-480.0, 100.0, 26.0),
-        ..q(Q::Saltpelt, "Salzpelz", 12, Coast, Npc::JorinSturmhafen, Npc::JorinSturmhafen)
+        ..q(Q::Saltpelt, "Der Graue im Ginster", 12, Coast, Npc::JorinSturmhafen, Npc::JorinSturmhafen)
     },
     QuestDef {
         min_level: 12, gold: 160, xp_mult: 0.5, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Feet]),
-        text: "Orm sagt, heute kommt die Springflut – zwei Stunden zu früh, und höher als seit Jahren. Bei der Gezeitenhöhle sind noch die Muschelsammler draußen auf dem Watt: Frauen, Kinder, alte Männer. Wenn die Flut sie dort erwischt, holt sie keiner mehr zurück.\n\nReitet hin und warnt sie. Schneller, als das Wasser steigt.",
+        text: "Orm war eben hier, grau im Gesicht. Die Springflut kommt heute lange vor ihrer Zeit, höher als je. Seit die Glut abgesackt ist, hält sich das Meer an keine Tafel mehr.\n\nBei der Gezeitenhöhle sind die Muschelsammler im Watt, Alte und Kinder zumeist. Die sehen das Wasser erst, wenn es ihnen um die Knie steht. Lauft, reitet, schreit sie vom Watt – Ihr müsst vor der Flut dort sein.",
         summary: "Warnt die Muschelsammler bei der Gezeitenhöhle vor der Springflut, bevor das Wasser kommt.",
-        progress: "Jeder Atemzug zählt. Das Wasser wartet nicht.",
-        complete: "Alle zurück? Alle? Ich hab vom Kai aus gesehen, wie die Flut über das Watt gerollt ist – und keiner war mehr draußen. Brandhafen dankt Euch. Und ich auch.",
+        progress: "Ihr seid ja noch da! Die Flut ist es nicht.",
+        complete: "Ich habe die Körbe gezählt, als sie über den Deich kamen. Es fehlt keiner. Hinter ihnen war das Watt schon weg. Nehmt das, und meinen Dank dazu.",
         objs: &[Obj::Courier { x: -451.0, z: -164.0, radius: 10.0, secs: 79.0, label: "Muschelsammler gewarnt", to: Waiting::ShellGatherers }],
         area: area(-451.0, -164.0, 12.0),
-        ..q(Q::SpringTide, "Die Springflut", 14, Coast, Npc::Brina, Npc::Brina)
+        ..q(Q::SpringTide, "Vor dem Wasser am Watt", 14, Coast, Npc::Brina, Npc::Brina)
     },
     // ==================================================================== Schattenmoor
     QuestDef {
         prereq: &[Q::Ysolde], story: true, gold: 300,
-        text: "Drei Splitter habt Ihr – doch die Krone allein öffnet den Turm nicht. Ich habe es in Ysoldes letztem Atem gesehen: Malvoren hat einen Diener, der den Schleierschlüssel trägt. Vael, den Schattenfürsten.\n\nEr herrscht im Rauchmoor, östlich von hier, wo der Nebel nie aufreißt. Wächterin Sela hält dort in Rauchfurt die letzte Furt. Geht zu ihr. Und geht nicht vom Weg ab.",
-        summary: "Reist nach Rauchfurt im Rauchmoor und sprecht mit Wächterin Sela.",
+        text: "Die Splitter allein bringen Euch nicht in den Turm am Schwelsee. Als Hjelva fiel, sah ich durch ihre Augen: Tharvold, der den Rußkult führt, hält sein Tor verschlossen, und den Schlüssel trägt sein Diener. Sevrik, den sie Rauchfürst nennen.\n\nEr sitzt im Rauchmoor, östlich von hier, wo die Glut unter dem Wasser schwelt und der Qualm nie abzieht. In Rauchfurt hält Wächterin Sela die letzte Furt. Sucht sie auf – und bleibt auf den Bohlen.",
+        summary: "Geht nach Rauchfurt im Rauchmoor und meldet Euch bei Wächterin Sela.",
         progress: "",
-        complete: "Runa schickt Euch? Dann ist es so weit. Willkommen in Rauchfurt, Glutgeweckter. Viel mehr als ein Licht im Nebel sind wir nicht mehr.",
+        complete: "Von Runa, sagt Ihr? Dann hat sie es also gesehen. Tretet ein, Glutgeweckter. Rauchfurt ist ein Steg, ein paar Dächer und eine Laterne im Qualm – aber es steht noch.",
         objs: &[Obj::Talk { npc: Npc::Sela, label: "Mit Wächterin Sela gesprochen" }],
         area: area(606.0, -24.0, 10.0),
-        ..q(Q::ToMoor, "Ins Rauchmoor", 25, Frost, Npc::Runa, Npc::Sela)
+        ..q(Q::ToMoor, "Der Weg nach Rauchfurt", 25, Frost, Npc::Runa, Npc::Sela)
     },
     QuestDef {
         prereq: &[Q::ToMoor], gold: 360, xp_mult: 0.6, reward: Reward::Choice(&[Slot::Feet, Slot::Hands, Slot::Legs]),
-        text: "Die Moorkröten sind giftig, gefräßig und haben sich in den letzten Wochen verdoppelt. Der Nebel des Schleiers bekommt ihnen gut – und uns schlecht.\n\nAn den Krötenteichen südlich der Furt quaken sie die ganze Nacht. Zehn weniger, und wir schlafen vielleicht wieder.",
-        summary: "Erschlagt 10 Moorkröten an den Krötenteichen.",
-        progress: "Quak. Quak. Quak. Die ganze Nacht.",
-        complete: "Ruhe! Wahrhaftig Ruhe! Vielleicht ist das Moor doch zu retten.",
+        text: "Unter den Krötenteichen südlich der Furt schwelt die Glut, und das Wasser ist lau wie Suppe. Den Moorkröten gefällt das: Sie laichen das ganze Jahr, werden fett und giftig und kommen nachts bis an die Stege.\n\nErschlagt zehn davon. Meine Wachen sollen auf Kultleute achten, nicht auf ihre Knöchel.",
+        summary: "Erschlagt 10 Moorkröten an den Krötenteichen südlich der Furt.",
+        progress: "Gestern saß eine im Wachhaus. Im Wachhaus!",
+        complete: "Zehn weniger. Die Stege sind wieder Stege und keine Krötenweide. Habt Dank.",
         objs: &[Obj::Kill { enemies: &[BogToad], count: 10, label: "Moorkröten erschlagen" }],
         area: area(650.0, 110.0, 50.0),
-        ..q(Q::ToadPlague, "Krötenplage", 25, Moor, Npc::Sela, Npc::Sela)
+        ..q(Q::ToadPlague, "Laich im lauen Wasser", 25, Moor, Npc::Sela, Npc::Sela)
     },
     QuestDef {
         prereq: &[Q::ToMoor], gold: 300, xp_mult: 0.6, reward: Reward::Potions(6),
-        text: "Die Moorlilie blüht nur in den schwarzen Tümpeln, und sie ist das Einzige, was gegen den Nebelhusten hilft. Halb Rauchfurt hustet.\n\nPflückt mir acht Blüten bei den Krötenteichen. Passt auf, wo Ihr hintretet – der Schlamm hält fest, was er einmal hat.",
-        summary: "Pflückt 8 Moorlilien bei den Krötenteichen.",
-        progress: "Weiß wie Mondlicht, mitten im Schlamm. Ihr könnt sie nicht verfehlen.",
-        complete: "Acht vollkommene Blüten. Daraus koche ich Tee für die ganze Furt. Nehmt diese Tränke – meine stärksten.",
+        text: "Wer hier lebt, atmet Qualm, Tag und Nacht, und irgendwann hustet er schwarz. Dagegen hilft nur die Moorlilie, und die wächst allein in den dunklen Tümpeln bei den Krötenteichen.\n\nAcht Blüten brauche ich. Tretet nur auf, wo Gras steht – alles andere ist Schlamm ohne Boden.",
+        summary: "Pflückt 8 Moorlilien in den Tümpeln bei den Krötenteichen.",
+        progress: "Helle Blüten auf schwarzem Wasser. Selbst im Qualm sieht man sie.",
+        complete: "Acht Stück, und keine geknickt. Das reicht für einen Kessel Sud und eine ruhige Nacht in der Furt. Greift ins Regal, nehmt Euch Tränke mit.",
         objs: &[Obj::Gather { node: NodeKind::BogLily, count: 8, label: "Moorlilien gepflückt" }],
         area: area(640.0, 100.0, 50.0),
-        ..q(Q::BogLilies, "Moorlilien", 25, Moor, Npc::Mora, Npc::Mora)
+        ..q(Q::BogLilies, "Gegen den Rauchhusten", 25, Moor, Npc::Mora, Npc::Mora)
     },
     QuestDef {
         prereq: &[Q::ToMoor], gold: 380, xp_mult: 0.6, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Trinket]),
-        text: "Die Irrlichter im Sumpf westlich von hier sind keine Lichter. Es sind die Seelen derer, die vom Weg abkamen – und der Schleier hat sie zu Ködern gemacht.\n\nErlöst sie. In jedem steckt ein Funke Glut, der ihnen nicht gehört. Bringt mir fünf davon, damit ich sie segnen kann.",
-        summary: "Erlöst 8 Irrlichter im Irrlichtsumpf und sammelt 5 Funken Irrlichtglut.",
-        progress: "Folgt ihnen nicht. Ruft sie zu Euch.",
-        complete: "Fünf Funken, rein wie am ersten Tag. Möge das Licht sie heimführen. Und Euch auch.",
+        text: "Im Sumpf westlich von hier tanzen Irrlichter. Das sind Ertrunkene, Glutgeweckter. Die Glut unter dem Wasser lässt sie nicht ruhen; sie hat jedem einen Funken eingebrannt, und nun locken sie Lebende vom Steg.\n\nErlöst acht von ihnen. Und bringt mir fünfmal ihre Irrlichtglut, damit ich sie in meiner Laterne ausbrennen lasse, wie es sich gehört.",
+        summary: "Erlöst 8 Irrlichter im Irrlichtsumpf und bringt Bruder Anselm 5 Irrlichtglut.",
+        progress: "Bleibt auf dem Steg, wenn sie winken.",
+        complete: "Fünf Funken. Seht, wie ruhig sie brennen, sobald niemand mehr an ihnen zerrt. Die Toten haben ihren Schlaf, und Ihr habt meinen Dank.",
         objs: &[Obj::Kill { enemies: &[MoorWisp], count: 8, label: "Irrlichter erlöst" }, Obj::Collect { key: "q_wispglow", name: "Irrlichtglut", glyph: Glyph::Star, count: 5, from: &[MoorWisp], chance: 0.6 }],
         area: area(520.0, 170.0, 50.0),
-        ..q(Q::Wisps, "Irrlichter", 26, Moor, Npc::Anselm, Npc::Anselm)
+        ..q(Q::Wisps, "Geliehene Funken", 26, Moor, Npc::Anselm, Npc::Anselm)
     },
     QuestDef {
         prereq: &[Q::ToMoor], gold: 390, xp_mult: 0.6, reward: Reward::Choice(&[Slot::Chest, Slot::Shoulders, Slot::Head]),
-        text: "Im Mutterschlick, westlich der Furt, regt sich etwas im Schlamm. Die Moorschlurfer – Schlamm, der aufgestanden ist und Hunger hat. Sie ziehen Wanderer hinab, Ochsen, einmal einen ganzen Karren.\n\nSchlagt acht von ihnen in Stücke. Und haltet Abstand, wenn sie ausholen.",
-        summary: "Besiegt 8 Moorschlurfer im Mutterschlick.",
-        progress: "Sie riechen nach Tod und Torf.",
-        complete: "Acht weniger. Aber der Schlick blubbert weiter. Etwas Größeres liegt da unten, das spüre ich.",
+        text: "Westlich der Furt liegt der Mutterschlick. Dort kocht die Glut den Schlamm von unten, und manches davon steht auf: Moorschlurfer. Sie haben zwei Torfstecher geholt, ein Zugpferd und letzte Woche das halbe Fuhrwerk dazu.\n\nHaut acht von ihnen zusammen. Hebt einer den Arm, geht ihm aus der Reichweite.",
+        summary: "Besiegt 8 Moorschlurfer im Mutterschlick westlich der Furt.",
+        progress: "Der Wind steht von Westen. Man riecht sie bis hier.",
+        complete: "Acht, gut. Aber meine Leute sagen, der Schlick hebt und senkt sich, als atme darunter etwas. Das gefällt mir nicht.",
         objs: &[Obj::Kill { enemies: &[BogLurker], count: 8, label: "Moorschlurfer besiegt" }],
         area: area(470.0, 80.0, 34.0),
-        ..q(Q::Lurkers, "Was im Schlamm lauert", 26, Moor, Npc::Sela, Npc::Sela)
+        ..q(Q::Lurkers, "Schlick mit Hunger", 26, Moor, Npc::Sela, Npc::Sela)
     },
     QuestDef {
         prereq: &[Q::ToMoor], story: true, gold: 260, xp_mult: 0.6,
-        text: "Südlich von hier, halb versunken im Moor, liegt die alte Abtei. Einst brannte dort ein ewiges Licht. Heute haust dort nur noch Wenna, eine Einsiedlerin, die sich weigert zu gehen.\n\nSie schickt Nachricht: Die Toten der Abtei stehen auf. Geht zu ihr und hört, was sie zu sagen hat.",
-        summary: "Sucht Einsiedlerin Wenna in der Versunkenen Abtei auf.",
+        text: "Im Norden steckt die alte Abtei bis zu den Fenstern im Moor. Die Schwestern hüteten dort eine Flamme, an der Weltenglut entzündet. Die ist lange aus. Geblieben ist nur Wenna, eine Einsiedlerin, sturer als der Schlamm.\n\nGestern kam ein Zettel von ihr: Auf dem Friedhof wühlt es in den Gräbern. Geht zu ihr und lasst Euch alles berichten.",
+        summary: "Geht zur Versunkenen Abtei im Norden und sprecht mit Einsiedlerin Wenna.",
         progress: "",
-        complete: "Sela hat Euch geschickt? Endlich. Seht Euch um – das hier war ein heiliger Ort. Jetzt graben sich die Toten aus ihren Gräbern, und ich weiß, wer sie ruft.",
+        complete: "Von Sela? Das wurde Zeit. Schaut Euch um: Hier hat hundert Jahre niemand die Toten gestört. Jetzt scharren sie sich selbst heraus – und von allein tun sie das nicht.",
         objs: &[Obj::Talk { npc: Npc::Wenna, label: "Mit Einsiedlerin Wenna gesprochen" }],
         area: area(640.0, -168.0, 12.0),
-        ..q(Q::SunkenAbbey, "Die versunkene Abtei", 26, Moor, Npc::Sela, Npc::Wenna)
+        ..q(Q::SunkenAbbey, "Nachricht aus der Abtei", 26, Moor, Npc::Sela, Npc::Wenna)
     },
     QuestDef {
         prereq: &[Q::Wisps], gold: 420, xp_mult: 0.6, reward: Reward::Choice(&[Slot::Shoulders, Slot::Hands, Slot::OffHand]),
-        text: "Auf dem Galgenhügel stehen sechs Geisterlaternen. Früher brannten sie, damit die Gehenkten ihren Weg ins Licht fanden. Seit der Nebel kam, sind sie dunkel – und die Gehenkten gehen um.\n\nEntzündet sie wieder. Eure Glut wird reichen.",
-        summary: "Entzündet 6 Geisterlaternen auf dem Galgenhügel.",
-        progress: "Sechs Lichter für sechs Seelen.",
-        complete: "Ich sehe sie von hier – sechs Lichter auf dem Hügel. Heute Nacht wird es still sein am Galgen.",
+        text: "Auf dem Galgenhügel hängen sechs Geisterlaternen. Man zündete sie an, damit die Gehenkten hinabfanden, zur Glut, zur Ruhe. Im Qualm sind sie erstickt, und seither stehen die Gehenkten nachts unter ihren Balken und warten.\n\nEin Funke von Euch genügt. Zündet alle sechs wieder an.",
+        summary: "Entzündet die 6 Geisterlaternen auf dem Galgenhügel neu.",
+        progress: "Meine Zunderbüchse schafft das nicht. Euer Funke schon.",
+        complete: "Sechs Flammen im Qualm, ich sehe sie vom Kapellenfenster. Heute wartet dort oben keiner mehr.",
         objs: &[Obj::Gather { node: NodeKind::SpiritLantern, count: 6, label: "Geisterlaternen entzündet" }],
         area: area(520.0, -220.0, 30.0),
-        ..q(Q::SpiritLanterns, "Geisterlaternen", 27, Moor, Npc::Anselm, Npc::Anselm)
+        ..q(Q::SpiritLanterns, "Lichter am Galgen", 27, Moor, Npc::Anselm, Npc::Anselm)
     },
     QuestDef {
         prereq: &[Q::SunkenAbbey], gold: 440, xp_mult: 0.6, reward: Reward::Choice(&[Slot::MainHand, Slot::Legs, Slot::Feet]),
-        text: "Die Schwestern der Abtei liegen seit hundert Jahren in ihren Gräbern. Jetzt kriechen sie heraus, grau und hungrig, und der Schleier zieht an ihren Fäden.\n\nIch kann sie nicht alle begraben. Aber Ihr könnt dafür sorgen, dass sie liegen bleiben. Zehn, für den Anfang. Und dann segnet das große Grab am Friedhof neu – das Weihwasser steht schon dort. Aus diesem Grab sind die ersten gekommen.",
-        summary: "Besiegt 10 Moorghule bei der Versunkenen Abtei und segnet das große Grab am Friedhof neu.",
-        progress: "Sie riechen nach Weihrauch und Fäulnis.",
-        complete: "Zehn, die wieder ruhen, und ein Grab, das wieder geweiht ist. Ich habe für jede von ihnen ein Gebet gesprochen. Doch solange die Hexen singen, stehen neue auf.",
+        text: "Meine Schwestern liegen seit hundert Jahren hier, und solange die Glut sie von unten wärmte, schliefen sie. Jetzt schwelt sie falsch, zu nah, und der Ruß kriecht in die Särge. Sie kommen als Moorghule herauf, grau und gefräßig.\n\nIch kann nicht jede neu begraben. Legt zehn von ihnen wieder hin. Dann geht zum großen Grab auf dem Friedhof, dort brach die Erde zuerst. Das Weihwasser habe ich hingestellt – segnet das Grab neu.",
+        summary: "Besiegt 10 Moorghule bei der Versunkenen Abtei und segnet das große Grab auf dem Friedhof neu.",
+        progress: "Ich kenne jede beim Namen. Das macht es nicht leichter.",
+        complete: "Zehn liegen wieder, und über dem großen Grab ist die Erde still. Aber Ruß kommt nicht von allein in Särge, Glutgeweckter. Draußen im Sumpf singt ihn jemand hinein.",
         objs: &[
             Obj::Kill { enemies: &[Ghoul], count: 10, label: "Moorghule besiegt" },
             Obj::Use { x: 672.0, z: -198.0, verb: "Grab neu segnen", label: "Grab neu gesegnet", look: SpotLook::OpenGrave },
         ],
         area: area(680.0, -206.0, 30.0),
-        ..q(Q::Ghouls, "Die Ghule der Abtei", 27, Moor, Npc::Wenna, Npc::Wenna)
+        ..q(Q::Ghouls, "Die nicht liegen bleiben", 27, Moor, Npc::Wenna, Npc::Wenna)
     },
     QuestDef {
         prereq: &[Q::Ghouls], gold: 460, xp_mult: 0.6, reward: Reward::Choice(&[Slot::Head, Slot::Chest, Slot::Ring]),
-        text: "Die Sumpfhexen östlich der Furt rufen die Toten. Jede von ihnen trägt eine Puppe aus Moorgras und Knochen – damit bindet sie die Seelen.\n\nZerschlagt den Zirkel. Bringt mir vier Puppen, damit ich sie im heiligen Feuer verbrennen kann.",
-        summary: "Besiegt 6 Sumpfhexen und sammelt 4 Hexenpuppen.",
-        progress: "Wenn Ihr sie singen hört: Lauft nicht weg. Lauft hin.",
-        complete: "Vier Puppen. Ins Feuer mit ihnen. Hört Ihr? Die Abtei ist still. Zum ersten Mal seit einem Jahr.",
+        text: "Östlich der Furt hausen Sumpfhexen. Sie halten es mit dem Rußkult: Die Toten sollen graben helfen, hinab zur Glut. Jede flicht eine Puppe aus Moorgras und Knochen und singt damit eine Tote aus dem Grab.\n\nBesiegt sechs Hexen und bringt mir vier Hexenpuppen. Die kommen in den Herd.",
+        summary: "Besiegt 6 Sumpfhexen östlich der Furt und bringt Wenna 4 Hexenpuppen.",
+        progress: "Hört Ihr Gesang im Qualm, dann seid Ihr richtig.",
+        complete: "Vier Stück. Seht, wie sie brennen – schwarz, ohne Flamme. Horcht: Auf dem Friedhof scharrt nichts mehr. Ich hatte vergessen, wie Stille klingt.",
         objs: &[Obj::Kill { enemies: &[BogWitch], count: 6, label: "Sumpfhexen besiegt" }, Obj::Collect { key: "q_doll", name: "Hexenpuppe", glyph: Glyph::Skull, count: 4, from: &[BogWitch], chance: 0.55 }],
         area: area(700.0, -60.0, 30.0),
-        ..q(Q::Coven, "Der Hexenzirkel", 28, Moor, Npc::Wenna, Npc::Wenna)
+        ..q(Q::Coven, "Puppen aus Moorgras", 28, Moor, Npc::Wenna, Npc::Wenna)
     },
     QuestDef {
         prereq: &[Q::BogLilies, Q::Lurkers], gold: 520, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Trinket, Slot::Neck, Slot::Chest]),
-        text: "Das Größere im Mutterschlick hat einen Namen. Die Alten nennen sie die Sumpfmutter: ein Baum, der im Moor ertrunken ist und nicht sterben wollte. Sie gebiert die Schlurfer, sie vergiftet die Lilien.\n\nWenn sie fällt, kann das Moor atmen. Seid vorsichtig – wenn sie die Äste hebt, schlägt sie den Boden in Stücke.",
-        summary: "Fällt die Sumpfmutter im Mutterschlick.",
-        progress: "Sie wartet. Sie hat Zeit. Wir nicht.",
-        complete: "Ihr habt sie gefällt? Die Lilien blühen schon weißer, ich schwöre es. Nehmt das hier – es ist mehr wert als alles Gold in Rauchfurt.",
-        objs: &[Obj::Kill { enemies: &[BogMother], count: 1, label: "Sumpfmutter gefällt" }],
+        text: "Sela meint, der Mutterschlick atme. Er atmet nicht, er wurzelt. Dort steht ein ertrunkener Baum, älter als die Furt, und seine Wurzeln reichen bis an die schwelende Glut. Die Alten heißen ihn die Torfmutter. Aus ihrem Schlamm kriechen die Schlurfer, ihr Saft macht mir die Lilien bitter.\n\nFällt sie, erholt sich das Moor. Hebt sie die Äste, lauft – wo die niedergehen, bleibt kein Boden.",
+        summary: "Geht in den Mutterschlick und fällt die Torfmutter.",
+        progress: "Ein Baum hat Geduld. Meine Kranken nicht.",
+        complete: "Gefällt, wirklich? Dann wird das Wasser klarer, und meine Lilien mit ihm. Hier, das hebe ich seit Jahren auf, für jemanden, der es verdient.",
+        objs: &[Obj::Kill { enemies: &[BogMother], count: 1, label: "Torfmutter gefällt" }],
         area: area(452.0, 92.0, 20.0),
-        ..q(Q::BogMother, "Die Sumpfmutter", 28, Moor, Npc::Mora, Npc::Mora)
+        ..q(Q::BogMother, "Was im Schlick wurzelt", 28, Moor, Npc::Mora, Npc::Mora)
     },
     QuestDef {
         prereq: &[Q::BlessedStakes], story: true, gold: 480, xp_mult: 0.6, reward: Reward::Potions(6),
-        text: "Im Schattenhain, ganz im Süden des Moores, sammelt sich die Schleierbrut: Ritter und Weber des Kults, Vaels eigene Garde. Solange sie stehen, kommen wir nicht an ihn heran.\n\nBrecht ihre Reihen. Vier Ritter, vier Weber. Dann ist der Weg zu Vael frei.",
-        summary: "Besiegt 4 Schleierritter und 4 Schleierweber im Schattenhain.",
-        progress: "Der Hain ist kalt, auch im Sommer.",
-        complete: "Die Garde ist gebrochen. Vael steht allein in seinem Kreis. Jetzt oder nie.",
-        objs: &[Obj::Kill { enemies: &[VeilKnight], count: 4, label: "Schleierritter besiegt" }, Obj::Kill { enemies: &[VeilCaster], count: 4, label: "Schleierweber besiegt" }],
+        text: "Ganz im Süden liegt der Schattenhain. Dort lagert Sevriks Garde, Ritter und Weber des Rußkults. Rußritter und Rußweber heißen sie bei uns, weil sie sich Rußtücher vors Gesicht binden. Solange die stehen, kommt keiner an ihren Herrn.\n\nSchlagt eine Bresche: vier Ritter, vier Weber.",
+        summary: "Besiegt 4 Rußritter und 4 Rußweber im Schattenhain im Süden.",
+        progress: "Im Hain fällt der Ruß so dicht, dass es mittags dämmert.",
+        complete: "Acht Tücher weniger im Hain. Sevrik hat niemanden mehr vor sich als Euch. Lasst ihm keine Zeit, neue zu rufen.",
+        objs: &[Obj::Kill { enemies: &[VeilKnight], count: 4, label: "Rußritter besiegt" }, Obj::Kill { enemies: &[VeilCaster], count: 4, label: "Rußweber besiegt" }],
         area: area(605.0, 240.0, 30.0),
-        ..q(Q::VeilBrood, "Schleierbrut", 28, Moor, Npc::Sela, Npc::Sela)
+        ..q(Q::VeilBrood, "Die Garde im Hain", 28, Moor, Npc::Sela, Npc::Sela)
     },
     QuestDef {
         prereq: &[Q::VeilBrood], story: true, gold: 900, xp_mult: 1.5, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Head]),
-        text: "Vael, der Schattenfürst. Malvorens rechte Hand. Er trägt den Schleierschlüssel – ohne ihn öffnet sich der Turm nicht, mit oder ohne Krone.\n\nEr steht im Steinkreis des Schattenhains. Er wird Schatten werfen und den Boden unter Euch spalten. Weicht aus, wenn er ausholt. Und bringt mir den Schlüssel.",
-        summary: "Besiegt Schattenfürst Vael im Schattenhain und nehmt ihm den Schleierschlüssel ab.",
-        progress: "Das Moor hält den Atem an.",
-        complete: "Der Schleierschlüssel … er brennt kalt in Eurer Hand. Ihr habt Vael besiegt, Glutgeweckter. Rauchfurt wird Euren Namen in jeden Pfahl der Furt schnitzen. Jetzt geht – zum Schwelsee. Malvoren wartet.",
-        objs: &[Obj::Kill { enemies: &[Vael], count: 1, label: "Schattenfürst Vael besiegt" }],
+        text: "Sevrik stammt aus dem Moor wie wir. Dann nahm er die schwarze Hand; heute nennt er sich Rauchfürst und trägt für Tharvold den Schlüssel zum Turm am Schwelsee. Ohne den steht Ihr dort vor verschlossenem Tor.\n\nIhr findet ihn im Steinkreis des Schattenhains. Er schleudert Rußschatten und reißt die Erde auf – holt er aus, springt beiseite. Bringt mir den Schlüssel.",
+        summary: "Besiegt Rauchfürst Sevrik im Steinkreis des Schattenhains und nehmt ihm den Turmschlüssel ab.",
+        progress: "Über dem Hain steht der Qualm still. Kein gutes Zeichen.",
+        complete: "Das ist er also, der Schlüssel. Schwarz von Ruß und doch warm … Sevrik ist gefallen, und Rauchfurt atmet auf, so gut man hier atmen kann. Aber er war nur der Pförtner. Geht zum Schwelsee, Glutgeweckter – der Turm lässt sich jetzt öffnen.",
+        objs: &[Obj::Kill { enemies: &[Vael], count: 1, label: "Rauchfürst Sevrik besiegt" }],
         area: area(611.0, 258.0, 18.0),
-        ..q(Q::Vael, "Schattenfürst Vael", 29, Moor, Npc::Sela, Npc::Sela)
+        ..q(Q::Vael, "Der Schlüsselträger", 29, Moor, Npc::Sela, Npc::Sela)
     },
     // ---- (v7: more quests, and more kinds of them)
     QuestDef {
         prereq: &[Q::ToMoor], gold: 340, xp_mult: 0.5, reward: Reward::Potions(6),
-        text: "Ott, der Fährmann vom Schwarzwasser, hat das Sumpffieber. Sein Junge kam heute Morgen, ganz außer Atem: Der Vater glüht wie ein Ofen und redet mit Leuten, die nicht da sind.\n\nIch habe einen Fiebertrank gekocht, aber er verliert seine Kraft, sobald er kalt wird. Bringt ihn zur Fähre bei den Krötenteichen. Reitet, als ginge es um Euer eigenes Leben – für Ott tut es das.",
-        summary: "Bringt Moras Fiebertrank zu Fährmann Ott am Schwarzwasser, bevor er kalt wird.",
-        progress: "Bleibt auf den Bohlen, wo es geht. Aber bleibt nicht stehen.",
-        complete: "Ott sitzt schon wieder und flucht? Dann wird er gesund. Bei Fährleuten ist Fluchen das sicherste Zeichen. Nehmt diese Tränke – Ihr habt sie Euch verdient.",
+        text: "Otts Junge stand im Morgengrauen vor meiner Tür, nass bis zur Brust. Sein Vater, der Fährmann am Schwarzwasser, hat das Schwelfieber: Das holt sich, wer zu lange im warmen Moorwasser stakt. Er brennt und redet mit seiner toten Frau.\n\nDer Fiebertrank ist fertig, aber er wirkt nur heiß; abgekühlt ist er bloß bittere Brühe. Bringt ihn zur Fähre bei den Krötenteichen, so schnell Euch Pferd oder Beine tragen. Ott hat keine Stunde zu verschenken.",
+        summary: "Bringt Moras Fiebertrank heiß zu Fährmann Ott an der Fähre bei den Krötenteichen.",
+        progress: "Nicht reden, laufen! Der Trank kühlt mit jedem Wort.",
+        complete: "Er schimpft schon wieder über das Fährgeld? Dann ist er über den Berg. Ein Fährmann, der nicht schimpft, ist tot oder nah dran. Nehmt Euch Tränke mit, Ihr habt sie verdient.",
         objs: &[Obj::Courier { x: 714.0, z: 41.0, radius: 10.0, secs: 56.0, label: "Fiebertrank überbracht", to: Waiting::FeveredFerryman }],
         area: area(714.0, 41.0, 12.0),
-        ..q(Q::Ferryman, "Fieber am Schwarzwasser", 26, Moor, Npc::Mora, Npc::Mora)
+        ..q(Q::Ferryman, "Ott glüht", 26, Moor, Npc::Mora, Npc::Mora)
     },
     QuestDef {
         prereq: &[Q::ToMoor], gold: 360, xp_mult: 0.5, reward: Reward::Choice(&[Slot::Legs, Slot::Hands, Slot::Chest]),
-        text: "Meine Kähne bringen alles in die Furt, was die Straße nicht schafft: Torf, Holz, Kranke. An der Anlegestelle vor der Stadt laden wir um. Seit einer Woche kommen dort nachts Kröten und Schlurfer aus dem Wasser und schlagen die Kähne leck.\n\nHeute legt der letzte Kahn vor dem Winter an. Bleibt an der Anlegestelle, bis er entladen ist. Drei Schübe, höchstens – das Moor hat auch nicht unendlich viele Mäuler.",
-        summary: "Verteidigt Ivos Kahnanlegestelle gegen 3 Angriffe aus dem Moor.",
-        progress: "Ein zerschlagener Kahn ist nur noch Brennholz. Nasses Brennholz.",
-        complete: "Entladen, vertäut, und kein Leck im Rumpf. Ihr habt Euch einen Platz in jedem meiner Kähne verdient – und das hier, aus der Ladung.",
+        text: "Wo die Bohlenwege im Schlamm versinken, fahren meine Kähne: Torf zum Heizen, Mehl, wer zu krank zum Laufen ist. Umgeladen wird an der Anlegestelle vor der Stadt. Nur wird das Wasser dort jede Woche wärmer, und nachts steigt heraus, was Wärme mag: Kröten und Schlurfer. Zwei Kähne haben sie mir schon leck geschlagen.\n\nHeute kommt eine Ladung, auf die halb Rauchfurt wartet. Stellt Euch an die Anlegestelle, bis sie gelöscht ist. Dreimal werden sie kommen, mehr schafft das Moor in einer Nacht nicht.",
+        summary: "Verteidigt Ivos Kahnanlegestelle vor Rauchfurt gegen 3 Angriffe aus dem Moor.",
+        progress: "Ein Kahn mit Loch ist ein Floß mit schlechter Laune.",
+        complete: "Alles an Land, alles trocken, und der Kahn schwimmt noch. Bei mir fahrt Ihr mit, wann Ihr wollt. Und das hier lag obenauf in der Ladung – nehmt es.",
         objs: &[Obj::Defend { x: 494.0, z: -9.0, radius: 14.0, foes: &[BogLurker, BogToad], waves: 3, label: "Angriffe abgewehrt", guard: Guarded::BargeLanding }],
         area: area(494.0, -9.0, 20.0),
-        ..q(Q::BargeLanding, "Die Kahnanlegestelle", 26, Moor, Npc::JorinNebelfurt, Npc::JorinNebelfurt)
+        ..q(Q::BargeLanding, "Der Torfkahn", 26, Moor, Npc::JorinNebelfurt, Npc::JorinNebelfurt)
     },
     QuestDef {
         prereq: &[Q::Lurkers], gold: 400, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Legs]),
-        text: "Torfeisen holt man aus dem Schlick, mit Schaufel, Eimer und Geduld. Meine Torfstecher holen keins mehr, seit ihnen am Mutterschlick ein Schlurfer begegnet ist, so groß wie ein Heuschober. Torfschlund nennen sie ihn. Er hat einem die Schaufel aus der Hand gerissen und sie gefressen. Die Schaufel!\n\nIch brauche das Eisen, und meine Leute brauchen ihren Mut zurück. Stopft ihm den Schlund.",
-        summary: "Erlegt den Moorschlurfer Torfschlund am Mutterschlick.",
-        progress: "Wer eine Schaufel frisst, frisst auch einen Schmied.",
-        complete: "Tot? Und – bei allen Ambossen – das ist ja meine Schaufel, die da aus ihm herausragt. Die schmelze ich ein. Daraus wird etwas für Euch.",
+        text: "Erz kommt keins mehr über die Bohlen, also schmiede ich mit Torfeisen: Klumpen, die man aus dem Schlick sticht. Nur sticht keiner mehr. Am Mutterschlick ist meinen Leuten ein Schlurfer aufgestanden, hoch wie ein Torfstapel. Torfschlund heißen sie ihn. Dem Vorarbeiter hat er den Spaten abgenommen und verschluckt. Mit Stiel!\n\nOhne Eisen keine Nägel, ohne Nägel keine Stege. Und meine Stecher gehen erst wieder raus, wenn das Vieh liegt. Macht ihm den Garaus.",
+        summary: "Stellt am Mutterschlick den riesigen Moorschlurfer Torfschlund und erlegt ihn.",
+        progress: "Erst der Spaten, dann der Stecher. So fängt das an.",
+        complete: "Er liegt? Und der Spaten steckt noch drin, sagt Ihr? Den hole ich mir. Gutes Eisen wirft man nicht weg, bloß weil es einmal gefressen wurde. Für Euch habe ich etwas zurückgelegt.",
         objs: &[Obj::Hunt { en: BogLurker, name: "Torfschlund", x: 485.0, z: 48.0, label: "Torfschlund erlegt" }],
         area: area(480.0, 55.0, 24.0),
-        ..q(Q::Peatmaw, "Torfschlund", 27, Moor, Npc::Tarek, Npc::Tarek)
+        ..q(Q::Peatmaw, "Der Spatenfresser", 27, Moor, Npc::Tarek, Npc::Tarek)
     },
     QuestDef {
         prereq: &[Q::Coven], excludes: &[Q::IlsePunished], gold: 430, xp_mult: 0.5, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::Trinket]),
-        text: "Ein Mädchen aus der Furt, Ilse, ist letzten Winter zu den Sumpfhexen gegangen. Aus Kummer, aus Wut – wer weiß das schon. Jetzt, wo der Zirkel zerschlagen ist, hat sie mir eine Nachricht geschickt: Sie will heim.\n\nSela will sie vor Gericht stellen, für das, was sie getan hat. Ich sage: Wer heimkehren will, dem lässt man die Tür offen. Aber die Hexen lassen niemanden gehen. Heute Nacht kommen sie zu Ilses Hütte am Rand des Irrlichtsumpfs. Steht ihr bei.",
-        summary: "Steht Ilse an ihrer Hütte am Irrlichtsumpf bei, wenn die Hexen kommen, um sie zu holen.",
-        progress: "Licht sei mit Euch. Und mit ihr.",
-        complete: "Sie ist hier. In der Kapelle, mit einer Decke und einer Suppe, und sie weint seit einer Stunde. Das ist gut. Tränen sind ein Anfang. Sela wird toben – aber auch Sela hat einmal jemandem eine zweite Chance gegeben. Mir.",
+        text: "Ilse ist ein Mädchen aus der Furt. Im letzten Winter nahm der Rauchhusten ihr die Mutter, und die Sumpfhexen versprachen, die Tote zurückzusingen. Sie ging mit. Nun ist der Zirkel gebrochen, und gestern lag ein Zettel in meiner Kapelle: Sie möchte nach Hause.\n\nSela will sie richten. Ich meine, wer umkehrt, soll einen Steg vorfinden. Nur lassen die Hexen keine der Ihren ziehen. Heute Nacht holen sie Ilse aus ihrer Hütte am Rand des Irrlichtsumpfs – es sei denn, Ihr steht davor. Dreimal werden sie es versuchen.",
+        summary: "Schützt Ilses Hütte am Rand des Irrlichtsumpfs vor 3 Angriffen der Hexen.",
+        progress: "Meine Laterne brennt für Euch beide, bis Ihr zurück seid.",
+        complete: "Sie sitzt in der Kapelle, hat eine Schüssel Brei vor sich und bringt vor Weinen keinen Löffel hinunter. Lasst sie. Wer weint, ist wieder da. Sela wird mir die Tür einrennen – dabei stand ich selbst einmal vor ihrer, mit Ruß an den Händen, und sie hat aufgemacht.",
         objs: &[Obj::Defend { x: 565.0, z: 125.0, radius: 12.0, foes: &[BogWitch, Ghoul], waves: 3, label: "Hexen vertrieben", guard: Guarded::IlseHut }],
         area: area(565.0, 125.0, 18.0),
-        ..q(Q::IlseSpared, "Ilses Heimkehr", 28, Moor, Npc::Anselm, Npc::Anselm)
+        ..q(Q::IlseSpared, "Eine offene Tür", 28, Moor, Npc::Anselm, Npc::Anselm)
     },
     QuestDef {
         prereq: &[Q::Coven], excludes: &[Q::IlseSpared], gold: 430, xp_mult: 0.5, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Head]),
-        text: "Anselm wird Euch von Ilse erzählen. Ein armes Mädchen aus der Furt, verführt, verirrt, das jetzt heim will. Er wird Euch nicht erzählen, dass sie die Toten der Abtei mit eigener Stimme aus der Erde gesungen hat. Oder dass zwei meiner Wachen nie zurückkamen, nachdem sie ihnen den Weg in den Sumpf gezeigt hatte.\n\nSie wartet in ihrer Hütte am Rand des Irrlichtsumpfs. Geht hin. Wenn sie sich ergibt, gut. Sie wird sich nicht ergeben.",
-        summary: "Stellt die abtrünnige Hexe Ilse an ihrer Hütte am Irrlichtsumpf.",
-        progress: "Gerechtigkeit ist im Moor ein seltener Gast. Seid Ihr es heute.",
-        complete: "Sie hat gekämpft. Natürlich hat sie das. … Es ist vorbei. Anselm wird mir das lange nachtragen, und vielleicht hat er recht. Aber zwei Witwen in der Furt werden heute Nacht ruhiger schlafen.",
+        text: "Bruder Anselm hat ein weiches Herz und ein kurzes Gedächtnis. Fragt ihn nach Ilse, und Ihr hört von einem trauernden Kind. Fragt mich: Sie stand auf dem Friedhof der Abtei und sang die Schwestern aus der Erde, mit eigener Stimme. Und sie wies zwei meiner Wachen einen sicheren Pfad durch den Sumpf. Wir fanden nicht einmal die Stiefel.\n\nSie hockt in ihrer Hütte am Rand des Irrlichtsumpfs. Stellt sie. Legt sie den Ruß ab und kommt mit, soll es mir recht sein. Ich rechne nicht damit.",
+        summary: "Stellt Ilse die Abtrünnige an ihrer Hütte am Rand des Irrlichtsumpfs.",
+        progress: "Ich fälle so ein Urteil nicht gern. Aber einer muss es fällen.",
+        complete: "Also hat sie die Hand gehoben statt gesenkt. … Dann ist es entschieden. Anselm wird eine Woche nicht mit mir reden, und er darf das. Ich gehe jetzt zu zwei Familien und sage ihnen, dass es vorbei ist.",
         objs: &[Obj::Hunt { en: BogWitch, name: "Ilse die Abtrünnige", x: 565.0, z: 125.0, label: "Ilse gestellt" }],
         area: area(565.0, 125.0, 18.0),
-        ..q(Q::IlsePunished, "Die Abtrünnige", 28, Moor, Npc::Sela, Npc::Sela)
+        ..q(Q::IlsePunished, "Zwei Wachen ohne Grab", 28, Moor, Npc::Sela, Npc::Sela)
     },
     QuestDef {
         prereq: &[Q::Coven], story: true, gold: 420, xp_mult: 0.5, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Shoulders]),
-        text: "Die Hexen sind gebrochen, aber Vaels Garde wird sich nicht stellen. Wenn Ihr in den Schattenhain geht, weichen die Ritter in den Nebel aus und fallen Euch in den Rücken. So hat der Schleier hier schon immer gekämpft.\n\nDiese drei Pfähle sind aus dem Gebälk der Abtei geschnitten, und ich habe über jedem eine Nacht lang gebetet. Setzt sie rund um den Hain. Wo sie stehen, lichtet sich der Nebel – und niemand kann sich mehr darin verstecken.",
-        summary: "Setzt Wennas drei gesegnete Pfähle rund um den Schattenhain.",
-        progress: "Drei Pfähle, drei Gebete. Mehr habe ich nicht. Es muss reichen.",
-        complete: "Ich sehe es von hier: Der Nebel über dem Hain reißt auf, zum ersten Mal seit Jahren. Jetzt kann sich Vaels Garde nicht mehr verstecken. Geht zu Sela – sie wartet nur noch auf Euch.",
+        text: "Die Hexen schweigen, doch Sevriks Garde bleibt, und die kämpft nicht offen. Im Schattenhain hängt der Qualm so dicht, dass die Ritter darin verschwinden und hinter Euch wieder heraustreten. So haben sie Selas Leute dreimal geschlagen.\n\nHier sind drei Pfähle, aus dem Dachstuhl der Abtei gesägt. Das Holz hing hundert Jahre über der Flamme der Schwestern, und ich habe jeden gesegnet. Setzt sie rings um den Hain: am Moorweg, am Schwarzwasser, am Steinkreis. Wo sie stehen, zieht der Qualm ab.",
+        summary: "Setzt Wennas 3 gesegnete Pfähle um den Schattenhain: Moorweg, Schwarzwasser, Steinkreis.",
+        progress: "Mehr als drei gab der Balken nicht her. Setzt sie gut.",
+        complete: "Seht nach Süden: Über dem Hain steht zum ersten Mal ein Stück Himmel. Jetzt müssen sie sich zeigen, wenn sie kämpfen wollen. Sela wartet auf Euch – lasst sie nicht warten.",
         objs: &[
             Obj::Use { x: 572.0, z: 212.0, verb: "Pfahl setzen", label: "Pfahl am Moorweg gesetzt", look: SpotLook::StakePlace },
             Obj::Use { x: 648.0, z: 214.0, verb: "Pfahl setzen", label: "Pfahl am Schwarzwasser gesetzt", look: SpotLook::StakePlace },
             Obj::Use { x: 612.0, z: 284.0, verb: "Pfahl setzen", label: "Pfahl am Steinkreis gesetzt", look: SpotLook::StakePlace },
         ],
         area: area(610.0, 240.0, 42.0),
-        ..q(Q::BlessedStakes, "Gesegnete Pfähle", 28, Moor, Npc::Wenna, Npc::Wenna)
+        ..q(Q::BlessedStakes, "Drei Pfähle gegen den Qualm", 28, Moor, Npc::Wenna, Npc::Wenna)
     },
     // ==================================================================== Die verstreuten Funken: über die Landenge
     QuestDef {
         prereq: &[Q::Malvoren], story: true, gold: 300, xp_mult: 0.5, min_level: 29,
-        text: "Die Weltenglut brennt wieder – aber nicht ganz. Als Malvoren fiel, zerriss der Schleier, und was er in dreihundert Jahren geraubt hatte, kam frei: Funken der Weltenglut. Nicht alle sind heimgekehrt. Ich habe sie nach Norden ziehen sehen, über die Landenge hinaus, wie einen Schwarm Glühwürmchen.\n\nIn Funkenwacht hält Hauptfrau Yrsa die Wacht. Nehmt die Nordstraße zwischen Rußwald und Eiszacken. Was der Schleier gestohlen hat, soll kein anderer aufsammeln.",
-        summary: "Reist über die nördliche Landenge nach Funkenwacht und sprecht mit Hauptfrau Yrsa.",
+        text: "Der Turm ist still, der Riss darunter nicht. Als Tharvold fiel, griff der Aschenfürst nach allem, was sein Diener gehortet hatte, und dabei ist es ihm durch die Finger gestoben: Funken der Weltenglut, hinauf in den Rauch und fort nach Norden, über die Landenge. Wo so einer landet, wärmt er nichts. Er zündet.\n\nJenseits der Landenge liegt Funkenwacht, die Feste von Hauptfrau Yrsa. Folgt der Nordstraße, die zwischen Rußwald und Eiszacken hindurchführt. Die Rußigen werden die Funken auflesen wollen. Seid vor ihnen dort.",
+        summary: "Reist auf der Nordstraße über die Landenge nach Funkenwacht und sprecht mit Hauptfrau Yrsa.",
         progress: "",
-        complete: "Vom Schwelsee kommt Ihr? Dann wisst Ihr, was nachts auf die Steppe regnet. Wir hielten es für Sternschnuppen – bis das Gras zu glimmen begann und das Getier wie toll wurde. Ich hätte nach Hilfe geschickt, wenn ich gewusst hätte, wohin. Und jetzt steht ein Glutgeweckter vor meinem Tor. Willkommen am Rand der Welt.",
+        complete: "Vom Schwelsee, sagt Ihr? Dann erklärt mir, was seit Nächten auf meine Steppe fällt. Die Hirten haben sich etwas dabei gewünscht, bis die ersten Weiden brannten und die Herden durchgingen. Ich habe Boten geschickt, in jede Richtung, und Ihr seid die erste Antwort. Tretet ein, Glutgeweckter. Platz am Feuer haben wir wenig, Arbeit für zehn.",
         objs: &[Obj::Talk { npc: Npc::Yrsa, label: "Mit Hauptfrau Yrsa gesprochen" }],
         area: area(-250.0, -820.0, 12.0),
-        ..q(Q::BeyondTheNeck, "Jenseits der Landenge", 30, Lake, Npc::EmberWarden, Npc::Yrsa)
+        ..q(Q::BeyondTheNeck, "Den Funken nach", 30, Lake, Npc::EmberWarden, Npc::Yrsa)
     },
     // ==================================================================== Bernsteinsteppe (30–33)
     QuestDef {
         prereq: &[Q::BeyondTheNeck], story: true, gold: 380, xp_mult: 0.5, min_level: 29, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Shoulders]),
-        text: "Seit drei Nächten fallen Sterne auf die Steppe. Keine Sterne – Funken. Wo sie liegen, glimmt das Goldgras, ohne zu verbrennen, und alles, was Zähne hat, kommt und kreist darum wie Motten ums Licht.\n\nMeine Leute verbrennen sich die Hände daran. Nehmt diese Laterne – ihr Glas ist Bernstein, und Bernstein hält Glut, ohne zu brennen, sagen die Alten. Drei Funken liegen in der Goldgrasebene westlich der Wacht. Fangt sie ein, bevor die Raptoren es tun.",
-        summary: "Fangt drei gefallene Funken in der Goldgrasebene mit Yrsas Bernsteinlaterne ein.",
-        progress: "Ihr seht sie nachts, aber auch am Tag: dort, wo das Gras golden flimmert. Haltet die Laterne ruhig.",
-        complete: "Drei Funken in einer Laterne – und das Glas ist nicht einmal warm. Bei allen Winden. Ich schließe sie in der Wacht ein, bis wir wissen, wohin sie gehören. Aber Bram sagt, es seien Hunderte gefallen. Und nicht alle liegen noch im Gras.",
+        text: "Als am Schwelsee der Turm fiel, stand hier der halbe Himmel in Flammen, und am Morgen lag die Glut im Gras. Funken, jeder so groß wie eine Faust. Sie wärmen nichts. Sie liegen nur da und glimmen, und rundherum wird das Vieh bissig und die Raptoren dreist.\n\nMit bloßen Händen fasst sie keiner zweimal an. Nehmt diese Glutpfanne – darin trugen die Hirten früher das Herdfeuer von Lager zu Lager, sie hält dicht. In der Goldgrasebene westlich der Wacht liegen drei Funken. Holt sie herein, ehe etwas mit Zähnen sie findet.",
+        summary: "Fangt mit Yrsas Glutpfanne drei Funken in der Goldgrasebene westlich von Funkenwacht ein.",
+        progress: "Sucht nach Stellen, an denen das Gras flimmert wie Luft über einer Esse. Und dann Deckel drauf, sofort.",
+        complete: "Drei Stück, und der Deckel ist kalt geblieben. Die kommen in den Keller der Wacht, hinter Eisen. Nur hat Bram von der Palisade aus aufgehört zu zählen, wie viele heruntergekommen sind – und an manchen Stellen ist das Gras schon wieder dunkel. Jemand war schneller als wir.",
         objs: &[
             Obj::Use { x: -460.0, z: -855.0, verb: "Funken einfangen", label: "Erster Funke eingefangen", look: SpotLook::FallenSpark },
             Obj::Use { x: -470.0, z: -893.0, verb: "Funken einfangen", label: "Zweiter Funke eingefangen", look: SpotLook::FallenSpark },
             Obj::Use { x: -432.0, z: -938.0, verb: "Funken einfangen", label: "Dritter Funke eingefangen", look: SpotLook::FallenSpark },
         ],
         area: area(-465.0, -900.0, 40.0),
-        ..q(Q::SparksInTheGrass, "Funken im Goldgras", 30, Steppe, Npc::Yrsa, Npc::Yrsa)
+        ..q(Q::SparksInTheGrass, "Was vom Turm herüberflog", 30, Steppe, Npc::Yrsa, Npc::Yrsa)
     },
     QuestDef {
         prereq: &[Q::BeyondTheNeck], gold: 360, xp_mult: 0.4, min_level: 29, reward: Reward::Potions(6),
-        text: "Wenn die Wacht schon nicht schlafen kann, soll sie wenigstens satt sein. Ich richte ein Fest aus – für die Wachleute, für die Hirten, für jeden, der noch lachen kann.\n\nDafür brauche ich Fleisch: sechs Goldhauerkeulen von den Keilern auf den Weiden südlich der Wacht. Und Sternenhafer fürs Brot, der wächst gleich daneben. Beeilt Euch, ehe die Goldhauer von selbst zum Fest kommen.",
-        summary: "Bringt Talla 6 Goldhauerkeulen und schneidet 6 Bund Sternenhafer auf den Weiden südlich der Wacht.",
-        progress: "Ohne Fleisch kein Fest. Ohne Brot auch nicht. Ohne Bier sowieso nicht, aber das habe ich.",
-        complete: "Das wird ein Fest, von dem man bis nach Kohlstatt redet! Ihr sitzt natürlich am Kopfende. Und nehmt das hier – für unterwegs.",
+        text: "Die Hirten treiben ihre Herden nicht mehr hinaus, seit die Funken im Gras liegen, und was im Pferch steht, frisst sich gegenseitig das Futter weg. Mit hungrigen Wachleuten hält man keine Palisade.\n\nAlso holen wir uns das Fleisch, das noch frei herumläuft: sechs Keulen von den Goldhauern auf den Weiden südlich der Wacht. Gleich daneben steht Sternenhafer, sechs Bund davon reichen mir fürs Brot. Schneidet ihn, solange er noch gelb ist und nicht grau.",
+        summary: "Holt 6 Goldhauerkeulen und schneidet 6 Bund Sternenhafer auf den Weiden südlich von Funkenwacht.",
+        progress: "Der Kessel ist heiß, nur liegt noch nichts drin. Keulen und Hafer, bitte.",
+        complete: "Das reicht für die ganze Wacht und für die Hirten obendrein. Heute Abend flucht hier keiner über leere Schüsseln. Greift zu, Ihr habt es schließlich herangeschleppt.",
         objs: &[
             Obj::Collect { key: "q_tuskham", name: "Goldhauerkeule", glyph: Glyph::Food, count: 6, from: &[SteppeBoar], chance: 0.6 },
             Obj::Gather { node: NodeKind::StarOat, count: 6, label: "Sternenhafer geschnitten" },
         ],
         area: area(-275.0, -725.0, 35.0),
-        ..q(Q::SteppeFeast, "Ein Fest für die Wacht", 30, Steppe, Npc::Talla, Npc::Talla)
+        ..q(Q::SteppeFeast, "Schlachttag in Funkenwacht", 30, Steppe, Npc::Talla, Npc::Talla)
     },
     QuestDef {
         prereq: &[Q::SparksInTheGrass], story: true, gold: 400, xp_mult: 0.45, reward: Reward::Choice(&[Slot::Legs, Slot::Head, Slot::Hands]),
-        text: "Raptoren jagen in Rudeln, fünf, sechs Tiere. Was ich jetzt in der Steppe sehe, sind keine Rudel mehr. Das sind Heere. Und sie fürchten das Feuer nicht mehr – sie laufen darauf zu.\n\nAlle Spuren führen nach Osten, in die Raptorenklamm. Geht hin, seht Euch den Eingang an und dünnt sie aus. Acht Raptoren weniger heißt acht Hirten mehr, die heimkommen.",
-        summary: "Erkundet den Eingang der Raptorenklamm und erlegt 8 Steppenraptoren.",
-        progress: "Hört Ihr das Klicken? Das sind ihre Krallen auf dem Stein.",
-        complete: "Ein Leittier, sagt Ihr? Groß wie ein Ochse, mit Glut in den Augen? Dann ist es wahr. Scharfzahn. Die Hirten erzählen sich, er habe einen fallenden Stern gefressen. Ich hielt es für Geschwätz.",
+        text: "Ich kenne die Steppenraptoren, seit ich laufen kann: kleine Trupps, und vor Feuer machen sie kehrt. Jetzt finde ich Fährten von vierzig Tieren nebeneinander, und sie führen mitten durch die Feuerstellen der Hirten. Verrußt, wenn Ihr mich fragt. Die Angst ist weg.\n\nJede Spur läuft nach Osten, in die Raptorenklamm. Seht Euch an, was am Eingang los ist, und erlegt acht von ihnen, damit die Hirten wenigstens bis zum Brunnen kommen.",
+        summary: "Erkundet den Eingang der Raptorenklamm im Osten und erlegt 8 Steppenraptoren.",
+        progress: "Bleibt gegen den Wind. Sie riechen Euch sonst, lange bevor Ihr sie seht.",
+        complete: "Eines, das die anderen um zwei Köpfe überragt und dem es rot aus dem Rachen scheint? Dann stimmt, was die Hirten abends flüstern: Scharfzahn hat einen Funken verschluckt und lebt noch. Ich habe sie dafür ausgelacht. Das nehme ich zurück.",
         objs: &[
             Obj::Explore { x: -130.0, z: -895.0, radius: 18.0, label: "Eingang der Raptorenklamm erkundet" },
             Obj::Kill { enemies: &[Raptor], count: 8, label: "Steppenraptoren erlegt" },
         ],
         area: area(-145.0, -905.0, 30.0),
-        ..q(Q::RaptorTracks, "Spuren zur Klamm", 31, Steppe, Npc::Bram, Npc::Bram)
+        ..q(Q::RaptorTracks, "Wohin die Rudel ziehen", 31, Steppe, Npc::Bram, Npc::Bram)
     },
     QuestDef {
         prereq: &[Q::BeyondTheNeck], gold: 420, xp_mult: 0.5, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::Feet]),
-        text: "Meine letzte Karawane aus dem Süden ist nie angekommen. Gestern hat ein Hirte den Wagen gefunden – westlich der Wacht, umgestürzt, die Ochsen fort, die Kisten im Gras verstreut. Goblins, sagt er. Krummzähne.\n\nBergt, was noch da ist. Aber seid gewarnt: Goblins kommen immer zurück, wenn es noch etwas zu holen gibt. Haltet den Wagen, bis sie es aufgeben.",
-        summary: "Bergt 5 Frachtkisten bei der überfallenen Karawane und haltet sie gegen 3 Wellen Goblins.",
-        progress: "Jede Kiste ist eine Woche Lohn für meine Fuhrleute.",
-        complete: "Fünf Kisten – und die Goblins laufen? Ihr seid mehr wert als jede Eskorte, die ich je bezahlt habe. Sucht Euch etwas aus.",
+        text: "Alles, was die Wacht nicht selbst hat, kommt auf meinen Wagen aus dem Süden herauf: Salz, Lampenöl, Nägel. Der letzte Zug ist westlich der Wacht liegen geblieben. Er liegt auf der Seite, ohne Ochsen, die Ladung ringsum verstreut, Goblinpfeile in den Planken.\n\nSammelt die Kisten ein, die noch ganz sind. Und rechnet mit Besuch: Die Krummzähne holen sich den Rest, sobald dort jemand räumt. Bleibt beim Wagen, bis ihnen die Lust vergeht.",
+        summary: "Bergt 5 Frachtkisten am umgestürzten Wagen westlich der Wacht und haltet ihn gegen 3 Wellen Goblins.",
+        progress: "In den Kisten steckt der Winter von halb Funkenwacht. Lasst keine liegen.",
+        complete: "Alle fünf, und die Goblins haben das Weite gesucht? Meine bezahlten Wachen sind beim ersten Pfeil gerannt. Nehmt Euch, was Ihr brauchen könnt.",
         objs: &[
             Obj::Gather { node: NodeKind::CargoCrate, count: 5, label: "Frachtkisten geborgen" },
             Obj::Defend { x: -360.0, z: -760.0, radius: 14.0, foes: &[Goblin, GoblinShaman], waves: 3, label: "Die Karawane gehalten", guard: Guarded::PlunderedCaravan },
         ],
         area: area(-360.0, -760.0, 25.0),
-        ..q(Q::Caravan, "Die überfallene Karawane", 31, Steppe, Npc::Jasper, Npc::Jasper)
+        ..q(Q::Caravan, "Fracht im Gras", 31, Steppe, Npc::Jasper, Npc::Jasper)
     },
     QuestDef {
         prereq: &[Q::SparksInTheGrass], story: true, gold: 400, xp_mult: 0.45, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::OffHand]),
-        text: "Die Krummzahn-Goblins im Westen sammeln die Funken. Sie tragen sie in Beuteln um den Hals, und darin werden die Funken hart und schwarz wie Kohle – Glutsteine nennen sie sie.\n\nGoblins sammeln nichts, was sie nicht essen oder verkaufen können. Holt mir sechs dieser Steine. Ich will wissen, wer dafür bezahlt.",
-        summary: "Nehmt den Krummzahn-Goblins im Westen 6 Glutsteine ab.",
-        progress: "Wenn ein Goblin flieht, lasst ihn nicht entkommen. Die schnellen tragen die meisten Steine.",
-        complete: "Seht Euch das an: In jeden Stein ist ein Zeichen geritzt. Eine Schwinge. Die Goblins haben die Funken nicht für sich gesammelt. Jemand kauft sie ihnen ab – und Goblins nehmen nur Bezahlung von Leuten, vor denen sie Angst haben.",
+        text: "Ich weiß jetzt, wer uns die Funken aus dem Gras wegholt: die Scharthauer-Goblins im Westen. Sie stopfen sie in Lederbeutel, und nach ein paar Tagen ist aus dem Funken ein Glutstein geworden, schwarz und fest.\n\nEin Goblin hebt nur auf, was er fressen oder eintauschen kann. Das hier tauschen sie. Nehmt ihnen sechs Glutsteine ab und bringt sie her. Ich will sehen, wem das etwas wert ist.",
+        summary: "Nehmt den Scharthauer-Goblins westlich von Funkenwacht 6 Glutsteine ab.",
+        progress: "Die mit den dicksten Beuteln rennen zuerst. Schneidet ihnen den Weg ab.",
+        complete: "Dreht ihn um. Da, eingebrannt: eine schwarze Hand mit hellem Handteller. Auf jedem Stein. Das ist kein Goblinzeichen, das ist der Rußkult. Die Krummzähne sammeln für ihn – und ein Goblin arbeitet nur für jemanden, der ihm mehr Angst macht als sein eigener Häuptling.",
         objs: &[Obj::Collect { key: "q_emberstone", name: "Glutstein", glyph: Glyph::Gem, count: 6, from: &[Goblin, GoblinShaman], chance: 0.55 }],
         area: area(-425.0, -787.0, 30.0),
-        ..q(Q::GoblinEmbers, "Glutsteine der Krummzähne", 31, Steppe, Npc::Yrsa, Npc::Yrsa)
+        ..q(Q::GoblinEmbers, "Kalte Kohlen", 31, Steppe, Npc::Yrsa, Npc::Yrsa)
     },
     QuestDef {
         prereq: &[Q::RaptorTracks], gold: 300, xp_mult: 0.3,
-        text: "Schlechte Nachricht von den Weiden: Ein Trupp Hügeltrolle zieht nach Norden, zu den Hünengräbern. Dort oben lebt der alte Haldor, allein, mit einem Stab und zu viel Stolz, um wegzulaufen.\n\nReitet zu ihm, so schnell Ihr könnt – die Trolle sind langsam, aber nicht so langsam. Wenn Ihr vor ihnen da seid, erlebt er vielleicht noch den Winter.",
-        summary: "Reitet zu Grabhüter Haldor an den Hünengräbern, ehe die Trolle dort sind.",
+        text: "Eben kam ein Hirtenjunge herein, weiß wie Kalk: ein Trupp Hügeltrolle, und sie stapfen nach Norden auf die Hünengräber zu. Da oben sitzt Grabhüter Haldor bei seinen Toten, mutterseelenallein, und der Alte ist noch vor keinem davongelaufen. Leider.\n\nNehmt ein Pferd und reitet, was es hergibt. Ein Troll macht lange Schritte, aber er bleibt bei jedem Stein stehen und überlegt, ob man ihn essen kann. Das ist Euer Vorsprung.",
+        summary: "Reitet zu Grabhüter Haldor bei den Hünengräbern im Norden, bevor die Hügeltrolle ankommen.",
         progress: "",
-        complete: "Ein Reiter aus der Wacht? Und nicht einmal außer Atem. Trolle, sagt Ihr? Ich höre sie seit einer Stunde. Gut, dass Ihr da seid – meine Knie sind älter als die Gräber.",
+        complete: "Bram schickt Euch? Dann hat es der Junge also bis zur Wacht geschafft. Ja, ich spüre sie schon in den Fußsohlen, der Boden zittert. Bleibt bei mir – weglaufen kann ich mit diesen Beinen ohnehin nicht mehr.",
         objs: &[Obj::Courier { x: -345.0, z: -945.0, radius: 10.0, secs: 62.0, label: "Rechtzeitig bei Haldor", to: Waiting::Haldor }],
         area: area(-345.0, -945.0, 12.0),
-        ..q(Q::RideToBarrows, "Eilritt zu den Hünengräbern", 31, Steppe, Npc::Bram, Npc::Haldor)
+        ..q(Q::RideToBarrows, "Schneller als Trolle", 31, Steppe, Npc::Bram, Npc::Haldor)
     },
     QuestDef {
         prereq: &[Q::RideToBarrows], gold: 440, xp_mult: 0.45, reward: Reward::Choice(&[Slot::Shoulders, Slot::Chest, Slot::Head]),
-        text: "Die Hügeltrolle graben in den Hünengräbern. Sie suchen kein Gold – sie suchen Glut. Die Alten legten ihren Toten Glutsteine in die Hände, damit sie im Dunkeln nicht frieren. Jetzt reißen die Trolle sie heraus, und die Toten frieren.\n\nErschlagt fünf von ihnen. Und entzündet die Grablichter wieder, die sie umgestoßen haben – vier Stück. Die Toten sollen sehen, dass noch jemand an sie denkt.",
-        summary: "Erschlagt 5 Hügeltrolle bei den Hünengräbern und entzündet 4 Grablichter.",
-        progress: "Hört Ihr es knirschen? Das sind keine Steine. Das sind die Deckel der Gräber.",
-        complete: "Vier Lichter auf den Hügeln, und kein Troll mehr, der gräbt. Die Alten schlafen wieder. Und noch etwas, Glutgeweckter: Vor drei Nächten stand ein Mann in rotem Mantel zwischen den Gräbern und sprach mit den Goblins. Sagt das Yrsa.",
+        text: "Wisst Ihr, warum die Toten hier liegen bleiben und anderswo aufstehen? Als die Glut absackte, gab man jedem, der in diese Hügel kam, einen Glutstein mit ins Grab. Ein wenig Wärme für unten. Die Hügeltrolle riechen das. Sie brechen die Kammern auf und klauben die Steine heraus, und was sie zurücklassen, wird kalt.\n\nErschlagt fünf dieser Wühler. Und sie haben mir die Grablichter umgetreten – vier brennen nicht mehr. Zündet sie wieder an. Ein Toter, der Licht sieht, bleibt, wo er ist.",
+        summary: "Erschlagt 5 Hügeltrolle bei den Hünengräbern und entzündet 4 umgestoßene Grablichter.",
+        progress: "Jedes Mal, wenn es poltert, ist wieder eine Kammer offen. Eilt Euch.",
+        complete: "Die vier brennen, ich sehe sie von der Hütte aus, und in den Hügeln rührt sich nichts mehr. Eines noch, und das tragt zu Hauptfrau Yrsa: Vor drei Nächten ging einer im roten Mantel zwischen den Gräbern um, und die Goblins kamen zu ihm wie Hunde zum Napf.",
         objs: &[
             Obj::Kill { enemies: &[HillTroll], count: 5, label: "Hügeltrolle erschlagen" },
             Obj::Gather { node: NodeKind::SpiritLantern, count: 4, label: "Grablichter entzündet" },
         ],
         area: area(-275.0, -990.0, 30.0),
-        ..q(Q::BarrowTrolls, "Grabschänder", 32, Steppe, Npc::Haldor, Npc::Haldor)
+        ..q(Q::BarrowTrolls, "Damit die Alten nicht frieren", 32, Steppe, Npc::Haldor, Npc::Haldor)
     },
     QuestDef {
         prereq: &[Q::GoblinEmbers], gold: 500, xp_mult: 0.45, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Trinket]), excludes: &[Q::Krummzahn],
-        text: "Nicht hauen! Nicht hauen! Knirz ist nicht wie die anderen. Knirz hat nur Ziegen gestohlen, nie Menschen.\n\nHäuptling Krummzahn frisst jetzt Glutsteine, unten in seinen Bauen, und wird groß und böse. Oben im Lager passt Schiefmaul auf, sein Vogt, und wer nicht mitfrisst, kommt in den Käfig. Drei Käfige, meine Brüder drin. Ihr macht sie auf, ja? Dann laufen wir weit weg, über die Berge, und stehlen nie wieder Ziegen. Fast nie.",
-        summary: "Öffnet die drei Käfige im Goblinlager Krummzahn und befreit Knirz' Brüder.",
-        progress: "Leise sein! Die Schamanen hören alles. Nur ihre eigenen Lügen nicht.",
-        complete: "Alle draußen! Alle! Knirz vergisst das nie. Goblins vergessen alles – Knirz nicht. Hier, das hat Knirz … gefunden. Ehrlich gefunden. Fast ehrlich.",
+        text: "Halt, halt, Messer weg! Knirz beißt nicht. Knirz hat bloß Hühner geholt, und nur nachts.\n\nDer Häuptling sitzt unten in den Bauen und schluckt die schwarzen Glutsteine, einen nach dem anderen. Davon wächst er und wird dunkel im Kopf. Alle sollen mitschlucken. Knirz' Brüder wollten nicht – jetzt hocken sie oben im Lager in drei Käfigen, und Schiefmaul, der Vogt, zählt jeden Abend nach, ob noch alle drin sind. Macht die Käfige auf, Glühmensch! Dann sind wir fort, weit hinter die Berge, und holen keine Hühner mehr. Wenige.",
+        summary: "Öffnet die drei Käfige im Goblinlager Scharthauer und lasst Knirz' Brüder frei.",
+        progress: "Pst! Die Schamanen haben Ohren wie Fledermäuse. Und Stöcke.",
+        complete: "Eins, zwei, drei – alle Brüder da, alle Ohren dran! Knirz merkt sich Euer Gesicht, für immer, mindestens bis zum Frühling. Da, nehmt. Das lag herum. In einer Tasche. Die auch herumlag.",
         objs: &[
             Obj::Use { x: -432.0, z: -800.0, verb: "Käfig öffnen", label: "Erster Käfig geöffnet", look: SpotLook::GoblinCage },
             Obj::Use { x: -408.0, z: -778.0, verb: "Käfig öffnen", label: "Zweiter Käfig geöffnet", look: SpotLook::GoblinCage },
             Obj::Use { x: -450.0, z: -772.0, verb: "Käfig öffnen", label: "Dritter Käfig geöffnet", look: SpotLook::GoblinCage },
         ],
         area: area(-430.0, -785.0, 28.0),
-        ..q(Q::Outcasts, "Die Ausgestoßenen", 32, Steppe, Npc::Knirz, Npc::Knirz)
+        ..q(Q::Outcasts, "Wer keine Kohle frisst", 32, Steppe, Npc::Knirz, Npc::Knirz)
     },
     QuestDef {
         prereq: &[Q::Outcasts], gold: 320, xp_mult: 0.3, reward: Reward::Potions(6),
-        text: "Ihr wollt zu Krummzahn? Knirz kennt den Weg! Nicht durch das große Loch, wo der Kopfgeldmann steht – durch das kleine, wo die Luft rausgeht. Da sind Knirz und seine Brüder immer raus, wenn es Prügel gab.\n\nKnirz hat einen weißen Stein davorgelegt. Sucht ihn. Und dann sagt dem Kopfgeldmann, Knirz schickt Euch. Knirz glaubt er nicht. Euch vielleicht.",
-        summary: "Sucht Knirz' geheimes Luftloch in die Krummzahnbaue und meldet es Kopfgeldjäger Rask am Tor.",
+        text: "Zum Häuptling will der Glühmensch? Dann nicht vorn hinein! Vorn ist das große Tor, und davor steht der Mann, der Goblinköpfe zählt. Hinten gibt es einen Schacht, da zieht die schlechte Luft ab. Keiner passt auf. Da ist Knirz hinausgekrochen, jedes Mal, wenn Schiefmaul den Stock holte.\n\nEin weißer Stein liegt davor. Findet den Schacht und erzählt dem Köpfezähler davon. Wenn Knirz es ihm sagt, zählt er bloß Knirz.",
+        summary: "Findet Knirz' Luftloch bei den Scharthauerbauen und meldet es Kopfgeldjäger Rask am Eingang.",
         progress: "",
-        complete: "Ein Luftloch, hinter einem weißen Stein? Ich suche seit Wochen nach einem zweiten Weg in die Baue. Und das zeigt Euch ein Goblin? … Na, wenn Krummzahns eigene Leute ihn loswerden wollen, umso besser. Wenn wir hinuntergehen, weiß ich jetzt, wo keiner hinsieht.",
+        complete: "Ein Abzug, hinter einem weißen Stein? Seit Wochen laufe ich um diesen Hügel und finde nur das eine Tor. Und ausgerechnet ein Goblin verrät es Euch … Soll mir recht sein. Wenn dem Häuptling die eigenen Leute davonlaufen, wird die Arbeit leichter. Die Stelle merke ich mir für den Tag, an dem wir hinuntersteigen.",
         objs: &[Obj::Explore { x: -158.0, z: -792.0, radius: 10.0, label: "Knirz' Luftloch gefunden" }],
         area: area(-150.0, -786.0, 16.0),
-        ..q(Q::KnirzKnowsTheWay, "Knirz kennt den Weg", 32, Steppe, Npc::Knirz, Npc::Rask)
+        ..q(Q::KnirzKnowsTheWay, "Hintenherum", 32, Steppe, Npc::Knirz, Npc::Rask)
     },
     QuestDef {
         prereq: &[Q::Caravan], gold: 500, xp_mult: 0.45, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Trinket]), excludes: &[Q::Outcasts],
-        text: "Die Goblins, die meine Karawane geplündert haben, gehören zu Häuptling Krummzahn. Der Häuptling selbst hockt unten in seinen Bauen und frisst Glutsteine. Oben im Lager im Westen führt sein Vogt das Wort: Schiefmaul, fett und gierig, der die Raubzüge plant und die Beute zählt.\n\nKein Wagen fährt sicher, solange er lebt. Holt Euch den Vogt – und schickt ein paar seiner Krieger gleich hinterher. Mir ist gleich, ob er Ausgestoßene in Käfigen hält. Goblins sind Goblins.",
-        summary: "Erschlagt Schiefmaul, Krummzahns Vogt, und 6 seiner Goblins im Lager Krummzahn.",
-        progress: "Er ist leicht zu finden. Er ist der Dickste.",
-        complete: "Der Vogt ist tot? Dann fahren die Wagen wieder – bis Krummzahn einen neuen schickt. Den Häuptling holt Ihr nicht allein aus seinen Bauen; Kopfgeldjäger Rask am Eingang sammelt Leute dafür. Was aus den Goblins in den Käfigen wird? Nicht mein Problem. Eures vielleicht. Hier, Euer Anteil.",
+        text: "Ich habe mich umgehört, wer meine Wagen ausnimmt. Der Häuptling ist es nicht – der kommt aus seinen Bauen nicht mehr heraus, seit er Glutsteine schluckt. Die Überfälle rechnet ein anderer aus: Schiefmaul, sein Vogt, oben im Lager westlich der Wacht. Breit wie ein Fass, und er weiß auf den Tag, wann ich fahre.\n\nSolange der atmet, schicke ich keinen Fuhrmann mehr hinaus. Erschlagt ihn, und sechs seiner Goblins dazu, damit die übrigen es begreifen. Von Käfigen und armen Ausgestoßenen will ich nichts hören. Wer mir die Ochsen stiehlt, ist mir nicht arm genug.",
+        summary: "Erschlagt Schiefmaul, Scharthauers Vogt, und 6 Scharthauer-Goblins im Lager westlich der Wacht.",
+        progress: "Sucht den, der beim Laufen schnauft. Das ist er.",
+        complete: "Schiefmaul liegt? Gut. Dann rollen morgen wieder Räder, zumindest bis der Häuptling sich einen neuen Rechner sucht. An den selbst kommt Ihr allein nicht heran – Kopfgeldjäger Rask am Eingang der Baue wirbt Leute dafür an. Und die in den Käfigen … das macht mit Euch selbst aus, nicht mit mir. Hier, was Euch zusteht.",
         objs: &[
-            Obj::Hunt { en: Goblin, name: "Schiefmaul, Krummzahns Vogt", x: -455.0, z: -765.0, label: "Schiefmaul erschlagen" },
-            Obj::Kill { enemies: &[Goblin, GoblinShaman], count: 6, label: "Krummzahn-Goblins erschlagen" },
+            Obj::Hunt { en: Goblin, name: "Schiefmaul, Scharthauers Vogt", x: -455.0, z: -765.0, label: "Schiefmaul erschlagen" },
+            Obj::Kill { enemies: &[Goblin, GoblinShaman], count: 6, label: "Scharthauer-Goblins erschlagen" },
         ],
         area: area(-435.0, -780.0, 30.0),
-        ..q(Q::Krummzahn, "Krummzahns Vogt", 32, Steppe, Npc::Jasper, Npc::Jasper)
+        ..q(Q::Krummzahn, "Schiefmauls Rechnung", 32, Steppe, Npc::Jasper, Npc::Jasper)
     },
     QuestDef {
         prereq: &[Q::SparksInTheGrass], gold: 420, xp_mult: 0.4, reward: Reward::Choice(&[Slot::MainHand, Slot::Hands, Slot::Shoulders]),
-        text: "Die Palisade hält Raptoren ab – aber keine Raptoren, die keine Angst mehr haben. Ich will Spitzen auf die Pfähle setzen: Mondsilber, das beißt, und Raptorenkrallen, die man hineinschmiedet. Alte Steppenkunst. Das Tier fürchtet seine eigene Kralle.\n\nDas Mondsilber findet Ihr im Felsgrund nordöstlich der Wacht. Die Krallen tragen die Raptoren gleich daneben. Vier Brocken, fünf Krallen.",
-        summary: "Baut 4 Brocken Mondsilber nordöstlich der Wacht ab und bringt Ortwin 5 Raptorenkrallen.",
-        progress: "Ohne Spitzen ist eine Palisade nur ein Zaun.",
-        complete: "Gutes Erz. Gute Krallen. Morgen hat die Wacht Zähne. Und Ihr – nehmt Euch etwas aus meiner Esse.",
+        text: "Früher hat ein Feuer auf dem Wall gereicht, und kein Raptor kam näher. Die verrußten Biester laufen durch Flammen, als wäre es Nebel. Also müssen die Pfähle selber beißen. Mein Großvater goss Spitzen aus Mondsilber und schmolz Raptorenkrallen mit ein – was sich daran einmal reißt, kommt nicht wieder, und der Rest des Rudels riecht es.\n\nNordöstlich der Wacht tritt Mondsilber aus dem Fels, vier Brocken brauche ich. Die Raptoren streifen gleich nebenan. Fünf Krallen.",
+        summary: "Baut 4 Brocken Mondsilber nordöstlich von Funkenwacht ab und bringt Ortwin 5 Raptorenkrallen.",
+        progress: "Die Esse brennt. Sie wartet nur noch auf Erz und Krallen.",
+        complete: "Sauberes Silber, kaum Schlacke, und die Krallen sind lang genug. Bis morgen früh steckt das alles auf den Pfählen. Seht Euch an der Werkbank um und nehmt, was Euch taugt.",
         objs: &[
             Obj::Gather { node: NodeKind::MoonsilverVein, count: 4, label: "Mondsilber abgebaut" },
             Obj::Collect { key: "q_raptorclaw", name: "Raptorenkralle", glyph: Glyph::Paw, count: 5, from: &[Raptor], chance: 0.6 },
         ],
         area: area(-190.0, -920.0, 35.0),
-        ..q(Q::AmberSteel, "Zähne für die Palisade", 32, Steppe, Npc::Ortwin, Npc::Ortwin)
+        ..q(Q::AmberSteel, "Krallen im Pfahl", 32, Steppe, Npc::Ortwin, Npc::Ortwin)
     },
     QuestDef {
         prereq: &[Q::GoblinEmbers, Q::RaptorTracks, Q::BarrowTrolls], story: true, gold: 600, xp_mult: 0.65, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Chest, Slot::Legs]),
-        text: "Haldor hat ihn gesehen, und die Hirten auch: einen Mann in rotem Mantel, nachts bei den Hünengräbern im Norden. Die Goblins bringen ihm die Glutsteine, und er zahlt mit etwas, das sie mehr fürchten als lieben.\n\nHeute Nacht ist er wieder dort, bei den Gräbern östlich von Haldors Hütte. Sucht zuerst die Stelle, an der er die Goblins trifft – Haldor sagt, bei einem umgestürzten Grabstein –, und wartet dort auf ihn. Stellt ihn. Lebend wäre mir lieber – aber ich glaube nicht, dass er Euch die Wahl lässt.",
-        summary: "Findet den Treffpunkt des Funkenträgers bei den Hünengräbern und stellt den Mann im roten Mantel.",
-        progress: "Er wartet auf die Goblins. Lasst ihn auf Euch warten.",
-        complete: "Er trug Briefe bei sich, mit dem Siegel einer Schwinge: ‚Die Schwinge ruft die Funken heim. Füttert den Rudelführer, bis er reif ist.‘ Reif! Sie mästen Scharfzahn mit Funken wie eine Gans, um ihn später auszuweiden und die Glut zu ernten. Für wen auch immer diese Schwinge ist.",
+        text: "Grabhüter Haldor schwört darauf, und zwei Hirten erzählen dasselbe: Bei den Hünengräbern im Norden wartet nachts einer in rotem Mantel. Ihm liefern die Goblins ihre Glutsteine ab, und sie kuschen vor ihm. Ich wette meinen Helm, dass er die schwarze Hand unter dem Mantel trägt.\n\nEr kommt heute wieder. Östlich von Haldors Hütte liegt ein umgekippter Grabstein, dort soll er die Goblins empfangen. Findet zuerst die Stelle, dann nehmt ihn Euch vor. Ich hätte ihn gern zum Reden hier – aber Rußige lassen sich selten greifen, solange sie noch stehen.",
+        summary: "Findet den Treffpunkt bei den Hünengräbern östlich von Haldors Hütte und stellt Funkenträger Ossric.",
+        progress: "Er rechnet mit Goblins, nicht mit Euch. Nutzt das.",
+        complete: "Ossric hieß er, und das trug er auf der Brust? Hört zu: ‚Die Funken gehen zum Grat. Der Rudelführer bekommt, was übrig ist, bis er voll ist.‘ Voll! Sie stopfen Scharfzahn mit Glut wie einen Sack und schneiden ihn auf, wenn es sich lohnt. Und alles andere schleppen sie zum Lindwurmgrat.",
         objs: &[
             Obj::Explore { x: -232.0, z: -994.0, radius: 10.0, label: "Ossrics Treffpunkt gefunden" },
             Obj::Hunt { en: DragonCultist, name: "Funkenträger Ossric", x: -205.0, z: -1000.0, label: "Funkenträger Ossric gestellt" },
         ],
         area: area(-218.0, -997.0, 26.0),
-        ..q(Q::RedCloak, "Der Mann im roten Mantel", 32, Steppe, Npc::Yrsa, Npc::Yrsa)
+        ..q(Q::RedCloak, "Ein Käufer für Glutsteine", 32, Steppe, Npc::Yrsa, Npc::Yrsa)
     },
     QuestDef {
         prereq: &[Q::RedCloak], story: true, gold: 1100, xp_mult: 1.5, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Trinket]),
-        text: "Scharfzahn. Ich will nicht warten, bis der Kult kommt und ihn ‚erntet‘ – und ich will nicht wissen, was ein Funke in einem Raptor anrichtet, wenn er ganz aufgeht.\n\nEr liegt hinten in der Raptorenklamm auf dem warmen Stein, umgeben von seinem Rudel. Er springt, wenn man es am wenigsten erwartet, und er ruft sein Rudel, wenn er blutet. Bringt es zu Ende, Glutgeweckter. Für Funkenwacht.",
-        summary: "Erlegt Scharfzahn den Rudelführer in der Raptorenklamm.",
-        progress: "Die Klamm ist still. Zu still. Er weiß, dass Ihr kommt.",
-        complete: "Er ist tot – und Ihr glüht. Der Funke aus seiner Brust ist zu Euch geflogen, nicht wahr? Ich hab es von der Palisade aus gesehen: eine Sternschnuppe, die nach oben fällt. Die Steppe wird wieder still. Funkenwacht dankt Euch, Glutgeweckter.",
+        text: "Ich lasse das Tier nicht für den Rußkult fett werden. Und ich will auch nicht erleben, was aus einem Raptor wird, in dem ein ganzer Sack Funken zu Ende brennt.\n\nScharfzahn hat sein Lager am hinteren Ende der Raptorenklamm, auf einer Felsplatte, die von unten warm ist. Sein Rudel weicht nicht von ihm. Rechnet damit, dass er aus dem Stand springt, und wenn Ihr ihn verwundet, schreit er die anderen herbei. Macht Schluss mit ihm, Glutgeweckter, ehe es andere auf ihre Art tun.",
+        summary: "Erlegt Scharfzahn den Rudelführer am hinteren Ende der Raptorenklamm.",
+        progress: "Kein Laut aus der Klamm seit heute früh. Das gefällt mir nicht – er lauert.",
+        complete: "Es ist vorbei, und Ihr leuchtet durch das Hemd. Was in ihm steckte, ist zu Euch übergesprungen, stimmt es? Vom Wall sah es aus wie ein Funke, der bergauf fliegt. Besser bei Euch als beim Kult, auch wenn mancher hier das anders sieht. Die Steppe kann wieder atmen. Habt Dank.",
         objs: &[Obj::Kill { enemies: &[Scharfzahn], count: 1, label: "Scharfzahn erlegt" }],
         area: area(-90.0, -960.0, 18.0),
-        ..q(Q::Scharfzahn, "Scharfzahn der Rudelführer", 33, Steppe, Npc::Yrsa, Npc::Yrsa)
+        ..q(Q::Scharfzahn, "Bevor der Kult ihn holt", 33, Steppe, Npc::Yrsa, Npc::Yrsa)
     },
     QuestDef {
         prereq: &[Q::Scharfzahn], story: true, gold: 240, xp_mult: 0.3,
-        text: "Ossrics Briefe nennen noch zwei Ernten: ‚die Mutter im Grün‘ und ‚die Königin im Glas‘. Das ist der Süden – die Dampfwildnis und die Sengwüste, jenseits der anderen Landenge.\n\nWurmhort liegt gleich nebenan im Osten, ja. Aber wenn diese Schwinge die Funken aus dem Süden bekommt, ist es gleich, wie viele Klingen Vaska dort oben hat. Schneidet ihr zuerst die Ernte ab. Hainhüterin Nayla in Dampfhain wird Euch brauchen. Jaspers Karawane bringt Euch bis Kohlstatt, von dort reitet Ihr die Straße nach Süden, über die andere Landenge.",
-        summary: "Reist in die Dampfwildnis und sprecht mit Hainhüterin Nayla in Dampfhain.",
+        text: "Ich habe Ossrics Zettel noch einmal gelesen. Scharfzahn war nicht der Einzige, den sie füllen. Da steht eine ‚Mutter im Grün‘ und eine ‚Königin im Glas‘ – das eine klingt nach der Dampfwildnis, das andere nach der Sengwüste. Beides liegt im Süden, hinter der zweiten Landenge.\n\nIch weiß, der Lindwurmgrat beginnt gleich östlich von uns, und Vaska in Wurmhort nähme Euch sofort. Aber was nützen ihre Speere, wenn der Kult vorher zwei volle Säcke Glut dort abliefert? Nehmt ihm erst die weg. Jaspers Wagen setzen Euch in Kohlstatt ab, von da folgt der Straße südwärts über die Landenge. In Dampfhain fragt nach Hainhüterin Nayla.",
+        summary: "Reist nach Süden in die Dampfwildnis und sprecht mit Hainhüterin Nayla in Dampfhain.",
         progress: "",
-        complete: "Aus der Steppe kommt Ihr? Mit einem Funken in der Brust, den man bis hierher spürt? Dann wisst Ihr, warum der Wald so schnell atmet. Willkommen in Dampfhain.",
+        complete: "Von der Steppe herunter, den ganzen Weg? Ihr tragt Glut in Euch, das merkt hier jedes Blatt – seht nur, wie sich die Ranken am Tor nach Euch drehen. Seit dem Funkenflug wächst die Wildnis in einer Nacht so viel wie sonst im Jahr. Kommt herein, Dampfhain kann Euch brauchen.",
         objs: &[Obj::Talk { npc: Npc::Nayla, label: "Mit Hainhüterin Nayla gesprochen" }],
         area: area(-250.0, 810.0, 12.0),
-        ..q(Q::ToSmaragdhain, "Die Ernte im Süden", 33, Steppe, Npc::Yrsa, Npc::Nayla)
+        ..q(Q::ToSmaragdhain, "Dem Funkenflug nach", 33, Steppe, Npc::Yrsa, Npc::Nayla)
     },
     // ==================================================================== Smaragdwildnis (32–35)
     QuestDef {
         prereq: &[Q::ToSmaragdhain], story: true, gold: 440, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Feet, Slot::Hands, Slot::Legs]),
-        text: "Ihr kommt keinen Augenblick zu früh. Nordwestlich der Palisade liegen unsere Setzlingsgärten – jeder Baum im Hain war einmal ein Setzling dort. Seit dem Sternenregen kriechen die Würgeranken aus dem Dickicht und reißen sie aus, und die Spinnen folgen ihnen.\n\nDer Wald hat uns nie angegriffen. Nie. Haltet die Gärten, bis sie aufgeben. Danach reden wir darüber, was ihn so wütend macht.",
-        summary: "Haltet die Setzlingsgärten nordwestlich von Dampfhain gegen 3 Wellen aus Ranken und Spinnen.",
-        progress: "Hört Ihr das Rascheln? Das ist kein Wind.",
-        complete: "Sie ziehen sich zurück. Ihr habt die Gärten gehalten – und mit ihnen hundert Jahre Wald, die noch wachsen sollen. Ich danke Euch, Glutgeweckter.",
+        text: "Nordwestlich der Palisade ziehen wir die Setzlinge, aus denen einmal der Hain wird – jeder Stamm, den Ihr hier seht, hat dort angefangen. Seit die Funken gefallen sind, schieben sich Würgeranken aus dem Unterholz in die Beete und zerren die jungen Bäume aus der Erde. Hinter ihnen kommen die Smaragdspinnen.\n\nSolange ich lebe, hat die Wildnis nie die Hand gegen uns erhoben. Stellt Euch in die Gärten und bleibt, bis es aufhört. Warum sie es tut, finden wir danach heraus.",
+        summary: "Haltet die Setzlingsgärten nordwestlich von Dampfhain gegen 3 Wellen Würgeranken und Smaragdspinnen.",
+        progress: "Wenn die Blätter zittern und kein Lüftchen geht, dann kommen sie.",
+        complete: "Es wird still im Unterholz. Die Beete stehen noch, und in ihnen der Hain, den unsere Enkel einmal sehen sollen. Das vergesse ich Euch nicht.",
         objs: &[Obj::Defend { x: -320.0, z: 755.0, radius: 14.0, foes: &[Strangler, JungleSpider], waves: 3, label: "Setzlingsgärten gehalten", guard: Guarded::SeedlingBeds }],
         area: area(-320.0, 755.0, 20.0),
-        ..q(Q::Seedlings, "Ranken an den Setzlingen", 33, Jungle, Npc::Nayla, Npc::Nayla)
+        ..q(Q::Seedlings, "Hundert Jahre in einem Beet", 33, Jungle, Npc::Nayla, Npc::Nayla)
     },
     QuestDef {
         prereq: &[Q::ToSmaragdhain], story: true, gold: 420, xp_mult: 0.35, reward: Reward::Potions(6),
-        text: "Das halbe Dorf hat Bauchkrämpfe, und die Kinder haben grüne Lippen. Das Wasser. Seit dem Sternenregen spucken die Giftkröten im Froschgrund ihr Gift in die Quellen – leuchtendes Gift, wie ich es noch nie gesehen habe.\n\nIch habe ein Gegenmittel gebraut. Gießt es in die drei Quellen im Froschgrund, westlich von hier. Und haltet den Mund geschlossen, wenn die Kröten spucken.",
-        summary: "Gießt Sajas Gegengift in die drei vergifteten Quellen im Froschgrund.",
-        progress: "Drei Quellen. Ihr erkennt sie am Leuchten – Wasser sollte nicht leuchten.",
-        complete: "Das Wasser wird klar, ich sehe es schon in meinen Krügen. Aber wisst Ihr, was mich nicht schlafen lässt? Kröten spucken kein Licht. Irgendetwas hat sie damit gefüttert.",
+        text: "Das halbe Dorf liegt, und den Kleinen laufen die Lippen grün an. Es kommt aus den Krügen. Unser Wasser stammt aus dem Froschgrund, und dort sitzen seit dem Funkenflug die Giftkröten an den Quellen und speien hinein. Das Zeug schimmert im Dunkeln.\n\nDieser Sud bindet das Gift. Westlich von Dampfhain, im Froschgrund, entspringen drei Quellen – in jede einen guten Schuss. Und wenn eine Kröte den Hals bläht, dreht das Gesicht weg.",
+        summary: "Gießt Sajas Gegengift in die drei leuchtenden Quellen im Froschgrund westlich von Dampfhain.",
+        progress: "Sucht den Schimmer zwischen den Wurzeln. Gesundes Wasser macht kein Licht.",
+        complete: "Der Bodensatz in meinen Krügen setzt sich schon, bald kann man wieder daraus trinken. Nur eines geht mir nicht aus dem Kopf: Von allein fängt keine Kröte an zu glimmen. Die haben etwas gefressen, das nicht in diesen Wald gehört.",
         objs: &[
             Obj::Use { x: -455.0, z: 850.0, verb: "Gegengift eingießen", label: "Nördliche Quelle gereinigt", look: SpotLook::FoulSpring },
             Obj::Use { x: -470.0, z: 905.0, verb: "Gegengift eingießen", label: "Westliche Quelle gereinigt", look: SpotLook::FoulSpring },
             Obj::Use { x: -400.0, z: 915.0, verb: "Gegengift eingießen", label: "Südliche Quelle gereinigt", look: SpotLook::FoulSpring },
         ],
         area: area(-440.0, 885.0, 35.0),
-        ..q(Q::PoisonedSprings, "Vergiftete Quellen", 33, Jungle, Npc::Saja, Npc::Saja)
+        ..q(Q::PoisonedSprings, "Wasser, das leuchtet", 33, Jungle, Npc::Saja, Npc::Saja)
     },
     QuestDef {
         prereq: &[Q::ToSmaragdhain], gold: 380, xp_mult: 0.25, reward: Reward::Potions(6),
-        text: "Wisst Ihr, was in der Wildnis eine Delikatesse ist? Krötenschenkel. Gebraten, mit grünem Pfeffer. Die Leute stehen bis zur Palisade an.\n\nNur sind die Giftkröten am Südrand, bei den Fledermausgrotten, zu groß geworden für mein Netz. Bringt mir sechs Schenkel. Nur die Hinterbeine – das Gift sitzt vorn. Glaube ich.",
-        summary: "Bringt Pemm 6 Krötenschenkel von den Giftkröten am Südrand der Wildnis.",
-        progress: "Hinterbeine! Die Vorderbeine kann man nicht essen. Glaube ich.",
-        complete: "Prächtige Schenkel! Heute Abend gibt es Krötenbraten für alle, und Ihr bekommt die erste Portion. Nein? Dann eben Tränke. Bleibt mehr für mich.",
+        text: "Seit hier alles wuchert, schmeckt die Hälfte davon nach Ruß, und die Fische aus dem Fluss setze ich keinem Gast mehr vor. Was noch geht, sind Krötenschenkel, knusprig, mit grünem Pfeffer.\n\nBloß sind die Giftkröten am Südrand, bei den Fledermausgrotten, inzwischen dicker als mein Kescher. Sechs Schenkel brauche ich. Hinten abschneiden, hört Ihr? Vorn sitzt das Gift. Soweit ich weiß.",
+        summary: "Bringt Pemm 6 Krötenschenkel von den Giftkröten am Südrand, bei den Fledermausgrotten.",
+        progress: "Hinten, nicht vorn! Bisher hat sich jedenfalls keiner beschwert.",
+        complete: "Na, das sind Keulen! Heute Abend ist die Stube voll. Ihr kriegt den ersten Teller, noch heiß … nicht? Ihr schaut wie einer, der die Kröte lebend gesehen hat. Dann nehmt eben das hier.",
         objs: &[Obj::Collect { key: "q_toadleg", name: "Krötenschenkel", glyph: Glyph::Food, count: 6, from: &[JungleToad], chance: 0.7 }],
         area: area(-200.0, 940.0, 30.0),
-        ..q(Q::ToadLegs, "Krötenschenkel", 33, Jungle, Npc::Pemm, Npc::Pemm)
+        ..q(Q::ToadLegs, "Was noch in den Topf darf", 33, Jungle, Npc::Pemm, Npc::Pemm)
     },
     QuestDef {
         prereq: &[Q::ToSmaragdhain], gold: 420, xp_mult: 0.3, reward: Reward::Choice(&[Slot::Shoulders, Slot::Hands, Slot::Head]),
-        text: "Der Westpfad, auf dem die Flößer ihr Holz schleppen, ist ein einziges Netz geworden. Smaragdspinnen, groß wie Hunde, spannen ihre Fäden über Nacht von Baum zu Baum. Gestern hing ein Händler darin. Wir haben ihn herausgeschnitten. Er redet nicht mehr viel.\n\nErschlagt fünf Spinnen und verbrennt fünf Eiernetze, bevor die Brut schlüpft. Mit Eurer Glut sollte das schnell gehen.",
-        summary: "Erschlagt 5 Smaragdspinnen und verbrennt 5 Eiernetze am Westpfad.",
-        progress: "Achtet auf Eure Füße. Und auf Eure Haare. Und auf alles.",
-        complete: "Der Pfad ist frei, und die Eier sind Asche? Ihr seid mein Held. Na ja – nach meinem Vater. Und nach Tamo. Wo wir gerade von Tamo reden …",
+        text: "Über den Westpfad ziehen meine Flößer die Stämme zum Wasser. Zogen. Seit dem Funkenflug weben die Smaragdspinnen dort in einer Nacht mehr zu, als wir am Tag freihacken, und groß wie Jagdhunde sind sie geworden. Vorgestern haben wir einen Tuchhändler aus den Fäden geholt. Er atmet. Mehr will ich dazu nicht sagen.\n\nFünf Spinnen müssen weg, und fünf Eiernetze müssen brennen, ehe sich darin etwas regt. Ihr habt doch Glut in den Fingern – hier wäre sie einmal zu etwas gut.",
+        summary: "Räumt den Westpfad: Erschlagt 5 Smaragdspinnen und verbrennt 5 Eiernetze.",
+        progress: "Schaut nach oben, bevor Ihr unter einem Ast durchgeht. Jedes Mal.",
+        complete: "Pfad frei, Brut verkohlt? Dann schleppen wir morgen wieder Holz. Ihr seid der Zweitbeste, den ich diese Woche hätte brauchen können – der Beste wäre Tamo, und der fehlt mir. Womit wir beim nächsten Ärger wären …",
         objs: &[
             Obj::Kill { enemies: &[JungleSpider], count: 5, label: "Smaragdspinnen erschlagen" },
             Obj::Gather { node: NodeKind::WebSac, count: 5, label: "Eiernetze verbrannt" },
         ],
         area: area(-400.0, 780.0, 30.0),
-        ..q(Q::EmeraldWebs, "Netze am Westpfad", 33, Jungle, Npc::Ari, Npc::Ari)
+        ..q(Q::EmeraldWebs, "Fäden über dem Schleppweg", 33, Jungle, Npc::Ari, Npc::Ari)
     },
     QuestDef {
         prereq: &[Q::EmeraldWebs], gold: 260, xp_mult: 0.2,
-        text: "Tamo, mein Flößer, ist vor vier Tagen zu den Fledermausgrotten im Südosten gegangen, um Harz zu holen. Er sagt immer: ‚Bin vor dem Abendessen zurück.‘ Er hat noch nie ein Abendessen verpasst. Nie.\n\nFindet ihn. Und wenn er lebt, sagt ihm, dass ich ihn umbringe.",
-        summary: "Sucht Flößer Tamo bei den Fledermausgrotten im Südosten.",
+        text: "Tamo ist mein bester Flößer und der verfressenste dazu. Vor vier Tagen ist er los, Harz zapfen bei den Fledermausgrotten im Südosten. „Stell mir den Teller warm“, hat er gerufen. Viermal habe ich ihn abends wieder weggeräumt.\n\nSeht nach ihm. Und falls er bloß trödelt, richtet ihm aus: Den nächsten Stamm zieht er allein.",
+        summary: "Sucht Flößer Tamo bei den Fledermausgrotten im Südosten der Wildnis.",
         progress: "",
-        complete: "Ari schickt Euch? Dieser alte Flusskrebs. Er bringt mich um, sagt er? Soll er sich hinten anstellen – die Fledermäuse waren zuerst da.",
+        complete: "Der Alte hat jemanden losgeschickt? Dann hat er sich gesorgt, auch wenn er es als Gebrüll verpackt. Allein Stämme ziehen, ja? Gern – wenn ich hier je wieder herauskomme. Die Flatterer lassen mich nicht.",
         objs: &[Obj::Talk { npc: Npc::Tamo, label: "Flößer Tamo gefunden" }],
         area: area(-60.0, 965.0, 12.0),
-        ..q(Q::LostRafter, "Der verschollene Flößer", 33, Jungle, Npc::Ari, Npc::Tamo)
+        ..q(Q::LostRafter, "Vier leere Teller", 33, Jungle, Npc::Ari, Npc::Tamo)
     },
     QuestDef {
         prereq: &[Q::LostRafter], gold: 460, xp_mult: 0.3, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Feet]),
-        text: "Die Flatterer haben mir die Fackel aus der Hand geschlagen, und ohne Licht finde ich den Weg aus den Grotten nicht – nicht mit dem Harz auf dem Rücken. Ich sitze hier seit vier Tagen und zähle Fledermäuse.\n\nDrinnen wachsen Leuchtpilze. Pflückt mir sechs, dann leuchten sie mir heim. Und wenn Ihr schon dabei seid: fünf Flatterer weniger, und ich höre vielleicht auf zu zählen.",
-        summary: "Pflückt 6 Leuchtpilze in den Fledermausgrotten und erschlagt 5 Grottenflatterer.",
-        progress: "Einhundertzwölf. Einhundertdreizehn. Oh – Ihr seid es.",
-        complete: "Licht! Echtes, grünes, stinkendes Pilzlicht! Damit finde ich heim. Sagt Ari, ich komme zum Abendessen. Und nehmt das hier – Flößerlohn, ehrlich verdient.",
+        text: "Ein Schwarm Grottenflatterer, ein Flügel ins Gesicht, und meine Fackel lag im Wasser. Mit dem vollen Harzfass auf dem Buckel finde ich im Finstern nicht hinaus. Also hocke ich seit vier Tagen hier und führe Buch über Fledermäuse.\n\nWeiter drinnen in den Grotten stehen Leuchtpilze. Sechs davon an einem Stock, und ich sehe genug bis zum Fluss. Und wenn dabei fünf von den Flatterern auf der Strecke bleiben, kann ich vielleicht wieder schlafen, ohne mitzuzählen.",
+        summary: "Bringt Tamo 6 Leuchtpilze aus den Fledermausgrotten und erschlagt dort 5 Grottenflatterer.",
+        progress: "… zweihundertvier, zweihundertfünf – ach, Ihr. Habt Ihr die Pilze?",
+        complete: "Das schimmert ja wie ein Krötenbauch – und riecht auch so. Herrlich! Damit bin ich vor der Nacht am Fluss. Richtet Ari aus, er soll den Teller warm stellen. Und das hier ist für Euch, vom Harzgeld.",
         objs: &[
             Obj::Gather { node: NodeKind::GlowShroom, count: 6, label: "Leuchtpilze gepflückt" },
             Obj::Kill { enemies: &[GrottoBat], count: 5, label: "Grottenflatterer erschlagen" },
         ],
         area: area(-105.0, 930.0, 30.0),
-        ..q(Q::Glowlight, "Pilzlicht", 34, Jungle, Npc::Tamo, Npc::Tamo)
+        ..q(Q::Glowlight, "Heimweg im grünen Schein", 34, Jungle, Npc::Tamo, Npc::Tamo)
     },
     QuestDef {
         prereq: &[Q::ToSmaragdhain], gold: 460, xp_mult: 0.4, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Shoulders]),
-        text: "Mein Holzplatz liegt südöstlich der Palisade, da, wo das Schattenholz wächst – das härteste Holz der Wildnis. Lag. Eine Würgeranke, so alt und knorrig wie die Bäume selbst, hat sich dort breitgemacht. Meine Leute nennen sie den Knorrenwürger. Er hat zwei Äxte gefressen. Und beinahe einen Holzfäller.\n\nFällt ihn. Und wenn er liegt, schlagt mir vier Stämme Schattenholz. Ich habe Aufträge.",
-        summary: "Fällt den Knorrenwürger an Holts Holzplatz und schlagt 4 Schattenholzstämme.",
-        progress: "Er sieht aus wie ein Baum. Bis er zuschlägt.",
-        complete: "Der Knorrenwürger liegt? Dann ist mein Platz wieder ein Holzplatz und kein Friedhof für Äxte. Schaut, was ich aus dem ersten Stamm geschnitzt habe.",
+        text: "Südöstlich der Palisade steht Schattenholz, kein härteres wächst in der Wildnis. Dort hatte ich meinen Holzplatz. Jetzt sitzt mittendrin eine Würgeranke, dick wie ein Stamm und älter als ich. Die Jungs sagen Knorrenwürger zu ihr. Zwei Äxte hat das Ding samt Stiel verschluckt, und einen meiner Leute hätte es um ein Haar hinterhergezogen.\n\nLegt ihn um. Danach schlagt mir vier Stämme Schattenholz – die Palisade braucht Balken, und zwar gestern.",
+        summary: "Fällt den Knorrenwürger an Holts Holzplatz südöstlich von Dampfhain und schlagt 4 Stämme Schattenholz.",
+        progress: "Hält still wie ein Stamm, bis einer nah genug ist. Dann nicht mehr.",
+        complete: "Er liegt, und die Stämme sind gerade gewachsen. Dann wird auf meinem Platz wieder gesägt statt gebetet. Das hier habe ich aus dem ersten Abschnitt gemacht – nehmt es mit.",
         objs: &[
             Obj::Hunt { en: Strangler, name: "Der Knorrenwürger", x: -160.0, z: 900.0, label: "Knorrenwürger gefällt" },
             Obj::Gather { node: NodeKind::ShadowLog, count: 4, label: "Schattenholz geschlagen" },
         ],
         area: area(-175.0, 890.0, 25.0),
-        ..q(Q::Gnarlstrangler, "Der Knorrenwürger", 34, Jungle, Npc::Holt, Npc::Holt)
+        ..q(Q::Gnarlstrangler, "Zwei Äxte hat er schon", 34, Jungle, Npc::Holt, Npc::Holt)
     },
     QuestDef {
         prereq: &[Q::Seedlings, Q::PoisonedSprings], story: true, gold: 520, xp_mult: 0.45, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Shoulders, Slot::Chest]),
-        text: "Ranken, die angreifen. Kröten, die Licht spucken. Der Wald ist krank, und alles weist in den Hain der Dryaden im Süden, wo die Mutter der Dryaden wohnt. Sie hat den Wald geboren, sagen die Alten, und er gehorcht ihr.\n\nDie Dryaden und Ranken dort tragen seit dem Sternenregen glühende Samen in der Rinde. Bringt mir fünf davon. Und werft einen Blick in den Hain – aber geht der Mutter nicht zu nahe.",
-        summary: "Sammelt 5 Glutsamen von Dornendryaden und Würgeranken und werft einen Blick in den Hain der Dryaden.",
-        progress: "Die Samen glühen. Ihr werdet sie spüren, bevor Ihr sie seht.",
-        complete: "Glutsamen. Funken, in Samen gesteckt und in die Rinde gepflanzt – das wächst nicht von selbst, das hat jemand gesät. Und die Mutter … Ihr habt es gesehen. Ihr Herz glüht. Jemand hat ihr einen Funken ins Herz gepflanzt, so wie sie Scharfzahn einen in den Bauch gestopft haben. Der Kult der Schwinge.",
+        text: "Ranken, die Beete überfallen, Kröten, die Licht speien – das sind nicht zwei Übel, das ist eines. Und es kommt von Süden, aus dem Hain der Dryaden. Dort steht die Mutter der Dryaden, und die Alten sagen, jeder Baum der Wildnis sei ihr Kind und höre auf sie.\n\nSeit dem Funkenflug sitzt den Dornendryaden und Würgeranken dort etwas unter der Rinde, klein und heiß wie ein Kohlestück. Schneidet fünf dieser Glutsamen heraus und bringt sie mir. Seht Euch auch im Hain um – aber haltet Abstand zur Mutter.",
+        summary: "Sammelt 5 Glutsamen von Dornendryaden und Würgeranken und erkundet den Hain der Dryaden im Süden.",
+        progress: "Sie sind warm in der Hand. Ihr mit Eurem Funken merkt es früher als jeder von uns.",
+        complete: "So etwas trägt kein Baum. Da hat jemand einen Funken in eine Hülse gedrückt und sie unter die Rinde geschoben, Stamm für Stamm. Und die Mutter – Ihr habt das Glimmen in ihrer Brust gesehen, nicht wahr? Die ‚Mutter im Grün‘, von der Ihr spracht. Der Rußkult hat sie gefüllt wie ein Gefäß.",
         objs: &[
             Obj::Collect { key: "q_emberseed", name: "Glutsamen", glyph: Glyph::Flame, count: 5, from: &[Dryad, Strangler], chance: 0.6 },
             Obj::Explore { x: -330.0, z: 935.0, radius: 16.0, label: "Hain der Dryaden erkundet" },
         ],
         area: area(-315.0, 940.0, 30.0),
-        ..q(Q::EmberSeeds, "Glutsamen", 34, Jungle, Npc::Nayla, Npc::Nayla)
+        ..q(Q::EmberSeeds, "Was in der Rinde glimmt", 34, Jungle, Npc::Nayla, Npc::Nayla)
     },
     QuestDef {
         prereq: &[Q::PoisonedSprings], gold: 540, xp_mult: 0.35, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::Trinket]), excludes: &[Q::BurnTheThorns],
-        text: "Holt will die Dryaden fällen. Holt würde auch einen kranken Hund fällen, wenn er bellt. Die Dryaden sind nicht böse – sie sind krank, so wie unsere Kinder krank waren. Die Glut in ihnen brennt, und sie schlagen um sich.\n\nIch habe eine Salbe aus Lotus und Harz gemischt. Tragt sie auf drei welke Dryadenbäume am Rand des Hains auf. Wenn ihre Geister sich erinnern, wer sie waren, legen sich die anderen vielleicht wieder schlafen.",
-        summary: "Tragt Sajas Heilsalbe auf drei welke Dryadenbäume am Rand des Dryadenhains auf.",
-        progress: "Seid sanft. Bäume merken sich, wer sie berührt hat.",
-        complete: "Ich spüre es bis hierher – der Hain atmet ruhiger. Holt wird schimpfen. Soll er. Nehmt das hier, es ist aus dem Harz der alten Dryadenbäume gemacht – und meinen Dank, der schwerer wiegt.",
+        text: "Holt kennt für alles dasselbe Mittel, und es hat einen Stiel. Aber ich habe die Dryaden gesehen: Sie rasen nicht aus Bosheit. Sie haben Fieber, dasselbe, das unseren Kindern die Lippen gefärbt hat, nur sitzt es bei ihnen im Stamm. Ein Funke, der nichts wärmt und alles reizt.\n\nAus Lotus und Harz habe ich eine Salbe gerührt, die kühlt. Am Rand des Hains stehen drei welke Dryadenbäume – streicht sie dort auf die Rinde. Kommen ihre Geister zur Ruhe, dann folgen ihnen vielleicht die übrigen.",
+        summary: "Tragt Sajas Heilsalbe auf drei welke Dryadenbäume am Rand des Hains der Dryaden auf.",
+        progress: "Mit der flachen Hand, langsam. Ein Baum vergisst keine grobe Berührung.",
+        complete: "Der Wind von Süden riecht anders, merkt Ihr es? Weniger nach Rauch. Holt wird brummen, ich hätte ihm das Holz verdorben. Das halte ich aus. Dies hier habe ich aus altem Dryadenharz gekocht – es gehört Euch, und mein Dank dazu.",
         objs: &[
             Obj::Use { x: -260.0, z: 975.0, verb: "Heilsalbe auftragen", label: "Erster Dryadenbaum geheilt", look: SpotLook::SickDryadTree },
             Obj::Use { x: -375.0, z: 925.0, verb: "Heilsalbe auftragen", label: "Zweiter Dryadenbaum geheilt", look: SpotLook::SickDryadTree },
             Obj::Use { x: -300.0, z: 905.0, verb: "Heilsalbe auftragen", label: "Dritter Dryadenbaum geheilt", look: SpotLook::SickDryadTree },
         ],
         area: area(-310.0, 935.0, 40.0),
-        ..q(Q::HealTheGrove, "Die kranken Dryaden", 34, Jungle, Npc::Saja, Npc::Saja)
+        ..q(Q::HealTheGrove, "Fieber im Holz", 34, Jungle, Npc::Saja, Npc::Saja)
     },
     QuestDef {
         prereq: &[Q::Gnarlstrangler], gold: 540, xp_mult: 0.35, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Ring]), excludes: &[Q::HealTheGrove],
-        text: "Saja sagt, die Dryaden sind krank. Mag sein. Kranke Wölfe beißen auch, und man krault ihnen nicht den Kopf. Die Dornendryaden haben letzte Woche drei Holzfäller an die Bäume genagelt – mit Dornen so lang wie mein Unterarm.\n\nFällt sechs von ihnen. Und bringt mir vier Stücke Herzholz. Aus Dryadenherzholz werden die besten Bögen, die es gibt, und wir werden Bögen brauchen.",
-        summary: "Fällt 6 Dornendryaden im Hain und bringt Holt 4 Stücke Dryadenherzholz.",
-        progress: "Sie heilen einander, wenn Ihr nicht aufpasst. Die Heilerinnen zuerst.",
-        complete: "Sechs weniger, und das Herzholz ist gut – seht nur die Maserung. Saja redet nicht mehr mit mir. Das überlebe ich. Hier, aus dem ersten Stück.",
+        text: "Fieber, sagt Saja. Schön. Ein Keiler mit Fieber rennt einen genauso um, und dem legt auch keiner Umschläge auf. Letzte Woche hingen drei meiner Leute am Stamm, festgespießt mit Dornen, so lang wie mein Arm bis zum Ellbogen. Zwei davon holzen nie wieder.\n\nSechs Dornendryaden müssen fallen. Und aus ihnen will ich vier Stücke Dryadenherzholz. Kein Holz federt besser – daraus baue ich Bögen für die Palisade, und die haben wir bald nötig.",
+        summary: "Fällt 6 Dornendryaden im Hain der Dryaden und bringt Holt 4 Stücke Dryadenherzholz.",
+        progress: "Manche flicken die anderen wieder zusammen. Die nehmt Euch zuerst vor.",
+        complete: "Sechs, und das Holz ist dicht und ohne Riss. Saja schaut durch mich hindurch, seit sie davon weiß. Soll sie – ihre Kranken liegen hinter meiner Palisade. Nehmt, was ich daraus schon gefertigt habe.",
         objs: &[
             Obj::Kill { enemies: &[Dryad], count: 6, label: "Dornendryaden gefällt" },
             Obj::Collect { key: "q_heartwood", name: "Dryadenherzholz", glyph: Glyph::Leaf, count: 4, from: &[Dryad], chance: 0.55 },
         ],
         area: area(-320.0, 950.0, 28.0),
-        ..q(Q::BurnTheThorns, "Herzholz", 34, Jungle, Npc::Holt, Npc::Holt)
+        ..q(Q::BurnTheThorns, "Holts Antwort", 34, Jungle, Npc::Holt, Npc::Holt)
     },
     QuestDef {
         prereq: &[Q::EmberSeeds], story: true, gold: 1300, xp_mult: 1.3, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Head, Slot::Legs]),
-        text: "Die Mutter der Dryaden. Ich habe als Kind zu ihren Füßen gespielt, und sie hat mir Blüten ins Haar gesteckt. Was jetzt im Hain steht, ist nicht mehr sie. Es ist der Funke, der sie von innen verbrennt, und er macht den ganzen Wald zu ihrer Waffe.\n\nBefreit sie. Sie wird Ranken aus dem Boden rufen und Dornen werfen, und sie heilt sich, wenn Ihr sie lasst. Lasst sie nicht. Und vergebt ihr – ich werde es tun.",
-        summary: "Befreit die Mutter der Dryaden im Hain der Dryaden von ihrem Funken.",
-        progress: "Der Hain ist still. Der Wald hält den Atem an.",
-        complete: "Ich habe es gespürt, als sie fiel – wie ein Seufzen durch alle Bäume. Und den Funken habt Ihr, nicht der Kult. Zwei Funken in einer Brust. Brennt es? Ihr müsst es mir nicht sagen. Ich sehe es.",
+        text: "Als ich klein war, lief ich in den Hain, wenn ich Kummer hatte, und die Mutter der Dryaden senkte ihre Zweige über mich, bis ich schlief. Das dort unten trägt noch ihre Gestalt. Mehr nicht. In ihr brennt die Glut des Kults, und durch sie hetzt er die ganze Wildnis auf uns.\n\nNehmt ihr den Funken, auch wenn sie daran vergeht. Sie lässt Ranken aus der Erde schießen, schleudert Dornen und schließt ihre Wunden, sobald Ihr nachlasst – also lasst nicht nach. Tragt es ihr nicht nach. Ich tue es auch nicht.",
+        summary: "Befreit die Mutter der Dryaden im Hain der Dryaden von dem Funken, der in ihr brennt.",
+        progress: "Kein Vogel singt mehr im Süden. Die Wildnis wartet auf Euch.",
+        complete: "Alle Wipfel haben sich auf einmal geneigt, ich habe es vom Tor aus gesehen. Sie ruht. Und ihre Glut ist zu Euch gegangen statt zum Kult – nun tragt Ihr zwei davon. Ihr müsst nicht sagen, wie es sich anfühlt. Gebt nur acht, dass es Euch nicht ergeht wie ihr.",
         objs: &[Obj::Kill { enemies: &[DryadMother], count: 1, label: "Mutter der Dryaden befreit" }],
         area: area(-345.0, 962.0, 18.0),
-        ..q(Q::DryadMother, "Die Mutter der Dryaden", 35, Jungle, Npc::Nayla, Npc::Nayla)
+        ..q(Q::DryadMother, "Was von ihr übrig ist", 35, Jungle, Npc::Nayla, Npc::Nayla)
     },
     QuestDef {
         prereq: &[Q::DryadMother], story: true, gold: 300, xp_mult: 0.2,
-        text: "Ein Bote aus Sengmark kam heute Morgen, halb verdurstet: Die Brunnen der Sengwüste werden zu Glas. Karawanenmeisterin Zahra will die Stadt räumen lassen, wenn keine Hilfe kommt – die letzte Karawane bricht noch vor der Dämmerung auf.\n\nSengmark liegt im Osten, quer durch die Wildnis und den Sand. Reitet, so schnell Ihr könnt. Wenn die Karawane fort ist, ist auch die Stadt fort.",
-        summary: "Reitet nach Sengmark, ehe Zahras Karawane aufbricht, und sprecht mit Karawanenmeisterin Zahra.",
+        text: "Heute früh lag ein Reiter aus Sengmark vor unserem Tor, halb tot vor Durst. In der Sengwüste sind Funken in die Brunnen gefallen, sagt er, und wo Wasser stand, steht jetzt Glas. Karawanenmeisterin Zahra gibt die Stadt auf, wenn niemand kommt. Der letzte Zug zieht ab, bevor es dunkel wird.\n\nSengmark liegt östlich von hier, hinter der Wildnis, mitten im Sand. Reitet und schont Euer Tier nicht. Zieht Zahra ab, dann holt sich der Kult dort ungestört, was er will.",
+        summary: "Reitet nach Osten und erreicht Karawanenmeisterin Zahra in Sengmark, bevor ihre Karawane aufbricht.",
         progress: "",
-        complete: "Ihr kommt aus Dampfhain? Durch den Sand, in dieser Zeit? Gut – die Karawane bleibt. Wenn ein Glutgeweckter nach Sengmark reitet, räume ich nicht die Stadt. Willkommen.",
+        complete: "Von Dampfhain, in einem Ritt? Euer Tier dampft ja. Und Ihr seid einer von denen mit der Glut im Leib … Gut. Abladen, Leute, wir bleiben! Für einen, der so reitet, überlasse ich Sengmark nicht dem Sand.",
         objs: &[Obj::Courier { x: 250.0, z: 820.0, radius: 14.0, secs: 145.0, label: "Rechtzeitig in Sengmark", to: Waiting::Town }],
         area: area(250.0, 820.0, 14.0),
-        ..q(Q::ToSandmark, "Ehe die Karawane geht", 35, Jungle, Npc::Nayla, Npc::Zahra)
+        ..q(Q::ToSandmark, "Glas in den Brunnen", 35, Jungle, Npc::Nayla, Npc::Zahra)
     },
     // ==================================================================== Glaswüste (34–37)
     QuestDef {
         prereq: &[Q::ToSandmark], story: true, gold: 480, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Legs]),
-        text: "Schmeckt Ihr das? Das Wasser aus dem Ostbrunnen. Bitter, und es glitzert im Becher wie zerstoßenes Glas. Wer zu viel davon trinkt, dem wird der Mund zu Stein.\n\nDie Wüstentausendfüßler kriechen nachts in die Brunnenschächte. Sie tragen Giftblasen voll flüssigem Glas im Leib, und irgendetwas schickt sie dorthin. Bringt mir fünf dieser Blasen, damit Imrik sie untersuchen kann, und deckt den Ostbrunnen ab, bevor noch mehr hineinkriechen.",
-        summary: "Sammelt 5 Glasgiftblasen von Wüstentausendfüßlern und deckt den Ostbrunnen ab.",
-        progress: "Trinkt nichts, was glitzert.",
-        complete: "Fünf Blasen voll flüssigem Glas. Imrik wird blass werden. Und der Ostbrunnen ist zu – das kauft uns Zeit. Aber wer schickt die Tausendfüßler? Tiere tun so etwas nicht von selbst.",
+        text: "Haltet den Becher ins Licht, ehe Ihr trinkt. Seht Ihr den Schimmer am Grund? Seit der Funke in die Wüste fiel, backt der Sand zu Glas, und jetzt ist das Glas im Wasser angekommen. Im Ostbrunnen zuerst. Zwei meiner Treiber haben daraus getrunken; sie reden seither, als hätten sie Kiesel im Mund.\n\nNachts steigen Wüstentausendfüßler in den Schacht, den Leib voll Glasgift. Schneidet fünfen die Glasgiftblase heraus, Imrik soll sich ansehen, was darin kocht. Und legt den Deckel auf den Ostbrunnen, ehe noch mehr hineinkriecht.",
+        summary: "Nehmt Wüstentausendfüßlern 5 Glasgiftblasen ab und verschließt den Ostbrunnen östlich von Sengmark.",
+        progress: "Wer Durst hat, fragt erst mich, aus welchem Fass.",
+        complete: "Fünf Blasen, und der Deckel liegt. Das verschafft uns ein paar Tage. Nur begreife ich eines nicht: Tausendfüßler suchen Schatten, kein Wasser. Etwas unter dem Sand treibt sie in unsere Schächte.",
         objs: &[
             Obj::Collect { key: "q_glassvenom", name: "Glasgiftblase", glyph: Glyph::Drop, count: 5, from: &[Centipede], chance: 0.55 },
             Obj::Use { x: 440.0, z: 760.0, verb: "Brunnen abdecken", label: "Ostbrunnen abgedeckt", look: SpotLook::OpenWell },
         ],
         area: area(430.0, 780.0, 30.0),
-        ..q(Q::BitterWater, "Bitteres Wasser", 35, Desert, Npc::Zahra, Npc::Zahra)
+        ..q(Q::BitterWater, "Glas im Becher", 35, Desert, Npc::Zahra, Npc::Zahra)
     },
     QuestDef {
         prereq: &[Q::ToSandmark], gold: 320, xp_mult: 0.25,
-        text: "Nadirs Karawane sitzt bei den Gläsernen Dünen im Osten fest – ein Rad gebrochen, die Fässer leer. Sein Sohn ist zu Fuß hergelaufen, zwei Tage, mit nichts als einem Glasstein im Mund gegen den Durst.\n\nIch habe Wasserschläuche gefüllt. Nehmt sie und reitet. In dieser Hitze halten sie nicht mehr lange durch – weder die Schläuche noch die Leute.",
-        summary: "Bringt Händler Nadir bei den Gläsernen Dünen Wasser, ehe es zu spät ist.",
+        text: "Seht Ihr den Jungen dort im Schatten meines Wagens? Nadirs Sohn. Zwei Tage ist er gelaufen, von den Gläsernen Dünen im Osten bis hierher. Seinem Vater ist dort die Achse gebrochen, und die Fässer hatte er am Ostbrunnen gefüllt. Sie mussten alles weggießen.\n\nHier sind Schläuche aus meinem eigenen Vorrat, sauberes Wasser. Bringt sie hin, und trödelt nicht – auf verglastem Sand kocht ein Schlauch schneller leer, als man denkt.",
+        summary: "Tragt Rasuls Wasserschläuche rechtzeitig zu Händler Nadir bei den Gläsernen Dünen im Osten.",
         progress: "",
-        complete: "Wasser! Bei allen Brunnen – Wasser! Trinkt, Kinder, trinkt langsam. Ihr habt uns das Leben gerettet, Fremder. Und meine Karawane dazu, und die ist mein Leben.",
+        complete: "Schläuche! Volle! Erst die Kinder, dann die Ochsen, dann ich – nein, erst ich, nur einen Schluck. Ihr habt bei Nadir etwas gut, Fremder. Das sage ich nicht oft, und ungern.",
         objs: &[Obj::Courier { x: 470.0, z: 855.0, radius: 10.0, secs: 90.0, label: "Wasser rechtzeitig gebracht", to: Waiting::StrandedCaravan }],
         area: area(470.0, 855.0, 12.0),
-        ..q(Q::WaterRun, "Wasser für die Dünen", 35, Desert, Npc::Rasul, Npc::Nadir)
+        ..q(Q::WaterRun, "Zwei Tage ohne Fass", 35, Desert, Npc::Rasul, Npc::Nadir)
     },
     QuestDef {
         prereq: &[Q::WaterRun], gold: 500, xp_mult: 0.3, reward: Reward::Choice(&[Slot::Chest, Slot::Shoulders, Slot::Head]),
-        text: "Als das Rad brach, kippten die Wagen, und die Glasskorpione kamen aus dem Sand, als hätten sie darauf gewartet. Meine Kisten liegen in den Dünen verstreut, und die Skorpione hocken darauf wie Hennen auf ihren Eiern.\n\nHolt mir fünf Kisten zurück. Und jagt die Skorpione von meiner Ware – fünf sollten reichen, damit die anderen es sich merken.",
-        summary: "Bergt 5 Frachtkisten von Nadirs Karawane und erschlagt 5 Glasskorpione.",
-        progress: "Ihre Panzer sind aus Glas. Schlagt fest zu – oder klug.",
-        complete: "Alles da, sogar das Spiegelglas für Imrik, und nicht einmal zerbrochen! Sucht Euch etwas aus. Nadir ist geizig, aber nicht undankbar.",
+        text: "Jetzt, da mir die Zunge nicht mehr am Gaumen klebt, zum Geschäft. Als die Achse brach, rutschte die halbe Ladung den Dünenkamm hinunter. Der Sand dort unten ist Glas geworden, und im Glas wohnen Glasskorpione. Sie setzen sich auf alles, was Schatten wirft, und meine Kisten werfen guten Schatten.\n\nHolt mir fünf Frachtkisten herauf. Und erschlagt fünf von den Biestern, sonst sitzen sie morgen auf dem Wagen statt auf der Ware.",
+        summary: "Holt 5 Frachtkisten aus den Gläsernen Dünen zurück und tötet dort 5 Glasskorpione.",
+        progress: "Hebt die Kisten gerade an. In zweien ist Glas, und davon liegt hier schon genug herum.",
+        complete: "Fünf Kisten, und nichts klirrt, was nicht klirren soll! Die Achse flicke ich bis zum Abend. Greift zu, sucht Euch etwas aus – aber nur ein Stück. Ich bin dankbar, nicht verrückt.",
         objs: &[
             Obj::Gather { node: NodeKind::CargoCrate, count: 5, label: "Frachtkisten geborgen" },
             Obj::Kill { enemies: &[GlassScorpion], count: 5, label: "Glasskorpione erschlagen" },
         ],
         area: area(440.0, 885.0, 30.0),
-        ..q(Q::StrandedCaravan, "Die gestrandete Karawane", 35, Desert, Npc::Nadir, Npc::Nadir)
+        ..q(Q::StrandedCaravan, "Was vom Wagen fiel", 35, Desert, Npc::Nadir, Npc::Nadir)
     },
     QuestDef {
         prereq: &[Q::ToSandmark], gold: 400, xp_mult: 0.25, reward: Reward::Potions(6),
-        text: "Ihr seht aus, als bräuchtet Ihr einen Schnaps. Ich auch. Aber mein Feuerdornschnaps ist alle, und ohne ihn trinken die Fuhrleute das Brunnenwasser – und Ihr wisst ja, was dann geschieht.\n\nFeuerdorn wächst auf den Felsen nordöstlich der Stadt, zwischen den Dünen. Sechs Zweige, mit Beeren. Fasst die Dornen nicht an. Oder doch – dann wisst Ihr, warum er so heißt.",
-        summary: "Sammelt 6 Zweige Feuerdorn auf den Felsen nordöstlich von Sengmark.",
-        progress: "Die roten Beeren. Nicht die schwarzen. Die schwarzen sind für Feinde.",
-        complete: "Sechs volle Zweige! Heute Abend brennt der Schnaps – im Glas und in der Kehle. Der erste Becher geht auf mich. Der zweite auch, wenn Ihr den ersten übersteht.",
-        objs: &[Obj::Gather { node: NodeKind::Firethorn, count: 6, label: "Feuerdorn gesammelt" }],
+        text: "Wasser schenke ich keines mehr aus, seit es glitzert. Bleibt Feuerdornschnaps: Der brennt so scharf, dass sich kein Glas darin hält, sagt Imrik, und der muss es wissen. Seither trinkt halb Sengmark bei mir, und mein letztes Fass klingt hohl.\n\nFeuerdorn steht auf den Felsen nordöstlich der Stadt, zwischen den Dünen. Schneidet mir sechs Zweige, mit den Beeren dran. Und zieht Handschuhe an. Der Strauch heißt nicht so, weil er hübsch leuchtet.",
+        summary: "Schneidet 6 Zweige Feuerdorn auf den Felsen nordöstlich von Sengmark, zwischen den Dünen.",
+        progress: "Zweige mit Beeren, hört Ihr? Kahle Dornen habe ich selbst genug – fragt meine Gäste.",
+        complete: "Sechs Zweige, und die Beeren sind prall. Das gibt ein Fass, und ein Fass reicht für eine Woche ohne Brunnen. Setzt Euch, der erste Becher gehört Euch. Atmet vorher aus.",
+        objs: &[Obj::Gather { node: NodeKind::Firethorn, count: 6, label: "Feuerdorn geschnitten" }],
         area: area(350.0, 745.0, 28.0),
-        ..q(Q::FireSpice, "Feuerdornschnaps", 35, Desert, Npc::Dalia, Npc::Dalia)
+        ..q(Q::FireSpice, "Was man hier noch trinken kann", 35, Desert, Npc::Dalia, Npc::Dalia)
     },
     QuestDef {
         prereq: &[Q::BitterWater], story: true, gold: 520, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Trinket]),
-        text: "Glas erinnert sich an das Feuer, das es gemacht hat. Diese Blasen hier – das Glas darin singt. Leise, aber ich höre es: Es ist nicht von dieser Wüste. Es ist von etwas, das tief unter dem Sand liegt und glüht.\n\nIch habe drei Spiegel geschliffen. Stellt sie auf den Kämmen der Gläsernen Dünen auf und richtet sie aus. Wenn sie das Glühen fangen, zeigen sie uns, woher es kommt.",
-        summary: "Richtet Imriks drei Spiegel auf den Kämmen der Gläsernen Dünen aus.",
-        progress: "Ein Spiegel ist nur so gut wie der Winkel, in dem er steht.",
-        complete: "Seht – alle drei Spiegel werfen ihr Licht in dieselbe Richtung: nach Südwesten, zur Skorpionsgrube. Dort liegt es. Dort liegt sie. Die Glaskönigin. Ich dachte immer, sie sei ein Märchen für Kinder, die nachts nicht schlafen wollen.",
+        text: "Ich blase Glas, seit ich einen Halm halten kann, und ich sage Euch: Was in diesen Blasen schwappt, hat kein Ofen geschmolzen. Das ist Sand, den ein Funke der Weltenglut verflüssigt hat, und er ist noch immer warm. Irgendwo da draußen liegt die Stelle, von der er ausgeht.\n\nNehmt meine drei Spiegel. Setzt sie auf die Sockel auf den Kämmen der Gläsernen Dünen und dreht jeden, bis er aufleuchtet. Wo sich die drei Strahlen treffen, müssen wir suchen.",
+        summary: "Richtet 3 Spiegel auf den Sockeln der Gläsernen Dünen aus, um die Quelle des Glases zu finden.",
+        progress: "Dreht langsam. Wenn der Spiegel aufleuchtet, lasst ihn los und rührt ihn nicht mehr an.",
+        complete: "Drei Strahlen, ein Punkt: Südwesten, die Skorpionsgrube. Dort ist der Funke eingeschlagen. Und dort haust nach den alten Fuhrmannsgeschichten die Glaskönigin, die Mutter aller Skorpione. Ich fürchte, sie hat ihn lange vor uns gefunden.",
         objs: &[
             Obj::Use { x: 370.0, z: 870.0, verb: "Spiegel ausrichten", label: "Erster Spiegel ausgerichtet", look: SpotLook::MirrorPlinth },
             Obj::Use { x: 450.0, z: 920.0, verb: "Spiegel ausrichten", label: "Zweiter Spiegel ausgerichtet", look: SpotLook::MirrorPlinth },
             Obj::Use { x: 400.0, z: 945.0, verb: "Spiegel ausrichten", label: "Dritter Spiegel ausgerichtet", look: SpotLook::MirrorPlinth },
         ],
         area: area(410.0, 910.0, 40.0),
-        ..q(Q::GlassMirrors, "Spiegel im Sand", 36, Desert, Npc::Imrik, Npc::Imrik)
+        ..q(Q::GlassMirrors, "Wohin das Glas schaut", 36, Desert, Npc::Imrik, Npc::Imrik)
     },
     QuestDef {
         prereq: &[Q::ToSandmark], gold: 560, xp_mult: 0.45, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Hands]),
-        text: "In den Dünen nördlich der Stadt jagt ein Glasskorpion, so groß wie ein Wagen. Die Fuhrleute nennen ihn Splitterschere, weil er mit der einen Schere einen Ochsen zerteilt und mit der anderen den Wagen. Zwei Karawanen hat er schon gefressen. Und meinen besten Lehrling.\n\nHolt mir seine Scheren. Aus ihrem Glas schleife ich Klingen, die durch Stahl gehen wie durch Wasser.",
-        summary: "Erlegt den Glasskorpion Splitterschere in den Dünen nördlich von Sengmark.",
-        progress: "Sein Panzer ist dicker als meine Esse. Sucht die Fugen.",
-        complete: "Seine Scheren! Seht nur, wie das Licht darin bricht. Daraus wird etwas Großes – und das Erste davon gehört Euch.",
+        text: "Mein Lehrling wollte Glas holen, draußen in den Dünen nördlich der Stadt. Gutes Glas, sagte er, liegt dort jetzt einfach herum. Zurück kam sein Esel, mit einem halben Sattel. Die Fuhrleute kennen das Tier, das dort jagt: ein Glasskorpion, hoch wie ein beladener Karren. Splitterschere nennen sie ihn. Zwei Karawanen hat er aufgebrochen wie Nüsse.\n\nErlegt ihn. Die Scheren bringt mit, wenn Ihr sie tragen könnt; aus solchem Glas lässt sich eine Schneide ziehen.",
+        summary: "Tötet Splitterschere, den riesigen Glasskorpion in den Dünen nördlich von Sengmark.",
+        progress: "Zielt auf die Gelenke. Glas bricht dort, wo es dünn ist.",
+        complete: "Das sind sie also. Schwerer, als ich dachte. Der Junge hätte sie gern gesehen. Nehmt Euch aus meiner Werkstatt, was Euch taugt – heute feilsche ich nicht.",
         objs: &[Obj::Hunt { en: GlassScorpion, name: "Splitterschere", x: 300.0, z: 700.0, label: "Splitterschere erlegt" }],
         area: area(300.0, 700.0, 20.0),
-        ..q(Q::Shardclaw, "Splitterschere", 36, Desert, Npc::Kasim, Npc::Kasim)
+        ..q(Q::Shardclaw, "Ein Lehrling, zwei Karawanen", 36, Desert, Npc::Kasim, Npc::Kasim)
     },
     QuestDef {
         prereq: &[Q::GlassMirrors], story: true, gold: 560, xp_mult: 0.45, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::Head]),
-        text: "Die Skorpionsgrube. Seit meiner Kindheit meiden die Karawanen sie – man sagt, der Sand dort fresse Wagen. Jetzt weiß ich, warum: Dort unten liegt die Glaskönigin, und ihre Brut bewacht den Rand.\n\nRäumt die Grube. Sieben Glasskorpione, mindestens. Dann steigt hinab und seht nach, was dort unten glüht. Ich will wissen, womit wir es zu tun haben, bevor ich meine Leute hinschicke.",
-        summary: "Erschlagt 7 Glasskorpione in der Skorpionsgrube und erkundet die Tiefe der Grube.",
-        progress: "Der Sand dort ist warm. Das sollte er nicht sein.",
-        complete: "Ein Krater aus schwarzem Glas, sagt Ihr, und darin etwas, das atmet? Dann ist sie wach. Und sie trinkt aus denselben Adern wie unsere Brunnen. Wir müssen ihr das Wasser nehmen, bevor sie uns unseres nimmt.",
+        text: "Die Skorpionsgrube also, im Südwesten. In der Nacht, als der Funke fiel, stand über ihr eine Flamme, höher als unser Torturm. Wir haben gehofft, dass er dort unten erlischt. Er ist nicht erloschen.\n\nIch schicke keinen Treiber dorthin, solange ich nicht weiß, was ihn erwartet. Erschlagt sieben Glasskorpione am Rand, dann steigt in die Tiefe der Grube und seht Euch an, was aus dem Funken geworden ist. Nur ansehen. Sterben könnt Ihr später.",
+        summary: "Tötet 7 Glasskorpione an der Skorpionsgrube im Südwesten und erkundet die Tiefe der Grube.",
+        progress: "Wenn Euch der Sand durch die Sohlen brennt, seid Ihr richtig.",
+        complete: "Ein Kessel aus schwarzem Glas, und mittendrin ein Leib, der sich hebt und senkt. Sie liegt auf dem Funken wie eine Glucke. Und an der Kraterwand Körbe und Hacken mit einer schwarzen Hand darauf? Dann wartet der Rußkult nur, bis sie ihn ausgebrütet hat. Wir müssen schneller sein als beide.",
         objs: &[
             Obj::Kill { enemies: &[GlassScorpion], count: 7, label: "Glasskorpione erschlagen" },
             Obj::Explore { x: 150.0, z: 960.0, radius: 12.0, label: "Tiefe der Grube erkundet" },
         ],
         area: area(150.0, 945.0, 30.0),
-        ..q(Q::ScorpionPit, "Die Skorpionsgrube", 36, Desert, Npc::Zahra, Npc::Zahra)
+        ..q(Q::ScorpionPit, "Wo der Funke fiel", 36, Desert, Npc::Zahra, Npc::Zahra)
     },
     QuestDef {
         prereq: &[Q::GlassMirrors], gold: 570, xp_mult: 0.4, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Trinket, Slot::Neck, Slot::Ring]), excludes: &[Q::WormHunt],
-        text: "Kasim will die Sandwürmer jagen. Kasim will alles jagen, was größer ist als er. Aber die Würmer sind älter als Sengmark – sie haben die Dünen gegraben, auf denen wir wohnen. Toll sind sie nur, weil die Königin singt und das Glas im Sand mitschwingt.\n\nIch habe drei Klanggläser geblasen. Stellt sie rund um die Wurmsenke auf. Ihr Ton ist tiefer als der der Königin – die Würmer werden ihm folgen, fort von der Karawanenstraße, und vielleicht wieder schlafen.",
-        summary: "Stellt Imriks drei Klanggläser rund um die Wurmsenke auf.",
-        progress: "Wenn der Boden summt, steht still. Würmer hören mit dem Bauch.",
-        complete: "Hört Ihr das? Dieses tiefe Summen? Die Würmer ziehen nach Süden, fort von der Straße. Kein einziger tot, und die Karawanen fahren wieder. Kasim wird mich auslachen. Soll er.",
+        text: "Kasim schleift schon die Harpunen. Für ihn ist alles Beute, was sich bewegt. Aber die Sandwürmer haben hier gegraben, lange bevor jemand Sengmark einen Namen gab, und nie eine Karawane angerührt. Erst seit der Sand verglast, sind sie von Sinnen: Das Glas klirrt bei jedem Schritt, und für ein Tier, das mit dem Bauch hört, ist das ein Hammer auf dem Schädel.\n\nIch habe drei Klanggläser geblasen, dickwandig, mit tiefem Ton. Stellt sie rund um die Wurmsenke auf. Der Ton überdeckt das Klirren und lockt die Würmer in weichen Sand, weg von der Karawanenstraße.",
+        summary: "Stellt 3 Klanggläser auf den Sockeln rund um die Wurmsenke auf.",
+        progress: "Tretet leise auf. Ihr seid dort draußen der lauteste Stein im Schuh.",
+        complete: "Ich spüre es bis hierher in den Fußsohlen: Sie ziehen ab, nach Süden, in den weichen Sand. Kein Tropfen Blut, und die Straße ist frei. Kasim wird sagen, ich hätte ihm das Geschäft verdorben. Da hat er sogar recht.",
         objs: &[
             Obj::Use { x: 310.0, z: 995.0, verb: "Klangglas aufstellen", label: "Erstes Klangglas aufgestellt", look: SpotLook::GlassPlinth },
             Obj::Use { x: 375.0, z: 955.0, verb: "Klangglas aufstellen", label: "Zweites Klangglas aufgestellt", look: SpotLook::GlassPlinth },
             Obj::Use { x: 335.0, z: 925.0, verb: "Klangglas aufstellen", label: "Drittes Klangglas aufgestellt", look: SpotLook::GlassPlinth },
         ],
         area: area(340.0, 960.0, 40.0),
-        ..q(Q::LureWorms, "Das Lied der Würmer", 36, Desert, Npc::Imrik, Npc::Imrik)
+        ..q(Q::LureWorms, "Ein tieferer Ton", 36, Desert, Npc::Imrik, Npc::Imrik)
     },
     QuestDef {
         prereq: &[Q::Shardclaw], gold: 570, xp_mult: 0.4, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Shoulders]), excludes: &[Q::LureWorms],
-        text: "Imrik will den Würmern vorsingen. Mit Glas! Die Würmer fressen Karawanen, Freund, und sie hören nicht wegen eines Liedes damit auf. Ihre Zähne aber – Wurmzahn schneidet Glas, Stein und Stahl, und er wird nie stumpf.\n\nErlegt fünf Sandwürmer in der Wurmsenke und bringt mir drei Zähne. Dann ist die Straße frei, und ich habe Arbeit für ein Jahr.",
-        summary: "Erlegt 5 Sandwürmer in der Wurmsenke und bringt Kasim 3 Wurmzähne.",
-        progress: "Wenn der Sand sich hebt, springt. Nicht zur Seite – nach hinten.",
-        complete: "Drei Zähne, lang wie Dolche! Imrik redet nicht mehr mit mir, aber das ist er gewohnt. Und Ihr bekommt die erste Klinge, die ich damit schneide.",
+        text: "Imrik will den Sandwürmern etwas vorklimpern. Schön. Währenddessen fehlt seit dem Neumond der dritte Wagenzug, und von den Fuhrleuten hat man nur die Stiefel gefunden. Ein Tier, das einmal Ochsen gefressen hat, geht nicht zurück zu Käfern.\n\nGeht in die Wurmsenke und erlegt fünf Sandwürmer. Und bringt mir drei Wurmzähne mit: Die ritzen sogar das neue Wüstenglas, und ich brauche Werkzeug, das daran nicht stumpf wird.",
+        summary: "Tötet 5 Sandwürmer in der Wurmsenke und nehmt ihnen 3 Wurmzähne für Kasim ab.",
+        progress: "Bleibt in Bewegung. Wer stehen bleibt, steht bald im Maul.",
+        complete: "Drei Zähne, sauber aus dem Kiefer. Damit schneide ich Wüstenglas wie Käse. Imrik schaut mich an, als hätte ich seine Katze erschlagen. Das gibt sich, sobald er das erste Werkzeug von mir braucht.",
         objs: &[
             Obj::Kill { enemies: &[SandWorm], count: 5, label: "Sandwürmer erlegt" },
             Obj::Collect { key: "q_wormtooth", name: "Wurmzahn", glyph: Glyph::Bone, count: 3, from: &[SandWorm], chance: 0.6 },
         ],
         area: area(340.0, 965.0, 28.0),
-        ..q(Q::WormHunt, "Wurmzähne", 36, Desert, Npc::Kasim, Npc::Kasim)
+        ..q(Q::WormHunt, "Harpunen statt Glockenspiel", 36, Desert, Npc::Kasim, Npc::Kasim)
     },
     QuestDef {
         prereq: &[Q::ScorpionPit], story: true, gold: 600, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Shoulders, Slot::Hands, Slot::Feet]),
-        text: "Die Königin trinkt aus den Adern unter der Wüste. Der älteste Brunnen von allen liegt südlich der Stadt, in den Ruinen von Alt-Sengmark – dort, wo die Adern zusammenlaufen. Imrik hat aus den Giftblasen ein Gegenglas geschmolzen. Wenn es im Brunnen versinkt, wird ihr Wasser bitter.\n\nAber in den Ruinen hausen die Sandghule, die Toten von Alt-Sengmark, und sie hassen alles, was warm ist. Versenkt das Gegenglas im Brunnen und haltet ihn, bis es ganz versunken ist.",
-        summary: "Versenkt Imriks Gegenglas im alten Brunnen von Alt-Sengmark und haltet ihn gegen 3 Wellen Sandghule.",
-        progress: "Das Gegenglas sinkt langsam. Langsamer, als einem lieb ist.",
-        complete: "Imrik sagt, das Glas ist ganz versunken, und die Adern schmecken jetzt nach seinem Gift statt nach ihrem. Die Königin wird durstig werden. Und wütend.",
+        text: "Imrik hat die halbe Nacht über den Giftblasen gesessen. Die Glaskönigin säuft die Wasseradern leer und gibt ihr Glas zurück; daher das Glitzern in unseren Bechern. Aus dem Gift hat er ein Gegenglas geschmolzen, einen Klumpen, der ihr das Wasser vergällt.\n\nAlle Adern laufen südlich der Stadt zusammen, unter dem alten Brunnen in den Ruinen von Alt-Sengmark. Die Toten dort liegen schlecht, seit die Glut absackte. Versenkt das Gegenglas im Brunnen und bleibt, bis es am Grund ist. Die Sandghule kommen, sobald sie Eure Wärme spüren.",
+        summary: "Versenkt das Gegenglas im alten Brunnen von Alt-Sengmark im Süden und wehrt 3 Wellen Sandghule ab.",
+        progress: "Der Klumpen braucht seine Zeit bis zum Grund. Die Ghule lassen Euch keine.",
+        complete: "Imrik hat am Stadtbrunnen gekostet und das Gesicht verzogen: sein Gift, nicht mehr ihr Glas. Jetzt sitzt sie da unten auf ihrem Funken und hat nichts zu trinken. Ein durstiges Tier bleibt nicht in seinem Loch.",
         objs: &[
             Obj::Use { x: 260.0, z: 940.0, verb: "Gegenglas versenken", label: "Gegenglas versenkt", look: SpotLook::AncientWell },
             Obj::Defend { x: 260.0, z: 940.0, radius: 14.0, foes: &[DesertGhoul], waves: 3, label: "Alter Brunnen gehalten", guard: Guarded::SandmarkRuins },
         ],
         area: area(260.0, 940.0, 20.0),
-        ..q(Q::GhoulWell, "Der Brunnen der Toten", 37, Desert, Npc::Zahra, Npc::Zahra)
+        ..q(Q::GhoulWell, "Die Adern unter Alt-Sengmark", 37, Desert, Npc::Zahra, Npc::Zahra)
     },
     QuestDef {
         prereq: &[Q::GhoulWell], story: true, gold: 1500, xp_mult: 1.3, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::Chest, Slot::MainHand, Slot::Trinket]),
-        text: "Sie ist durstig, und sie kommt herauf. Die Späher sagen, der Krater in der Skorpionsgrube glüht wie ein Ofen. Wenn sie aus der Grube kriecht, frisst sie Sengmark – Brunnen, Mauern, Menschen.\n\nGeht ihr entgegen, Glutgeweckter. Ihr Panzer ist Glas, härter als Stahl, und ihr Stachel trägt das Gift, das unsere Brunnen verdorben hat. Wenn sie sich eingräbt, achtet auf den Sand. Bringt mir die Wüste zurück.",
-        summary: "Erschlagt die Glaskönigin in ihrem Krater bei der Skorpionsgrube.",
-        progress: "Der Sand bebt, wenn sie atmet.",
-        complete: "Sie ist tot. Die Brunnen klären sich, und Imrik sagt, er hört das Glas nicht mehr singen. Und Ihr – drei Funken jetzt, Glutgeweckter. Ich sehe sie durch Eure Haut schimmern wie Kerzen hinter Pergament.",
+        text: "Die Späher sind im Laufschritt zurückgekommen. Über der Skorpionsgrube steht wieder eine Flamme, und der Krater wirft Blasen. Sie gräbt sich nach oben. Erreicht sie Sengmark, bleibt davon kein Zelt stehen.\n\nGeht hinunter in ihren Krater, ehe sie heraus ist. Ihr Stachel trägt das Gift, das wir getrunken haben. Verschwindet sie im Boden, dann schaut auf den Sand unter Euren Füßen. Und lasst den Funken nicht liegen, Glutgeweckter – die Rußigen halten ihre Körbe schon bereit.",
+        summary: "Tötet die Glaskönigin in ihrem Krater in der Skorpionsgrube.",
+        progress: "Die Becher auf meinem Tisch klirren. Sie gräbt.",
+        complete: "Der Krater ist dunkel, und Imrik hat Brunnenwasser getrunken, ohne zu fluchen. Der Funke sitzt jetzt in Euch, ich sehe es an Euren Händen. Besser dort als in einem Korb der Rußigen. Aber gebt acht: Mehr Glut, als ein Leib tragen sollte, hat schon Bessere verrußt.",
         objs: &[Obj::Kill { enemies: &[GlassQueen], count: 1, label: "Glaskönigin erschlagen" }],
         area: area(140.0, 1000.0, 18.0),
-        ..q(Q::GlassQueen, "Die Glaskönigin", 37, Desert, Npc::Zahra, Npc::Zahra)
+        ..q(Q::GlassQueen, "Durst", 37, Desert, Npc::Zahra, Npc::Zahra)
     },
     QuestDef {
         prereq: &[Q::GlassQueen], story: true, gold: 320, xp_mult: 0.2,
-        text: "In Ossrics Briefen, in Naylas Glutsamen, im Krater der Königin – überall dasselbe Zeichen: eine Schwinge. Und Ihr wisst, wo eine Schwinge lebt, die Feuer frisst. Im Lindwurmgrat, gleich neben der Steppe, aus der Ihr gekommen seid.\n\nDrachenjägerin Vaska hält dort Wurmhort, seit zwanzig Jahren, gegen Glutschwinge und alles, was ihr dient. Geht zu ihr. Rasuls Wagen bringen Euch bis Funkenwacht, von dort ist es ein kurzer Ritt nach Osten. Nehmt Wasser mit – und unseren Dank. Sengmark vergisst nicht, wer ihm die Brunnen zurückgegeben hat.",
-        summary: "Reist in den Lindwurmgrat und sprecht mit Drachenjägerin Vaska in Wurmhort.",
+        text: "Meine Treiber haben die Körbe aus dem Krater durchgesehen. Leer, aber innen verglast: Darin wurde schon Glut getragen. Und auf jedem dieselbe Marke neben der schwarzen Hand, ein eingebrannter Flügel. Der Rußkult sammelt die Funken ein, die über das Land geflogen sind, und er bringt sie alle an einen Ort.\n\nIch kenne nur einen, zu dem ein Flügel passt: den Lindwurmgrat, gleich östlich der Funkensteppe. In Wurmhort wacht Drachenjägerin Vaska seit zwanzig Jahren über den Kamm. Rasuls Wagen nehmen Euch bis Funkenwacht mit, von dort ist es ein kurzer Ritt nach Osten. Sengmark hat wieder Wasser. Das vergessen wir Euch nicht.",
+        summary: "Reist zum Lindwurmgrat östlich der Funkensteppe und sucht Drachenjägerin Vaska in Wurmhort auf.",
         progress: "",
-        complete: "Drei Funken in einem Körper. Ich spüre die Hitze bis hierher, Glutgeweckter. Glutschwinge wird Euch über den ganzen Kamm riechen. Gut – dann müssen wir sie nicht suchen.",
+        complete: "Aus Sengmark, mit einem Funken im Leib? Dann seid Ihr der Erste, der Glut hier heraufträgt und kein Korbträger des Kults ist. Ihre Körbe gehen alle zum Gipfel, zu Brandschwinge. Sie hat geschlafen, seit die Glut jung war. Jetzt füttern sie sie wach.",
         objs: &[Obj::Talk { npc: Npc::Vaska, label: "Mit Drachenjägerin Vaska gesprochen" }],
         area: area(250.0, -800.0, 12.0),
-        ..q(Q::ToDrachenhort, "Das Zeichen der Schwinge", 37, Desert, Npc::Zahra, Npc::Vaska)
+        ..q(Q::ToDrachenhort, "Körbe nach Norden", 37, Desert, Npc::Zahra, Npc::Vaska)
     },
     // ==================================================================== Drachenkamm (37–40)
     QuestDef {
         prereq: &[Q::ToDrachenhort], story: true, gold: 540, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Feet, Slot::Hands, Slot::Legs]),
-        text: "Wenn Glutschwinge fliegt, sieht man sie nicht – man sieht ihren Schatten, und dann ist es zu spät. Darum haben wir Wachfeuer auf dem Kamm südwestlich der Feste: Wer sie brennen sieht, weiß, dass sie kommt, und läuft.\n\nDie Roten – ihr Kult – haben sie gelöscht, alle vier, in einer einzigen Nacht. Entzündet sie wieder. Ich will nicht im Dunkeln stehen, wenn sie kommt.",
-        summary: "Entzündet die 4 Wachfeuer auf dem Kamm südwestlich von Wurmhort.",
-        progress: "Vier Feuer. Ohne sie sind wir blind.",
-        complete: "Ich sehe sie von der Mauer aus – vier Feuer auf dem Kamm. Zum ersten Mal seit einer Woche schlafe ich heute vielleicht.",
+        text: "Seit die Rußigen sie füttern, fliegt Brandschwinge wieder. Nur nachts, nur kurz. Aber wo sie landet, steht am Morgen kein Hof mehr. Dafür haben wir die Wachfeuer auf dem Kamm südwestlich der Feste: Brennen sie, sieht man ihren Umriss davor, und die Dörfer haben Zeit für die Keller.\n\nVorgestern haben ihre Leute alle vier gelöscht. Zündet sie wieder an. Ich habe niemanden mehr, den ich dort hinaufschicken kann.",
+        summary: "Entfacht die 4 erloschenen Wachfeuer auf dem Kamm südwestlich von Wurmhort neu.",
+        progress: "Solange der Kamm dunkel ist, schläft in Wurmhort keiner im Bett.",
+        complete: "Alle vier, ich habe sie von der Mauer aus gezählt. Die Dörfer wissen jetzt wieder, wann sie rennen müssen. Wenig genug, aber mehr als gestern.",
         objs: &[Obj::Gather { node: NodeKind::SignalFire, count: 4, label: "Wachfeuer entzündet" }],
         area: area(170.0, -740.0, 35.0),
-        ..q(Q::RidgeBeacons, "Wachfeuer am Kamm", 37, Dragon, Npc::Vaska, Npc::Vaska)
+        ..q(Q::RidgeBeacons, "Vier Feuer gegen die Nacht", 37, Dragon, Npc::Vaska, Npc::Vaska)
     },
     QuestDef {
         prereq: &[Q::ToDrachenhort], gold: 340, xp_mult: 0.25,
-        text: "Wachtmeister Rurik hält die Trollbrücke im Westen, mit vier Mann und einem Hund. Gestern kam sein Hund allein zurück, mit einem Zettel am Halsband: ‚Pech und Seile, schnell. Die Aschentrolle kommen.‘\n\nIch habe alles aufgeladen. Nehmt das schnellste Pferd, das wir haben, und reitet. Rurik ist stur, aber nicht dumm – er hält aus, solange er kann. Nicht länger.",
-        summary: "Bringt Wachtmeister Rurik an der Trollbrücke Pech und Seile, ehe die Aschentrolle angreifen.",
+        text: "Kennt Ihr Ruriks Hund? Grau, ein Ohr, bissig. Er stand heute früh vor meinem Stall, allein, und am Halsband hing ein Fetzen Leder, mit Kohle beschrieben: ‚Aschentrolle am Hang. Pech. Seile. Gleich.‘ Wachtmeister Rurik bittet sonst nie um etwas.\n\nEr hält die Trollbrücke im Westen, mit vier Mann. Meine Gespanne brauchen dafür den halben Tag, so viel Zeit hat er nicht. Das Bündel ist verschnürt. Nehmt es und eilt, so schnell Ihr könnt.",
+        summary: "Bringt Pech und Seile rechtzeitig zu Wachtmeister Rurik an der Trollbrücke im Westen.",
         progress: "",
-        complete: "Pech und Seile! Und ein Glutgeweckter obendrauf. Elin hat sich selbst übertroffen. Gerade rechtzeitig – hört Ihr das Grollen? Das sind sie.",
+        complete: "Elin schickt mir einen Glutgeweckten als Packesel. Soll mir recht sein. Das Pech dorthin, die Seile zu den Pfeilern. Und bleibt gleich hier – was da den Hang herunterpoltert, ist kein Steinschlag.",
         objs: &[Obj::Courier { x: 75.0, z: -870.0, radius: 10.0, secs: 65.0, label: "Rechtzeitig an der Trollbrücke", to: Waiting::BridgeWatch }],
         area: area(75.0, -870.0, 12.0),
-        ..q(Q::RideToBridge, "Pech und Seile", 37, Dragon, Npc::Elin, Npc::Rurik)
+        ..q(Q::RideToBridge, "Der Hund kam allein", 37, Dragon, Npc::Elin, Npc::Rurik)
     },
     QuestDef {
         prereq: &[Q::RideToBridge], gold: 560, xp_mult: 0.45, reward: Reward::Choice(&[Slot::Shoulders, Slot::Chest, Slot::Legs]),
-        text: "Die Aschentrolle wollen die Brücke einreißen. Nicht, um hinüberzukommen – Trolle schwimmen nicht, und springen tun sie auch nicht. Sie wollen, dass niemand hinüberkommt. Jemand hat ihnen gesagt, dass die Straße zu bleiben soll.\n\nStützt die zwei Pfeiler ab, an denen sie schon gerüttelt haben, und erschlagt sechs von ihnen. Meine Männer halten Euch den Rücken frei. Soweit vier Mann einem den Rücken freihalten können.",
-        summary: "Stützt die zwei Pfeiler der Trollbrücke ab und erschlagt 6 Aschentrolle.",
-        progress: "Wenn ein Troll die Faust hebt, ist es zu spät zum Ausweichen. Weicht vorher aus.",
-        complete: "Die Pfeiler stehen, und die Trolle liegen. Die Brücke hält – und die Straße nach Wurmhort bleibt offen. Wer immer den Trollen das eingeflüstert hat, wird sich ärgern.",
+        text: "Zwanzig Jahre stehe ich an dieser Brücke, und nie hat ein Aschentroll sie auch nur angesehen. Die hocken oben in ihren Löchern und fressen Schlacke. Jetzt kommen sie jede Nacht herunter und rütteln an den Pfeilern, immer an denselben zwei. Ein Troll hat keinen Plan. Also hat ihn ein anderer: Fällt die Brücke, kommt von Westen keine Hilfe mehr nach Wurmhort.\n\nStützt die beiden Pfeiler ab, den westlichen und den östlichen. Und erschlagt sechs Aschentrolle, damit der Rest sich an die Schlacke erinnert.",
+        summary: "Stützt die 2 angeschlagenen Pfeiler der Trollbrücke ab und tötet 6 Aschentrolle.",
+        progress: "Ein Troll holt lange aus. Nutzt die Zeit.",
+        complete: "Die Pfeiler halten, ich bin selbst darauf herumgesprungen. Einer der Trolle hatte einen Beutel am Gürtel, voll Glutbrocken. Lohn, schätze ich. Jemand bezahlt sie in Wärme. Sagt das Vaska.",
         objs: &[
             Obj::Use { x: 110.0, z: -890.0, verb: "Pfeiler abstützen", label: "Westpfeiler abgestützt", look: SpotLook::BridgePillar },
             Obj::Use { x: 130.0, z: -910.0, verb: "Pfeiler abstützen", label: "Ostpfeiler abgestützt", look: SpotLook::BridgePillar },
             Obj::Kill { enemies: &[AshTroll], count: 6, label: "Aschentrolle erschlagen" },
         ],
         area: area(120.0, -900.0, 30.0),
-        ..q(Q::AshTrolls, "Die Trollbrücke", 38, Dragon, Npc::Rurik, Npc::Rurik)
+        ..q(Q::AshTrolls, "Was Trolle nicht von selbst tun", 38, Dragon, Npc::Rurik, Npc::Rurik)
     },
     QuestDef {
         prereq: &[Q::RidgeBeacons], story: true, gold: 640, xp_mult: 0.55, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Chest, Slot::Shoulders]),
-        text: "Die Roten, wie wir sie nennen – der Kult der Schwinge – haben ihr Lager östlich der Feste aufgeschlagen, keine Meile vor unseren Mauern. Sie beten zu Glutschwinge, sie füttern sie, und sie bringen ihr, was sie in allen vier Ländern zusammenstehlen.\n\nGeht hin. Erschlagt sechs von ihnen und nehmt ihren Anführern die Befehle ab. Ich will wissen, was sie über Euch wissen.",
-        summary: "Erschlagt 6 Drachenkultisten im Lager östlich der Feste und erbeutet 3 Kultbefehle.",
-        progress: "Sie werfen Feuer. Drachenfeuer. Lasst Euch nicht anzünden.",
-        complete: "‚Der Glutgeweckte kommt mit drei Funken. Lasst ihn kommen. Wenn er die Schwinge erreicht, ist die Ernte vollständig.‘ Sie wollen nicht, dass Ihr sie aufhaltet, Glutgeweckter. Sie wollen, dass Ihr zu ihr kommt. Ihr seid die letzte Ernte.",
+        text: "Anderswo gräbt der Rußkult heimlich. Hier schlägt er sein Lager östlich der Feste auf, keine Meile vor meiner Mauer. Drachenkultisten nennen wir sie, weil sie Brandschwinge anbeten wie andere den Herd. Jeder Funke, den sie im Land auflesen, geht durch dieses Lager hinauf zum Gipfel.\n\nGeht hinein und erschlagt sechs von ihnen. Manche tragen Schriftrollen am Gürtel; drei Kultbefehle will ich auf meinem Tisch sehen.",
+        summary: "Tötet 6 Drachenkultisten im Lager östlich von Wurmhort und erbeutet 3 Kultbefehle.",
+        progress: "Sie schleudern Flammen aus der bloßen Hand. Steht nie lange still.",
+        complete: "Hört zu, das steht in allen dreien: ‚Der Glutgeweckte trägt den Funken aus der Wüste. Haltet ihn nicht auf. Er bringt ihn selbst zum Gipfel.‘ Sie sparen sich den Korb, versteht Ihr? Der Träger seid Ihr.",
         objs: &[
             Obj::Kill { enemies: &[DragonCultist], count: 6, label: "Drachenkultisten erschlagen" },
             Obj::Collect { key: "q_cultorder", name: "Kultbefehl", glyph: Glyph::Scroll, count: 3, from: &[DragonCultist], chance: 0.5 },
         ],
         area: area(430.0, -790.0, 30.0),
-        ..q(Q::CultCamp, "Das Lager der Roten", 38, Dragon, Npc::Vaska, Npc::Vaska)
+        ..q(Q::CultCamp, "Eine Meile vor der Mauer", 38, Dragon, Npc::Vaska, Npc::Vaska)
     },
     QuestDef {
         prereq: &[Q::ToDrachenhort], gold: 480, xp_mult: 0.3, reward: Reward::Potions(8),
-        text: "Wisst Ihr, was gegen Drachenbrand hilft? Frostbier. Innen und außen. Man trinkt die Hälfte und kippt den Rest auf die Brandblasen – oder umgekehrt, je nachdem, wie schlimm es ist.\n\nDafür brauche ich Frostlotus. Der wächst am Hang östlich der Feste, wo das Schmelzwasser herunterkommt – das einzig Kalte im ganzen Kamm. Fünf Blüten, und der erste Krug geht auf mich.",
-        summary: "Sammelt 5 Frostlotusblüten am Hang östlich von Wurmhort.",
-        progress: "Kalt muss er sein. Wenn er warm ist, ist er welk.",
-        complete: "Fünf Blüten, frisch wie ein Wintermorgen! Das Frostbier gärt bis morgen. Bis dahin nehmt die hier – gegen Brandblasen, falls Ihr nicht warten könnt.",
-        objs: &[Obj::Gather { node: NodeKind::Frostlotus, count: 5, label: "Frostlotus gesammelt" }],
+        text: "Auf dem Lindwurmgrat verbrennt sich jeder früher oder später: am Fels, am Wind, an dem, was fliegt. Dagegen hat schon meine Mutter Frostbier gebraut. Die halbe Besatzung hat Blasen an den Händen, seit die Brut ausschwärmt, und mein Keller ist leer.\n\nIch brauche Frostlotus. Er wächst am Hang östlich der Feste, wo das Schmelzwasser herabläuft; der letzte Fleck am Kamm, der noch nicht warm geworden ist. Fünf Blüten reichen für einen Sud.",
+        summary: "Pflückt 5 Blüten Frostlotus am Hang östlich von Wurmhort, wo das Schmelzwasser herabläuft.",
+        progress: "Tragt sie im Schatten. Eure Hände sind wärmer als die anderer Leute.",
+        complete: "Fünf Stück, und noch Reif an den Blättern. Bis morgen ist der Sud so weit: der halbe Krug in den Mann, die andere Hälfte auf die Blasen. Setzt Euch, Ihr seht aus, als könntet Ihr beides brauchen.",
+        objs: &[Obj::Gather { node: NodeKind::Frostlotus, count: 5, label: "Frostlotus gepflückt" }],
         area: area(380.0, -840.0, 30.0),
-        ..q(Q::FrostAle, "Frostbier", 38, Dragon, Npc::Bolgar, Npc::Bolgar)
+        ..q(Q::FrostAle, "Kalt im Krug", 38, Dragon, Npc::Bolgar, Npc::Bolgar)
     },
     QuestDef {
         prereq: &[Q::ToDrachenhort], gold: 560, xp_mult: 0.45, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::OffHand]),
-        text: "Am Aschenschlot im Osten wandern Feuergolems – Lava, die zu lange in der Sonne lag und auf die Idee kam, aufzustehen. In ihrer Brust brennt ein Glutkern, heißer als jede Esse, die ich je hatte.\n\nErschlagt fünf und bringt mir vier Kerne. Mit ihnen schmiede ich Runen, die selbst Drachenfeuer nicht schmilzt. Ihr werdet sie brauchen.",
-        summary: "Erschlagt 5 Feuergolems am Aschenschlot und bringt Darvo 4 Glutkerne.",
-        progress: "Fasst die Kerne nicht mit bloßen Händen an. Oh – Ihr könnt das? Na dann.",
-        complete: "Vier Kerne, und sie glühen noch! Meine Esse wird singen. Die erste Rune geht an Euch.",
+        text: "Am Aschenschlot im Osten kommt die Glut dem Kamm so nah wie sonst nirgends. Seit die Funken geflogen sind, steht dort die Schlacke auf und läuft herum. Feuergolems.\n\nIn jedem steckt ein Glutkern, ein Brocken, der von selbst heiß bleibt. Meine Esse frisst seit Wochen Holz, das wir nicht mehr haben. Erschlagt fünf Feuergolems und bringt mir vier Glutkerne.",
+        summary: "Tötet 5 Feuergolems am Aschenschlot im Osten und bringt Darvo 4 Glutkerne.",
+        progress: "Nehmt die Zange mit. Ach so. Ihr braucht ja keine.",
+        complete: "Vier Kerne, und keiner ist erloschen. Hört Ihr die Esse? So hat sie seit dem Winter nicht gezogen. Seht Euch an, was auf dem Amboss liegt, und nehmt, was Euch passt.",
         objs: &[
             Obj::Kill { enemies: &[FireGolem], count: 5, label: "Feuergolems erschlagen" },
             Obj::Collect { key: "q_golemcore", name: "Glutkern", glyph: Glyph::Flame, count: 4, from: &[FireGolem], chance: 0.55 },
         ],
         area: area(420.0, -900.0, 32.0),
-        ..q(Q::GolemCores, "Glutkerne", 38, Dragon, Npc::Darvo, Npc::Darvo)
+        ..q(Q::GolemCores, "Was im Schlot aufsteht", 38, Dragon, Npc::Darvo, Npc::Darvo)
     },
     QuestDef {
         prereq: &[Q::RidgeBeacons], story: true, gold: 600, xp_mult: 0.5, reward: Reward::Choice(&[Slot::Head, Slot::OffHand, Slot::Neck]),
-        text: "Ich studiere Glutschwinge seit dreißig Jahren und habe sie nie aus der Nähe gesehen. Das ist der Grund, warum ich noch lebe. Aber ihre Brut trägt ihr Feuer in den Schuppen. Die meisten Gelege hütet ihre Schwester Schwelgard tief im Bauch des Kamms, in den Brutkammern – dorthin geht niemand ohne eine ganze Gruppe. Ein paar aber liegen draußen auf dem Brutfelsen im Nordwesten, oberhalb der Trollbrücke.\n\nBringt mir von dort fünf Brutschuppen. Ich will verstehen, was sie mit den Funken macht.",
-        summary: "Sammelt 5 Brutschuppen von der Drachenbrut am Brutfelsen im Nordwesten des Kamms.",
-        progress: "Die Brut speit Feuer, lange bevor sie fliegen kann. Bedenkt das.",
-        complete: "Diese Schuppen … sie glühen mit demselben Licht wie Ihr. Versteht Ihr? Sie sammelt die Funken nicht, um sie zu hüten. Sie frisst sie. Wenn sie genug gefressen hat, wird sie selbst zu einer Weltenglut – einer zweiten Sonne, die nicht wärmt, sondern verbrennt.",
+        text: "Dreißig Jahre lese ich alles, was über Brandschwinge geschrieben steht, und es ist wenig: Sie lag schon unter dem Gipfel, als die Weltenglut jung war, und sie schlief, weil nichts sie nährte. Nun bringt ihr der Kult Funken, und ich muss wissen, was sie damit anfängt.\n\nIhre Brut aber trägt in sich, was die Alte abgibt. Die großen Gelege hütet ihre Schwester Sengrid tief in den Brutkammern, das ist kein Ort für einen allein. Doch am Brutfelsen im Nordwesten, oberhalb der Trollbrücke, sonnt sich Drachenbrut im Freien. Bringt mir von dort fünf Brutschuppen.",
+        summary: "Erbeutet 5 Brutschuppen von Drachenbrut am Brutfelsen im Nordwesten, oberhalb der Trollbrücke.",
+        progress: "Auch die Kleinsten speien schon. Haltet Euch von dem Ende fern, an dem das Maul sitzt.",
+        complete: "Seht, wie sie im Dunkeln nachglimmen. Das ist keine Drachenhitze, das ist Weltenglut, bis in die Brut hinein. Sie verwahrt die Funken nicht, sie verzehrt sie, und jeder macht sie wacher. Ist sie satt, brennt über dem Kamm ein Feuer, das nichts wärmt und alles holt.",
         objs: &[Obj::Collect { key: "q_broodscale", name: "Brutschuppe", glyph: Glyph::Shield, count: 5, from: &[DragonWhelp], chance: 0.6 }],
         area: area(70.0, -990.0, 25.0),
-        ..q(Q::DragonScales, "Schuppen der Brut", 38, Dragon, Npc::Sirion, Npc::Sirion)
+        ..q(Q::DragonScales, "Was sie mit der Glut anfängt", 38, Dragon, Npc::Sirion, Npc::Sirion)
     },
     QuestDef {
         prereq: &[Q::DragonScales], gold: 680, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Trinket, Slot::Neck, Slot::Ring]), excludes: &[Q::BurnTheBrood],
-        text: "Vaska will die Gelege am Brutfelsen zerschlagen. Ich verstehe sie. Aber eines der Eier ist kalt – noch nicht von ihrem Feuer berührt. Ein Drache, der nicht in ihrer Glut schlüpft, wäre … etwas anderes. Vielleicht ein Hüter des Kamms statt seiner Geißel.\n\nBergt dieses eine Ei und wickelt es in Glutmoos. Die Brut wird es nicht hergeben wollen – haltet sie fern, bis es sicher ist. Ich weiß, was ich verlange. Ich weiß auch, was es bedeuten könnte.",
-        summary: "Bergt das kalte Drachenei am Brutfelsen und haltet die Brut fern, bis es sicher ist.",
-        progress: "Es ist das graue Ei. Nicht das rote, nicht das schwarze. Das graue.",
-        complete: "Es ist … warm geworden in Euren Händen. Nicht heiß – warm. Vielleicht ist das ein Anfang. Vaska wird mir das nie verzeihen. Aber in hundert Jahren wird vielleicht jemand anderes mir danken.",
+        text: "Vaska lässt die Gelege am Brutfelsen zerschlagen, und ich widerspreche ihr nicht; ich habe die verbrannten Höfe auch gesehen. Aber zwischen den Gelegen liegt ein einzelnes Ei, das kalt geblieben ist. Kein Funke hat es berührt. Was daraus schlüpft, wäre ein Drache, wie es sie vor dem Kult gab: einer, der schläft und den Berg hütet.\n\nBergt dieses Ei für mich. Sobald Ihr es anhebt, kommt die Drachenbrut; haltet sie fern, bis es im Glutmoos liegt und sicher ist. Ich verlange viel, und ich kann nicht versprechen, dass ich recht behalte.",
+        summary: "Bergt das kalte Drachenei am Brutfelsen und wehrt dort 2 Wellen Drachenbrut ab.",
+        progress: "Grau wie Asche, ohne Schimmer. Ihr erkennt es daran, dass es als einziges nicht dampft.",
+        complete: "Gebt her, vorsichtig. Lauwarm, nicht mehr – das ist Eure Hand, nicht ihr Feuer. Vaska wird toben, und vielleicht zu Recht. Aber ein Kamm ganz ohne Drachen ist auch nur ein Haufen Stein.",
         objs: &[
             Obj::Use { x: 62.0, z: -1000.0, verb: "Ei bergen", label: "Kaltes Drachenei geborgen", look: SpotLook::ColdEgg },
             Obj::Defend { x: 62.0, z: -1000.0, radius: 12.0, foes: &[DragonWhelp], waves: 2, label: "Die Brut ferngehalten", guard: Guarded::BroodRock },
         ],
         area: area(65.0, -995.0, 20.0),
-        ..q(Q::LastEgg, "Das kalte Ei", 39, Dragon, Npc::Sirion, Npc::Sirion)
+        ..q(Q::LastEgg, "Das graue unter den roten", 39, Dragon, Npc::Sirion, Npc::Sirion)
     },
     QuestDef {
         prereq: &[Q::DragonScales], gold: 680, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Hands]), excludes: &[Q::LastEgg],
-        text: "Sirion will ein Ei retten. Sirion hat nie gesehen, wie eine Drachenbrut ein Dorf frisst. Ich schon. Jedes Ei auf dem Brutfelsen ist ein Drache mehr für den Kult und ein Dorf weniger für uns.\n\nZerschlagt die drei Gelege und die Brut, die sie bewacht – fünf Junge. Ohne Brut kein Heer. Ohne Heer keine Schwinge, die über die Länder fliegt.",
-        summary: "Zerschlagt die drei Gelege am Brutfelsen und erschlagt 5 Drachenbruten.",
-        progress: "Kein Mitleid. Sie haben auch keins.",
-        complete: "Erledigt. Ich weiß, was Sirion jetzt von mir denkt. Er hat das Recht dazu. Aber er wohnt hinter meinen Mauern, und die stehen noch – weil ich nie Mitleid mit Drachen hatte.",
+        text: "Sirion hat Euch von seinem kalten Ei erzählt, ich sehe es Euch an. Er hat sein Leben hinter einer Mauer gelesen. Ich habe ein Dorf am Westhang ausgegraben, nachdem ein einziger Wurf Jungtiere darüber hergefallen war. Vierzig Leute.\n\nAm Brutfelsen liegen drei Gelege. Zerschlagt sie, alle drei, und erschlagt fünf von der Drachenbrut, die darüber wacht. Was nicht schlüpft, brennt keinem das Dach ab.",
+        summary: "Zerschlagt die 3 Gelege am Brutfelsen und tötet 5 der Drachenbrut, die sie bewacht.",
+        progress: "Denkt beim Zuschlagen an Dächer, nicht an Schalen.",
+        complete: "Drei Gelege weniger. Sirion grüßt mich seit heute nicht mehr, und ich nehme es ihm nicht übel. Einer muss der sein, der es tut, damit der andere es bedauern kann.",
         objs: &[
             Obj::Use { x: 52.0, z: -985.0, verb: "Gelege zerschlagen", label: "Erstes Gelege zerschlagen", look: SpotLook::DragonClutch },
             Obj::Use { x: 80.0, z: -1002.0, verb: "Gelege zerschlagen", label: "Zweites Gelege zerschlagen", look: SpotLook::DragonClutch },
@@ -2273,125 +2273,125 @@ pub static QUESTS: &[QuestDef] = &[
             Obj::Kill { enemies: &[DragonWhelp], count: 5, label: "Drachenbruten erschlagen" },
         ],
         area: area(70.0, -990.0, 25.0),
-        ..q(Q::BurnTheBrood, "Keine Brut für die Schwinge", 39, Dragon, Npc::Vaska, Npc::Vaska)
+        ..q(Q::BurnTheBrood, "Ein Dach je Ei", 39, Dragon, Npc::Vaska, Npc::Vaska)
     },
     QuestDef {
         prereq: &[Q::DragonScales], story: true, gold: 700, xp_mult: 0.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Chest]),
-        text: "Sirion sagt, ihre Schuppen sind aus demselben Feuer wie Eure Funken. Dann schneidet nur eine Klinge hindurch, die in diesem Feuer gehärtet wurde: im Aschenschlot, wo der Kamm selbst glüht. So haben es die alten Drachentöter gemacht, sagen die Lieder.\n\nBringt mir vier Brocken Mondsilber aus dem Felsen nördlich der Feste. Ich schmiede die Klinge. Aber härten müsst Ihr sie selbst – im Schlot, mit Eurer Hand. Mir verbrennt er die Finger.",
-        summary: "Baut 4 Brocken Mondsilber nördlich der Feste ab und härtet die Drachentöterklinge im Aschenschlot.",
-        progress: "Kein Erz, keine Klinge. Keine Klinge, kein toter Drache.",
-        complete: "Seht Ihr den Schimmer auf der Schneide? Rot wie ihre Schuppen. Diese Klinge wird sie spüren. Nehmt sie – oder etwas, das Euch besser in der Hand liegt. Die Rune ist dieselbe.",
+        text: "Sirion war hier, mit Euren Schuppen. Weltenglut im Panzer, sagt er. Dann könnt Ihr Stahl an ihr zerschlagen, bis Euch der Arm abfällt. Mein Großvater wusste noch, was die alten Jäger wussten: Durch Glut schneidet nur, was in Glut gehärtet ist. Und meine Esse ist dafür ein Kerzenstummel.\n\nIm Felsen nördlich der Feste stehen Mondsilberadern. Brecht mir vier Brocken heraus, dann schmiede ich die Klinge. Härten müsst Ihr sie selbst, im Aschenschlot, wo der Kamm offen glüht. Ein gewöhnlicher Mann lässt dabei die Hand im Schlot.",
+        summary: "Baut 4 Brocken Mondsilber im Felsen nördlich von Wurmhort ab und härtet die Klinge im Aschenschlot.",
+        progress: "Mondsilber ist das Helle im Fels. Das Graue ist nur Fels.",
+        complete: "Zeigt her. Die Schneide hat die Farbe angenommen, seht Ihr, wie Abendglut. So ist seit drei Generationen keine Klinge mehr gehärtet worden. Tragt sie, oder nehmt etwas, das Euch besser liegt; die Härtung gebe ich Euch so oder so mit.",
         objs: &[
             Obj::Gather { node: NodeKind::MoonsilverVein, count: 4, label: "Mondsilber abgebaut" },
             Obj::Use { x: 430.0, z: -905.0, verb: "Klinge härten", label: "Klinge im Aschenschlot gehärtet", look: SpotLook::AshVent },
         ],
         area: area(345.0, -910.0, 60.0),
-        ..q(Q::SlayerBlade, "Die Klinge der Drachentöter", 39, Dragon, Npc::Darvo, Npc::Darvo)
+        ..q(Q::SlayerBlade, "In ihrem eigenen Feuer", 39, Dragon, Npc::Darvo, Npc::Darvo)
     },
     QuestDef {
         prereq: &[Q::CultCamp], story: true, gold: 720, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Legs, Slot::Feet]),
-        text: "Die Befehle tragen alle dieselbe Unterschrift: Kaldrak, Stimme der Schwinge. Er führt die Roten im Feld, und er spricht mit ihr, sagt man. Gepredigt wird oben in der Kultfeste am Hang, wo Erzpriester Ashkar sitzt – aber nachts steht Kaldrak am Opferstein bei ihrem zweiten Lager, westlich ihres Horts, und ruft sie bei ihrem Namen.\n\nNehmt ihr die Stimme. Ohne Kaldrak wissen die Roten nicht, was sie tun sollen – und Glutschwinge weiß nicht, wann Ihr kommt.",
-        summary: "Bringt Kaldrak, die Stimme der Schwinge, am Opferstein zum Schweigen.",
-        progress: "Er ruft Drachenfeuer. Steht nicht dort, wo es hinfällt.",
-        complete: "Kaldrak ist tot? Dann schreit der Kult jetzt ohne Stimme. Aber Glutschwinge … sie hat es gespürt. Seht Ihr den Rauch über dem Hort? Sie ist wach. Und sie kommt.",
+        text: "Unter jedem der Befehle steht derselbe Name: Kaldrak, Stimme der Schwinge. Früher war er Steiger in einer Grube, die kalt wurde; heute führt er die Drachenkultisten im Feld. Oben in der Brandfeste am Hang predigt Erzpriester Orvash, aber der kommt nicht vor die Tür. Kaldrak schon. Jede Nacht steht er am Opferstein bei ihrem zweiten Lager, westlich des Horts, und ruft Brandschwinge, damit sie weiß, dass neues Futter kommt.\n\nSorgt dafür, dass er nicht mehr ruft. Ohne ihn erfährt sie nicht, wann Ihr den Berg betretet.",
+        summary: "Tötet Kaldrak, Stimme der Schwinge, am Opferstein westlich von Brandschwinges Hort.",
+        progress: "Wo er hinzeigt, schlägt Feuer ein. Achtet auf seine Hand, nicht auf sein Gerede.",
+        complete: "Kaldrak ruft nicht mehr. Gut. Aber schaut zum Gipfel: Der Rauch steht dort dicker als je zuvor. Sie hat gemerkt, dass ihre Stimme fehlt. Ein Tier, dem man den Napf wegnimmt, steht auf und sucht selbst.",
         objs: &[Obj::Hunt { en: DragonCultist, name: "Kaldrak, Stimme der Schwinge", x: 165.0, z: -985.0, label: "Kaldrak zum Schweigen gebracht" }],
         area: area(170.0, -975.0, 22.0),
-        ..q(Q::VoiceOfTheWing, "Die Stimme der Schwinge", 39, Dragon, Npc::Vaska, Npc::Vaska)
+        ..q(Q::VoiceOfTheWing, "Der sie beim Namen ruft", 39, Dragon, Npc::Vaska, Npc::Vaska)
     },
     QuestDef {
         prereq: &[Q::VoiceOfTheWing, Q::SlayerBlade], story: true, gold: 760, xp_mult: 0.8, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Shoulders, Slot::Chest, Slot::Hands]),
-        text: "Sie schickt ihre Brut und ihre Roten gegen die Feste – alles, was sie hat, bevor sie selbst kommt. Die Wachfeuer brennen, Glutgeweckter. Wir sehen sie kommen, von Norden, vom Hort herab.\n\nHaltet den Vorposten am Nordhang. Vier Wellen, vielleicht mehr. Fällt er, stehen sie an unseren Mauern. Hält er, steht nur noch eine zwischen uns und dem Morgen.",
-        summary: "Haltet den Vorposten am Nordhang von Wurmhort gegen 4 Wellen aus Brut und Kultisten.",
-        progress: "Hört Ihr die Schwingen? Das sind die Jungen. Die Alte ist lauter.",
-        complete: "Der Vorposten steht, und vor ihm liegt ihr halbes Heer. Jetzt ist sie allein, Glutgeweckter. Allein und hungrig. Und Ihr tragt, wonach sie hungert.",
+        text: "Die Wachfeuer flackern, alle vier, und vor ihnen ziehen Umrisse vorbei. Von Norden kommen sie, vom Hort herab: Drachenbrut in der Luft, Drachenkultisten zu Fuß. Brandschwinge wirft uns entgegen, was ihr gehört, bevor sie selbst die Schwingen hebt.\n\nIch brauche Euch am Vorposten am Nordhang. Meine Späher zählen vier Wellen. Bricht der Vorposten, stehen sie an der Mauer, und die ist für Trolle gebaut, nicht für Flügel. Haltet ihn.",
+        summary: "Verteidigt den Vorposten am Nordhang von Wurmhort gegen 4 Wellen Drachenbrut und Drachenkultisten.",
+        progress: "Das Rauschen über Euch ist die Brut. Wäre es die Alte, würdet Ihr nichts mehr hören.",
+        complete: "Vier Wellen, und der Vorposten steht noch. Am Hang liegt, was sie hatte. Jetzt sitzt sie allein auf ihrem Gipfel, halb wach und ganz hungrig, und das Einzige, was sie noch satt macht, steht vor mir.",
         objs: &[Obj::Defend { x: 320.0, z: -885.0, radius: 16.0, foes: &[DragonWhelp, DragonCultist], waves: 4, label: "Vorposten gehalten", guard: Guarded::Outpost }],
         area: area(320.0, -885.0, 22.0),
-        ..q(Q::NightOfWings, "Die Nacht der Schwingen", 39, Dragon, Npc::Vaska, Npc::Vaska)
+        ..q(Q::NightOfWings, "Alles, was sie hat", 39, Dragon, Npc::Vaska, Npc::Vaska)
     },
     QuestDef {
         prereq: &[Q::NightOfWings], story: true, gold: 3000, xp_mult: 1.8, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Head, Slot::Chest]),
-        text: "Glutschwinge. Sie war alt, als die Weltenglut noch jung war, und sie hat jeden Drachentöter überlebt, der zu ihr hinaufstieg – meinen Vater auch. Jetzt will sie die letzten Funken: die in Euch. Bekommt sie sie, wird sie eine zweite Sonne über Ascharon, und keine Krone und kein Turm hält sie dann noch auf.\n\nSie wartet in ihrem Hort auf dem Gipfel nördlich der Feste. Sie speit Feuer, sie ruft ihre Brut, und wenn sie die Schwingen hebt, brennt der Boden. Nehmt Darvos Klinge. Nehmt Euren Mut. Und kommt zurück.",
-        summary: "Erschlagt Glutschwinge, die Herrin des Kamms, in ihrem Hort.",
-        progress: "Der Gipfel raucht. Sie wartet auf Euch.",
-        complete: "Sie ist gefallen. Glutschwinge ist gefallen! Und seht – die Funken. Sie steigen aus Euch auf, alle drei, und aus ihr hundert mehr, und ziehen nach Süden, zum Schwelsee, heim zur Weltenglut. Ganz Ascharon wird heute Nacht heller schlafen. Ihr habt die verstreuten Funken heimgebracht, Glutgeweckter. Das hat vor Euch noch keiner vollbracht.",
-        objs: &[Obj::Kill { enemies: &[Glutschwinge], count: 1, label: "Glutschwinge erschlagen" }],
+        text: "Mein Vater ist zu ihr hinaufgestiegen, als sie noch schlief, mit zwölf Jägern und einer Speerschleuder. Zurück kam die Speerschleuder, den Hang heruntergerollt. Damals hat sie sich nur im Schlaf gewälzt. Heute ist sie wach, voll von den Funken, die der Kult aus drei Ländern zusammengetragen hat, und ihr fehlt nur noch der, den Ihr tragt.\n\nIhr Hort liegt auf dem Gipfel nördlich der Feste. Sie speit, sie ruft ihre Brut, und wo ihre Schwingen schlagen, fängt der Fels Feuer. Nehmt Darvos Klinge mit. Ich gebe niemandem Befehle, der dort hinaufgeht. Ich bitte Euch nur: Kommt wieder herunter.",
+        summary: "Tötet Brandschwinge, Herrin des Kamms, in ihrem Hort auf dem Gipfel nördlich von Wurmhort.",
+        progress: "Der Gipfel glüht bis in die Nacht. Sie weiß, dass Ihr kommt.",
+        complete: "Sie liegt. Zwanzig Jahre habe ich auf diesen Satz gewartet. Aber habt Ihr gesehen, was aus ihr aufstieg, als sie fiel? Alle Funken auf einmal, eine Säule bis in die Wolken – und im Osten ist der Himmel aufgegangen wie eine Naht. Der Kult wollte nie, dass sie die Glut behält. Sie war nur der Ofen. Was dort oben jetzt offen steht, das haben sie gewollt.",
+        objs: &[Obj::Kill { enemies: &[Glutschwinge], count: 1, label: "Brandschwinge erschlagen" }],
         area: area(320.0, -980.0, 20.0),
-        ..q(Q::Glutschwinge, "Glutschwinge", 40, Dragon, Npc::Vaska, Npc::Vaska)
+        ..q(Q::Glutschwinge, "Die seit der ersten Glut schläft", 40, Dragon, Npc::Vaska, Npc::Vaska)
     },
     // ==================================================================== Die Splitterlande: der Weg dorthin
     QuestDef {
         prereq: &[Q::Glutschwinge], story: true, gold: 400, xp_mult: 0.3, min_level: 40,
-        text: "Glutschwinge ist tot, und der Kamm atmet auf. Aber seht nach Osten, über das Meer: Seit sie fiel, steht dort ein Riss im Himmel. Nachts leuchtet er violett, und am Morgen fehlen Sterne, die am Abend noch da waren.\n\nDie Fischer erzählen, das Land jenseits der östlichen Landbrücke sei nicht mehr dasselbe – es hänge halb abgerissen über dem Wasser, als hätte jemand von unten daran gezogen. Dort drüben liegt Wolkenhorst. Windmeisterin Solveig hat zwei Boten um Hilfe geschickt. Einer kam an.\n\nReitet die Straße nach Osten, über die Landbrücke. Wenn irgendwer weiß, was da gerade zerbricht, dann die Leute, die darauf stehen.",
-        summary: "Reist über die östliche Landbrücke nach Wolkenhorst im Himmelsriss und sprecht mit Windmeisterin Solveig.",
+        text: "Der Kamm ist still, zum ersten Mal, seit ich denken kann. Und trotzdem steht halb Wurmhort nachts auf der Mauer und starrt nach Osten. Der Riss über dem Meer schließt sich nicht. Er glimmt wie der Spalt einer Ofentür, und die Asche, die aus ihm fällt, ist warm.\n\nGestern kam ein Bote aus Wolkenhorst, halb tot. Zwei hatte Windmeisterin Solveig losgeschickt. Ihr Land jenseits der östlichen Landbrücke hängt abgebrochen über dem Wasser, seit die Glut absackte, und jetzt, sagt er, zieht etwas daran.\n\nFolgt der Straße nach Osten über die Landbrücke und sprecht mit ihr. Hier ist getan, was zu tun war. Dort fängt es wohl erst an.",
+        summary: "Folgt der Straße nach Osten über die Landbrücke und meldet Euch bei Windmeisterin Solveig in Wolkenhorst.",
         progress: "",
-        complete: "Aus Wurmhort kommt Ihr? Dann habt Ihr Glutschwinge fallen sehen … und den Himmel brechen. Hier oben nennen wir das Land, auf dem wir stehen, die Splitterlande: Stücke der Welt, losgerissen von etwas, das von unten zieht. Fünf Länder, fünf Städte, und keine weiß, wie lange sie noch hält. Willkommen in Wolkenhorst. Haltet Euch fest.",
+        complete: "Vom Lindwurmgrat? Dann wart Ihr dabei, als der Himmel aufging. Wir stehen genau darunter. Die Splitterlande hängen über dem Meer, seit die Glut absackte, und drei Generationen lang haben sie gehalten. Seit dem Riss bröckelt jeden Tag ein Stück ab. Willkommen in Wolkenhorst, Glutgeweckter. Bindet fest, was Euch lieb ist.",
         objs: &[Obj::Talk { npc: Npc::Solveig, label: "Mit Windmeisterin Solveig gesprochen" }],
         area: area(778.0, -716.0, 12.0),
-        ..q(Q::RiftInTheSky, "Ein Riss im Himmel", 40, Dragon, Npc::Vaska, Npc::Solveig)
+        ..q(Q::RiftInTheSky, "Die Naht über dem Meer", 40, Dragon, Npc::Vaska, Npc::Solveig)
     },
     // ==================================================================== Himmelsbruch (40–42)
     QuestDef {
         prereq: &[Q::RiftInTheSky], min_level: 40, story: true, gold: 700, xp_mult: 0.3, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Legs]),
-        text: "Die Sturmkrähen kommen mit jedem Unwetter, und hier oben gibt es nur Unwetter. Sie hacken die Taue der Windharfen durch – der großen Seile, mit denen wir die Terrassen am Fels festbinden. Ohne Taue treibt Wolkenhorst ab. Ich meine das nicht im übertragenen Sinn.\n\nIhre Schwärme sitzen westlich des Tores, vor der Landbrücke. Holt acht von ihnen vom Himmel. Dann sehen wir weiter.",
-        summary: "Erlegt 8 Sturmkrähen westlich von Wolkenhorst.",
-        progress: "Hört Ihr das Krächzen? Jedes davon ist ein Tau weniger.",
-        complete: "Die Harfen klingen wieder, alle sieben Saiten. Ihr habt gute Hände für jemanden, der vom Festland kommt. Ansgar sagt, die Krähen seien nicht das Problem, nur das Zeichen dafür. Hört ihn an, wenn Ihr Geduld habt – er braucht viel davon.",
+        text: "Seit der Himmel über uns gerissen ist, fällt Asche auf Wolkenhorst, und mit der Asche kommen die Sturmkrähen. Erst schnappten sie nur nach den Flocken. Jetzt fressen sie das Saatgut von den Terrassen, den Dörrfisch von den Leinen und gestern einem Kind die Mütze vom Kopf, samt einem Büschel Haar.\n\nDie Schwärme hocken westlich des Tores, vor der Landbrücke. Schießt, schlagt oder werft acht von ihnen herunter. Danach reden wir darüber, weshalb Ihr wirklich hier seid.",
+        summary: "Erlegt 8 Sturmkrähen westlich von Wolkenhorst, vor der Landbrücke.",
+        progress: "Solange sie über dem Tor kreisen, traut sich hier keiner mit einem Brotkorb vor die Tür.",
+        complete: "Acht weniger, und auf den Terrassen hängt zum ersten Mal seit Tagen wieder Wäsche. Ihr seid über die Landbrücke gekommen, also wisst Ihr, an welch dünnem Faden wir hängen. Wolkendeuter Ansgar will Euch sprechen – er glaubt, die Vögel fressen die Asche nicht aus Hunger.",
         objs: &[Obj::Kill { enemies: &[StormCrow], count: 8, label: "Sturmkrähen erlegt" }],
         area: area(640.0, -760.0, 30.0),
-        ..q(Q::CrowsOverWindhorst, "Krähen über Wolkenhorst", 40, Sky, Npc::Solveig, Npc::Solveig)
+        ..q(Q::CrowsOverWindhorst, "Aschefresser", 40, Sky, Npc::Solveig, Npc::Solveig)
     },
     QuestDef {
         prereq: &[Q::RiftInTheSky], min_level: 40, story: true, gold: 700, xp_mult: 0.3, reward: Reward::Choice(&[Slot::Head, Slot::Neck, Slot::OffHand]),
-        text: "Die Wolken schreiben, wenn man lesen kann. Und was sie schreiben, lassen sie fallen: Sturmfedern, auf den Terrassen südöstlich der Stadt. Jede Feder trägt den Wind, der sie getragen hat – wer sie gegen das Licht hält, sieht, woher er kam.\n\nBringt mir sechs. Die Himmelsrochen jagen dort unten und halten Euch für einen Fisch. Seid kein Fisch.",
-        summary: "Sammelt 6 Sturmfedern auf den Terrassen südöstlich von Wolkenhorst.",
-        progress: "Federn, nicht Rochenschuppen. Obwohl ich die auch nehme.",
-        complete: "Seht Ihr den violetten Schimmer im Kiel? Das ist kein Sturm, der da weht. Das ist Atem. Etwas jenseits des Himmels atmet ein – lang, langsam, seit Wochen. Und was es einatmet, ist unser Land.",
+        text: "Ich kann nicht in den Riss hinaufsteigen. Aber ich kann lesen, was herunterfällt. Eine Sturmkrähe, die durch die Aschefahne dort oben fliegt, verliert Federn, und der Wind legt sie auf den Terrassen südöstlich der Stadt ab. An jedem Kiel klebt, was in der Luft war.\n\nSammelt mir sechs Sturmfedern. Über den Terrassen ziehen Himmelsrochen ihre Kreise und stoßen auf alles herab, was sich bückt. Bückt Euch also zügig.",
+        summary: "Lest 6 Sturmfedern von den Terrassen südöstlich von Wolkenhorst auf.",
+        progress: "Hebt nur auf, was am Boden liegt. Einer lebenden Krähe rupft man nichts ungestraft aus.",
+        complete: "Reibt den Kiel zwischen den Fingern. Schwarz, und er wird warm dabei, nicht wahr? Das ist kein Herdruß. Das ist Weltenglut, die durch den Riss nach außen entweicht. Und sie verweht nicht, wie der Wind will: Sie zieht in eine einzige Richtung, als hole jemand ein Netz ein.",
         objs: &[Obj::Gather { node: NodeKind::StormFeather, count: 6, label: "Sturmfedern gesammelt" }],
         area: area(900.0, -660.0, 35.0),
-        ..q(Q::StormFeathers, "Was die Federn erzählen", 40, Sky, Npc::Ansgar, Npc::Ansgar)
+        ..q(Q::StormFeathers, "Ruß im Kiel", 40, Sky, Npc::Ansgar, Npc::Ansgar)
     },
     QuestDef {
         prereq: &[Q::RiftInTheSky], min_level: 40, gold: 750, xp_mult: 0.35, reward: Reward::Choice(&[Slot::MainHand, Slot::Shoulders, Slot::Chest]),
-        text: "Sturmstahl wird im Gewitter geschmiedet, und im Gewitter will man den Griff nicht in der Hand halten, wenn der Blitz einschlägt. Darum wickle ich die Griffe mit Wolkenlöwenmähne – die leitet nichts. Weder Blitz noch Mitleid.\n\nNordöstlich der Stadt, am Rand des Risses, jagen die Wolkenlöwen. Erlegt sechs und bringt mir fünf Mähnen. Aber nicht zerzausen.",
-        summary: "Erlegt 6 Wolkenlöwen nordöstlich von Wolkenhorst und bringt Ragnar 5 Wolkenlöwenmähnen.",
-        progress: "Eine Mähne, die nass ist, taugt nichts. Fangt sie, bevor es regnet. Also … sofort.",
-        complete: "Fein wie Seide und zäh wie Draht. Daraus wird etwas. Sucht Euch aus, was Euch gefällt – der Blitz trifft heute andere.",
+        text: "Meine Gesellen husten schwarz. Die Asche aus dem Riss kriecht in die Esse, in den Balg und in die Lunge, und ein Schmied ohne Luft schlägt daneben. Nur Wolkenlöwenmähne fängt den Staub ab: Ich flechte Siebe für den Balg daraus und Tücher für den Mund.\n\nDie Wolkenlöwen jagen nordöstlich der Stadt, am Rand des Risses. Sechs müsst Ihr erlegen, damit fünf brauchbare Mähnen zusammenkommen. Schneidet sie im Ganzen ab, nicht in Fetzen.",
+        summary: "Erlegt 6 Wolkenlöwen am Riss nordöstlich von Wolkenhorst und bringt Ragnar 5 Wolkenlöwenmähnen.",
+        progress: "Der Balg pfeift schon wieder. Wo bleiben die Mähnen?",
+        complete: "Dicht, lang und kaum Asche drin. Bis morgen früh hat jeder Geselle ein Tuch vor dem Mund, und die Esse zieht wieder sauber. Seht Euch am Ständer um und nehmt, was Euch taugt.",
         objs: &[
             Obj::Kill { enemies: &[CloudLion], count: 6, label: "Wolkenlöwen erlegt" },
             Obj::Collect { key: "q_lionmane", name: "Wolkenlöwenmähne", glyph: Glyph::Paw, count: 5, from: &[CloudLion], chance: 0.6 },
         ],
         area: area(880.0, -790.0, 30.0),
-        ..q(Q::LionManes, "Mähnen für den Sturmstahl", 40, Sky, Npc::Ragnar, Npc::Ragnar)
+        ..q(Q::LionManes, "Haar gegen die Asche", 40, Sky, Npc::Ragnar, Npc::Ragnar)
     },
     QuestDef {
         prereq: &[Q::RiftInTheSky], min_level: 40, gold: 600, xp_mult: 0.25, reward: Reward::Potions(8),
-        text: "Wisst Ihr, was gegen Höhenkrankheit hilft? Sternblütentee. Wisst Ihr, was gegen Sturmangst hilft? Sternblütentee mit Schnaps. Meine Gäste brauchen beides, und mir gehen die Blüten aus.\n\nDie Sternblüten wachsen auf der Federsteppe nordwestlich der Stadt. Sechs Stück, bitte. Und passt auf die Wolkenlöwen auf, die dort im Gras dösen – sie dösen nie lange.",
-        summary: "Sammelt 6 Sternblüten auf der Federsteppe nordwestlich von Wolkenhorst.",
-        progress: "Weiße Blüten mit einem Stern in der Mitte. Wenn sie leuchten, sind sie reif.",
-        complete: "Die duften ja nach Mitternacht! Der erste Topf geht auf Euch. Und die hier nehmt mit – auf dem Weg nach oben fällt man öfter, als man denkt.",
+        text: "Lampenöl? Seit die Wagen ausbleiben, ist das letzte Fass leer. Und im Aschefall sieht man hier keine drei Stufen weit. Neben der Stufe ist es in Wolkenhorst sehr lange sehr tief.\n\nSternblüten leuchten noch drei Nächte nach dem Pflücken. Ich hänge sie in die Fenster und an die Treppen. Sie wachsen auf der Federsteppe nordwestlich der Stadt – bringt mir sechs. Im hohen Gras liegen Wolkenlöwen, also tretet auf nichts Weiches.",
+        summary: "Pflückt 6 Sternblüten auf der Federsteppe nordwestlich von Wolkenhorst.",
+        progress: "Nehmt die offenen Blüten. Die geschlossenen leuchten nicht, die schmollen nur.",
+        complete: "Na also, die scheinen ja bis in die Küche! Heute Nacht findet jeder Gast sein Bett und keiner den Abgrund. Die hier sind für Euch – wer für mich über die Steppe läuft, geht nicht mit leeren Taschen.",
         objs: &[Obj::Gather { node: NodeKind::Starbloom, count: 6, label: "Sternblüten gesammelt" }],
         area: area(700.0, -880.0, 35.0),
-        ..q(Q::StarbloomTea, "Tee gegen Sturmangst", 40, Sky, Npc::Fenja, Npc::Fenja)
+        ..q(Q::StarbloomTea, "Licht für die Treppen", 40, Sky, Npc::Fenja, Npc::Fenja)
     },
     QuestDef {
         prereq: &[Q::CrowsOverWindhorst, Q::StormFeathers], min_level: 40, story: true, gold: 850, xp_mult: 0.4, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Chest, Slot::Legs]),
-        text: "Ansgars Federn und meine Krähen erzählen dasselbe: Der Sturm kommt nicht von allein. Er wird gerufen.\n\nSüdlich der Stadt, an den Hängen unter den Klippen, stehen Leute in blauen Kutten und singen in den Wind – die Windrufer. Früher waren sie unsere Wetterpriester. Sie haben die Stürme gebeten, an Wolkenhorst vorbeizuziehen. Jetzt bitten sie sie, zu bleiben.\n\nErschlagt sechs von ihnen und bringt mir ihre Rufsteine. Ich will wissen, für wen sie singen.",
-        summary: "Erschlagt 6 Windrufer südlich von Wolkenhorst und erbeutet 3 Rufsteine.",
-        progress: "Wenn sie die Arme heben, kommt der Blitz. Lasst sie die Arme nicht heben.",
-        complete: "Die Steine summen noch. Hört Ihr? ‚Öffnet den Himmel, und der Fürst jenseits der Sterne trinkt.‘ Ein Fürst. Jenseits der Sterne. Unsere eigenen Priester singen für etwas, das unser Land austrinkt. Ansgar wird bleich werden, wenn ich ihm das sage.",
+        text: "Ansgar hat mir die Federn gezeigt. Ich kann ihm sagen, wer das Netz einholt, von dem er spricht – oder wenigstens, wer ihm dabei hilft.\n\nAls die Glut absackte und dieses Land vom Festland abbrach, haben die Windrufer versprochen, der Wind werde uns tragen. Drei Generationen lang sangen sie die Stürme an Wolkenhorst vorbei. Jetzt stehen sie südlich der Stadt an den Hängen unter den Klippen, die Hände mit Ruß geschwärzt, und singen jeden Sturm auf den Riss zu.\n\nErschlagt sechs von ihnen und bringt mir drei der Rufsteine, in die sie ihre Gesänge sprechen.",
+        summary: "Erschlagt 6 Windrufer an den Hängen südlich von Wolkenhorst und erbeutet 3 Rufsteine.",
+        progress: "Wer mitten im Lied unterbrochen wird, ruft keinen Blitz. Unterbrecht sie gründlich.",
+        complete: "Auf jedem Stein eine schwarze Hand mit glühendem Handteller. Der Rußkult, hier oben, in den Kutten meiner eigenen Priester. Und haltet einen ans Ohr: ‚Die Glut ist gerufen. Macht ihr den Weg frei.‘ Sie reißen den Himmel mit Absicht weiter auf.",
         objs: &[
             Obj::Kill { enemies: &[WindCaller], count: 6, label: "Windrufer erschlagen" },
             Obj::Collect { key: "q_callstone", name: "Rufstein", glyph: Glyph::Rune, count: 3, from: &[WindCaller], chance: 0.5 },
         ],
         area: area(805.0, -555.0, 28.0),
-        ..q(Q::WindCallers, "Die Windrufer", 41, Sky, Npc::Solveig, Npc::Solveig)
+        ..q(Q::WindCallers, "Schwarze Hände im Wind", 41, Sky, Npc::Solveig, Npc::Solveig)
     },
     QuestDef {
         prereq: &[Q::StormFeathers], min_level: 40, story: true, gold: 850, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Trinket]),
-        text: "Die Erbauer von Wolkenhorst haben Ankerrunen in die Schwebenden Klippen südöstlich der Stadt geschlagen – Steine, die das Land an der Welt festhalten, wie Nägel ein Brett. Drei davon sind erloschen. Seitdem treibt der Fels nach Osten. Eine Handbreit am Tag. Ich habe nachgemessen.\n\nEntzündet die drei Runen wieder. Die Klippenflugechsen nisten dazwischen und lieben keinen Besuch – aber sie lieben noch weniger, ins Nichts zu treiben. Das macht sie zu unseren Verbündeten. Sie wissen es nur nicht.",
-        summary: "Entzündet die 3 erloschenen Ankerrunen an den Schwebenden Klippen und erschlagt 6 Klippenflugechsen.",
-        progress: "Die Runen sind die Steine mit den Rillen. Nicht die Echsen mit den Zähnen.",
-        complete: "Drei Lichter auf den Klippen … und der Boden hat aufgehört zu zittern. Für den Augenblick. Die Runen halten das Land, aber gegen den Zug von unten kommen sie auf Dauer nicht an. Irgendwo muss es einen Anker geben, der stärker ist als alle Runen. Oder gegeben haben.",
+        text: "Stellt ein volles Glas auf meinen Tisch, und es läuft an der Ostseite über. Vor einem Monat tat es das nicht. Wolkenhorst neigt sich.\n\nUnsere Urgroßeltern haben Ankerrunen in die Schwebenden Klippen südöstlich der Stadt gehauen und mit dem letzten Rest Glut gefüllt, den der Fels noch hergab. Drei davon sind ausgegangen. Ihr tragt einen Funken im Leib – Euch gehorchen sie vielleicht. Entzündet alle drei.\n\nZwischen den Steinen brüten Klippenflugechsen. Sechs müssen weg, sonst hackt Euch eine den Rücken auf, während Eure Hand auf der Rune liegt.",
+        summary: "Entzündet die 3 Ankerrunen an den Schwebenden Klippen südöstlich und erschlagt 6 Klippenflugechsen.",
+        progress: "Das Glas läuft immer noch über. Ich wische inzwischen nicht mehr auf.",
+        complete: "Das Wasser steht gerade. Ich habe dreimal nachgegossen, um sicher zu sein. Aber Runen sind Flickwerk: Was dieses Land wirklich trug, war ein Splitter des Urfunkens, so steht es in den Büchern der Bauhütte. Er muss noch hier oben sein. Ich fürchte nur, jemand hat ihn vor uns gefunden.",
         objs: &[
             Obj::Use { x: 935.0, z: -650.0, verb: "Ankerrune entzünden", label: "Erste Ankerrune entzündet", look: SpotLook::RuneStone },
             Obj::Use { x: 960.0, z: -610.0, verb: "Ankerrune entzünden", label: "Zweite Ankerrune entzündet", look: SpotLook::RuneStone },
@@ -2399,282 +2399,282 @@ pub static QUESTS: &[QuestDef] = &[
             Obj::Kill { enemies: &[CliffFlyer], count: 6, label: "Klippenflugechsen erschlagen" },
         ],
         area: area(930.0, -615.0, 40.0),
-        ..q(Q::AnchorStones, "Die Ankerrunen", 41, Sky, Npc::Ansgar, Npc::Ansgar)
+        ..q(Q::AnchorStones, "Das schiefe Wasserglas", 41, Sky, Npc::Ansgar, Npc::Ansgar)
     },
     QuestDef {
         prereq: &[Q::RiftInTheSky], min_level: 40, gold: 800, xp_mult: 0.35, reward: Reward::Choice(&[Slot::Feet, Slot::Hands, Slot::Shoulders]),
-        text: "Meine Wagen fahren unten durch die Schlucht, über die Landbrücke, zurück zum Festland. Fuhren, sollte ich sagen. Seit einer Woche stürzen sich die Klippenflugechsen und die Krähen auf jeden Wagen, der sich bewegt.\n\nMein letzter Zug wartet westlich der Stadt, abseits der Straße vor der Landbrücke, und traut sich nicht weiter. Die Jungs spannen gerade neu an. Haltet ihnen die Biester vom Leib, bis sie losfahren können.",
-        summary: "Haltet Tjarks Wagenzug westlich von Wolkenhorst gegen 3 Wellen aus Flugechsen und Krähen.",
-        progress: "Wer oben fliegt, sieht jeden Wagen. Wer unten fährt, sieht nur Schatten.",
-        complete: "Sie sind durch! Alle drei Wagen, und keiner hat ein Rad verloren. Ihr seid eine bessere Eskorte als jede Plane, die ich je gekauft habe. Hier, der Lohn für die Fahrt – Ihr habt ihn Euch verdient.",
+        text: "Unter der Asche wächst auf den Terrassen kein Halm mehr. Was Wolkenhorst isst, rollt auf meinen Wagen über die Landbrücke herauf: Mehl, Bohnen, Lampenöl. Rollte. Der Zug dieser Woche steht westlich der Stadt, ein Stück abseits der Straße vor der Landbrücke, und kommt nicht vom Fleck.\n\nDie Zugtiere gehen keinen Schritt, solange Klippenflugechsen und Sturmkrähen über ihnen kreisen. Meine Knechte binden ihnen gerade die Augen zu, eins nach dem anderen. Stellt Euch dazu und haltet das Flugvieh ab, bis sie fertig sind.",
+        summary: "Verteidigt Tjarks Wagenzug westlich von Wolkenhorst gegen 3 Wellen Flugechsen und Krähen.",
+        progress: "In den Säcken ist das Brot für einen halben Monat. Geht hin, bevor es die Krähen holen.",
+        complete: "Sie rollen! Kein Sack aufgerissen, kein Tier durchgegangen. Heute Abend riecht es in Wolkenhorst nach frischem Brot, und das habt Ihr zu verantworten. Nehmt das hier – Fuhrlohn, ehrlich verdient.",
         objs: &[Obj::Defend { x: 700.0, z: -790.0, radius: 14.0, foes: &[CliffFlyer, StormCrow], waves: 3, label: "Tjarks Wagenzug gehalten", guard: Guarded::CaravanCamp }],
         area: area(700.0, -790.0, 25.0),
-        ..q(Q::CoachUnderWings, "Wagen unter Schwingen", 41, Sky, Npc::Tjark, Npc::Tjark)
+        ..q(Q::CoachUnderWings, "Mehl für Wolkenhorst", 41, Sky, Npc::Tjark, Npc::Tjark)
     },
     QuestDef {
         prereq: &[Q::AnchorStones], gold: 900, xp_mult: 0.45, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Shoulders, Slot::Head, Slot::Trinket]),
-        text: "Zwischen den Ankerklippen im Osten nisten Nachtschwingen. Eulen, so groß wie ein Pferd, mit Augen, in denen Sterne schwimmen. Sie sind erst gekommen, als der Riss aufging, und sie jagen nicht, um zu fressen. Sie jagen, damit nichts mehr auf den Klippen lebt.\n\nZwei von ihnen haben die Nester. Geht nicht allein. Ich sage das selten. Ich meine es heute.",
-        summary: "Erlegt 2 Nachtschwingen zwischen den Klippen östlich von Wolkenhorst.",
-        progress: "Wenn es plötzlich still wird, schaut nach oben.",
-        complete: "Ihre Federn sind schwarz bis in den Kiel, und sie riechen nach nichts. Gar nichts. Ich schmiede daraus nur, was ich muss – den Rest verbrenne ich. Nehmt, was Euch gefällt.",
+        text: "Mein Geselle holt das Erz von den Ankerklippen im Osten. Vorgestern kam er ohne Erz zurück und hat seither kein Wort gesprochen. Ich war selbst dort und weiß jetzt, warum.\n\nNachtschwingen. Eulen, groß wie ein Fuhrwerk, das Gefieder schwarz vor Ruß, und sie fliegen ohne einen Laut. Sie sind mit der Asche aus dem Riss gekommen. Was sie schlagen, lassen sie liegen. Zwei nisten zwischen den Klippen. Nehmt jemanden mit – das rate ich nicht jedem.",
+        summary: "Erlegt 2 Nachtschwingen an ihren Nestern zwischen den Klippen östlich von Wolkenhorst.",
+        progress: "Auf den Flügelschlag braucht Ihr nicht zu horchen. Es gibt keinen.",
+        complete: "Beide? Dann spricht der Junge vielleicht wieder. Ich habe eine ihrer Federn ins Feuer gehalten: Der Ruß sitzt bis ins Mark, der brennt nicht heraus. Verrußtes Zeug kommt mir nicht auf den Amboss. Sucht Euch dafür etwas Sauberes aus.",
         objs: &[Obj::Kill { enemies: &[NightWing], count: 2, label: "Nachtschwingen erlegt" }],
         area: area(960.0, -715.0, 20.0),
-        ..q(Q::NightWings, "Nachtschwingen", 42, Sky, Npc::Ragnar, Npc::Ragnar)
+        ..q(Q::NightWings, "Erz von den Ankerklippen", 42, Sky, Npc::Ragnar, Npc::Ragnar)
     },
     QuestDef {
         prereq: &[Q::AnchorStones], gold: 1300, xp_mult: 0.6, tier: RewardTier::Rare, rep: 500, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Trinket]),
-        text: "Ganz im Osten, wo die Klippen über das Nichts ragen, kreist die Sturmmutter. Aeris. Die Alten sagen, sie habe jede Flugechse im Himmelsriss ausgebrütet, und jede Böe, die ein Dach abdeckt, sei ein Flügelschlag von ihr.\n\nSeit der Riss offen ist, ist sie größer geworden. Und wütender. Ich will nicht, dass meine Klippenrunen das nächste sind, was sie vom Fels fegt. Holt sie herunter.",
-        summary: "Erlegt Aeris, die Sturmmutter, über den östlichen Klippen.",
-        progress: "Sie schlägt mit den Flügeln, und der Boden geht weg. Steht fest.",
-        complete: "Aeris ist tot? Dann wird der Wind über den Klippen heute Nacht leiser sein. Ein wenig. Die Leute auf den Terrassen werden Lieder über Euch singen – schlechte, aber laute.",
+        text: "Sturmmutter – als meine Großeltern Aeris so nannten, war das ein Ehrenname. Sie hielt ihre Flugechsen draußen über dem Meer, und die Fischer warfen ihr den Beifang hin.\n\nSeit dem Riss haust sie ganz im Osten, wo die Klippen über das Meer hinausragen, und treibt ihre Brut auf unsere Terrassen. Letzte Woche hob sie das Dach vom Kornspeicher. Asche im Gefieder, Glut in den Augen: Sie ist verrußt, und es wird nicht besser. Ich habe sie als Kind bewundert. Macht dem ein Ende.",
+        summary: "Erlegt Aeris, die Sturmmutter, über den Klippen ganz im Osten des Himmelsrisses.",
+        progress: "Wenn sie die Schwingen anlegt, kommt sie herunter. Dann steht besser nicht an der Kante.",
+        complete: "Dann ist es geschehen. Die Fischer werden trotzdem noch eine Weile Beifang über Bord werfen, aus Gewohnheit. Ich lasse sie. Nehmt das, mit dem Dank von Wolkenhorst – das Dach des Speichers decken wir morgen neu.",
         objs: &[Obj::Kill { enemies: &[Aeris], count: 1, label: "Aeris erlegt" }],
         area: area(1012.0, -692.0, 18.0),
-        ..q(Q::Aeris, "Die Sturmmutter", 42, Sky, Npc::Solveig, Npc::Solveig)
+        ..q(Q::Aeris, "Ein Ehrenname", 42, Sky, Npc::Solveig, Npc::Solveig)
     },
     QuestDef {
         prereq: &[Q::AnchorStones, Q::WindCallers], min_level: 40, story: true, gold: 900, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Hands, Slot::Head, Slot::OffHand]),
-        text: "Der Riss nordöstlich der Stadt ist nicht nur eine Schlucht. Er ist eine Wunde. Am Rand liegen Splitter, die glimmen wie Kohle – aber sie sind kalt. Ich habe einen gesehen, wie er nach oben fiel.\n\nBergt drei davon, am Nordrand des Risses. Aber fasst sie nicht mit bloßer Hand an, sonst fallt Ihr mit. Nach oben.",
-        summary: "Bergt 3 glimmende Splitter am Rand des Risses nordöstlich von Wolkenhorst.",
-        progress: "Wenn ein Splitter zuckt, lasst ihn liegen. Wenn er ruhig ist, auch. Nein – nehmt ihn. Vorsichtig.",
-        complete: "Seht, wie sie zittern: Sie wollen nach Osten, über das Meer, zu den Inseln der Sternenöde. Alles, was in den Riss fällt, steigt dorthin auf. Dort sitzt, was uns aussaugt. Und die Windrufer kennen den Weg – ihr Hohepriester predigt im Wolkentempel jenseits des Risses. Solveig muss das hören.",
+        text: "Wo der Himmel gerissen ist, riss darunter auch der Fels: die Schlucht nordöstlich der Stadt. Aus ihr steigt Glut auf, und was sie mitreißt, bleibt am Nordrand hängen – Brocken, die glimmen, ohne zu wärmen.\n\nBergt mir drei davon. Wickelt sie in dieses nasse Leder und tragt sie nicht am Leib. Was glimmt und nicht wärmt, verrußt den, der es lange hält, und Euresgleichen schneller als uns andere.",
+        summary: "Bergt 3 glimmende Splitter am Nordrand des Risses nordöstlich von Wolkenhorst.",
+        progress: "Das Leder muss nass bleiben. Wenn es dampft, legt den Brocken ab und wartet.",
+        complete: "Legt sie auf den Tisch. Seht Ihr es? Sie rutschen, alle drei zur selben Kante: nach Osten, hinaus zur Sternenöde. Dorthin zieht jemand die Glut. Und die Windrufer halten ihm den Weg offen – ihr Sturmprediger steht im Dunsttempel jenseits des Risses. Sagt es Solveig.",
         objs: &[
             Obj::Use { x: 840.0, z: -865.0, verb: "Splitter bergen", label: "Erster Splitter geborgen", look: SpotLook::FallenSpark },
             Obj::Use { x: 900.0, z: -830.0, verb: "Splitter bergen", label: "Zweiter Splitter geborgen", look: SpotLook::FallenSpark },
             Obj::Use { x: 960.0, z: -800.0, verb: "Splitter bergen", label: "Dritter Splitter geborgen", look: SpotLook::FallenSpark },
         ],
         area: area(900.0, -830.0, 45.0),
-        ..q(Q::EdgeOfTheRift, "Am Rand des Risses", 41, Sky, Npc::Ansgar, Npc::Ansgar)
+        ..q(Q::EdgeOfTheRift, "Was glimmt und nicht wärmt", 41, Sky, Npc::Ansgar, Npc::Ansgar)
     },
     QuestDef {
         prereq: &[Q::EdgeOfTheRift], story: true, gold: 1000, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Chest, Slot::Legs]),
-        text: "Ansgar sagt, die Windrufer kennen den Weg zu dem, was uns aussaugt. Dann soll ihr Hohepriester ihn uns zeigen.\n\nSturmprediger Halvard predigt im Wolkentempel, im Norden jenseits des Risses. Er war mein Lehrer, als ich klein war. Er hat mir beigebracht, den Wind zu lesen. Jetzt liest er ihn für jemand anderen.\n\nFolgt der Straße über den Riss nach Norden. Schlagt Euch durch seine Gemeinde und stellt ihn. Wenn er reden will, hört zu. Wenn nicht – ich weine später.",
-        summary: "Dringt zum Wolkentempel im Norden vor, erschlagt 6 seiner Wächter und stellt Sturmprediger Halvard.",
-        progress: "Er hat mir das Fliegen nie beigebracht. Er sagte, ich solle lieber lernen zu fallen.",
-        complete: "Er wollte nicht reden. Natürlich nicht. Aber er trug das hier: einen Splitter aus schwarzem Glas, kalt wie eine Winternacht, und hineingeritzt ein Thron. Und darunter ein Name: Tempestor. Der Wolkenfürst, der unter dem Tempel kreist, ist kein Sturm, der von selbst kam. Sie haben ihn gerufen – und er hält den Riss offen.",
+        text: "Sturmprediger Halvard hat meine Eltern getraut und mir die Kette der Windmeisterin umgelegt. Vor einem Jahr stieg er in den Riss hinab, um zu sehen, woher die Asche kommt. Er kam mit schwarzen Händen zurück und sagte, er habe die Glut rufen hören. Seitdem predigt er im Dunsttempel, im Norden jenseits des Risses.\n\nNehmt die Straße über den Riss nach Norden. Windrufer und Sturmgeister bewachen den Tempel; sechs von ihnen müssen fallen, ehe Ihr vor ihm steht. Fragt ihn, wem er den Himmel öffnet. Antwortet er nicht, dann tut, was nötig ist.",
+        summary: "Erschlagt 6 Wächter am Dunsttempel nördlich des Risses und stellt Sturmprediger Halvard.",
+        progress: "Er wird Euch segnen wollen. Lasst seine Hände nicht an Euch heran.",
+        complete: "Kein Wort also. Ich hatte auf eines gehofft. Aber er trug diese Schiefertafel bei sich: die schwarze Hand, und darunter eingeritzt ein Name – Orkavel. Der Böenfürst. Wir hielten den Sturm unter dem Tempel für Wetter. Sie haben ihn mit Glut gefüttert, bis er einen Willen hatte, und er ist es, der den Riss aufhält.",
         objs: &[
             Obj::Kill { enemies: &[WindCaller, StormSpirit], count: 6, label: "Wächter des Tempels erschlagen" },
             Obj::Hunt { en: WindCaller, name: "Sturmprediger Halvard", x: 935.0, z: -955.0, label: "Sturmprediger Halvard gestellt" },
         ],
         area: area(900.0, -975.0, 45.0),
-        ..q(Q::CloudTemple, "Der Wolkentempel", 42, Sky, Npc::Solveig, Npc::Solveig)
+        ..q(Q::CloudTemple, "Der Mann, der die Glut rufen hörte", 42, Sky, Npc::Solveig, Npc::Solveig)
     },
     QuestDef {
         prereq: &[Q::CloudTemple], story: true, gold: 4000, xp_mult: 1.2, tier: RewardTier::Epic, rep: 750, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Trinket]),
-        text: "Tempestor. Ein Sturm, der denkt, und der Riss ist sein Auge. Solange er kreist, reißt der Himmel weiter auf, und Wolkenhorst treibt ab – Ansgar hat nachgemessen: zwei Handbreit am Tag, seit Ihr Halvard gestellt habt. Er ist wütend.\n\nEr wartet unterhalb des Wolkentempels, wo der Fels über dem Nichts endet. Er schleudert Blitze, er reißt Euch mit dem Wind von den Füßen, und er ist größer als jedes Haus in Wolkenhorst. Nehmt Gefährten mit, wenn Ihr welche habt. Und kommt zurück. Wir haben nicht viele, die zurückkommen.",
-        summary: "Bezwingt Tempestor, den Wolkenfürsten, unterhalb des Wolkentempels.",
-        progress: "Der Himmel ist schwarz im Norden. Er weiß, dass Ihr kommt.",
-        complete: "Der Himmel … ist still. Zum ersten Mal, seit ich denken kann, still. Und seht, was Ansgar aus dem Auge des Sturms gezogen hat: einen Splitter, schwer und kalt, groß wie eine Hand. Kein Glas. Fels. Ein Stück des Ankers, der dieses Land einst an der Welt hielt. Etwas hat ihn herausgebrochen und Tempestor gegeben, damit er ihn bewacht. Wir sollten wissen, wer.",
-        objs: &[Obj::Kill { enemies: &[Tempestor], count: 1, label: "Tempestor bezwungen" }],
+        text: "Ansgar hat die Bücher der Bauhütte noch einmal gelesen. Der Splitter des Urfunkens, der dieses Land trug, lag unter dem Dunsttempel. Dort liegt er nicht mehr. Halvards Leute haben ihn dem Sturm zu fressen gegeben, und aus dem Sturm ist Orkavel geworden.\n\nEr steht unterhalb des Tempels, dort, wo der Fels aufhört und nur noch Luft kommt. Er wirft Blitze, und seine Böen schieben einen Ochsen über die Kante. Allein geht da keiner hin, der bei Verstand ist; sucht Euch Gefährten. Holt den Splitter aus ihm heraus, bevor Wolkenhorst kippt.",
+        summary: "Bezwingt Orkavel, den Böenfürsten, am Felsrand unterhalb des Dunsttempels.",
+        progress: "Ansgars Glas läuft wieder über. Diesmal an allen Seiten.",
+        complete: "Der Wind hat sich gelegt. Ich habe vergessen, wie leise es hier sein kann. Und Ansgar hat im Geröll gefunden, was der Sturm im Leib trug: den Splitter. In seiner Zange war er schwarz wie Schlacke – in Eurer Hand glimmt er. Tragt ihn. Bei Euch ist er besser aufgehoben als unter einem Tempel.",
+        objs: &[Obj::Kill { enemies: &[Tempestor], count: 1, label: "Orkavel bezwungen" }],
         area: area(842.0, -1012.0, 22.0),
-        ..q(Q::Tempestor, "Tempestor, der Wolkenfürst", 42, Sky, Npc::Solveig, Npc::Solveig)
+        ..q(Q::Tempestor, "Wetter mit einem Willen", 42, Sky, Npc::Solveig, Npc::Solveig)
     },
     QuestDef {
         prereq: &[Q::Tempestor], story: true, gold: 400, xp_mult: 0.2,
-        text: "Ansgar sagt, der Ankersplitter ruft nach seinen Geschwistern. Er zittert, wenn man ihn nach Süden hält. Einer liegt dort, jenseits der Sengwüste: im Urglutkessel, wo Jagdmeister Okoro Kesselwacht hält.\n\nOkoro hat uns vor Wochen geschrieben, über Eier, die von innen violett leuchten. Wir hielten ihn für betrunken. Jetzt nicht mehr.\n\nDer Weg ist weit: zurück über die Landbrücke, quer durch die alten Länder bis nach Sengmark, dann nach Osten über die südliche Landbrücke. Tjark fährt Euch, so weit seine Wagen kommen. Und nehmt die Splitter mit. Sie gehören zusammen.",
-        summary: "Reist in den Urglutkessel und sprecht mit Jagdmeister Okoro in Kesselwacht.",
+        text: "Ansgar sagt, der Splitter zieht in Eurer Tasche nach Süden. Dort, jenseits der Sengwüste, hängt der Urglutkessel über dem Meer wie wir, und in Kesselwacht führt Jagdmeister Okoro das Wort.\n\nEr hat uns im Frühjahr geschrieben: Sein Berg werde kalt, und die Tiere drängten gegen seine Palisade. Wir hatten eigene Sorgen und haben nie geantwortet. Seid Ihr die Antwort.\n\nDer Weg führt zurück über die Landbrücke, quer durch die alten Länder bis Sengmark und von dort nach Osten über die südliche Landbrücke. Tjark fährt Euch, so weit seine Achsen halten. Die Runen tragen uns, bis Ihr wiederkommt.",
+        summary: "Reist nach Süden in den Urglutkessel und sprecht in Kesselwacht mit Jagdmeister Okoro.",
         progress: "",
-        complete: "Wolkenhorst schickt Euch? Mit einem Stück vom Himmel in der Tasche? Dann glaubt man mir endlich. Die Eier leuchten, und der Berg grollt, und meine Jäger kommen mit Geschichten zurück, die ich ihnen früher nicht geglaubt hätte. Willkommen in Kesselwacht, Jäger. Hier ist jeder Beute – passt auf, dass Ihr es nicht seid.",
+        complete: "Wolkenhorst antwortet also doch. Spät, aber mit einem, der einen Funken im Leib trägt – das ist mehr wert als ein Brief. Setzt Euch ans Feuer, solange wir eines haben. Der Kessel war immer heiß; neuerdings ist er launisch, und alles, was Zähne hat, steht vor meiner Palisade.",
         objs: &[Obj::Talk { npc: Npc::Okoro, label: "Mit Jagdmeister Okoro gesprochen" }],
         area: area(778.0, 712.0, 12.0),
-        ..q(Q::ToFarnwacht, "Der zweite Splitter", 42, Sky, Npc::Solveig, Npc::Okoro)
+        ..q(Q::ToFarnwacht, "Ein Brief ohne Antwort", 42, Sky, Npc::Solveig, Npc::Okoro)
     },
     // ==================================================================== Urzeitkessel (42–44)
     QuestDef {
         prereq: &[Q::ToFarnwacht], story: true, gold: 800, xp_mult: 0.35, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Legs]),
-        text: "Schnappechsen. Klein, schnell, und nie allein – wo eine ist, sind zwölf. Früher blieben sie unten im Farn und fraßen Käfer. Seit der Kessel bebt, kommen sie bis an die Palisade, nordwestlich der Stadt, und beißen in alles, was nach Fleisch riecht. Meine Jäger riechen nach Fleisch.\n\nErlegt zehn von ihnen. Das ist kein Heldenstück, ich weiß. Aber hier im Kessel fängt jeder Held mit den Kleinen an. Die Großen merken sich, wer das war.",
-        summary: "Erlegt 10 Schnappechsen nordwestlich von Kesselwacht.",
-        progress: "Schaut nach unten. Immer nach unten.",
-        complete: "Zehn? Und alle Finger noch dran? Gut. Ihr lernt schnell, Jäger. Und Ihr seht jetzt, was ich sehe: Sie fliehen nicht vor uns. Sie fliehen vor etwas hinter ihnen. Vor dem Berg.",
+        text: "Letzte Nacht haben die Schnappechsen den Räucherschuppen ausgeräumt und zwei meiner Hunde gerissen. Früher lagen sie den ganzen Tag unten im Farn auf den warmen Steinen und rührten keine Kralle. Die Steine sind kalt geworden. Jetzt suchen sie Wärme, und die nächste Wärme sind unsere Herdfeuer.\n\nDas Rudel sitzt nordwestlich der Stadt, dicht vor der Palisade. Erlegt zehn. Ruhm bringt das keinen, ich weiß. Aber wer im Kessel bestehen will, zeigt erst, dass er auf seine Knöchel achten kann.",
+        summary: "Erlegt 10 Schnappechsen nordwestlich von Kesselwacht, vor der Palisade.",
+        progress: "Eine seht Ihr. Die anderen neun sehen Euch.",
+        complete: "Zehn, und Ihr steht noch auf beiden Beinen. Habt Ihr ihre Bäuche gesehen? Leer. Die jagen uns nicht, die frieren – in einem Kessel, der seit Menschengedenken nie kalt war. Etwas zieht uns die Hitze unter den Füßen weg.",
         objs: &[Obj::Kill { enemies: &[Snapper], count: 10, label: "Schnappechsen erlegt" }],
         area: area(700.0, 600.0, 35.0),
-        ..q(Q::SnappersAtTheGate, "Schnappechsen vor dem Tor", 42, Primal, Npc::Okoro, Npc::Okoro)
+        ..q(Q::SnappersAtTheGate, "Kalte Steine", 42, Primal, Npc::Okoro, Npc::Okoro)
     },
     QuestDef {
         prereq: &[Q::ToFarnwacht], gold: 850, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Chest, Slot::Shoulders, Slot::Legs]),
-        text: "Knochen, Horn und Obsidian – daraus mache ich Rüstungen, die kein Eisen nachmacht. Und das beste Horn trägt der Dreihornbulle auf der Weide nördlich der Stadt: Platten am Nacken, so hart, dass ein Speer daran abprallt.\n\nIch brauche fünf davon. Dafür müsst Ihr sie den Bullen abnehmen, und die Bullen geben nichts her. Sechs sollten reichen. Zielt auf die Flanke, nicht auf die Hörner.",
-        summary: "Erlegt 6 Dreihornbullen nördlich von Kesselwacht und bringt Hilde 5 Dreihornplatten.",
-        progress: "Wenn er den Kopf senkt, springt. Zur Seite. Nicht über ihn.",
-        complete: "Schöne Platten – und kaum Kratzer. Ihr habt ein Auge für Flanken. Daraus wird ein Harnisch, der einen Rex aushält. Fast. Hier, sucht Euch etwas aus, das schon fertig ist.",
+        text: "Eisen? Die Schmelzöfen von Kesselwacht sind kalt, seit meine Großmutter ein Mädchen war – so hoch reicht die Glut nicht mehr. Seither tragen wir, was die Tiere tragen. Und Okoros Wachen brauchen Schilde, die mehr aushalten als geflochtenen Farn.\n\nDie Nackenplatte eines Dreihornbullen ist so ein Schild. Die Herde steht auf der Weide nördlich der Stadt. Erlegt sechs Bullen und bringt mir fünf Platten. Kommt ihnen von der Seite; von vorn hat es noch keiner zweimal versucht.",
+        summary: "Erlegt 6 Dreihornbullen auf der Weide nördlich von Kesselwacht und bringt Hilde 5 Dreihornplatten.",
+        progress: "Scharrt er mit dem Vorderhuf, habt Ihr noch zwei Atemzüge. Nutzt beide.",
+        complete: "Fünf Platten, keine gesprungen. Bis zum Abend hängen sie an Riemen, und fünf Wachen stehen ruhiger an der Palisade. Auf dem Brett dort liegt, was schon fertig ist – greift zu.",
         objs: &[
             Obj::Kill { enemies: &[Hornbull], count: 6, label: "Dreihornbullen erlegt" },
             Obj::Collect { key: "q_hornplate", name: "Dreihornplatte", glyph: Glyph::Horn, count: 5, from: &[Hornbull], chance: 0.6 },
         ],
         area: area(800.0, 580.0, 32.0),
-        ..q(Q::HornbullHides, "Horn für Hilde", 42, Primal, Npc::Hilde, Npc::Hilde)
+        ..q(Q::HornbullHides, "Schilde für die Palisade", 42, Primal, Npc::Hilde, Npc::Hilde)
     },
     QuestDef {
         prereq: &[Q::ToFarnwacht], gold: 700, xp_mult: 0.3, reward: Reward::Potions(8),
-        text: "Hornbullenbraten ist gut. Trompetenechsenkeule ist besser – zart, saftig, und sie singt beim Braten. Wirklich. Fragt nicht.\n\nDie Trompetenechsen grasen nordöstlich der Stadt. Bringt mir sechs Keulen. Und für das Feuer vier Scheite Eisenfarn aus dem Hain gleich daneben – gewöhnliches Holz verbrennt hier zu schnell, die Luft ist zu heiß.",
-        summary: "Bringt Bruno 6 Trompetenechsenkeulen und schlagt 4 Scheite Eisenfarn nordöstlich von Kesselwacht.",
-        progress: "Ohne Eisenfarn kein Feuer. Ohne Feuer kein Braten. Ohne Braten keine gute Laune in Kesselwacht.",
-        complete: "Hört Ihr das? Sie summt schon auf dem Spieß. Heute Abend isst ganz Kesselwacht auf Eure Rechnung – also auf meine. Nehmt das hier für unterwegs.",
+        text: "Zwanzig Jahre lang habe ich auf dem Bratstein hinterm Haus gebraten, ohne ein Scheit – die Hitze kam von unten. Seit dem Winter ist der Stein lau, und auf lauem Stein wird Fleisch grau, nicht gar.\n\nAlso brauche ich Feuer, und Farnholz verpufft wie Stroh. Nur Eisenfarn hält die Glut: vier Scheite aus dem Hain nordöstlich der Stadt. Gleich daneben grasen Trompetenechsen. Sechs Keulen, und die Wachen bekommen heute etwas Warmes.",
+        summary: "Bringt Bruno 6 Trompetenechsenkeulen und 4 Scheite Eisenfarn aus dem Nordosten von Kesselwacht.",
+        progress: "Die Wachen fragen schon, was es gibt. Ich sage: Geduld. Das schmeckt keinem.",
+        complete: "Das Holz brennt, die Keulen zischen, und zum ersten Mal seit dem Winter riecht meine Küche wieder nach Küche. Den Stein hebe ich trotzdem auf – vielleicht wird er ja eines Tages wieder heiß. Hier, Wegzehrung für Euch.",
         objs: &[
             Obj::Collect { key: "q_trumpham", name: "Trompetenechsenkeule", glyph: Glyph::Food, count: 6, from: &[Trumpeter], chance: 0.6 },
             Obj::Gather { node: NodeKind::IronfernLog, count: 4, label: "Eisenfarn geschlagen" },
         ],
         area: area(885.0, 615.0, 35.0),
-        ..q(Q::RoastForBruno, "Ein Braten, der singt", 42, Primal, Npc::Bruno, Npc::Bruno)
+        ..q(Q::RoastForBruno, "Der laue Bratstein", 42, Primal, Npc::Bruno, Npc::Bruno)
     },
     QuestDef {
         prereq: &[Q::ToFarnwacht], story: true, gold: 800, xp_mult: 0.35, reward: Reward::Choice(&[Slot::Head, Slot::Neck, Slot::OffHand]),
-        text: "Diese Tiere dürfte es nicht mehr geben. Der Vulkan hat sie bewahrt, wie Fliegen im Bernstein – und jetzt bewahrt er etwas anderes. Am Nistplatz der Echsenkönige, nordöstlich der Stadt, liegen Eier im warmen Sand. Manche davon leuchten von innen. Violett.\n\nBringt mir sechs. Vorsichtig – nicht wegen der Eier, die sind zäh. Wegen der Mütter.",
-        summary: "Sammelt 6 Echseneier am Nistplatz nordöstlich von Kesselwacht.",
-        progress: "Die warmen nehmen, nicht die heißen. Die heißen schlüpfen gleich.",
-        complete: "Hört Ihr das? Sie summen. Wie Ansgars Federn, sagt Ihr? Dann ist es dasselbe Lied. Die Jungen darin wachsen zu schnell – und sie wachsen nicht zu Echsen heran, sondern zu etwas, das Hunger auf Licht hat. Jemand hat diese Gelege berührt. Und jemand will, dass sie schlüpfen.",
+        text: "Die Echsenkönige legen ihre Eier in den Sand am Nistplatz nordöstlich der Stadt und überlassen das Brüten dem Kessel. So steht es in jeder Aufzeichnung, die ich habe. Dieses Jahr sind manche Schalen schwarz gefleckt, und nachts glimmt es dahinter wie in einem Kohlenbecken.\n\nIch brauche sechs Echseneier, gefleckte wie saubere. Die Mütter liegen nicht weit. Zählen können sie nicht, aber sie riechen fremde Hände.",
+        summary: "Sammelt 6 Echseneier am Nistplatz der Echsenkönige nordöstlich von Kesselwacht.",
+        progress: "Tragt sie mit dem stumpfen Ende nach oben. Und rennt nicht, außer Ihr müsst.",
+        complete: "Ich habe eines geöffnet. Das Junge darin hat schwarze Zähne und schnappte nach meiner Lampe, nicht nach meiner Hand – verrußt, noch ehe es geschlüpft ist. Und der Sand an den Schalen ist kein Sand: Das ist Asche aus einem Riss, mit der Schaufel zwischen die Nester gestreut. Jemand zieht sich dort Bestien heran.",
         objs: &[Obj::Gather { node: NodeKind::DinoEgg, count: 6, label: "Echseneier gesammelt" }],
         area: area(960.0, 640.0, 30.0),
-        ..q(Q::VioletEggs, "Eier, die summen", 42, Primal, Npc::Lenya, Npc::Lenya)
+        ..q(Q::VioletEggs, "Glimmen unter der Schale", 42, Primal, Npc::Lenya, Npc::Lenya)
     },
     QuestDef {
         prereq: &[Q::SnappersAtTheGate], story: true, gold: 900, xp_mult: 0.4, reward: Reward::Choice(&[Slot::MainHand, Slot::Hands, Slot::Shoulders]),
-        text: "Die Echsenjäger trommeln. Jede Nacht, im Südwesten, am Rand des Riesenfarnwalds bei der Straße. Und wenn sie trommeln, kommen die Bestien aus dem Farn – sie treiben sie gegen uns wie Vieh.\n\nSie waren einmal Jäger wie wir. Jetzt tragen sie Ketten aus schwarzem Glas und reden mit dem Berg. Zerschlagt ihre zwei Kriegstrommeln und schickt sieben von ihnen schlafen. Lang.",
-        summary: "Zerschlagt die 2 Kriegstrommeln der Echsenjäger südwestlich von Kesselwacht und erschlagt 7 Echsenjäger.",
-        progress: "Folgt dem Dröhnen. Dann hört es auf.",
-        complete: "Still. Hört Ihr? Keine Trommeln. Einer der Jäger trug das hier: eine Kette mit einem violetten Splitter. Sie trommeln nicht für sich. Sie trommeln für die Glutschamanen am Krater, und die singen für den Berg.",
+        text: "Die Echsenjäger waren einmal die Sippe vom Südhang. Wir haben Häute mit ihnen getauscht. Als ihr Brunnen aufhörte zu dampfen, zogen sie zum Krater hinauf – und kamen mit geschwärzten Händen wieder herunter.\n\nJetzt schlagen sie jede Nacht ihre Kriegstrommeln, südwestlich der Stadt, am Rand des Riesenfarnwalds bei der Straße. Das Dröhnen macht die Herden toll und treibt sie auf meine Palisade. Zerschlagt beide Trommeln und erschlagt sieben der Jäger.",
+        summary: "Zerschlagt 2 Kriegstrommeln am Riesenfarnwald südwestlich von Kesselwacht und erschlagt 7 Echsenjäger.",
+        progress: "Sie trommeln noch. Meine Wachen haben seit drei Nächten kein Auge zugetan.",
+        complete: "Ruhe. Endlich. Einer von ihnen trug diesen Lederfetzen am Gürtel: eine schwarze Hand, der Handteller rot bemalt. Der Rußkult. Sie trommeln die Herden auf uns, damit wir hinter der Palisade bleiben – und ihre Glutschamanen am Krater ungestört sind.",
         objs: &[
             Obj::Use { x: 680.0, z: 805.0, verb: "Trommel zerschlagen", label: "Erste Kriegstrommel zerschlagen", look: SpotLook::CultDrum },
             Obj::Use { x: 650.0, z: 840.0, verb: "Trommel zerschlagen", label: "Zweite Kriegstrommel zerschlagen", look: SpotLook::CultDrum },
             Obj::Kill { enemies: &[LizardHunter], count: 7, label: "Echsenjäger erschlagen" },
         ],
         area: area(665.0, 822.0, 28.0),
-        ..q(Q::WarDrums, "Die Trommeln im Farn", 43, Primal, Npc::Okoro, Npc::Okoro)
+        ..q(Q::WarDrums, "Die Sippe vom Südhang", 43, Primal, Npc::Okoro, Npc::Okoro)
     },
     QuestDef {
         prereq: &[Q::WarDrums, Q::VioletEggs], story: true, gold: 950, xp_mult: 0.4, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Chest, Slot::Legs]),
-        text: "Die Glutschamanen hocken südöstlich der Stadt, am Fuß des Kraters, und rufen den Berg an. Früher baten sie ihn um Wärme für den Winter. Heute bitten sie ihn, aufzubrechen.\n\nLenya sagt, ein Vulkan, der aufbricht, reißt ein Loch in die Welt, durch das die Leere hereinsieht. Ich sage: Ein Schamane, der schweigt, bittet um nichts mehr. Erschlagt fünf und nehmt ihnen ihre Fetische ab.",
-        summary: "Erschlagt 5 Glutschamanen am Fuß des Kraters und erbeutet 3 Leerenfetische.",
-        progress: "Sie heilen einander. Fangt bei dem an, der am lautesten singt.",
-        complete: "Diese Fetische sind aus demselben schwarzen Glas wie der Splitter aus Wolkenhorst. Und auf jedem dasselbe Zeichen: ein Thron. Sie füttern Rex Magmaris mit den Eiern vom Nistplatz, damit er auf dem Krater liegt und ihn aufwühlt. Der König des Kessels ist ihr Werkzeug – und er weiß es nicht einmal.",
+        text: "Die Glutschamanen sitzen am Fuß des Kraters, südöstlich der Stadt. Zu meines Vaters Zeit haben sie dem Berg geopfert, damit er warm bleibt, und wir gaben ihnen Fleisch dafür. Heute opfern sie, damit er erkaltet. Die Glut sei hinabgerufen worden, sagen sie, und wer sie oben festhält, versündige sich.\n\nLenya nennt das Wahnsinn mit Liturgie. Ich nenne es Brandstiftung, nur andersherum. Erschlagt fünf von ihnen und bringt mir drei der Fetische, die sie um den Hals tragen.",
+        summary: "Erschlagt 5 Glutschamanen am Fuß des Kraters südöstlich von Kesselwacht und erbeutet 3 Aschenfetische.",
+        progress: "Fällt einer, richtet ihn der Nächste wieder auf. Seht zu, dass keiner zum Aufrichten übrig bleibt.",
+        complete: "Hohl, alle drei. Aschenfetische heißen die Dinger bei ihnen: leere Gefäße, in denen sie Glut aus dem Krater schöpfen und in die Tiefe tragen. Und was sie nicht tragen können, soll Rex Kalderas erledigen. Sie mästen ihn mit den verrußten Eiern vom Nistplatz. Ein Echsenkönig als Werkzeug – und vor Hunger zu blind, es zu merken.",
         objs: &[
             Obj::Kill { enemies: &[EmberShaman], count: 5, label: "Glutschamanen erschlagen" },
-            Obj::Collect { key: "q_voidfetish", name: "Leerenfetisch", glyph: Glyph::Totem, count: 3, from: &[EmberShaman], chance: 0.55 },
+            Obj::Collect { key: "q_voidfetish", name: "Aschenfetisch", glyph: Glyph::Totem, count: 3, from: &[EmberShaman], chance: 0.55 },
         ],
         area: area(860.0, 880.0, 25.0),
-        ..q(Q::EmberShamans, "Die Glutschamanen", 43, Primal, Npc::Okoro, Npc::Okoro)
+        ..q(Q::EmberShamans, "Brandstifter, nur andersherum", 43, Primal, Npc::Okoro, Npc::Okoro)
     },
     QuestDef {
         prereq: &[Q::ToFarnwacht], gold: 850, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Feet, Slot::Legs, Slot::Hands]),
-        text: "Ich sagte doch, meine Ochsen haben keine Angst vor Echsen. Die Ochsen nicht. Aber der Wagen. Der steckt jetzt im Teer, südöstlich an der Straße zu den Teersümpfen, bis zu den Achsen.\n\nMeine Jungs graben ihn aus, aber die Teerkrokodile riechen das Salzfleisch auf der Ladefläche, und die Keulenschwänze kommen, weil die Krokodile kommen. Haltet ihnen die Viecher vom Leib, bis der Wagen frei ist.",
-        summary: "Haltet Kaspars festgefahrenen Wagenzug an der Straße zu den Teersümpfen gegen 3 Wellen.",
-        progress: "Teer vergisst nichts. Wer drin steht, bleibt drin.",
-        complete: "Frei! Und alle Räder dran. Ihr kämpft wie jemand, der nie im Teer gesteckt hat – das ist ein Kompliment. Hier, für die Mühe. Und wenn Ihr je eine Kutsche braucht: Für Euch fahre ich auch durch den Teer.",
+        text: "Die Straße zu den Teersümpfen im Südosten war fest wie gebrannter Ton, solange der Kessel sie von unten gebacken hat. Jetzt kühlt der Boden aus, und der Teer schwitzt durch. Mein Wagen ist bis zur Nabe eingesunken – beladen mit Teerfässern, mit denen Kesselwacht die Dächer gegen den Aschefall abdichten will.\n\nMeine Leute schaufeln, und die Ochsen brüllen, dass man es bis zum Sumpf hört. Das lockt Teerkrokodile an und hinter ihnen die Keulenschwänze. Stellt Euch an den Wagen, bis er freikommt.",
+        summary: "Haltet Kaspars Wagenzug an der Straße zu den Teersümpfen im Südosten gegen 3 Wellen.",
+        progress: "Jede Stunde sinkt er eine Speiche tiefer. Viele Speichen hat so ein Rad nicht.",
+        complete: "Er rollt! Die Fässer sind heil, die Ochsen auch, und meine Leute haben noch alle Beine. Heute Nacht wird in Kesselwacht das erste Dach geteert. Nehmt das, und wenn Ihr einmal gefahren werden wollt: Ich kenne jetzt jede weiche Stelle auf dieser Straße.",
         objs: &[Obj::Defend { x: 880.0, z: 905.0, radius: 14.0, foes: &[TarCroc, Clubtail], waves: 3, label: "Kaspars Wagenzug gehalten", guard: Guarded::CaravanCamp }],
         area: area(880.0, 905.0, 25.0),
-        ..q(Q::StuckInTar, "Festgefahren", 43, Primal, Npc::Kaspar, Npc::Kaspar)
+        ..q(Q::StuckInTar, "Bis zur Nabe", 43, Primal, Npc::Kaspar, Npc::Kaspar)
     },
     QuestDef {
         prereq: &[Q::VioletEggs], gold: 900, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Shoulders, Slot::Chest, Slot::OffHand]),
-        text: "Plattenrücken und Keulenschwänze sind friedlich. Waren friedlich. Sie fressen Farn, sie schlafen in der Sonne, sie tun keinem etwas. Jetzt rammen sie die Bäume im Riesenfarnwald südwestlich der Stadt um und trampeln nieder, was sich bewegt.\n\nIch muss wissen, ob sie dieselbe Krankheit tragen wie die Eier. Dafür müssen sie stillhalten. Sehr still. Fünf von jeder Art.",
-        summary: "Erlegt 5 Plattenrücken und 5 Keulenschwänze im Riesenfarnwald südwestlich von Kesselwacht.",
-        progress: "Die Keule am Schwanz bricht Knochen. Die Platten am Rücken brechen Klingen. Wählt, was Ihr verlieren wollt.",
-        complete: "In ihrem Blut ist dasselbe Summen. Leiser als in den Eiern, aber da. Es macht sie nicht stärker – es macht sie leer. Als hätte jemand ihnen das Licht hinter den Augen ausgeblasen. Das hier ist erst der Anfang.",
+        text: "Der Farn im Riesenfarnwald südwestlich der Stadt ist grau gepudert: Asche vom Krater. Plattenrücken und Keulenschwänze fressen ihn trotzdem, sie kennen nichts anderes. Seit zwei Wochen walzen sie durch den Wald und gehen auf alles los – gestern auf einen Holzfäller, der nur vorbeiging.\n\nIch muss in ihre Mägen sehen, und dafür hält keines lebend still. Fünf Plattenrücken, fünf Keulenschwänze. Es tut mir leid um sie; es waren die sanftesten Tiere im ganzen Kessel.",
+        summary: "Erlegt je 5 Plattenrücken und 5 Keulenschwänze im Riesenfarnwald südwestlich von Kesselwacht.",
+        progress: "Bleibt dem Schwanzende fern und dem Rücken auch. Viel bleibt nicht übrig, ich weiß.",
+        complete: "Die Mägen sind schwarz ausgekleidet wie ein Kamin. Mit jedem Bissen Farn ein Bissen Ruß, wochenlang. Sie sind nicht wütend geworden – sie haben nur verlernt, sich zu fürchten. Genau so fängt es bei Menschen an.",
         objs: &[
             Obj::Kill { enemies: &[Plateback], count: 5, label: "Plattenrücken erlegt" },
             Obj::Kill { enemies: &[Clubtail], count: 5, label: "Keulenschwänze erlegt" },
         ],
         area: area(725.0, 915.0, 40.0),
-        ..q(Q::ArmouredGiants, "Gepanzerte Riesen", 43, Primal, Npc::Lenya, Npc::Lenya)
+        ..q(Q::ArmouredGiants, "Grauer Farn", 43, Primal, Npc::Lenya, Npc::Lenya)
     },
     QuestDef {
         prereq: &[Q::EmberShamans], story: true, gold: 950, xp_mult: 0.45, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Trinket]),
-        text: "Die Schamanen sind fort, aber der Krater grollt weiter. Ich will wissen, wie heiß er ist – und wie schnell er heißer wird. Hier: zwei Glutmesser, aus Obsidian und Mondsilber. Taucht sie in zwei Schlote am Rand des Glutkraters östlich der Stadt.\n\nUnd wenn Ihr dort oben eine Schamanin seht, die immer noch singt: Das ist Zuri, ihre Hohe Ruferin. Sie wird Euch nicht vorbeilassen. Lasst Euch nicht aufhalten.",
-        summary: "Taucht Lenyas Glutmesser in 2 Schlote am Glutkrater und stellt Zuri, die Hohe Glutruferin.",
-        progress: "Die Messer müssen ganz hinein. Bis zum Griff. Ja, das wird warm.",
-        complete: "Die Messer … sie sind nicht geschmolzen. Sie sind kalt geworden. Ein Vulkan, der Kälte ausatmet. Versteht Ihr? Im Herzen des Kessels liegt kein Feuer mehr, sondern ein Loch – und Rex Magmaris schläft darauf wie auf einem Gelege. Er wärmt es. Er hält es offen.",
+        text: "Okoros Fetische verraten, was die Schamanen wollen. Sie verraten nicht, wie weit sie schon sind. Dafür habe ich das hier gebaut: ein Glutmesser, ein Eisenstab mit sieben Ringen aus Wachs. Je mehr Ringe schmelzen, desto näher steht die Glut.\n\nTaucht es in zwei Schlote am Rand des Glutkraters östlich der Stadt. Zwischen den Schloten wacht Zuri, die Hohe Glutruferin. Sie hat die Schamanen zum Kult geführt und wird Euch für einen Dieb an ihrem Opfer halten. Stellt sie – an ihr vorbei gibt es keinen Weg.",
+        summary: "Taucht das Glutmesser in 2 Schlote am Glutkrater im Osten und stellt Zuri, die Hohe Glutruferin.",
+        progress: "Zählt die Ringe erst, wenn Ihr den Stab wieder herausgezogen habt. Nicht vorher hineinspähen.",
+        complete: "Sieben Ringe, beide Male. Kein einziger geschmolzen. Der Krater raucht, aber er heizt nicht mehr: Die Glut steht tief und sinkt weiter. Was den Kessel überhaupt noch warm hält, ist ein Splitter des Urfunkens im Fels – und genau darauf hat sich Rex Kalderas gelegt. Solange ein verrußtes Tier ihn hütet, verdirbt der Splitter das Land, statt es zu wärmen.",
         objs: &[
             Obj::Use { x: 870.0, z: 745.0, verb: "Glutmesser eintauchen", label: "Erster Schlot gemessen", look: SpotLook::AshVent },
             Obj::Use { x: 945.0, z: 790.0, verb: "Glutmesser eintauchen", label: "Zweiter Schlot gemessen", look: SpotLook::AshVent },
             Obj::Hunt { en: EmberShaman, name: "Zuri, die Hohe Glutruferin", x: 905.0, z: 760.0, label: "Zuri gestellt" },
         ],
         area: area(905.0, 765.0, 40.0),
-        ..q(Q::CraterHeart, "Das Herz des Kraters", 43, Primal, Npc::Lenya, Npc::Lenya)
+        ..q(Q::CraterHeart, "Sieben Ringe Wachs", 43, Primal, Npc::Lenya, Npc::Lenya)
     },
     QuestDef {
         prereq: &[Q::VioletEggs], gold: 950, xp_mult: 0.4, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Trinket, Slot::Ring, Slot::Neck]),
-        text: "Am Nistplatz der Echsenkönige liegt ein Ei, das nicht summt. Grau, kalt, unberührt. Ich habe es gestern gefunden, am Südrand des Nistplatzes, und wieder hingelegt, weil die Echsenjäger kamen.\n\nWenn wir je wieder Echsenkönige im Kessel haben wollen, die nicht dem Thron gehören, dann aus diesem Ei. Holt es – und haltet die Jäger fern. Sie wollen es in den Krater werfen. Alles, was noch rein ist, wollen sie in den Krater werfen.",
-        summary: "Bergt das kalte Ei am Nistplatz der Echsenkönige und haltet die Echsenjäger fern, bis es sicher ist.",
-        progress: "Grau. Nicht violett, nicht rot. Grau.",
-        complete: "Es ist warm geworden in Euren Händen. Nicht heiß – warm. Ich lege es in meine Bruttruhe, und wenn es schlüpft, soll das Erste, was es sieht, kein Thron sein. Danke, Jäger.",
+        text: "Unter all den glimmenden Eiern am Nistplatz der Echsenkönige liegt eines, das nicht glimmt: am Südrand, halb im Sand, die Schale kalt und sauber. Die Asche hat es nicht erreicht. Mitnehmen konnte ich es nicht – Echsenjäger streifen dort umher und streuen nach.\n\nBergt das kalte Ei und bleibt am Brutfelsen, bis sie von ihm ablassen. Sie kommen, sobald Ihr es anhebt, und die Schnappechsen laufen ihnen nach wie Hunde. Aus diesem einen Ei kann ein Echsenkönig schlüpfen, der keinem Kult gehört.",
+        summary: "Bergt das kalte Ei am Südrand des Nistplatzes der Echsenkönige und haltet 2 Wellen Echsenjäger fern.",
+        progress: "Es ist das einzige ohne Flecken. Ihr erkennt es daran, dass es nach nichts aussieht.",
+        complete: "Ihr habt es am Leib getragen, nicht wahr? Die Schale ist handwarm. Mehr braucht es nicht: Wärme, die von jemandem kommt und nicht aus einem Riss. Ich bette es in meine Truhe und wache selbst darüber. Habt Dank, von mir und von dem, was da schlüpfen wird.",
         objs: &[
             Obj::Use { x: 940.0, z: 530.0, verb: "Ei bergen", label: "Kaltes Ei geborgen", look: SpotLook::ColdEgg },
             Obj::Defend { x: 940.0, z: 530.0, radius: 12.0, foes: &[LizardHunter, Snapper], waves: 2, label: "Die Echsenjäger ferngehalten", guard: Guarded::BroodRock },
         ],
         area: area(940.0, 530.0, 20.0),
-        ..q(Q::NestOfKings, "Das letzte reine Gelege", 44, Primal, Npc::Lenya, Npc::Lenya)
+        ..q(Q::NestOfKings, "Eines, das nicht glimmt", 44, Primal, Npc::Lenya, Npc::Lenya)
     },
     QuestDef {
         prereq: &[Q::SnappersAtTheGate], gold: 1300, xp_mult: 0.6, tier: RewardTier::Rare, rep: 500, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Trinket]),
-        text: "Ganz im Süden, wo der Kessel an den Abgrund stößt, lebt der Alte Dreihorn. Ich habe ihn als Junge gejagt. Mein Vater hat ihn gejagt. Sein Vater auch. Er hat uns alle überlebt.\n\nJetzt ist er krank, sagen die Späher – das Summen ist in ihm, und er greift alles an, was sich nähert. So soll er nicht enden. Gebt ihm einen Tod, der seiner würdig ist.",
-        summary: "Erlegt den Alten Dreihorn im Süden des Urglutkessels.",
-        progress: "Er ist alt. Er ist nicht langsam.",
-        complete: "Es ist vorbei? … Gut. Er hat genug gekämpft, für drei Leben. Ich hänge sein Horn über das Tor von Kesselwacht, damit jeder Jäger weiß, wem wir den Kessel verdanken. Und Euch, Jäger, gebührt der Anteil des Jägers.",
+        text: "Der Alte Dreihorn steht ganz im Süden, wo der Kessel am Abgrund endet. Wer hier Jäger werden will, geht einmal hin, sieht ihn an und geht wieder. Jagen darf ihn keiner; das Gesetz ist älter als die Palisade.\n\nMeine Späher sagen, seine Hörner seien schwarz bis zur Wurzel, und er habe drei seiner eigenen Kühe über die Kante gestoßen. Verrußt. Ich breche das Gesetz nicht gern, und selbst bringe ich es nicht fertig. Tut Ihr es für mich.",
+        summary: "Erlegt den Alten Dreihorn ganz im Süden des Urglutkessels, am Abgrund.",
+        progress: "Seht ihn Euch erst an, wie es Brauch ist. Dann tut, worum ich Euch gebeten habe.",
+        complete: "Dann ist es getan, und ich muss es den Jägern sagen. Wir verbrennen ihn auf Eisenfarn, wie einen von uns. Euch steht zu, was dem zusteht, der eine schwere Jagd zu Ende bringt – nehmt es ohne Scham.",
         objs: &[Obj::Kill { enemies: &[OldHorn], count: 1, label: "Der Alte Dreihorn erlegt" }],
         area: area(820.0, 1000.0, 18.0),
-        ..q(Q::OldHorn, "Der Alte Dreihorn", 44, Primal, Npc::Okoro, Npc::Okoro)
+        ..q(Q::OldHorn, "Älter als die Palisade", 44, Primal, Npc::Okoro, Npc::Okoro)
     },
     QuestDef {
         prereq: &[Q::CraterHeart], story: true, gold: 4500, xp_mult: 1.2, tier: RewardTier::Epic, rep: 750, reward: Reward::Choice(&[Slot::MainHand, Slot::Head, Slot::Chest]),
-        text: "Rex Magmaris. Der König des Kessels. Seine Schuppen glühen wie Lava, die gerade erst hart geworden ist, und wenn er brüllt, bebt der Boden bis nach Kesselwacht. Die Schamanen haben ihn mit Eiern gemästet, bis er groß genug war, um auf dem Loch im Kessel zu liegen und es offenzuhalten.\n\nEr hat sich südöstlich des Kraters ein Lager gemacht, auf dem warmen Stein. Er ist schnell, er ist schwer, und er hört nicht auf, wenn er blutet. Ich jage seit dreißig Jahren. Diesen jage ich nicht allein. Ihr solltet es auch nicht.",
-        summary: "Erlegt Rex Magmaris, den König des Kessels, südöstlich des Glutkraters.",
-        progress: "Hört Ihr das? Das ist kein Gewitter.",
-        complete: "Der König ist tot. Lange lebe der Kessel. … Und Lenya hat es gefunden, unter seinem Lager, im kalten Stein: den zweiten Splitter. Schwarz wie der aus Wolkenhorst – und er hat nach dem ersten gerufen, sobald Ihr ihn berührt habt. Ich habe es gehört. Wie zwei Glocken, die sich suchen.",
-        objs: &[Obj::Kill { enemies: &[RexMagmaris], count: 1, label: "Rex Magmaris erlegt" }],
+        text: "Rex Kalderas war schon immer der größte Echsenkönig im Kessel. Die Schamanen haben einen Koloss aus ihm gemacht: Seine Schuppen sind rußschwarz, in den Fugen glüht es, und sein Brüllen wirft bei Bruno die Krüge vom Bord. Er liegt südöstlich des Kraters auf dem letzten warmen Stein weit und breit – auf dem Splitter, sagt Lenya.\n\nEr rennt schneller, als so viel Fleisch rennen dürfte, und Wunden kümmern ihn nicht mehr. Ich bin dreißig Jahre Jäger und gehe da nicht allein hin. Geht Ihr auch nicht allein. Aber geht.",
+        summary: "Erlegt Rex Kalderas südöstlich des Glutkraters.",
+        progress: "Die Krüge klirren wieder. Er ist wach, und er hat Hunger.",
+        complete: "Ich habe ihn fallen hören, bis hierher. Lenya hat unter seinem Lager gegraben und den Splitter des Kessels gefunden, schwarz verkrustet. Als Ihr ihn aufgehoben habt, wurde der Stein unter meinen Stiefeln warm. Zum ersten Mal seit dem Winter.",
+        objs: &[Obj::Kill { enemies: &[RexMagmaris], count: 1, label: "Rex Kalderas erlegt" }],
         area: area(960.0, 860.0, 22.0),
-        ..q(Q::RexMagmaris, "Der König des Kessels", 44, Primal, Npc::Okoro, Npc::Okoro)
+        ..q(Q::RexMagmaris, "Rex Kalderas", 44, Primal, Npc::Okoro, Npc::Okoro)
     },
     QuestDef {
         prereq: &[Q::RexMagmaris], story: true, gold: 450, xp_mult: 0.2,
-        text: "Zwei Splitter. Lenya sagt, es müssen fünf sein – wie die Finger einer Hand, die etwas festhält. Oder loslässt. Der dritte liegt im Westen, hinter der Dampfwildnis: im Pilzschlund.\n\nPilzweise Morwen in Pilzheim hört die Wurzeln reden. Wenn jemand weiß, wo der Splitter steckt, dann sie. Reitet über die südliche Landbrücke zurück, an Sengmark und Dampfhain vorbei, und weiter nach Westen. Und, Jäger: Ich schulde Euch einen Braten. Kommt ihn Euch holen, wenn das hier vorbei ist.",
-        summary: "Reist in den Pilzschlund und sprecht mit Pilzweise Morwen in Pilzheim.",
+        text: "Lenya hat den Splitter die ganze Nacht beobachtet. Er dreht sich auf ihrem Tisch, sagt sie, und bleibt immer mit derselben Spitze nach Westen liegen. Dort, hinter der Dampfwildnis, hängt der Pilzschlund.\n\nIn Pilzheim sitzt Pilzweise Morwen. Händler erzählen, ihr Pilzgeflecht reiche unter dem ganzen Land hindurch und sie spüre darin jeden Riss. Fragt sie, wohin es den Splitter zieht. Reitet zurück über die südliche Landbrücke, an Sengmark und Dampfhain vorbei und dann immer weiter nach Westen. Und lasst Euch wieder blicken: Bruno hebt Euch eine Keule auf.",
+        summary: "Reist nach Westen in den Pilzschlund und sprecht in Pilzheim mit Pilzweise Morwen.",
         progress: "",
-        complete: "Ich wusste, dass Ihr kommt. Das Myzel hat es mir erzählt – es hat Euren Schritt gespürt, seit Ihr die Landbrücke betreten habt. Und es hat Angst vor dem, was Ihr bei Euch tragt. Keine Angst vor Euch. Vor den Splittern. Willkommen in Pilzheim.",
+        complete: "Setzt Euch, Ihr seid lange geritten. Das Myzel hat Euch angekündigt – nicht mit Worten: Es wird warm, wo Ihr geht, und das war es lange nicht mehr. Ihr tragt Splitter des Urfunkens bei Euch, und unter Pilzheim liegt etwas, das nach ihnen hungert. Gut, dass Ihr da seid.",
         objs: &[Obj::Talk { npc: Npc::Morwen, label: "Mit Pilzweise Morwen gesprochen" }],
         area: area(-778.0, 712.0, 12.0),
-        ..q(Q::ToMyzelheim, "Was die Wurzeln wissen", 44, Primal, Npc::Okoro, Npc::Morwen)
+        ..q(Q::ToMyzelheim, "Die Spitze zeigt nach Westen", 44, Primal, Npc::Okoro, Npc::Morwen)
     },
     // ==================================================================== Sporenschlund (44–46)
     QuestDef {
         prereq: &[Q::ToMyzelheim], story: true, gold: 900, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Legs]),
-        text: "Die Myzelameisen sind Gärtner. Sie tragen Sporen von Hügel zu Hügel, und das Myzel dankt es ihnen mit Pilzen, die sie fressen. So war es, seit es Pilzheim gibt.\n\nSeit einem Mond tragen sie andere Sporen: schwere, violette. Wo sie die ablegen, stirbt das Myzel. Ihre Hügel liegen nordöstlich der Stadt. Tötet acht von ihnen und schneidet sechs der geschwollenen Sporensäcke ab. Ich muss sehen, was darin wächst.",
-        summary: "Tötet 8 Myzelameisen nordöstlich von Pilzheim und schneidet 6 Sporensäcke ab.",
-        progress: "Atmet flach, wenn Ihr einen Sack aufschneidet. Sehr flach.",
-        complete: "Diese Sporen … sie keimen nicht nach unten, in die Erde. Sie keimen nach oben, ins Nichts. Das Myzel stirbt nicht, versteht Ihr? Es wird gerufen. Und es geht.",
+        text: "Das Myzel ist ein Geflecht unter dem ganzen Pilzschlund, und es lebte von der Wärme der Weltenglut wie ein Acker vom Regen. Als sie absackte, haben die Myzelameisen es durchgebracht: Sie schleppten Sporen in jede Spalte, die noch warm war.\n\nSeit einem Mond schleppen sie etwas anderes. Die Sporensäcke an ihren Hügeln nordöstlich der Stadt sind schwarz und prall, und wo einer platzt, zerfällt das Geflecht zu Asche. Tötet acht Ameisen, sonst lassen sie Euch nicht heran, und schneidet sechs Säcke ab.",
+        summary: "Tötet 8 Myzelameisen an den Hügeln nordöstlich von Pilzheim und schneidet 6 Sporensäcke ab.",
+        progress: "Bindet Euch ein Tuch vor den Mund, ehe Ihr schneidet. Was da herausstäubt, gehört in keine Lunge.",
+        complete: "Ruß. Kein Schimmel, keine Fäule – feiner Ruß, mit Sporen vermengt, damit das Myzel ihn schluckt. Und es stirbt daran nicht einfach. Die befallenen Fäden wachsen weiter, aber nur noch abwärts, dem Schlund zu, der Glut hinterher. Jemand hat meinen Ameisen beigebracht, Gift zu säen.",
         objs: &[
             Obj::Kill { enemies: &[MyceliumAnt], count: 8, label: "Myzelameisen getötet" },
             Obj::Gather { node: NodeKind::SporeSac, count: 6, label: "Sporensäcke abgeschnitten" },
         ],
         area: area(-700.0, 600.0, 32.0),
-        ..q(Q::AntHills, "Die Gärtner des Myzels", 44, Spore, Npc::Morwen, Npc::Morwen)
+        ..q(Q::AntHills, "Schwarze Saat", 44, Spore, Npc::Morwen, Npc::Morwen)
     },
     QuestDef {
         prereq: &[Q::ToMyzelheim], gold: 900, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Chest, Slot::Shoulders, Slot::Legs]),
-        text: "Käferpanzer, sieben Lagen, mit Harz verklebt. Hält einen Mantisstich. Fast. Für die achte Lage brauche ich frische Schalen, und die frischesten tragen die Panzerkäfer nordwestlich der Stadt.\n\nFünf Schalen. Die Käfer geben sie nicht freiwillig her, und sie sind schwerer umzuwerfen, als sie aussehen. Sechs sollten reichen.",
-        summary: "Erlegt 6 Panzerkäfer nordwestlich von Pilzheim und bringt Varn 5 Panzerkäferschalen.",
-        progress: "Von unten. Immer von unten. Oben ist nur Panzer.",
-        complete: "Die glänzen ja noch! Aus denen mache ich eine Rüstung, die selbst ein Brutwächter nicht knackt. Hier – etwas, das schon fertig ist, für den Anfang.",
+        text: "Erz gibt es im Pilzschlund keines, und Kohle längst nicht mehr. Wir schmieden kalt: Chitin, in Pilzharz gekocht und gepresst. Nur frisst der Rußstaub aus dem Schlund neuerdings das Harz. Die Brustplatten der Sporenjäger sind mürbe wie altes Brot.\n\nIch brauche fünf frische Schalen von den Panzerkäfern nordwestlich der Stadt. Nicht jede übersteht den Kampf – rechnet mit sechs Käfern.",
+        summary: "Erlegt 6 Panzerkäfer nordwestlich von Pilzheim und liefert Varn 5 Panzerkäferschalen.",
+        progress: "Dreht sie auf den Rücken. Am Bauch sind sie weich, der Rest ist mein Rohstoff.",
+        complete: "Keine Risse, kein Rußfraß. Damit bekommt Isels Trupp Platten, die den nächsten Mond überstehen. Dort drüben hängt Fertiges – nehmt Euch ein Stück, ehe ich es mir anders überlege.",
         objs: &[
             Obj::Kill { enemies: &[ShellBeetle], count: 6, label: "Panzerkäfer erlegt" },
             Obj::Collect { key: "q_beetleshell", name: "Panzerkäferschale", glyph: Glyph::Shield, count: 5, from: &[ShellBeetle], chance: 0.6 },
         ],
         area: area(-880.0, 620.0, 32.0),
-        ..q(Q::BeetleShells, "Die achte Lage", 44, Spore, Npc::Varn, Npc::Varn)
+        ..q(Q::BeetleShells, "Mürbe wie altes Brot", 44, Spore, Npc::Varn, Npc::Varn)
     },
     QuestDef {
         prereq: &[Q::ToMyzelheim], gold: 750, xp_mult: 0.3, reward: Reward::Potions(8),
-        text: "Pilzbier leuchtet im Dunkeln. Das liegt am Leuchtschleim, den ich hineinrühre – ein Löffel pro Fass, nicht mehr, sonst leuchtet man selbst drei Tage lang.\n\nDie Leuchtschnecken kriechen östlich der Stadt über die Steine. Bringt mir sechs Portionen Schleim. Und wascht Euch danach die Hände. Gründlich.",
-        summary: "Bringt Gorm 6 Portionen Leuchtschleim von den Leuchtschnecken östlich von Pilzheim.",
-        progress: "Die Schnecken sind langsam. Ihr Gift nicht.",
-        complete: "Schön grün! Das gibt ein Fass, das man bis Dampfhain sieht. Nehmt die hier mit – und wenn Ihr heute Nacht leuchtet, sagt einfach, das sei Absicht.",
+        text: "Seit das Myzel kränkelt, schimmelt mir das Pilzbrot über Nacht. Nicht grün, wie es sich gehört. Schwarz. Vierzig Laibe habe ich diese Woche weggeworfen.\n\nDagegen hilft nur Leuchtschleim, dünn auf die Kruste gestrichen. Östlich der Stadt sitzen die Leuchtschnecken auf den Felsen. Holt mir sechs Portionen – mit dem Lappen, der Schleim brennt auf der Haut.",
+        summary: "Holt für Gorm 6 Portionen Leuchtschleim von den Leuchtschnecken östlich von Pilzheim.",
+        progress: "Heute früh waren es wieder elf schwarze Laibe. Beeilt Euch ein wenig.",
+        complete: "Das reicht für die Backstube bis zum nächsten Mond. Das Brot schimmert dann grünlich, ja. Daran gewöhnt man sich; an den Hunger nicht. Steckt Euch das hier ein – frisch von heute, garantiert ohne Ruß.",
         objs: &[Obj::Collect { key: "q_glowslime", name: "Leuchtschleim", glyph: Glyph::Drop, count: 6, from: &[GlowSlug], chance: 0.6 }],
         area: area(-640.0, 780.0, 25.0),
-        ..q(Q::GlowBeer, "Bier, das leuchtet", 44, Spore, Npc::Gorm, Npc::Gorm)
+        ..q(Q::GlowBeer, "Brot, das nicht schwarz wird", 44, Spore, Npc::Gorm, Npc::Gorm)
     },
     QuestDef {
         prereq: &[Q::AntHills], story: true, gold: 950, xp_mult: 0.4, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Legs, Slot::Hands]),
-        text: "Das Faulwasser im Südwesten war immer faul. Jetzt ist es giftig. Die Sporenkultisten haben ihr Lager an den Quellen aufgeschlagen und rühren etwas hinein, das grün leuchtet und nach Grab riecht. Unsere Brunnen bekommen ihr Wasser von dort.\n\nHier, Morwens Gegengift – drei Flaschen, eine für jede Quelle. Gießt sie hinein und vertreibt die Kultisten. Morwen sagt sechs. Ich sage: alle. Wir treffen uns in der Mitte.",
-        summary: "Gießt Morwens Gegengift in die 3 Quellen im Faulwassergrund und erschlagt 6 Sporenkultisten.",
-        progress: "Sie singen, wenn sie rühren. Wo Ihr Gesang hört, ist eine Quelle.",
-        complete: "Die Quellen klaren auf. Und einer der Kultisten hat geredet, bevor er starb: ‚Die Mutter frisst für den Fürsten.‘ Die Mutter … Ssylla. Die Fäulnismutter, die im Schlamm im Süden liegt. Ich hatte gehofft, sie sei nur eine Geschichte, mit der man Kinder vom Sumpf fernhält.",
+        text: "Der Faulwassergrund im Südwesten heißt so, weil er stinkt, nicht weil er schadet. Drei Quellen kommen dort hoch, und über das Myzel speisen sie jeden Brunnen in Pilzheim. Seit vier Tagen schmeckt das Brunnenwasser nach kaltem Rauch.\n\nIch war dort. Sporenkultisten lagern an den Quellen und kippen säckeweise Rußsporen hinein. Morwen hat ein Gegengift angesetzt, drei Flaschen. Gießt in jede Quelle eine und erschlagt sechs der Kultisten, damit keiner gleich nachschüttet. Ich komme von der anderen Seite.",
+        summary: "Gießt das Gegengift in die 3 Quellen im Faulwassergrund im Südwesten und erschlagt 6 Sporenkultisten.",
+        progress: "Die Quellen liegen dort, wo das Wasser schwarz schäumt. Zu übersehen ist das nicht.",
+        complete: "Das Wasser läuft wieder braun und trüb, wie es soll. Einer von ihnen trug die schwarze Hand auf der Stirn und schrie bis zuletzt: ‚Mulsa trinkt, und der Fürst wird satt!‘ Mulsa, die Modermutter. Mit der hat mir meine Großmutter gedroht, wenn ich zu nah an den Schlamm ging. Ich hielt sie für ein Märchen.",
         objs: &[
             Obj::Use { x: -905.0, z: 955.0, verb: "Gegengift ausgießen", label: "Erste Quelle gereinigt", look: SpotLook::FoulSpring },
             Obj::Use { x: -925.0, z: 980.0, verb: "Gegengift ausgießen", label: "Zweite Quelle gereinigt", look: SpotLook::FoulSpring },
@@ -2682,279 +2682,279 @@ pub static QUESTS: &[QuestDef] = &[
             Obj::Kill { enemies: &[SporeCultist], count: 6, label: "Sporenkultisten erschlagen" },
         ],
         area: area(-935.0, 950.0, 30.0),
-        ..q(Q::FoulWater, "Faulwasser", 45, Spore, Npc::Isel, Npc::Isel)
+        ..q(Q::FoulWater, "Kalter Rauch im Brunnen", 45, Spore, Npc::Isel, Npc::Isel)
     },
     QuestDef {
         prereq: &[Q::ToMyzelheim], gold: 900, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Feet, Slot::OffHand, Slot::Hands]),
-        text: "Durch den Schlund nur mit Laterne – und meine Laternen brennen mit Schlundkrakentinte. Die leuchtet drei Nächte lang und stinkt nur zwei.\n\nDie Kraken hausen unten im Pilzschlund südwestlich der Stadt und greifen nach allem, was über ihnen vorbeigeht. Erlegt vier und bringt mir drei Beutel Tinte. Dann fahren meine Kutschen wieder, und Ihr fahrt umsonst.",
-        summary: "Erlegt 4 Schlundkraken im Pilzschlund südwestlich von Pilzheim und bringt Lupo 3 Beutel Leuchttinte.",
-        progress: "Wenn ein Arm aus dem Boden kommt, ist es zu spät zum Weglaufen. Lauft vorher.",
-        complete: "Drei volle Beutel! Das reicht für einen Monat Laternen. Und für Euch eine Freifahrt – sobald Ihr es wagt, Euch in meine Kutsche zu setzen.",
+        text: "Die Straße führt dicht am Schlund entlang, und seit der Aschefall alles zudeckt, sehen meine Pferde den Rand nicht mehr. Vorige Woche hing ein Hinterrad schon in der Luft. Ich will die Wegsteine neu bemalen, mit etwas, das unter Asche durchscheint.\n\nLeuchttinte vom Schlundkraken. Die Biester sitzen unten im Pilzschlund südwestlich der Stadt und langen nach jedem, der vorbeigeht. Vier müsst Ihr erlegen; drei Beutel Tinte brauche ich.",
+        summary: "Erlegt 4 Schlundkraken im Pilzschlund südwestlich von Pilzheim und liefert Lupo 3 Beutel Leuchttinte.",
+        progress: "Achtet auf Löcher im Boden, um die kein Pilz wächst. Da wohnt einer.",
+        complete: "Drei Beutel, prall bis oben! Das langt für jeden Wegstein bis zur Brücke. Heute Nacht male ich, morgen fahre ich. Hier, das habt Ihr Euch verdient – und meine Pferde lassen ebenfalls danken.",
         objs: &[
             Obj::Kill { enemies: &[ChasmKraken], count: 4, label: "Schlundkraken erlegt" },
             Obj::Collect { key: "q_krakenink", name: "Beutel Leuchttinte", glyph: Glyph::Drop, count: 3, from: &[ChasmKraken], chance: 0.6 },
         ],
         area: area(-900.0, 805.0, 25.0),
-        ..q(Q::KrakenInk, "Tinte für die Laternen", 45, Spore, Npc::Lupo, Npc::Lupo)
+        ..q(Q::KrakenInk, "Wegsteine", 45, Spore, Npc::Lupo, Npc::Lupo)
     },
     QuestDef {
         prereq: &[Q::AntHills], story: true, gold: 950, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Head, Slot::Chest, Slot::Shoulders]),
-        text: "Sporendrachen fressen Pilze. Und wenn sie welche gefressen haben, die von der Leere gekostet haben, atmen sie Wolken, die die Gedanken lähmen. Zwei meiner Sammler sind gestern im Wald stehen geblieben und haben nicht mehr gewusst, wohin.\n\nWestlich der Stadt kreisen die Drachen. Erlegt sechs und bringt mir vier ihrer Drüsen. Wenn ich weiß, was sie atmen, weiß ich, wogegen ich ein Mittel brauche.",
-        summary: "Erlegt 6 Sporendrachen westlich von Pilzheim und bringt Morwen 4 Sporendrüsen.",
-        progress: "Haltet die Luft an, wenn sie den Kopf heben.",
-        complete: "Das Gift in diesen Drüsen ist dasselbe wie in den Sporensäcken. Wer immer das hier sät, sät es überall. Und alles, was davon berührt wird, fließt in eine Richtung: hinab in den Schlund.",
+        text: "Sporendrachen weiden die Pilzhüte ab und husten die Sporen andernorts wieder aus; so wandert der Wald. Jetzt weiden sie Hüte ab, die auf verrußtem Geflecht stehen. Was sie aushusten, ist eine graue Wolke, und wer sie einatmet, verliert die Angst. Das klingt harmlos. Vorgestern ist einer meiner Sammler lachend in ein Krakenloch gestiegen.\n\nDie Drachen kreisen westlich der Stadt. Erlegt sechs und bringt mir vier ihrer Sporendrüsen, damit ich weiß, wogegen ich koche.",
+        summary: "Erlegt 6 Sporendrachen westlich von Pilzheim und liefert Morwen 4 Sporendrüsen.",
+        progress: "Bläht einer den Hals, dann tretet aus dem Wind. Sofort.",
+        complete: "Derselbe Ruß wie in den Ameisensäcken, nur feiner gemahlen – durch einen Drachenmagen. Erst geht die Angst, dann der Mensch: So verrußt man, und hier rieselt es einfach vom Himmel. Aus den Drüsen koche ich ein Mittel für die Sammler. Die Ursache aber sitzt tiefer. Alles Verdorbene wächst dem Schlund zu.",
         objs: &[
             Obj::Kill { enemies: &[SporeDrake], count: 6, label: "Sporendrachen erlegt" },
             Obj::Collect { key: "q_sporegland", name: "Sporendrüse", glyph: Glyph::Mushroom, count: 4, from: &[SporeDrake], chance: 0.55 },
         ],
         area: area(-960.0, 700.0, 30.0),
-        ..q(Q::SporeDrakes, "Atem der Sporendrachen", 45, Spore, Npc::Morwen, Npc::Morwen)
+        ..q(Q::SporeDrakes, "Wer die Angst verliert", 45, Spore, Npc::Morwen, Npc::Morwen)
     },
     QuestDef {
         prereq: &[Q::SporeDrakes], gold: 950, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Legs, Slot::Feet, Slot::Hands]),
-        text: "Im Leuchtpilzwald südöstlich der Stadt liegen unsere Pilzgärten – Beete, die wir seit hundert Jahren pflegen. Daraus kommt alles: Brot, Licht, Heilmittel, das Gegengift, das Isel in die Quellen gegossen hat.\n\nDie Kultisten wissen das. Sie kommen heute Nacht, mit ihren Ameisen. Ich habe es im Myzel gehört: Ihre Schritte klingen anders als unsere. Haltet die Gärten mit unseren Gärtnern, bis sie aufgeben.",
-        summary: "Haltet die Pilzgärten im Leuchtpilzwald gegen 3 Wellen aus Kultisten und Ameisen.",
-        progress: "Die Beete sind älter als ich. Ich will nicht, dass sie jünger sterben als ich.",
-        complete: "Die Gärten stehen. Jedes Beet, jeder Pilz. Die Gärtner sagen, Ihr habt gekämpft wie jemand, der weiß, wofür. Das Myzel sagt dasselbe – auf seine Art.",
+        text: "Das Gegengift für die Quellen, das Mittel für die Sammler, Gorms Brot – alles wächst in den Pilzgärten im Leuchtpilzwald südöstlich der Stadt. Wichtiger noch: Die Beete sind das letzte Stück Myzel, das kein Ruß berührt hat. Von dort aus kann ich den ganzen Schlund neu besiedeln, wenn es so weit kommt.\n\nIsel hat Spuren gefunden. Kultisten mit Säcken auf dem Rücken, Ameisen im Gefolge, auf geradem Weg zu den Gärten. Stellt Euch zu meinen Gärtnern und weicht nicht, bis keiner mehr kommt.",
+        summary: "Haltet die Pilzgärten im Leuchtpilzwald südöstlich gegen 3 Wellen aus Kultisten und Ameisen.",
+        progress: "Meine Gärtner haben Harken und guten Willen. Sie brauchen jemanden mit mehr als das.",
+        complete: "Kein Sack ist aufgegangen, kein Beet zertreten. Die Gärtner erzählen es schon weiter, jeder ein wenig größer als der vor ihm. Solange diese Gärten sauber sind, ist der Pilzschlund nicht verloren. Das habt Ihr heute gehalten, nicht bloß ein paar Beete.",
         objs: &[Obj::Defend { x: -730.0, z: 925.0, radius: 14.0, foes: &[SporeCultist, MyceliumAnt], waves: 3, label: "Pilzgärten gehalten", guard: Guarded::SeedlingBeds }],
         area: area(-730.0, 925.0, 22.0),
-        ..q(Q::MushroomGardens, "Die Pilzgärten", 45, Spore, Npc::Morwen, Npc::Morwen)
+        ..q(Q::MushroomGardens, "Sauberes Geflecht", 45, Spore, Npc::Morwen, Npc::Morwen)
     },
     QuestDef {
         prereq: &[Q::FoulWater, Q::SporeDrakes], story: true, gold: 1000, xp_mult: 0.45, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Trinket]),
-        text: "Am Rand des Schlunds südwestlich der Stadt hat jemand Siegel gesetzt. Drei Steine, mit violettem Licht darauf, und seitdem atmet der Schlund nicht mehr aus. Nur noch ein.\n\nDas Myzel wird hinuntergezogen wie Wasser in einen Abfluss, und mit ihm alles, was daran hängt: Pilze, Wurzeln, Pilzheim. Brecht die Siegel. Wie, ist mir gleich. Aber schnell.",
-        summary: "Brecht die 3 Leerensiegel am Rand des Pilzschlunds südwestlich von Pilzheim.",
-        progress: "Wenn Ihr am Rand steht, spürt Ihr es ziehen. Gebt nicht nach.",
-        complete: "Der Schlund atmet wieder aus – riecht Ihr es? Erde. Nur Erde. Morwen weint, glaube ich. Sie sagt, das Myzel habe ihr einen Namen gesagt: Ssylla. Und einen Ort: den Schlamm im Süden, wo die Fäulnismutter auf dem dritten Splitter brütet wie eine Henne auf dem Ei.",
+        text: "Ich bin dem verdorbenen Geflecht gefolgt, bis an den Rand des Schlunds südwestlich der Stadt. Dort stehen drei Steine, die vor einem Mond nicht da waren: schwarz, darauf die Hand des Kults mit glühendem Handteller. Rußsiegel.\n\nUm jeden liegt das Myzel dick wie ein Schiffstau und läuft über die Kante in die Tiefe. Die Siegel ziehen es hinab – und Pilzheim steht auf diesem Geflecht. Brecht alle drei. Mein Beil hat es nicht geschafft.",
+        summary: "Brecht die 3 Rußsiegel am Rand des Pilzschlunds südwestlich von Pilzheim.",
+        progress: "Mein Beil hat eine Scharte, das Siegel nicht einmal einen Kratzer. Jetzt seid Ihr an der Reihe.",
+        complete: "Die Taue sind gerissen, ich habe es bis hierher knallen hören. Morwen hat die Hand auf den Boden gelegt und war lange still. Das Geflecht lief nicht ins Bodenlose, sagt sie. Es lief nach Süden, in den Schlamm, zu Mulsa. Die Modermutter liegt dort auf einem Splitter des Urfunkens und mästet sich an allem, was die Siegel ihr zugeführt haben.",
         objs: &[
             Obj::Use { x: -930.0, z: 790.0, verb: "Siegel brechen", label: "Erstes Siegel gebrochen", look: SpotLook::ShadowStone },
             Obj::Use { x: -875.0, z: 770.0, verb: "Siegel brechen", label: "Zweites Siegel gebrochen", look: SpotLook::ShadowStone },
             Obj::Use { x: -885.0, z: 835.0, verb: "Siegel brechen", label: "Drittes Siegel gebrochen", look: SpotLook::ShadowStone },
         ],
         area: area(-900.0, 800.0, 40.0),
-        ..q(Q::SealsOfTheChasm, "Die Siegel am Schlund", 46, Spore, Npc::Isel, Npc::Isel)
+        ..q(Q::SealsOfTheChasm, "Taue in die Tiefe", 46, Spore, Npc::Isel, Npc::Isel)
     },
     QuestDef {
         prereq: &[Q::BeetleShells], gold: 1000, xp_mult: 0.45, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Shoulders, Slot::Head, Slot::Trinket]),
-        text: "Bei den Brutkammern nordwestlich der Stadt stehen Brutwächter. Käfer, so groß wie ein Fuhrwerk, und ihr Panzer ist das, wonach ich mein Leben lang gesucht habe. Die neunte Lage.\n\nZwei bewachen den Eingang. Wenn Ihr sie erlegt, schmiede ich Euch etwas, das kein Chitinschmied vor mir geschmiedet hat. Nehmt Gefährten mit. Sie stechen nicht. Sie zerquetschen.",
-        summary: "Erlegt 2 Brutwächter bei den Brutkammern nordwestlich von Pilzheim.",
-        progress: "Zwischen die Panzerplatten. Da, wo sie atmen.",
-        complete: "Die neunte Lage. Ich habe sie. Mein Vater hätte geweint, und mein Großvater hätte mir den Hammer weggenommen, aus Neid. Nehmt, was Ihr wollt – Ihr habt es verdient.",
+        text: "Das Tor von Pilzheim ist aus Pilzholz, und Pilzholz fault, seit das Myzel krank ist. Gestern habe ich den Daumen hineingedrückt. Bis zum Knöchel. Ich will es mit Chitin beschlagen, aber dafür brauche ich Platten, groß wie ein Tisch.\n\nSolche trägt nur ein Brutwächter. Zwei stehen bei den Brutkammern nordwestlich der Stadt, jeder so lang wie ein Fuhrwerk. Sie beißen nicht und sie stechen nicht. Sie legen sich auf einen drauf. Geht nicht allein hin.",
+        summary: "Erlegt die 2 Brutwächter vor den Brutkammern nordwestlich von Pilzheim.",
+        progress: "Bleibt in Bewegung. Wer bei denen stehen bleibt, liegt gleich darunter.",
+        complete: "Seht Euch diese Platten an – da passt das halbe Tor unter eine einzige. Bis zum nächsten Mond steht Pilzheim hinter Chitin statt hinter Mulm. Und Ihr geht mir nicht ohne etwas Ordentliches aus der Werkstatt.",
         objs: &[Obj::Kill { enemies: &[BroodGuard], count: 2, label: "Brutwächter erlegt" }],
         area: area(-920.0, 610.0, 20.0),
-        ..q(Q::BroodGuards, "Die neunte Lage", 46, Spore, Npc::Varn, Npc::Varn)
+        ..q(Q::BroodGuards, "Ein Tor aus Pilzholz", 46, Spore, Npc::Varn, Npc::Varn)
     },
     QuestDef {
         prereq: &[Q::AntHills], gold: 1400, xp_mult: 0.6, tier: RewardTier::Rare, rep: 500, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Trinket]),
-        text: "Die Ameisen haben eine Königin, die nicht in ihrem Bau bleibt. Xith. Sie zieht ganz im Westen umher, mit ihrem Hofstaat, und wo sie war, tragen die Ameisen danach violette Sporen.\n\nSie ist es, die die Gärtner zu Sendboten gemacht hat. Holt sie, und die Hügel gehören wieder dem Myzel.",
-        summary: "Erlegt Ameisenkönigin Xith im Westen des Pilzschlunds.",
-        progress: "Sie ruft ihre Kinder, wenn sie blutet. Seid schneller als die Kinder.",
-        complete: "Xith ist tot? Dann hören die Hügel heute Nacht auf zu summen. Ich habe es gerade gespürt – das Myzel unter meinen Füßen hat sich gestreckt wie jemand, der lange gekrümmt saß.",
+        text: "Wer füllt den Ameisen die schwarzen Säcke? Arbeiterinnen denken nicht. Sie tun, wonach ihre Königin riecht.\n\nXith kroch aus ihrem Bau, als das Geflecht darunter verdarb, und zieht seither ganz im Westen umher, den Leib schwarz gebläht, ihre Garde um sich. Wo sie rastet, säen die Hügel am nächsten Morgen Ruß. Erlegt sie, dann befiehlt es ihnen keiner mehr.",
+        summary: "Erlegt Ameisenkönigin Xith ganz im Westen des Pilzschlunds.",
+        progress: "Ihre Garde weicht ihr nicht von der Seite. Rechnet mit mehr Beinen, als Ihr zählen wollt.",
+        complete: "Ich war bei den Hügeln, als es geschah. Die Arbeiterinnen blieben stehen, mitten im Lauf, und ließen die schwarzen Säcke einfach fallen. Ohne ihren Geruch wissen sie nicht mehr, wozu das Zeug gut sein soll. Gebt ihnen ein paar Tage, dann tragen sie wieder Sporen, aus denen etwas wächst.",
         objs: &[Obj::Kill { enemies: &[Xith], count: 1, label: "Ameisenkönigin Xith erlegt" }],
         area: area(-1010.0, 760.0, 18.0),
-        ..q(Q::Xith, "Die wandernde Königin", 46, Spore, Npc::Isel, Npc::Isel)
+        ..q(Q::Xith, "Wonach die Hügel riechen", 46, Spore, Npc::Isel, Npc::Isel)
     },
     QuestDef {
         prereq: &[Q::SealsOfTheChasm, Q::MushroomGardens], story: true, gold: 5000, xp_mult: 1.3, tier: RewardTier::Epic, rep: 750, reward: Reward::Choice(&[Slot::MainHand, Slot::Legs, Slot::Chest]),
-        text: "Ssylla. Die Fäulnismutter. Sie liegt im Schlamm im Süden, wo das Myzel zu Brei wird, und brütet auf dem dritten Splitter. Alles, was das Myzel aus dem Land zieht, fließt zu ihr, und was sie nicht frisst, schickt sie hinab ins Nichts, zu dem auf dem Thron.\n\nSie ist langsam. Sie muss nicht schnell sein. Ihre Sporen kommen zu Euch, und ihre Brut auch. Geht mit Gefährten, geht mit Gegengift – und geht, bevor das Myzel ganz verstummt.",
-        summary: "Bezwingt Ssylla, die Fäulnismutter, im Schlamm südlich von Pilzheim.",
-        progress: "Das Myzel ist so still. So still war es noch nie.",
-        complete: "Ich höre es wieder! Das Myzel – es singt. Leise, verwirrt, wie jemand, der aus einem langen Fieber erwacht, aber es singt. Und Isel hat den dritten Splitter aus dem Schlamm gezogen. Er ist kalt wie die anderen. Und er hat Euch gerufen, nicht sie. Er weiß, wem er folgen soll.",
-        objs: &[Obj::Kill { enemies: &[Ssylla], count: 1, label: "Ssylla bezwungen" }],
+        text: "Der Splitter des Urfunkens im Schlamm hat den Pilzschlund warm gehalten, drei Generationen lang, ohne dass wir es wussten. Dann hat der Kult Mulsa darauf gesetzt. Jetzt verdirbt er, was er nährte. Sie frisst, was das Myzel ihr zuträgt, und was sie nicht verdaut, sickert durch den Schlund hinab – zu dem Fürsten, von dem die Kultisten schreien.\n\nSie liegt im Süden, wo der Boden zu Brei wird. Fliehen kann sie nicht; sie hat es nicht nötig. Ihre Brut und ihre Sporen kommen zu Euch. Nehmt Gefährten und mein Gegengift mit, und wartet nicht bis morgen.",
+        summary: "Bezwingt Modermutter Mulsa im Schlamm südlich von Pilzheim.",
+        progress: "Ich lege die Hand auf den Boden und spüre fast nichts mehr. Geht jetzt.",
+        complete: "Der Boden ist warm. Fühlt selbst – nein, Ihr braucht es nicht, Ihr tragt den Grund dafür in der Hand. Isel hat den Splitter aus dem Schlamm gegraben; er lag unter ihr wie ein Ei, das nie schlüpfen durfte. Behaltet ihn. Das Myzel will ihn nicht zurück. Es will nur, dass er nie wieder in solche Obhut gerät.",
+        objs: &[Obj::Kill { enemies: &[Ssylla], count: 1, label: "Mulsa bezwungen" }],
         area: area(-820.0, 1000.0, 22.0),
-        ..q(Q::Ssylla, "Die Fäulnismutter", 46, Spore, Npc::Morwen, Npc::Morwen)
+        ..q(Q::Ssylla, "Was unter ihr liegt", 46, Spore, Npc::Morwen, Npc::Morwen)
     },
     QuestDef {
         prereq: &[Q::Ssylla], story: true, gold: 500, xp_mult: 0.2,
-        text: "Drei Splitter. Das Myzel sagt, der vierte liegt im Norden, im Glashain – dort, wo das Licht in Scherben geht. Prismenfürstin Seraphine herrscht in Glashall. Sie hört der Welt seit tausend Jahren nicht zu, sagt man.\n\nAber ihre Kristalle singen falsch, sagt das Myzel, und das hört sogar sie. Reitet nach Osten, an Dampfhain vorbei, durch die alten Länder nach Norden bis Funkenwacht, und dann nach Westen über die nördliche Landbrücke.",
-        summary: "Reist in den Glashain und sprecht mit Prismenfürstin Seraphine in Glashall.",
+        text: "Das Myzel reicht weiter, als man in Pilzheim ahnt. Seine feinsten Fäden enden im Norden unter dem Glashain, und von dort kommt seit Tagen ein Klirren zurück, als spränge etwas Großes ganz langsam entzwei. Der nächste Splitter liegt dort, da bin ich sicher.\n\nIn Glashall herrscht Prismenfürstin Seraphine. Sie empfängt keine Boten und schickt keine; Euch wird sie anhören müssen. Reitet nach Osten an Dampfhain vorbei, dann durch die alten Länder nordwärts bis Funkenwacht und von dort nach Westen über die nördliche Landbrücke.",
+        summary: "Reist nach Norden in den Glashain und sprecht in Glashall mit Prismenfürstin Seraphine.",
         progress: "",
-        complete: "Ihr tragt drei Splitter der Leere bei Euch – und spaziert einfach durch mein Tor? … Verzeiht. Elias sagte, Ihr würdet kommen. Er hört es in den Kristallen, seit Tagen: einen Schritt, der drei Töne trägt. Glashall heißt Euch willkommen, Glutgeweckter.",
+        complete: "Halt. Bleibt im Licht stehen, damit ich Euch sehe. … Ein Glutgeweckter also, und er trägt Splitter des Urfunkens am Gürtel wie andere ihr Messer. Kristallsänger Elias hat Euch angekündigt: Unsere Kristalle summen, seit Ihr Euch nähert. Glashall hat lange niemanden eingelassen. Für Euch steht das Tor offen.",
         objs: &[Obj::Talk { npc: Npc::Seraphine, label: "Mit Prismenfürstin Seraphine gesprochen" }],
         area: area(-778.0, -716.0, 12.0),
-        ..q(Q::ToPrismenhall, "Wo das Licht in Scherben geht", 46, Spore, Npc::Morwen, Npc::Seraphine)
+        ..q(Q::ToPrismenhall, "Ein Klirren im Geflecht", 46, Spore, Npc::Morwen, Npc::Seraphine)
     },
     // ==================================================================== Kristallhain (46–48)
     QuestDef {
         prereq: &[Q::ToPrismenhall], story: true, gold: 950, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Legs]),
-        text: "Prismenwölfe jagen im Licht. Man sieht sie erst, wenn sie zubeißen – dann sieht man sie sehr deutlich. Seit die Kristalle falsch singen, jagen sie in Rudeln von zehn, bis vor meine Tore im Südosten.\n\nIch habe genug Ritter an sie verloren. Erlegt acht. Und achtet auf das Glitzern im Gras. Es ist selten Tau.",
-        summary: "Erlegt 8 Prismenwölfe südöstlich von Glashall.",
-        progress: "Wenn das Licht sich bewegt, aber kein Wind weht – zieht die Klinge.",
-        complete: "Acht? Dann wird die Straße heute Nacht ruhiger sein. Ihr kämpft gut, Glutgeweckter. Besser als meine Ritter, und das sage ich nicht gern. Elias wartet auf Euch. Er will Euch etwas vorsingen. Bitte lasst ihn.",
+        text: "Mit der Glut im Leib seht Ihr vielleicht, was meinen Wachen entgeht: Prismenwölfe. Ihr Fell bricht das Licht, und im Gegenlicht ist so ein Tier bloß ein Flimmern über dem Boden.\n\nFrüher hielten sie sich an die Herden. Seit der Hain unruhig klingt, ziehen sie im Südosten bis an die Straße und reißen, was auf zwei Beinen geht. Acht will ich tot wissen, bevor der nächste Wagen fährt.",
+        summary: "Tötet 8 Prismenwölfe an der Straße südöstlich von Glashall.",
+        progress: "Traut keinem Flimmern, das gegen den Wind läuft.",
+        complete: "Acht Felle, und die Straße im Südosten gehört wieder uns. Ich lobe selten, also merkt es Euch. Geht zu Elias, dem Kristallsänger – er hört seit Wochen etwas im Hain, das ihm den Schlaf nimmt, und ich fange an, ihm zu glauben.",
         objs: &[Obj::Kill { enemies: &[PrismWolf], count: 8, label: "Prismenwölfe erlegt" }],
         area: area(-700.0, -600.0, 35.0),
-        ..q(Q::PrismWolves, "Wölfe aus Licht", 46, Crystal, Npc::Seraphine, Npc::Seraphine)
+        ..q(Q::PrismWolves, "Zähne im Gegenlicht", 46, Crystal, Npc::Seraphine, Npc::Seraphine)
     },
     QuestDef {
         prereq: &[Q::ToPrismenhall], gold: 950, xp_mult: 0.4, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Chest]),
-        text: "Facettenstahl bricht das Licht – und die Klingen der anderen. Aber geschliffen wird er nur mit einem Resonanzkern, und den tragen die Kristallgolems südwestlich der Stadt in der Brust.\n\nErschlagt fünf und bringt mir vier Kerne. Sie klingen, wenn man sie anschlägt. Wenn einer nicht klingt, ist er zerbrochen, und dann ist er nichts wert. So wie die meisten Dinge.",
-        summary: "Erschlagt 5 Kristallgolems südwestlich von Glashall und bringt Dorian 4 Resonanzkerne.",
-        progress: "Schlagt nicht auf den Kern. Schlagt drumherum.",
-        complete: "Hört nur, wie sie klingen! Rein wie ein Morgen im Winter. Mit denen schleife ich Klingen, die ein Prismenritter nicht bricht. Eine davon gehört Euch, wenn Ihr wollt.",
+        text: "Seit die Glut abgesackt ist, zieht meine Esse schlecht. Für Facettenstahl reicht bloße Hitze ohnehin nicht – der will beim Schleifen einen Ton hören, sonst reißt er. Den Ton gibt ein Resonanzkern, und den haben nur die Kristallgolems südwestlich der Stadt, mitten im Brustkasten.\n\nFünf Golems müsst Ihr fällen, vier heile Kerne brauche ich. Klopft dagegen: Summt er, taugt er. Schweigt er, lasst ihn liegen.",
+        summary: "Fällt 5 Kristallgolems südwestlich von Glashall und holt Dorian 4 Resonanzkerne.",
+        progress: "Haut auf die Glieder, nicht auf die Brust. Ein gesprungener Kern ist bloß ein Stein.",
+        complete: "Vier Stück, und jeder summt, dass mir die Zähne mitschwingen. Damit bekommt die Esse wieder Arbeit, die den Namen verdient. Seht Euch an der Werkbank um und nehmt, was Euch passt.",
         objs: &[
-            Obj::Kill { enemies: &[CrystalGolem], count: 5, label: "Kristallgolems erschlagen" },
+            Obj::Kill { enemies: &[CrystalGolem], count: 5, label: "Kristallgolems gefällt" },
             Obj::Collect { key: "q_rescore", name: "Resonanzkern", glyph: Glyph::Gem, count: 4, from: &[CrystalGolem], chance: 0.55 },
         ],
         area: area(-880.0, -640.0, 30.0),
-        ..q(Q::ResonanceCores, "Resonanzkerne", 46, Crystal, Npc::Dorian, Npc::Dorian)
+        ..q(Q::ResonanceCores, "Was im Golem summt", 46, Crystal, Npc::Dorian, Npc::Dorian)
     },
     QuestDef {
         prereq: &[Q::ToPrismenhall], gold: 800, xp_mult: 0.3, reward: Reward::Potions(8),
-        text: "Im ‚Gebrochenen Licht‘ trinkt man aus Kristall – und was man trinkt, ist Glasnektar. Die Glasflügler nordöstlich der Stadt sammeln ihn aus den Blüten der singenden Bäume. Süß wie Honig, klar wie Wasser, und er macht die Zunge leicht.\n\nIch brauche sechs Waben voll. Die Flügler stechen, natürlich. Ihre Stiche heilen nicht, sie splittern.",
-        summary: "Bringt Rosalind 6 Waben Glasnektar von den Glasflüglern nordöstlich von Glashall.",
-        progress: "Wenn es summt und klirrt zugleich, seid Ihr nah genug.",
-        complete: "Seht nur, wie das Licht durch die Waben fällt! Heute Abend gibt es Nektar für jeden, der ein Glas hält – und für Euch das hier. Zerbrochen wird übrigens nicht extra berechnet. Für Euch nicht.",
+        text: "Früher wuchs Wein an unseren Südhängen. Dann sackte die Glut ab, die Reben erfroren, und seither schenkt das ‚Gebrochene Licht‘ aus, was der Hain noch hergibt: Glasnektar. Die Glasflügler nordöstlich der Stadt tragen ihn in ihre Waben, süß genug, dass man einen Abend lang die Asche vergisst.\n\nSechs Waben brauche ich, sonst sitzt mir die Stube auf dem Trockenen. Wo ein Flügler sticht, bleibt Glas in der Haut.",
+        summary: "Holt Rosalind 6 Waben Glasnektar von den Glasflüglern nordöstlich von Glashall.",
+        progress: "Folgt dem Sirren. Wo es am lautesten ist, hängen die Waben.",
+        complete: "Sechs Waben, und keine angebrochen! Heute Abend wird ausgeschenkt, bis der Letzte singt. Greift zu, Glutgeweckter – wer mir die Stube füllt, geht nicht mit leeren Händen.",
         objs: &[Obj::Collect { key: "q_glassnectar", name: "Wabe Glasnektar", glyph: Glyph::Drop, count: 6, from: &[GlassWasp], chance: 0.6 }],
         area: area(-680.0, -820.0, 30.0),
-        ..q(Q::GlassNectar, "Glasnektar", 46, Crystal, Npc::Rosalind, Npc::Rosalind)
+        ..q(Q::GlassNectar, "Süßes gegen die Asche", 46, Crystal, Npc::Rosalind, Npc::Rosalind)
     },
     QuestDef {
         prereq: &[Q::ToPrismenhall], story: true, gold: 1000, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Head, Slot::Neck, Slot::OffHand]),
-        text: "Hört Ihr das? Nein, natürlich nicht. Die Kristalle des Hains singen seit Anbeginn dasselbe Lied – einen Ton, der das Land zusammenhält wie Mörtel die Steine. Seit einem Mond singen sie einen zweiten Ton darunter. Tief. Falsch.\n\nIch muss wissen, woher er kommt. Bringt mir sechs Splitter aus dem Splittertal nordwestlich der Stadt und stellt dort zwei meiner Klanggläser auf. Die Gläser hören, was ich nicht höre.",
-        summary: "Schlagt 6 singende Splitter im Splittertal ab und stellt dort 2 Klanggläser auf.",
-        progress: "Haltet die Gläser ruhig. Sie sind empfindlich. So wie ich.",
-        complete: "Die Gläser haben es gehört: Der falsche Ton kommt aus dem Norden, wo der Hain am Abgrund endet. Aurelith singt ihn. Die Kristallmutter selbst. Und jemand bringt ihr das Lied bei – die Prismenweber. Seraphines eigene Magier.",
+        text: "Leiser, bitte. Ich horche. Der Hain summt, seit es ihn gibt, denn tief im Fels brummt die Weltenglut, und jeder Kristall hier oben trägt ihren Ton weiter. An diesem Ton hängt unser Land; ohne ihn lägen wir längst im Meer.\n\nSeit dem letzten Vollmond liegt etwas darunter. Ein Zug nach unten, als sänge jemand die Glut zu sich. Brecht mir im Splittertal nordwestlich der Stadt sechs singende Splitter ab und stellt dort an zwei Stellen meine Klanggläser auf. Was mein Ohr nicht fasst, fangen sie.",
+        summary: "Brecht im Splittertal nordwestlich von Glashall 6 singende Splitter ab und stellt 2 Klanggläser auf.",
+        progress: "Tragt die Gläser wie rohe Eier. Sie verzeihen weniger als ich.",
+        complete: "Da steht es, in Glas geritzt: Der Unterton kommt von Norden, vom Rand des Hains – aus Sirilith selbst, der Kristallmutter, die uns immer gestimmt hat. Und in Euren Splittern sitzt Ruß. Jemand hat ihr das beigebracht. Die Prismenweber, fürchte ich. Sagt es der Fürstin schonend.",
         objs: &[
             Obj::Gather { node: NodeKind::ResonantShard, count: 6, label: "Singende Splitter abgeschlagen" },
             Obj::Use { x: -940.0, z: -760.0, verb: "Klangglas aufstellen", label: "Erstes Klangglas aufgestellt", look: SpotLook::GlassPlinth },
             Obj::Use { x: -870.0, z: -815.0, verb: "Klangglas aufstellen", label: "Zweites Klangglas aufgestellt", look: SpotLook::GlassPlinth },
         ],
         area: area(-905.0, -785.0, 35.0),
-        ..q(Q::FalseSong, "Das falsche Lied", 47, Crystal, Npc::Elias, Npc::Elias)
+        ..q(Q::FalseSong, "Der Unterton", 47, Crystal, Npc::Elias, Npc::Elias)
     },
     QuestDef {
         prereq: &[Q::FalseSong, Q::PrismWolves], story: true, gold: 1000, xp_mult: 0.45, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Chest, Slot::Legs]),
-        text: "Meine eigenen Magier. Die Prismenweber haben Glashall tausend Jahre lang mit Licht versorgt. Jetzt sitzen sie im Splittertal und weben das Licht zu einem Faden, der nach oben führt. Ins Nichts.\n\nElias sagt, sie bringen Aurelith ein Lied bei. Ich sage: Verrat ist Verrat, gleich wie schön er klingt. Erschlagt sechs und holt mir ihre Fokussteine.",
-        summary: "Erschlagt 6 Prismenweber im Splittertal und erbeutet 3 Prismenfoki.",
-        progress: "Sie fliehen, wenn sie verlieren. Lasst sie nicht.",
-        complete: "In jeden Fokus ist ein Thron geschliffen. Derselbe Thron wie auf Euren Splittern. Wer auch immer darauf sitzt, hat meine Weber gekauft – mit dem Versprechen, dass Licht, das in die Leere fällt, ewig leuchtet. Narren. Licht, das in die Leere fällt, wird gefressen.",
+        text: "Die Prismenweber also. Seit Glashall steht, lenken sie das Licht in unsere Gärten, damit überhaupt etwas wächst. Ich habe ihnen vertraut wie meinem Schwertarm.\n\nNun hocken sie im Splittertal und bündeln das Licht nach unten, in den Fels, der Glut hinterher. Elias nennt es ein Lied. Ich nenne es Eidbruch. Sechs von ihnen sollen fallen, und drei ihrer Prismenfoki will ich in der Hand halten. Ich will sehen, wem sie dienen.",
+        summary: "Tötet 6 Prismenweber im Splittertal und nehmt ihnen 3 Prismenfoki ab.",
+        progress: "Lasst Euch auf kein Gespräch ein. Reden konnten sie schon immer.",
+        complete: "Seht her: in jeden Fokus eingeschliffen eine Hand, schwarz, mit glühendem Teller. Der Rußkult, in meiner Stadt, in meinem Licht. Man hat ihnen wohl versprochen, die Glut kehre heim, wenn man ihr nur folgt. Wer ihr folgt, verrußt. Mehr ist da nicht.",
         objs: &[
-            Obj::Kill { enemies: &[PrismWeaver], count: 6, label: "Prismenweber erschlagen" },
+            Obj::Kill { enemies: &[PrismWeaver], count: 6, label: "Prismenweber getötet" },
             Obj::Collect { key: "q_prismfocus", name: "Prismenfokus", glyph: Glyph::Orb, count: 3, from: &[PrismWeaver], chance: 0.5 },
         ],
         area: area(-920.0, -800.0, 30.0),
-        ..q(Q::PrismWeavers, "Verrat in Licht", 47, Crystal, Npc::Seraphine, Npc::Seraphine)
+        ..q(Q::PrismWeavers, "Eidbruch im Splittertal", 47, Crystal, Npc::Seraphine, Npc::Seraphine)
     },
     QuestDef {
         prereq: &[Q::ToPrismenhall], gold: 900, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Feet, Slot::Legs, Slot::Hands]),
-        text: "Die Glasweberinnen spannen ihre Netze zwischen die singenden Bäume der Klingenden Haine, nordöstlich der Stadt. Man sieht sie nicht – Glas eben. Mein Wagen ist gestern hineingefahren.\n\nDas Pferd lebt. Der Wagen … klingt jetzt. Sechs Weberinnen weniger, und ich fahre wieder. Mit Glocken am Geschirr, damit ich höre, wenn ich hängen bleibe.",
-        summary: "Erlegt 6 Glasweberinnen in den Klingenden Hainen nordöstlich von Glashall.",
-        progress: "Wenn es klingt, obwohl niemand etwas anschlägt – steht still.",
-        complete: "Sechs! Und kein Faden an Euch? Ihr seid geschickter als mein Pferd. Hier – für die Mühe. Und wenn Ihr je wieder eine Kutsche braucht: Ich fahre jetzt vorsichtiger. Glaube ich.",
+        text: "Seit unsere Hänge kahl sind, hole ich das Korn für Glashall von weit her, und der Weg führt durch die Klingenden Haine nordöstlich der Stadt. Dort haben Glasweberinnen ihre Fäden quer über die Fahrspur gezogen. Dünn wie Haar, hart wie Draht.\n\nVorgestern hat mir einer ein Rad zerschnitten, sauber wie ein Brotmesser. Holt sechs von den Biestern aus den Bäumen, dann wage ich die Fuhre wieder.",
+        summary: "Tötet 6 Glasweberinnen in den Klingenden Hainen nordöstlich von Glashall.",
+        progress: "Werft Asche vor Euch in die Luft. Wo sie hängen bleibt, ist ein Faden.",
+        complete: "Sechs weniger! Dann spanne ich morgen früh an, und Glashall bekommt sein Korn. Nehmt das für Eure Mühe – und falls Ihr einmal fahren wollt statt laufen, wisst Ihr, wo mein Wagen steht.",
         objs: &[Obj::Kill { enemies: &[GlassWeaver], count: 6, label: "Glasweberinnen erlegt" }],
         area: area(-700.0, -905.0, 30.0),
-        ..q(Q::WebsOnTheRoad, "Netze aus Glas", 47, Crystal, Npc::Mila, Npc::Mila)
+        ..q(Q::WebsOnTheRoad, "Fäden über der Fahrspur", 47, Crystal, Npc::Mila, Npc::Mila)
     },
     QuestDef {
         prereq: &[Q::FalseSong], gold: 1000, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Trinket]),
-        text: "Zwischen den Klingenden Hainen stehen die Ruinen des ersten Chors – Mauern, die gebaut wurden, um das Lied des Hains zu halten, lange vor Glashall. Dort will ich meine Gläser einstimmen und das wahre Lied gegen das falsche singen.\n\nAber sobald ich zu singen beginne, kommen die Glasflügler und die Weberinnen. Sie hassen den reinen Ton – er schneidet durch ihre Netze. Haltet sie mir vom Leib, bis das Lied steht.",
-        summary: "Haltet die Ruinen des ersten Chors nordöstlich von Glashall gegen 3 Wellen, während Elias singt.",
-        progress: "Ein Ton, und noch einer. Nur nicht aufhören.",
-        complete: "Hört Ihr es jetzt? Nein? Aber Ihr spürt es – der Boden zittert nicht mehr ganz so sehr. Das wahre Lied hält. Nicht lange, nicht gegen Aurelith. Aber lange genug, damit Ihr zu ihr gelangt.",
+        text: "In den Klingenden Hainen stehen die Ruinen des ersten Chors. Die Alten haben dort Mauern gesetzt, die den Ton der Glut sammeln, lange bevor jemand an Glashall dachte. Stimme ich meine Gläser an diesem Ort, kann ich den alten Ton gegen den Unterton halten – eine Weile.\n\nNur lockt reiner Klang alles an, was im Hain Flügel oder Fäden hat. Glasflügler, Glasweberinnen, sie kommen, sobald ich ansetze. Ich singe, und Ihr sorgt dafür, dass mich dabei nichts sticht.",
+        summary: "Verteidigt die Ruinen des ersten Chors nordöstlich von Glashall über 3 Wellen, solange Elias singt.",
+        progress: "Nicht unterbrechen. Wenn ich absetze, fange ich von vorn an.",
+        complete: "Er trägt. Spürt Ihr es in den Sohlen? Der Boden hat aufgehört zu ziehen. Gegen Sirilith reicht meine Stimme nicht lange, aber sie verschafft Euch den Weg nach Norden – nutzt ihn.",
         objs: &[Obj::Defend { x: -740.0, z: -860.0, radius: 14.0, foes: &[GlassWasp, GlassWeaver], waves: 3, label: "Die Ruinen des Chors gehalten", guard: Guarded::SandmarkRuins }],
         area: area(-740.0, -860.0, 24.0),
-        ..q(Q::ChoirOfRuins, "Die Ruinen des ersten Chors", 47, Crystal, Npc::Elias, Npc::Elias)
+        ..q(Q::ChoirOfRuins, "Gegenstimme", 47, Crystal, Npc::Elias, Npc::Elias)
     },
     QuestDef {
         prereq: &[Q::ResonanceCores], gold: 950, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Shoulders, Slot::Chest, Slot::OffHand]),
-        text: "Im Hort der Kristallmutter, südwestlich der Stadt, brüten ihre Jungen: Kristallwyrmlinge. Klein noch, aber sie atmen Splitter, und jeder Splitter, der trifft, bleibt stecken.\n\nWenn sie groß werden, sind sie keine Wyrmlinge mehr, sondern Wyrme. Und Wyrme, die für den Thron singen, will in Glashall niemand. Erlegt sechs. Ich schmiede derweil.",
-        summary: "Erlegt 6 Kristallwyrmlinge beim Hort der Kristallmutter südwestlich von Glashall.",
-        progress: "Sie zielen auf die Augen. Haltet den Schild hoch, wenn Ihr einen habt.",
-        complete: "Sechs Wyrmlinge, und Ihr blutet kaum? Splitter in der Rüstung, aber nicht in Euch. Gute Arbeit. Hier, etwas mit Facetten. Es steht Euch.",
+        text: "Beim Hort der Kristallmutter, südwestlich der Stadt, schlüpft dieses Jahr mehr als sonst. Kristallwyrmlinge, kaum länger als mein Arm, und sie speien Scherben. Einer meiner Gesellen sieht seither nur noch auf dem linken Auge.\n\nFrüher hielt die Mutter ihre Brut selbst kurz. Jetzt hört sie auf anderes. Wachsen die Kleinen mit dem Unterton im Ohr heran, haben wir bald ein Dutzend von ihrer Sorte. Sechs müssen weg.",
+        summary: "Tötet 6 Kristallwyrmlinge am Hort der Kristallmutter südwestlich von Glashall.",
+        progress: "Kopf runter, wenn sie Luft holen. Danach kommt der Scherbenregen.",
+        complete: "Sechs, und beide Augen noch im Kopf – mehr kann man nicht verlangen. Die Scherben klopfe ich Euch aus dem Harnisch. Sucht Euch derweil etwas vom Brett aus.",
         objs: &[Obj::Kill { enemies: &[CrystalWyrmling], count: 6, label: "Kristallwyrmlinge erlegt" }],
         area: area(-1000.0, -680.0, 25.0),
-        ..q(Q::WyrmlingsOfTheHort, "Die Brut im Hort", 47, Crystal, Npc::Dorian, Npc::Dorian)
+        ..q(Q::WyrmlingsOfTheHort, "Scherbenatem", 47, Crystal, Npc::Dorian, Npc::Dorian)
     },
     QuestDef {
         prereq: &[Q::PrismWeavers], story: true, gold: 1100, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Head, Slot::Shoulders]),
-        text: "Vor einem Mond schickte ich zwölf Ritter nach Norden, zu Aurelith, um mit ihr zu reden. Sie war einmal unsere Hüterin. Drei kamen zurück.\n\nSie stehen jetzt dort oben, aus Kristall, vor dem Abgrund, und lassen niemanden vorbei. Sie erkennen mich nicht. Es waren meine besten. Gebt ihnen Frieden, Glutgeweckter. Ich kann es nicht.",
-        summary: "Erlöst 3 Prismenritter im Norden des Glashains.",
-        progress: "Sie kämpfen, wie ich es ihnen beigebracht habe. Rechnet mit dem Hieb von links.",
-        complete: "Sie sind zur Ruhe gekommen? … Danke. Ich werde ihre Namen in die Halle schleifen lassen, in Kristall, der richtig singt. Und jetzt ist nur noch sie übrig. Die Mutter. Ihr wisst, wohin Ihr müsst.",
+        text: "Bevor Ihr kamt, habe ich es auf meine Art versucht. Ein Trupp Ritter zog nach Norden, um Sirilith zur Vernunft zu rufen. Heimgekehrt ist keiner.\n\nDrei stehen noch am Weg zum Abgrund. Der Unterton ist durch sie hindurchgegangen; sie sind Glas bis ins Mark und schlagen nach jedem, der vorbei will. Ich habe sie ausgebildet, Glutgeweckter. Verlangt nicht, dass ich sie auch fälle. Tut Ihr es, und tut es rasch.",
+        summary: "Gebt 3 Prismenrittern im Norden des Glashains, am Weg zum Abgrund, ihre Ruhe.",
+        progress: "Ihre rechte Seite decken sie schlecht. Das habe ich ihnen nie austreiben können.",
+        complete: "Alle drei. … Gut. Ihre Schilde kommen in die Halle, und wer fragt, hört, dass sie auf Wache gefallen sind. Das ist nicht einmal gelogen. Zwischen Euch und der Kristallmutter steht jetzt niemand mehr.",
         objs: &[Obj::Kill { enemies: &[PrismKnight], count: 3, label: "Prismenritter erlöst" }],
         area: area(-850.0, -960.0, 22.0),
-        ..q(Q::FallenKnights, "Die gefallenen Ritter", 48, Crystal, Npc::Seraphine, Npc::Seraphine)
+        ..q(Q::FallenKnights, "Wache am Abgrund", 48, Crystal, Npc::Seraphine, Npc::Seraphine)
     },
     QuestDef {
         prereq: &[Q::PrismWolves], gold: 1500, xp_mult: 0.6, tier: RewardTier::Rare, rep: 500, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Trinket]),
-        text: "Im Westen, wo die Prismenwölfe ihre Höhlen haben, jagt ein Löwe, dessen Mähne aus Diamant ist. Diamantmähne nennen ihn die Jäger. Er war schon immer da. Aber seit die Kristalle falsch singen, jagt er nicht mehr Wölfe – sondern Jäger.\n\nIch will seine Mähne. Ihr wollt, dass er aufhört, Jäger zu jagen. Wir wollen also dasselbe.",
-        summary: "Erlegt Diamantmähne im Westen des Glashains.",
-        progress: "Diamant schneidet alles. Auch Euch.",
-        complete: "Seht Euch diese Mähne an – jede Strähne ein Diamant, und jeder Diamant singt richtig. Daraus schleife ich etwas, das Euch Aurelith überleben lässt. Aber zuerst: Euer Anteil.",
+        text: "Im Westen, bei den Höhlen der Prismenwölfe, lebt ein alter Löwe mit einer Mähne aus blankem Diamant. Die Fallensteller nennen ihn Diamantmähne und haben ihm stets ein Stück Beute liegen lassen.\n\nSeit der Hain schief klingt, lässt er die Wölfe in Frieden und holt sich die Fallensteller. Wer bringt uns dann noch Fleisch? Legt ihn um. Die Mähne nehme ich – so etwas lässt man nicht im Dreck liegen.",
+        summary: "Tötet Diamantmähne im Westen des Glashains, bei den Höhlen der Prismenwölfe.",
+        progress: "Lasst ihn nicht an Euch entlangstreifen. Die Mähne geht durch Kettenzeug.",
+        complete: "Bei meiner Esse, was für ein Stück. Jede Strähne härter als alles, was je auf meinem Amboss lag. Die Fallensteller können wieder hinaus, und Ihr bekommt Euren Teil, wie es sich gehört.",
         objs: &[Obj::Kill { enemies: &[Diamondmane], count: 1, label: "Diamantmähne erlegt" }],
         area: area(-1010.0, -820.0, 18.0),
         ..q(Q::Diamondmane, "Diamantmähne", 48, Crystal, Npc::Dorian, Npc::Dorian)
     },
     QuestDef {
         prereq: &[Q::FallenKnights, Q::ChoirOfRuins], story: true, gold: 5500, xp_mult: 1.35, tier: RewardTier::Epic, rep: 750, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Head]),
-        text: "Aurelith, die Kristallmutter. Sie hat den Hain gesungen, als er noch Stein war, und jeden Kristall darin hat sie gestimmt. Jetzt singt sie den falschen Ton, und der Hain löst sich von der Welt wie ein Zahn aus dem Kiefer.\n\nSie liegt im Norden, wo der Hain am Abgrund endet, und unter ihr liegt der vierte Splitter. Sie atmet Prismenlicht, das brennt wie Feuer und schneidet wie Glas. Elias' Lied hält den Boden, solange es kann. Geht, Glutgeweckter. Bringt sie zum Schweigen. Und, wenn es geht: Bringt sie dazu, wieder richtig zu singen.",
-        summary: "Bezwingt Aurelith, die Kristallmutter, im Norden des Glashains.",
-        progress: "Hört Ihr den Ton? Er wird lauter, je näher Ihr kommt.",
-        complete: "Der falsche Ton ist fort. Der Hain singt – nur noch das eine Lied, das alte, das richtige. Elias hat geweint, als er es hörte, und ich … ich auch, beinahe. Und hier: der vierte Splitter. Er summt im selben Ton wie die drei, die Ihr tragt. Vier Finger einer Hand. Es fehlt nur noch einer.",
-        objs: &[Obj::Kill { enemies: &[Aurelith], count: 1, label: "Aurelith bezwungen" }],
+        text: "Sirilith ist älter als Glashall. Als dieses Land beim Absacken der Glut abbrach, hielt ihr Summen es in der Schwebe, und jeder Kristall im Hain ist nach ihr gestimmt. Unter ihr liegt einer der großen Splitter des Urfunkens. Er hat sie gewärmt. Jetzt verdirbt er sie, weil andere ihr vorsingen.\n\nSie ruht im Norden, am Rand, wo der Hain abbricht. Ihr Atem ist gebündeltes Licht; er sengt und schneidet zugleich. Elias hält den Boden, solange seine Stimme reicht. Macht dem Unterton ein Ende, Glutgeweckter – und holt den Splitter, ehe der Kult ihn holt.",
+        summary: "Besiegt Kristallmutter Sirilith im Norden des Glashains, wo der Hain am Abgrund abbricht.",
+        progress: "Je weiter nördlich, desto stärker zieht es in den Zähnen. Dann seid Ihr richtig.",
+        complete: "Still. … Und jetzt: ein einziger Ton, der alte. Elias steht auf der Mauer und heult wie ein Kind, und ich lasse ihn. Der Splitter gehört in Eure Hände, nicht in meine Schatzkammer – der vierte der großen, die Ihr aus den Splitterlanden tragt. Einer fehlt noch.",
+        objs: &[Obj::Kill { enemies: &[Aurelith], count: 1, label: "Sirilith besiegt" }],
         area: area(-800.0, -1000.0, 22.0),
-        ..q(Q::Aurelith, "Die Kristallmutter", 48, Crystal, Npc::Seraphine, Npc::Seraphine)
+        ..q(Q::Aurelith, "Das Ende des Untertons", 48, Crystal, Npc::Seraphine, Npc::Seraphine)
     },
     QuestDef {
         prereq: &[Q::Aurelith], story: true, gold: 550, xp_mult: 0.2,
-        text: "Vier Splitter. Elias sagt, der fünfte liegt dort, wohin alle Splitter fallen: in der Sternenöde, östlich des Rauchmoors, wo die Welt zu Inseln zerbrochen ist, die über dem Nichts hängen.\n\nAm Rand der Leere hält Sternenwächterin Aurelia den letzten Anker – den Sternensteg. Reitet nach Rauchfurt im Moor und dann nach Osten, über den Pfad aus Lichtstein. Schaut nicht nach unten. Ich sage das nicht, um Euch Angst zu machen. Ich sage es, weil dort unten etwas zurückschaut.",
-        summary: "Reist in die Sternenöde und sprecht mit Sternenwächterin Aurelia am Sternensteg.",
+        text: "Den letzten der großen Splitter findet Ihr nicht bei uns. Elias hat den Unterton verfolgt: Er endet in der Sternenöde, östlich des Rauchmoors. Dort ist das Land in lauter kleine Inseln zerfallen, und nachts fällt auf sie herab, was die Glut durch den gerissenen Himmel verloren hat.\n\nEine hält dort noch Wacht: Sternenwächterin Aurelia am Sternensteg. Reitet nach Rauchfurt im Moor und von dort ostwärts über den Pfad aus Lichtstein. Bleibt in seiner Mitte. Was da in der Tiefe glimmt, ist keine Laterne, und es zieht.",
+        summary: "Reist über Rauchfurt ostwärts in die Sternenöde und meldet Euch am Sternensteg bei Aurelia.",
         progress: "",
-        complete: "Vier Ankersplitter. Ihr tragt sie, und sie zerren an Euch wie Kinder an der Hand ihrer Mutter, nicht wahr? Sie wollen heim. Und heim ist hier. Willkommen am Sternensteg, Glutgeweckter – dem letzten Stück Welt vor dem Nichts.",
+        complete: "Seraphine hat einen Boten vorausgeschickt, aber ich hätte Euch auch so erkannt: Die Splitter, die Ihr tragt, lassen meine Lampen flackern. Sie spüren den letzten. Tretet ein, Glutgeweckter. Der Sternensteg ist das letzte feste Stück Land vor dem Thron.",
         objs: &[Obj::Talk { npc: Npc::Aurelia, label: "Mit Sternenwächterin Aurelia gesprochen" }],
         area: area(905.0, 20.0, 12.0),
-        ..q(Q::ToSternenanker, "Der letzte Anker", 48, Crystal, Npc::Seraphine, Npc::Aurelia)
+        ..q(Q::ToSternenanker, "Das letzte der Splitterlande", 48, Crystal, Npc::Seraphine, Npc::Aurelia)
     },
     // ==================================================================== Astralweite (48–50)
     QuestDef {
         prereq: &[Q::ToSternenanker], story: true, gold: 1000, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Legs]),
-        text: "Die Leere leckt am Rand der Welt. Am Ufer des Rauchmoors, nördlich der Stelle, wo der Lichtpfad beginnt, kriechen Leerenschemen aus dem Nichts an Land – Schatten von Dingen, die hinabgefallen sind und nicht ganz vergessen haben, wie es oben war.\n\nSie kommen jede Nacht näher an den Pfad. Treibt sie zurück. Acht von ihnen, und der Pfad bleibt offen.",
-        summary: "Treibt 8 Leerenschemen am Ufer des Rauchmoors nördlich des Lichtpfads zurück.",
-        progress: "Sie sehen aus wie jemand, den Ihr kennt. Lasst Euch nicht täuschen.",
-        complete: "Sie waren einmal etwas. Ein Baum, ein Vogel, ein Fischer aus Rauchfurt vielleicht. Was in die Leere fällt, kommt so zurück – leer. Darum dürfen die Splitterlande nicht fallen. Keines von ihnen. Auch nicht das kleinste.",
-        objs: &[Obj::Kill { enemies: &[VoidShade], count: 8, label: "Leerenschemen zurückgetrieben" }],
+        text: "Unter unseren Inseln geht es hinab bis dorthin, wo jetzt die Glut liegt. Was hier über den Rand stürzt, fällt lange – und manches kommt wieder herauf. Wir nennen sie Aschenschemen: Rußschatten von Tieren und Menschen, ausgebrannt bis auf den Umriss.\n\nAm Ufer des Rauchmoors, nördlich vom Anfang des Lichtpfads, steigen sie Nacht für Nacht an Land und tasten sich auf den Pfad zu. Vertreibt acht von ihnen, ehe sie ihn erreichen.",
+        summary: "Vertreibt 8 Aschenschemen am Ufer des Rauchmoors, nördlich vom Anfang des Lichtpfads.",
+        progress: "Manche tragen noch ein Gesicht. Seht nicht zu genau hin.",
+        complete: "Acht Umrisse weniger am Ufer. Meine Späher sagen, einer trug noch die Mütze eines Fährmanns aus Rauchfurt. So endet, was der Glut nachfällt: Sie nimmt die Wärme und schickt den Rest zurück. Darum halten wir jede Insel, auch die kleinste.",
+        objs: &[Obj::Kill { enemies: &[VoidShade], count: 8, label: "Aschenschemen vertrieben" }],
         area: area(708.0, -150.0, 25.0),
-        ..q(Q::EdgeOfTheVoid, "Am Rand der Leere", 48, Astral, Npc::Aurelia, Npc::Aurelia)
+        ..q(Q::EdgeOfTheVoid, "Was wieder heraufkommt", 48, Astral, Npc::Aurelia, Npc::Aurelia)
     },
     QuestDef {
         prereq: &[Q::ToSternenanker], gold: 950, xp_mult: 0.35, reward: Reward::Choice(&[Slot::Feet, Slot::Shoulders, Slot::Hands]),
-        text: "Meine Lichtwagen gleiten über die Brücken aus Lichtstein. Und seit kurzem schweben Astralquallen über dem Moorufer südlich des Pfads und treiben auf ihn zu, wenn der Wind aus der Leere weht.\n\nEin Wagen, eine Qualle, ein Blitz – und der Wagen ist im Nichts. Ich habe schon zwei verloren. Räumt das Ufer. Sechs Stück.",
-        summary: "Erlegt 6 Astralquallen am Moorufer südlich des Lichtpfads.",
-        progress: "Sie sind schön, ich weiß. Schießt trotzdem.",
-        complete: "Das Ufer ist frei! Meine Wagen fahren wieder, und ich muss nicht mehr nach unten schauen, um zu sehen, ob einer fehlt. Hier, für Euch. Und eine Fahrt umsonst, wann immer Ihr wollt.",
+        text: "Alles, was der Sternensteg isst, kommt mit meinen Lichtwagen über die Brücken aus Lichtstein. Seit ein paar Wochen hängen Astralquallen über dem Moorufer südlich des Pfads, und dreht der Wind, treiben sie mitten in die Fahrbahn.\n\nStreift ein Wagen so ein Ding, gibt es einen Schlag, und das war es. Zwei Fuhren liegen schon unten. Holt sechs Quallen herunter, bevor ich die dritte verliere.",
+        summary: "Tötet 6 Astralquallen über dem Moorufer südlich des Lichtpfads.",
+        progress: "Nicht anfassen, auch die toten nicht. Fragt meinen Beifahrer.",
+        complete: "Sechs weniger, und über dem Ufer ist die Luft wieder rein! Heute Abend rollt die Mehlfuhre. Nehmt das hier – und wenn Ihr einmal schnell wohin müsst, steigt bei mir auf.",
         objs: &[Obj::Kill { enemies: &[AstralJelly], count: 6, label: "Astralquallen erlegt" }],
         area: area(705.0, 120.0, 22.0),
-        ..q(Q::JelliesOnThePath, "Quallen am Lichtpfad", 48, Astral, Npc::Vela, Npc::Vela)
+        ..q(Q::JelliesOnThePath, "Freie Fahrbahn", 48, Astral, Npc::Vela, Npc::Vela)
     },
     QuestDef {
         prereq: &[Q::ToSternenanker], gold: 850, xp_mult: 0.3, reward: Reward::Potions(8),
-        text: "Der letzte Ausschank vor dem Nichts braucht Licht – und Kerzen brennen hier oben nicht, die Leere trinkt die Flamme. Aber Quallenlicht hält. Ein Löffel davon in einer Glaskugel, und sie leuchtet eine Woche.\n\nAuf dem Nebelwirbel, der Insel nördlich des Ankers, schweben die Astralquallen dicht an dicht. Bringt mir fünf Portionen. Und nehmt einen Eimer mit Deckel mit.",
-        summary: "Bringt Orion 5 Portionen Quallenlicht von den Astralquallen auf dem Nebelwirbel.",
-        progress: "Es tropft. Es glüht. Es kribbelt ein wenig. Das ist normal.",
-        complete: "Wunderbar – das reicht für den ganzen Schankraum! Heute Abend trinken wir im Licht, nicht im Dunkeln. Nehmt die hier mit. Da draußen ist es dunkler als hier drinnen.",
+        text: "Hier draußen will kein Docht brennen. Die Glut liegt zu tief, sagt Quill, da fehlt der Flamme der Zug. Also sitzen meine Gäste im Finstern und starren in ihre Becher, und davon wird keiner fröhlicher.\n\nWas hält, ist Quallenlicht. Ein Klecks in einem Glas, zugestöpselt, leuchtet sieben Tage. Die Astralquallen stehen dicht über dem Nebelwirbel, der Insel nördlich von hier. Fünf Portionen brauche ich. Nehmt etwas mit, das dicht schließt.",
+        summary: "Holt Orion 5 Portionen Quallenlicht von den Astralquallen auf dem Nebelwirbel im Norden.",
+        progress: "Wenn Eure Finger leuchten, habt Ihr gekleckert. Das vergeht in ein paar Tagen.",
+        complete: "Fünf Portionen! Das gibt eine Lampe für jeden Tisch und eine über der Tür. Wer sein Gegenüber sieht, redet auch wieder. Nehmt Euch etwas mit auf den Weg – draußen leuchtet Euch keiner.",
         objs: &[Obj::Collect { key: "q_jellylight", name: "Quallenlicht", glyph: Glyph::Orb, count: 5, from: &[AstralJelly], chance: 0.6 }],
         area: area(870.0, -170.0, 20.0),
-        ..q(Q::JellyLight, "Licht für den letzten Ausschank", 48, Astral, Npc::Orion, Npc::Orion)
+        ..q(Q::JellyLight, "Lampen für die Schankstube", 48, Astral, Npc::Orion, Npc::Orion)
     },
     QuestDef {
         prereq: &[Q::ToSternenanker], gold: 1000, xp_mult: 0.4, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Shoulders]),
-        text: "Sternenmetall fällt alle hundert Jahre vom Himmel – hier jede Woche. Auf dem Spiegelgarten im Südosten liegen die Brocken im Gras, noch warm vom Fall.\n\nAber die Sternenlöwen dort halten die Brocken für ihre Beute. Erlegt vier und bringt mir fünf Brocken. Daraus schmiede ich Euch etwas, das in der Leere nicht stumpf wird.",
-        summary: "Sammelt 5 Sternensplitter im Spiegelgarten und erlegt 4 Sternenlöwen.",
-        progress: "Die Brocken leuchten. Die Löwen auch. Verwechselt sie nicht.",
-        complete: "Seht das Funkeln – das ist kein Stern mehr, das ist Stahl, der noch nicht weiß, dass er Stahl ist. Gebt mir eine Nacht. Und bis dahin: Sucht Euch etwas aus, das ich schon fertig habe.",
+        text: "Wisst Ihr, was hier nachts herunterkommt? Funken der Weltenglut, die durch den gerissenen Himmel hinaus sind und draußen erkalten. Für mich ist es das beste Erz, das je auf einem Amboss lag, und im Spiegelgarten im Südosten liegt es einfach im Gras.\n\nNur wärmen sich dort Sternenlöwen an den Brocken. Hebt mir fünf Sternensplitter auf und erlegt vier Löwen, sonst komme ich nie wieder an Nachschub.",
+        summary: "Hebt im Spiegelgarten im Südosten 5 Sternensplitter auf und erlegt 4 Sternenlöwen.",
+        progress: "Was still liegt und glimmt, ist Erz. Was glimmt und knurrt, nicht.",
+        complete: "Fünf Brocken, innen noch handwarm. Hört Ihr, wie das unter dem Hammer klingt? Das will Klinge werden. Bis ich so weit bin, nehmt etwas von der Wand – ist alles aus demselben Zeug.",
         objs: &[
             Obj::Gather { node: NodeKind::StarFragment, count: 5, label: "Sternensplitter aufgehoben" },
             Obj::Kill { enemies: &[StarLion], count: 4, label: "Sternenlöwen erlegt" },
         ],
         area: area(995.0, 160.0, 22.0),
-        ..q(Q::StarMetal, "Sternenmetall", 49, Astral, Npc::Castor, Npc::Castor)
+        ..q(Q::StarMetal, "Erkaltete Funken", 49, Astral, Npc::Castor, Npc::Castor)
     },
     QuestDef {
         prereq: &[Q::ToSternenanker], story: true, gold: 1000, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Head, Slot::Neck, Slot::OffHand]),
-        text: "Faszinierend, faszinierend! Auf der Insel südwestlich des Ankers – wir nennen sie den Zeitenbruch – fällt die Zeit in Stücke. Splitter von Augenblicken liegen im Gras und glimmen. Hebt man einen auf, sieht man, was einmal war. Oder sein wird. Das ist noch nicht ganz geklärt.\n\nIch muss wissen, was hier geschah, bevor die Welt zerbrach. Bringt mir drei. Und – kleine Warnung – manchmal kommt etwas aus den Splittern heraus. Etwas, das sich an Euch erinnert, obwohl Ihr ihm nie begegnet seid.",
-        summary: "Bergt 3 Zeitsplitter auf dem Zeitenbruch und bezwingt, was aus ihnen steigt.",
-        progress: "Wenn Ihr Euch selbst begegnet: nicht ansprechen. Ich meine es ernst.",
-        complete: "Drei Augenblicke. Im ersten: ein Thron aus Sternen, leer. Im zweiten: eine Gestalt ohne Gesicht, die sich darauf setzt, und alles Licht um sie herum stirbt. Im dritten … Ihr. Vor demselben Thron. Ich weiß nicht, ob das gut ist. Aber es ist noch nicht geschehen. Und das ist schon etwas.",
+        text: "Ah, der Glutgeweckte! Ihr kommt wie gerufen. Südwestlich von hier liegt eine Insel, der Zeitenbruch. Die Glut knetet dort den Fels so heftig, dass selbst die Stunden nicht heil bleiben: Im Gras liegen Zeitsplitter, glimmende Bröckchen von Augenblicken. Wer einen aufhebt, sieht, was hier geschehen ist. Oder noch geschieht, da streite ich mit mir selbst.\n\nBergt mir drei davon. Ein Hinweis am Rande: Aus den Splittern steigt mitunter ein Echo. Es wird Euch für einen alten Bekannten halten. Es irrt sich, und es ist nicht freundlich.",
+        summary: "Bergt auf dem Zeitenbruch im Südwesten 3 Zeitsplitter und besiegt das Echo, das ihnen entsteigt.",
+        progress: "Was Ihr in den Splittern seht, sieht manchmal zurück. Nicht winken.",
+        complete: "Drei Augenblicke, sehr schön. Erstens: ein König, der mit bloßen Händen in die Glut greift. Zweitens: derselbe König, brennend, und das Land bricht unter ihm weg. Drittens … Ihr, vor einem Thron. Das Dritte ist noch nicht geschehen. Ich schreibe trotzdem schon einmal mit.",
         objs: &[
             Obj::Use { x: 838.0, z: 188.0, verb: "Zeitsplitter bergen", label: "Erster Zeitsplitter geborgen", look: SpotLook::FallenSpark },
             Obj::Use { x: 862.0, z: 200.0, verb: "Zeitsplitter bergen", label: "Zweiter Zeitsplitter geborgen", look: SpotLook::FallenSpark },
@@ -2962,161 +2962,161 @@ pub static QUESTS: &[QuestDef] = &[
             Obj::Hunt { en: VoidShade, name: "Das Echo eines Sternenwächters", x: 850.0, z: 202.0, label: "Das Echo bezwungen" },
         ],
         area: area(850.0, 202.0, 22.0),
-        ..q(Q::TimeRift, "Der Zeitenbruch", 48, Astral, Npc::Quill, Npc::Quill)
+        ..q(Q::TimeRift, "Gestern im Gras", 48, Astral, Npc::Quill, Npc::Quill)
     },
     QuestDef {
         prereq: &[Q::EdgeOfTheVoid, Q::TimeRift], story: true, gold: 1100, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Chest, Slot::Legs]),
-        text: "Im Süden, auf der Insel, die wir Seelenbrunnen nennen, steht ein Brunnen, der älter ist als der Anker. Durch ihn sieht man hinab in die Leere – und die Leere herauf.\n\nSenkt dieses Sternenlicht hinein. Es wird uns zeigen, wer dort unten wartet, und wo. Aber was hinabschaut, wird gesehen. Sobald das Licht sinkt, wird die Leere antworten. Seid bereit, den Brunnen zu halten.",
-        summary: "Senkt Aurelias Sternenlicht in den Seelenbrunnen und haltet ihn gegen 3 Wellen aus der Leere.",
-        progress: "Schaut nicht zu lange hinein. Es gewöhnt sich sonst an Euch.",
-        complete: "Ihr habt es gesehen, nicht wahr? Den Thron, im Norden, auf der höchsten Insel. Und den, der darauf sitzt: ohne Gesicht, ohne Licht. Der Aschenfürst. Er zieht die Welt Stück für Stück zu sich hinab, und mit jedem Stück wird er satter. Die fünf Splitter waren die Anker der Splitterlande – er hat sie herausbrechen lassen, einen nach dem anderen. Den letzten hält sein Wächter: Vorathul.",
+        text: "Auf der Insel im Süden steht der Totenbrunnen. Er ist älter als jede Mauer hier. Früher ließ man die Toten darin hinab, damit die Glut sie zur Ruhe bettet. Heute sieht man durch seinen Schacht bis auf den Grund der Welt.\n\nNehmt dieses Sternenlicht und lasst es hinab. In seinem Schein erkennen wir, was sich dort unten zusammenzieht. Aber ein Licht in der Tiefe bleibt nicht unbemerkt. Es wird etwas heraufkommen, und dann müsst Ihr den Brunnen halten.",
+        summary: "Lasst das Sternenlicht in den Totenbrunnen im Süden hinab und verteidigt ihn über 3 Wellen.",
+        progress: "Beugt Euch nicht über den Rand. Der Schacht hat einen Sog.",
+        complete: "Ich habe es im Schein gesehen, so wie Ihr. Die Glut fließt nach Norden, zur höchsten Insel, und dort sitzt auf einem Thron ein halbfertiger Leib: der Aschenfürst, der sich aus ihr neu schmiedet. Den letzten der großen Splitter hat er seinem Wächter gegeben – Quorbul. Solange der ihn hält, wächst der Leib.",
         objs: &[
             Obj::Use { x: 893.0, z: 346.0, verb: "Sternenlicht hinablassen", label: "Sternenlicht hinabgelassen", look: SpotLook::AncientWell },
-            Obj::Defend { x: 915.0, z: 332.0, radius: 14.0, foes: &[VoidShade, VoidCaller], waves: 3, label: "Seelenbrunnen gehalten", guard: Guarded::SandmarkRuins },
+            Obj::Defend { x: 915.0, z: 332.0, radius: 14.0, foes: &[VoidShade, VoidCaller], waves: 3, label: "Totenbrunnen gehalten", guard: Guarded::SandmarkRuins },
         ],
         area: area(893.0, 346.0, 20.0),
-        ..q(Q::SoulWell, "Der Seelenbrunnen", 49, Astral, Npc::Aurelia, Npc::Aurelia)
+        ..q(Q::SoulWell, "Ein Licht am Seil", 49, Astral, Npc::Aurelia, Npc::Aurelia)
     },
     QuestDef {
         prereq: &[Q::SoulWell], story: true, gold: 1100, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Ring, Slot::Neck, Slot::Trinket]),
-        text: "Auf dem Sternensturz im Norden – der Insel, auf die die Sterne fallen, wenn der Fürst sie vom Himmel zieht – stehen Leerenrufer. Menschen! Oder was von ihnen übrig ist. Sie rufen die Aale der Leere herauf und füttern sie mit Sternenstaub.\n\nHaltet sie auf und bringt mir drei Splitter der gefallenen Sterne. Ich will wissen, wie man einen Stern zum Fallen bringt. Damit ich weiß, wie man es verhindert.",
-        summary: "Erschlagt 2 Leerenrufer und 6 Leerenaale auf dem Sternensturz und hebt 3 Sternensplitter auf.",
-        progress: "Die Aale riechen Licht. Ihr riecht nach Licht. Bedenkt das.",
-        complete: "Die Splitter sind kalt. Ein Stern, der kalt ist … das ist kein Stern mehr, das ist ein Loch mit Rand. Der Fürst trinkt das Licht aus ihnen, bevor sie fallen. Und die Leerenrufer haben ihm ein Tor gebaut – auf der Leeren Kanzel im Nordosten, wo Vorathul im Nichts treibt und den letzten Splitter umschlingt.",
+        text: "Hochinteressant und sehr unerfreulich: Auf dem Sternensturz im Norden – der Insel, auf die das meiste herabfällt – stehen Tiefenrufer. Leute vom Rußkult, so verrußt, dass kaum noch jemand in ihnen wohnt. Sie locken Aschenaale aus der Tiefe und werfen ihnen Sternenstaub hin wie Hühnern das Korn.\n\nMacht dem ein Ende und hebt mir dort drei Sternensplitter auf. Der Fürst lässt die Funken nicht zufällig auf diese Insel fallen. Ich will wissen, wozu er sie braucht, bevor er fertig ist.",
+        summary: "Tötet auf dem Sternensturz im Norden 2 Tiefenrufer und 6 Aschenaale und hebt 3 Sternensplitter auf.",
+        progress: "Die Aale gehen auf alles Warme. Ihr seid derzeit das Wärmste auf der Insel.",
+        complete: "Kalt bis ins Innere, alle drei. Jemand hat die Glut herausgezogen, ehe sie aufschlugen, und was bleibt, ist Metall für einen Leib. Er schmiedet sich aus Sternen, versteht Ihr? Die Rufer haben ihm dafür eine Esse gerichtet: auf der Tiefen Kanzel im Nordosten, wo Quorbul den letzten Splitter umklammert.",
         objs: &[
-            Obj::Kill { enemies: &[VoidCaller], count: 2, label: "Leerenrufer erschlagen" },
-            Obj::Kill { enemies: &[VoidEel], count: 6, label: "Leerenaale erschlagen" },
+            Obj::Kill { enemies: &[VoidCaller], count: 2, label: "Tiefenrufer getötet" },
+            Obj::Kill { enemies: &[VoidEel], count: 6, label: "Aschenaale getötet" },
             Obj::Gather { node: NodeKind::StarFragment, count: 3, label: "Sternensplitter aufgehoben" },
         ],
         area: area(885.0, -330.0, 20.0),
-        ..q(Q::StarFall, "Wo die Sterne fallen", 49, Astral, Npc::Quill, Npc::Quill)
+        ..q(Q::StarFall, "Kalte Ernte", 49, Astral, Npc::Quill, Npc::Quill)
     },
     QuestDef {
         prereq: &[Q::StarMetal], gold: 1100, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Shoulders, Slot::Head, Slot::Trinket]),
-        text: "Östlich des Ankers ragt die Kometenklippe ins Nichts. Vor einem Jahr ist dort ein Komet eingeschlagen, und aus seinem Kern ist etwas aufgestanden: ein Koloss aus Sternenmetall. Er hält Leerenwyrmlinge wie Hunde.\n\nIch will seinen Kern. Ihr wollt seine Wyrmlinge nicht auf dem Pfad. Erlegt ihn und fünf seiner Hunde.",
-        summary: "Erlegt den Kometenkoloss und 5 Leerenwyrmlinge auf der Kometenklippe östlich des Sternenstegs.",
-        progress: "Er ist langsam. Seine Faust nicht.",
-        complete: "Sein Kern! Er pocht noch, wie ein Herz. Daraus schmiede ich das Beste, was ich je geschmiedet habe – und das Erste davon gehört Euch.",
+        text: "Östlich vom Steg steht die Kometenklippe über dem Abgrund. Letztes Jahr kam dort ein Brocken herunter und er blieb nicht liegen. Was aufstand, nennen wir den Kometenkoloss, und um seine Beine streichen Aschenwyrmlinge wie eine Meute.\n\nDie Meute reißt mir die Erzsucher vom Pfad, und in dem Koloss steckt ein Kern, für den ich meinen Amboss hergäbe. Fällt ihn und fünf seiner Wyrmlinge.",
+        summary: "Fällt auf der Kometenklippe östlich des Sternenstegs den Kometenkoloss und 5 Aschenwyrmlinge.",
+        progress: "Bleibt in Bewegung. Wo seine Faust landet, wächst lange kein Gras.",
+        complete: "Da ist er, der Kern – schwer wie ein Mühlstein und warm wie frisches Brot. So etwas schmiedet man einmal im Leben. Die Erzsucher können wieder hinaus, und Ihr sucht Euch aus, was Ihr brauchen könnt.",
         objs: &[
-            Obj::Kill { enemies: &[CometColossus], count: 1, label: "Kometenkoloss erlegt" },
-            Obj::Kill { enemies: &[VoidWyrmling], count: 5, label: "Leerenwyrmlinge erlegt" },
+            Obj::Kill { enemies: &[CometColossus], count: 1, label: "Kometenkoloss gefällt" },
+            Obj::Kill { enemies: &[VoidWyrmling], count: 5, label: "Aschenwyrmlinge gefällt" },
         ],
         area: area(1020.0, 30.0, 16.0),
-        ..q(Q::CometCliff, "Der Koloss auf der Klippe", 49, Astral, Npc::Castor, Npc::Castor)
+        ..q(Q::CometCliff, "Der Kern des Kolosses", 49, Astral, Npc::Castor, Npc::Castor)
     },
     QuestDef {
         prereq: &[Q::TimeRift], gold: 1600, xp_mult: 0.6, tier: RewardTier::Rare, rep: 500, min_level: 48, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Trinket]),
-        text: "Ylith! Die Uralte Qualle! Sie schwebt über dem Spiegelgarten im Südosten, seit es den Spiegelgarten gibt – vielleicht länger. Man sagt, sie habe die Welt zerbrechen sehen und sich gemerkt, wie es ging.\n\nWenn das stimmt, trägt sie die Erinnerung in ihrem Licht. Ich will dieses Licht. Leider will sie es behalten. Ein Jammer für die Wissenschaft – und für Ylith.",
-        summary: "Erlegt Ylith, die Uralte Qualle, über dem Spiegelgarten.",
-        progress: "Ihre Pulse reichen weit. Weiter als Ihr denkt.",
-        complete: "Ihr Licht … es zeigt eine Welt in einem Stück. Kein Riss, keine Inseln. Nur Land, so weit man sieht. So war es einmal. Vielleicht wird es so wieder. Danke. Die Wissenschaft dankt Euch. Ich auch.",
-        objs: &[Obj::Kill { enemies: &[Ylith], count: 1, label: "Ylith erlegt" }],
+        text: "Über dem Spiegelgarten im Südosten treibt Ylith, die Uralte Qualle. Stimmen die Bücher, hing sie schon dort, als das Land noch ganz war – und sah zu, wie es vor drei Generationen abbrach.\n\nQuallen behalten, was sie sehen, im eigenen Leuchten. Ich brauche dieses Leuchten, denn wer weiß, wie etwas zerbrach, weiß vielleicht, wie man es flickt. Freiwillig gibt sie es nicht her. Ich habe höflich gefragt. Mein Hut hat jetzt ein Loch.",
+        summary: "Besiegt Ylith, die Uralte Qualle, über dem Spiegelgarten im Südosten.",
+        progress: "Ihr Leuchten schlägt in Ringen aus. Seht Ihr einen kommen, ist es fast zu spät.",
+        complete: "Seht in das Glas. Ein Land ohne Kante, Felder bis an den Horizont, Rauch aus hundert Schornsteinen. So lag Ascharon da, als die Glut noch an ihrem Platz war. Ich zeichne es ab, Strich für Strich. Habt Dank – das war einen Hut wert.",
+        objs: &[Obj::Kill { enemies: &[Ylith], count: 1, label: "Ylith besiegt" }],
         area: area(1000.0, 172.0, 18.0),
-        ..q(Q::Ylith, "Die Uralte Qualle", 50, Astral, Npc::Quill, Npc::Quill)
+        ..q(Q::Ylith, "Was Ylith gesehen hat", 50, Astral, Npc::Quill, Npc::Quill)
     },
     QuestDef {
         prereq: &[Q::StarFall], story: true, gold: 6000, xp_mult: 1.35, tier: RewardTier::Epic, rep: 1000, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Legs]),
-        text: "Vorathul. Der Leerenkrake. Er treibt unter der Leeren Kanzel im Nordosten, halb in der Welt, halb im Nichts, und umschlingt den letzten Splitter mit seinen Armen. Solange er ihn hält, hält der Sternensteg nur mit Mühe – und mit ihm alle Splitterlande.\n\nSeine Arme greifen aus der Leere nach allem, was auf der Kanzel steht, und sein Griff zieht hinab. Wer sich ziehen lässt, kommt nicht zurück. Nehmt Gefährten mit. Nehmt alles mit, was Ihr habt. Und bringt mir den letzten Splitter.",
-        summary: "Bezwingt Vorathul, den Leerenkraken, auf der Leeren Kanzel.",
-        progress: "Die Kanzel bebt. Er weiß, dass Ihr kommt.",
-        complete: "Der fünfte Splitter. … Gebt sie mir, alle fünf. Seht – sie fügen sich. Fünf Finger, eine Hand, und die Hand hält. Ich setze sie in den Anker, und der Sternensteg leuchtet wie seit tausend Jahren nicht. Spürt Ihr das? Die Inseln haben aufgehört zu sinken. Die Splitterlande halten.\n\nAber oben auf seinem Thron sitzt er noch immer. Und er hat gerade bemerkt, dass ihm jemand das Essen weggenommen hat.",
-        objs: &[Obj::Kill { enemies: &[Vorathul], count: 1, label: "Vorathul bezwungen" }],
+        text: "Quorbul, der Nachtkrake, hängt unter der Tiefen Kanzel im Nordosten. Sein halber Leib steckt im Fels der Insel, der Rest baumelt über der Tiefe, und in seinen Armen liegt der letzte der großen Splitter. Durch ihn zieht der Fürst die Wärme aus unseren Inseln. Der Steg sackt jede Woche um eine Handbreit.\n\nDie Arme langen über den Rand der Kanzel und holen, was dort steht. Wen sie hinabnehmen, den sehen wir nur als Schemen wieder. Geht nicht allein, und spart Euch nichts auf. Bringt mir den Splitter.",
+        summary: "Besiegt Quorbul, den Nachtkraken, auf der Tiefen Kanzel im Nordosten.",
+        progress: "Er hat die Arme schon über den Rand gelegt. Er rechnet mit Euch.",
+        complete: "Das ist er. Legt die anderen dazu – seht, wie sie zueinander rücken, als hätten sie sich vermisst. Der Steg steht still, zum ersten Mal, seit ich hier Wache halte. Die Inseln sinken nicht mehr.\n\nNur wird man es am Thron gemerkt haben. Einem Schmied, dem man das Feuer nimmt, bleibt immer noch der Hammer.",
+        objs: &[Obj::Kill { enemies: &[Vorathul], count: 1, label: "Quorbul besiegt" }],
         area: area(1012.0, -112.0, 22.0),
-        ..q(Q::Vorathul, "Der Leerenkrake", 50, Astral, Npc::Aurelia, Npc::Aurelia)
+        ..q(Q::Vorathul, "Der Griff um den letzten Splitter", 50, Astral, Npc::Aurelia, Npc::Aurelia)
     },
     QuestDef {
         prereq: &[Q::Vorathul], story: true, gold: 1200, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Shoulders, Slot::Hands]),
-        text: "Vor dem Thron des Aschenfürsten, auf der höchsten Insel im Norden, steht seine Garde: Sternengardisten. Einst waren sie meine Wache. Sie gingen hinauf, um ihn aufzuhalten, als der erste Splitter fiel, und kamen nicht zurück.\n\nJetzt stehen sie dort und halten den Weg zu ihm. Sie tragen noch meine Farben. Brecht ihre Reihen – fünf von ihnen –, damit wir sehen, ob der Weg zum Thron offen ist.",
-        summary: "Erschlagt 5 Sternengardisten vor dem Thron des Aschenfürsten.",
-        progress: "Sie kämpfen in Reihe, Schild an Schild. Brecht die Reihe, dann bricht der Rest.",
-        complete: "Fünf. Ich habe sie alle beim Namen gekannt. … Es ist gut so. Sie hätten es so gewollt. Der Weg ist frei – bis zum Fuß des Throns. Weiter nicht. Weiter geht niemand allein.",
-        objs: &[Obj::Kill { enemies: &[StarGuard], count: 5, label: "Sternengardisten erschlagen" }],
+        text: "Auf der höchsten Insel im Norden, vor dem Thron des Aschenfürsten, stehen Sternengardisten. Es sind meine Leute. Als die ersten Funken auf jene Insel fielen, stiegen sie hinauf, um nachzusehen, und der Fürst hat sie behalten. Nun stehen sie in meinem Blau dort oben, Ruß bis unter die Helme, und bewachen ihn so treu wie einst den Steg.\n\nSolange sie den Aufgang sperren, weiß ich nicht, wie nah man ihm kommt. Schlagt fünf von ihnen nieder. Fragt nicht, ob es mir leichtfällt.",
+        summary: "Tötet 5 Sternengardisten vor dem Thron des Aschenfürsten auf der höchsten Insel im Norden.",
+        progress: "Sie halten die Linie, wie ich es sie gelehrt habe. Kommt von der Flanke.",
+        complete: "Fünf Namen, und zu jedem könnte ich Euch sagen, wie er seinen Tee trank. … Lassen wir das. Der Aufgang ist offen bis an den Fuß des Throns. Was dahinter kommt, geht keiner mehr allein an.",
+        objs: &[Obj::Kill { enemies: &[StarGuard], count: 5, label: "Sternengardisten getötet" }],
         area: area(1005.0, -298.0, 20.0),
-        ..q(Q::ThroneGuard, "Die Garde vor dem Thron", 50, Astral, Npc::Aurelia, Npc::Aurelia)
+        ..q(Q::ThroneGuard, "In meinen Farben", 50, Astral, Npc::Aurelia, Npc::Aurelia)
     },
     QuestDef {
         prereq: &[Q::ThroneGuard], story: true, gold: 2000, xp_mult: 0.45, tier: RewardTier::Epic, rep: 1000, reward: Reward::Choice(&[Slot::Trinket, Slot::Ring, Slot::Neck]),
-        text: "Der Weg ist frei. Geht hinauf, bis an den Fuß des Throns, und seht ihn Euch an. Nur ansehen. Nicht berühren, nicht ansprechen, nicht hinaufsteigen.\n\nIch muss wissen, was Ihr dort seht. Denn das, was dort oben sitzt, ist kein Wesen, das man allein bezwingt – kein Drache, kein Sturm, keine Mutter im Schlamm. Er ist der Hunger hinter allen fünf. Wenn wir ihn stellen, dann mit allem, was die Splitterwacht aufbieten kann.",
-        summary: "Erreicht den Fuß des Throns des Aschenfürsten und kehrt zu Aurelia zurück.",
-        progress: "Ihr zittert. Das ist gut. Wer vor ihm nicht zittert, hat ihn nicht gesehen.",
-        complete: "Ein Thron aus erloschenen Sternen, und darauf: nichts. Ein Nichts, das atmet. Ihr habt es gesehen – und Ihr seid zurückgekommen. Das allein ist mehr, als meine Garde geschafft hat.\n\nHört gut zu, Glutgeweckter. Die fünf Städte stehen jetzt zusammen: Wolkenhorst, Kesselwacht, Pilzheim, Glashall und der Sternensteg – die Splitterwacht. Wir sammeln die Tapfersten aus allen Ländern. Und wenn sie bereit sind, steigen wir gemeinsam hinauf, zum Thron des Aschenfürsten. Bis dahin: Haltet die Splitterlande. Jeden Tag. Sie brauchen Euch.",
+        text: "Der Aufgang ist offen. Steigt hinauf bis an den Fuß des Throns und seht nach, wie weit er ist. Mehr nicht. Kein Schritt auf die Stufen, kein Wort, kein Schwertstreich.\n\nIch muss wissen, wie viel von dem Leib schon steht. Dort oben sitzt kein Hüter, der an einem Splitter zerbrochen ist wie die anderen. Es ist der Mann, der die Glut zum Absacken brachte, und er schmiedet seit drei Generationen an sich. Den stellt man nicht allein, sondern mit allem, was die Splitterwacht aufbringt.",
+        summary: "Steigt bis zum Fuß des Throns des Aschenfürsten hinauf und berichtet Aurelia.",
+        progress: "Eure Hände sind nicht ruhig. Meine wären es auch nicht.",
+        complete: "Sternenmetall bis zur Brust, und darin glimmt es schon? Dann ist er fast fertig. Aber Ihr habt hingesehen und seid wieder heruntergekommen – das hat vor Euch keiner getan.\n\nHört zu. Wolkenhorst, Kesselwacht, Pilzheim, Glashall und der Sternensteg stehen jetzt als Splitterwacht zusammen und schicken ihre Besten. Sind sie da, gehen wir hinauf und zerschlagen diesen Leib, ehe er aufsteht. Bis dahin braucht jede Insel Euch, Tag für Tag.",
         objs: &[Obj::Explore { x: 975.0, z: -292.0, radius: 14.0, label: "Fuß des Throns erreicht" }],
         area: area(975.0, -292.0, 16.0),
-        ..q(Q::BeforeTheThrone, "Vor dem Thron des Aschenfürsten", 50, Astral, Npc::Aurelia, Npc::Aurelia)
+        ..q(Q::BeforeTheThrone, "Der Leib auf dem Thron", 50, Astral, Npc::Aurelia, Npc::Aurelia)
     },
     // ==================================================================== Gezeitengrund (50–53)
     QuestDef {
         prereq: &[Q::BeforeTheThrone], story: true, gold: 600, xp_mult: 0.25,
-        text: "Ihr habt den Thron gesehen und seid zurückgekehrt. Doch die Leere ist nicht das einzige, was an der Welt zehrt. Aus dem Westen, weit hinter der Brandküste, kommen seit Wochen Boten mit derselben Nachricht: Dort, wo das Meer endet, geht die Sonne nicht mehr ganz auf.\n\nMan nennt das Land die Dämmermark. Drei Inseln, durch Dämme verbunden, und am ersten Damm liegt Flutwacht. Reitet von Brandhafen nach Westen, über den Seufzerdamm, und sprecht mit Hafenmeisterin Maris. Sie hat um jeden gebeten, der eine Klinge halten kann. Ich habe ihr Euren Namen geschickt.",
-        summary: "Reist über den Seufzerdamm westlich der Brandküste nach Flutwacht und sprecht mit Hafenmeisterin Maris.",
+        text: "Seit die großen Splitter beisammen sind und der Thron wankt, regt sich die Glut. Zum ersten Mal seit drei Generationen steigt sie – und im Westen, weit hinter der Brandküste, hebt sich mit ihr etwas aus dem Meer. Boten nennen es die Dämmermark: drei Inseln, durch Dämme verbunden, und über ihnen wird es nie ganz Tag.\n\nIch fürchte, ich kenne dieses Land. Es ist einst mit dem Fürsten versunken. Am ersten Damm liegt Flutwacht. Reitet von Brandhafen westwärts über den Seufzerdamm zu Hafenmeisterin Maris. Sie sucht jeden, der eine Waffe führt, und Euren Namen kennt sie bereits.",
+        summary: "Reitet von Brandhafen westwärts über den Seufzerdamm nach Flutwacht zu Hafenmeisterin Maris.",
         progress: "",
-        complete: "Ihr seid der Glutgeweckte? Aurelia schreibt, Ihr hättet dem Aschenfürsten ins Gesicht gesehen. Gut. Dann erschreckt Euch hier nichts mehr. Willkommen in Flutwacht – dem letzten Hafen, bevor das Licht ausgeht.",
+        complete: "Der Glutgeweckte, von dem Aurelia schreibt? Ihr sollt am Fuß seines Throns gestanden haben. Dann wisst Ihr, wessen Land hier aus dem Wasser steigt – samt denen, die darin ertrunken sind. Flutwacht kann Euch brauchen. Kommt herein, solange die Flut es zulässt.",
         objs: &[Obj::Talk { npc: Npc::Maris, label: "Mit Hafenmeisterin Maris gesprochen" }],
         area: area(-878.0, -58.0, 12.0),
-        ..q(Q::ToPerlwacht, "Über den Seufzerdamm", 50, Astral, Npc::Aurelia, Npc::Maris)
+        ..q(Q::ToPerlwacht, "Land, das wieder auftaucht", 50, Astral, Npc::Aurelia, Npc::Maris)
     },
     QuestDef {
         prereq: &[Q::ToPerlwacht], gold: 1100, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Legs]),
-        text: "Am Damm, östlich der Stadt, haben sich die Einsiedlerkolosse eingenistet. Krebse, so groß wie Ochsenkarren, mit Häusern aus alten Fässern und Schiffsrümpfen auf dem Rücken. Jeder Wagen, der über den Damm will, muss an ihnen vorbei.\n\nGestern haben sie einen Fischkarren samt Esel umgeworfen. Der Esel lebt. Der Fisch nicht. Räumt den Damm – sechs von ihnen.",
-        summary: "Erlegt 6 Einsiedlerkolosse am Seufzerdamm östlich von Flutwacht.",
-        progress: "Schlagt auf die Beine, nicht auf das Haus. Das Haus hält mehr aus als Ihr.",
-        complete: "Der Damm ist frei! Kjell wird heute Abend ein Lied auf Euch singen. Er singt schlecht, aber er meint es gut.",
+        text: "Seit der Meeresgrund sich hebt, kriecht herauf, was in der Tiefe gut aufgehoben war. Am Seufzerdamm, östlich der Stadt, sitzen jetzt Einsiedlerkolosse – Krebse, die sich halbe Schiffsrümpfe als Haus auf den Buckel geladen haben.\n\nDer Damm ist unsere einzige Straße ins Hinterland. Mehl, Lampenöl, Brennholz, alles kommt darüber, und die Kolosse kippen jeden Karren um, der ihnen zu nahe kommt. Schafft mir sechs davon vom Damm, Glutgeweckter.",
+        summary: "Räumt den Seufzerdamm östlich von Flutwacht: 6 Einsiedlerkolosse erlegen.",
+        progress: "Unter dem Rumpf sind sie weich. Nur kommt man da schlecht hin.",
+        complete: "Die ersten Karren rollen schon. Ich habe dem Fuhrvolk gesagt, wem sie das verdanken – ein paar haben trotzdem das Zeichen gegen Ruß geschlagen. Nehmt es ihnen nicht übel.",
         objs: &[Obj::Kill { enemies: &[HermitCrab], count: 6, label: "Einsiedlerkolosse erlegt" }],
         area: area(-820.0, -128.0, 24.0),
-        ..q(Q::CausewayCrabs, "Scheren am Damm", 50, Tide, Npc::Maris, Npc::Maris)
+        ..q(Q::CausewayCrabs, "Zoll am Seufzerdamm", 50, Tide, Npc::Maris, Npc::Maris)
     },
     QuestDef {
         prereq: &[Q::ToPerlwacht], gold: 1050, xp_mult: 0.35, reward: Reward::Potions(8),
-        text: "Haifischflossensuppe! Das ist es, was die Leute hier wollen. Und Haie gibt es genug – westlich der Stadt, im flachen Wasser vor den Klippen, ziehen die Riffhaie ihre Kreise.\n\nNur fischen will sie keiner mehr, seit sie Ruderboote zum Frühstück essen. Bringt mir fünf Flossen. Die Suppe für Euch geht aufs Haus. Für immer.",
-        summary: "Bringt Perla 5 Haifischflossen von den Riffhaien westlich von Flutwacht.",
-        progress: "Die Flossen ragen aus dem Wasser. Der Rest des Hais leider auch.",
-        complete: "Fünf Flossen! Die Suppe reicht für eine Woche – oder für einen Abend, wenn die Taucher kommen. Hier, nehmt die. Und kommt zum Essen.",
+        text: "Früher kam der Fisch zu uns. Jetzt liegt der halbe Grund trocken, die Schwärme sind fort, und was geblieben ist, hat Zähne: Riffhaie, westlich der Stadt, in den flachen Becken vor den Klippen. Die sitzen dort fest wie Karpfen im Teich und sind entsprechend gelaunt.\n\nMeine Gäste müssen trotzdem essen. Bringt mir fünf Haifischflossen, dann koche ich etwas, das nicht nach Asche schmeckt.",
+        summary: "Holt für Perla 5 Haifischflossen von den Riffhaien westlich von Flutwacht.",
+        progress: "Wer im Becken steht, steht im Teller. Bleibt am Rand.",
+        complete: "Fünf Stück, und keine davon grau angelaufen. Das gibt Brühe für die halbe Stadt. Setzt Euch, wenn Ihr Zeit habt – und nehmt Euch, was Ihr brauchen könnt.",
         objs: &[Obj::Collect { key: "q_sharkfin", name: "Haifischflosse", glyph: Glyph::Food, count: 5, from: &[ReefShark], chance: 0.7 }],
         area: area(-960.0, -10.0, 24.0),
-        ..q(Q::SharkSoup, "Suppe mit Biss", 50, Tide, Npc::Perla, Npc::Perla)
+        ..q(Q::SharkSoup, "Was der Topf hergibt", 50, Tide, Npc::Perla, Npc::Perla)
     },
     QuestDef {
         prereq: &[Q::ToPerlwacht], story: true, gold: 1200, xp_mult: 0.45, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::Trinket]),
-        text: "In den Korallengärten nordwestlich der Stadt wachsen die Riesenmuscheln. In jeder liegt eine Perle, und jede Perle ist ein Stück Licht, das das Meer verschluckt hat. Davon lebt Flutwacht seit tausend Jahren.\n\nAber seit die Dämmerung kam, steigen Gezeitengeister aus den Gärten. Sie bewachen die Muscheln, als gehörten sie ihnen. Öffnet sechs Muscheln und vertreibt fünf Geister. Und schaut Euch die Perlen an – ich will wissen, ob sie noch leuchten.",
-        summary: "Öffnet 6 Riesenmuscheln und vertreibt 5 Gezeitengeister in den Korallengärten nordwestlich von Flutwacht.",
-        progress: "Die Geister singen, wenn sie angreifen. Hört nicht zu lange hin.",
-        complete: "Sie leuchten nicht. Seht Ihr? Grau, alle sechs. Als hätte jemand das Licht aus ihnen getrunken. So war es nie, nicht einmal im dunkelsten Winter. Irgendetwas hier draußen frisst das Licht. Und es fängt bei den Perlen an.",
+        text: "Wisst Ihr, warum Flutwacht hier steht? Wegen der Riesenmuscheln in den Korallengärten, nordwestlich der Stadt. Ihre Perlen sind warm. Die Alten sagen, das Meer habe ein wenig Weltenglut geschluckt, als sie absackte, und die Muscheln hätten es eingeschlossen. Eine Perle im Bett, und man friert den Winter nicht.\n\nJetzt heben sich die Gärten aus dem Wasser, und Gezeitengeister gehen darin um. Brecht sechs Muscheln auf und vertreibt fünf der Geister. Und fasst die Perlen an – ich will wissen, ob sie noch warm sind.",
+        summary: "Öffnet 6 Riesenmuscheln und vertreibt 5 Gezeitengeister in den Korallengärten nordwestlich der Stadt.",
+        progress: "Die Geister kommen mit dem Nebel. Wenn Euch die Füße kalt werden, dreht Euch um.",
+        complete: "Kalt. Alle sechs, kalt wie Kiesel, und rußig bis in den Kern. Dabei steigt die Glut doch wieder, sagt man – es müsste wärmer werden hier draußen, nicht kälter. Jemand zieht die Wärme aus dem Grund, Glutgeweckter. Und bei den Perlen fängt er an.",
         objs: &[
             Obj::Gather { node: NodeKind::GiantClam, count: 6, label: "Riesenmuscheln geöffnet" },
             Obj::Kill { enemies: &[TideWraith], count: 5, label: "Gezeitengeister vertrieben" },
         ],
         area: area(-975.0, -116.0, 24.0),
-        ..q(Q::PearlDiver, "Graue Perlen", 51, Tide, Npc::Tjalf, Npc::Tjalf)
+        ..q(Q::PearlDiver, "Kalte Perlen", 51, Tide, Npc::Tjalf, Npc::Tjalf)
     },
     QuestDef {
         prereq: &[Q::ToPerlwacht], gold: 1150, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Chest, Slot::Shoulders, Slot::OffHand]),
-        text: "Korallenstahl ist gut. Aber für die Schilde, die hier draußen etwas taugen sollen, brauche ich Panzerplatten. Die besten wachsen auf den Panzerschildkröten am Tanggrund, südlich der Stadt.\n\nSie sind langsam und friedlich – bis man ihnen an den Panzer will. Dann sind sie langsam und sehr unfriedlich. Fünf Platten.",
-        summary: "Bringt Bosco 5 Panzerplatten von den Panzerschildkröten am Tanggrund südlich von Flutwacht.",
-        progress: "Ihr Biss bricht Knochen. Haltet die Hände fern vom Kopf.",
-        complete: "Seht Euch die Maserung an! Härter als Eichenholz, leichter als Eisen. Daraus wird etwas. Und das hier – das ist schon etwas. Sucht Euch aus.",
+        text: "Eisen taugt hier nichts mehr. Die Luft, die aus dem gehobenen Grund steigt, frisst es in einem Mond durch – Salz und Ruß zusammen. Horn hält. Am Tanggrund, südlich der Stadt, liegen die Panzerschildkröten im trockenen Tang und warten auf ein Meer, das nicht wiederkommt.\n\nSie tun mir leid. Ihre Panzerplatten brauche ich trotzdem. Fünf Stück, dann hat die Dammwache wieder Schilde.",
+        summary: "Besorgt Bosco 5 Panzerplatten von den Panzerschildkröten am Tanggrund südlich von Flutwacht.",
+        progress: "Sie sehen träge aus. Der Schnabel ist es nicht.",
+        complete: "Dicht gewachsen, kein Rußfleck drin. Das gibt fünf Schilde, die länger halten als ihre Träger – so war das nicht gemeint. Seht Euch um, was Ihr von meiner Bank gebrauchen könnt.",
         objs: &[Obj::Collect { key: "q_turtleplate", name: "Panzerplatte", glyph: Glyph::Shield, count: 5, from: &[SeaTurtle], chance: 0.65 }],
         area: area(-930.0, 100.0, 26.0),
-        ..q(Q::TurtlePlates, "Panzer für Flutwacht", 51, Tide, Npc::Bosco, Npc::Bosco)
+        ..q(Q::TurtlePlates, "Schilde, die nicht rosten", 51, Tide, Npc::Bosco, Npc::Bosco)
     },
     QuestDef {
         prereq: &[Q::PearlDiver], story: true, gold: 1250, xp_mult: 0.45, reward: Reward::Choice(&[Slot::Head, Slot::Hands, Slot::Legs]),
-        text: "Am Wrackfriedhof, südöstlich der Stadt, liegen die Schiffe, die die Flut nicht mehr hergab. Und seit die Perlen grau sind, stehen ihre Mannschaften wieder auf. Ertrunkene Ritter, in Rüstungen voller Tang, marschieren in Reihen über den Strand.\n\nAngeführt werden sie von Kapitän Ahlgren. Ich kannte ihn. Er war ein guter Mann. Jetzt ist er nur noch nass und wütend. Brecht seine Mannschaft und bringt ihn zur Ruhe.",
-        summary: "Erschlagt 8 Ertrunkene Ritter am Wrackfriedhof und stellt Kapitän Ahlgren.",
-        progress: "Sie marschieren im Takt der Wellen. Wartet, bis die Welle bricht – dann greift an.",
-        complete: "Ahlgren hat etwas gesagt, bevor er fiel? „Sie ruft uns.“ Wer ruft sie? … Ich fürchte, ich weiß es. Draußen in der Lagune, wo die alte Hochstadt versank, betet eine Priesterin seit hundert Jahren zur Flut. Und die Flut hat angefangen zu antworten.",
+        text: "Am Wrackfriedhof, südöstlich der Stadt, liegen Schiffe, die keiner von uns hat sinken sehen. Kriegsschiffe aus dem alten Königreich, untergegangen in der Nacht, als die Glut absackte. Jetzt liegen sie im Trockenen, und ihre Besatzung steigt aus: Ertrunkene Ritter, Tang im Visier, in Reih und Glied.\n\nIhr Kapitän heißt Ahlgren. Der Name steht in unseren Hafenbüchern, drei Generationen zurück – er fuhr für den König. Zerschlagt seine Reihen, acht Ritter mindestens, und bringt ihn selbst zur Ruhe.",
+        summary: "Erschlagt 8 Ertrunkene Ritter am Wrackfriedhof südöstlich der Stadt und bringt Kapitän Ahlgren zur Ruhe.",
+        progress: "Sie halten die Reihe, bis der Vordermann fällt. Also sorgt dafür, dass er fällt.",
+        complete: "„Die Königin ruft zum Appell“ – das hat er gesagt? Der König ist verbrannt, sein Thron liegt in Scherben, das wisst Ihr besser als ich. Aber von einer Königin hat seit drei Generationen niemand gesprochen. Tjalf sagt, in den Korallengärten wird neuerdings gebetet. Fangt dort an.",
         objs: &[
             Obj::Kill { enemies: &[DrownedKnight], count: 8, label: "Ertrunkene Ritter erschlagen" },
             Obj::Hunt { en: DrownedKnight, name: "Kapitän Ahlgren", x: -835.0, z: 55.0, label: "Kapitän Ahlgren zur Ruhe gebracht" },
         ],
         area: area(-848.0, 52.0, 22.0),
-        ..q(Q::WreckYard, "Die Mannschaft der Toten", 51, Tide, Npc::Maris, Npc::Maris)
+        ..q(Q::WreckYard, "Die Wache des alten Königs", 51, Tide, Npc::Maris, Npc::Maris)
     },
     QuestDef {
         prereq: &[Q::WreckYard], story: true, gold: 1250, xp_mult: 0.45, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Neck]),
-        text: "In den Korallengärten haben Korallenhexen Altäre errichtet – Säulen aus lebender Koralle, um die sie tanzen, wenn die Flut kommt. Sie beten zur selben Priesterin wie die Toten am Strand.\n\nZerschlagt drei ihrer Altäre und erschlagt vier Hexen. Wenn ihr Gebet verstummt, wird die Priesterin es spüren. Und vielleicht hört die Flut dann auf zu steigen.",
-        summary: "Zerschlagt 3 Korallenaltäre und erschlagt 4 Korallenhexen in den Korallengärten.",
-        progress: "Die Koralle wächst nach, wenn man sie nur bricht. Zerschlagt sie ganz.",
-        complete: "Die Flut ist heute Nacht nicht gestiegen. Zum ersten Mal seit einem Mond. Aber Tjalf hat draußen etwas gesehen, über dem Gezeitenthron im Norden: einen Hals, so lang wie ein Mast, und zwei Augen, so grün wie die Lagune.",
+        text: "In den Korallengärten stehen jetzt Altäre, drei Säulen aus lebender Koralle, und darum herum Korallenhexen. Das sind keine Rußigen vom Festland – die tragen Hofkleider, so alt, dass sie am Leib festgewachsen sind. Sie bitten die Flut, zurückzukommen und alles wieder zuzudecken.\n\nUnd die Flut hört zu, jeden Abend steht das Wasser höher an der Mole. Zerschlagt die drei Altäre und erschlagt vier Hexen, bevor sie uns den Hafen wegbeten.",
+        summary: "Zerstört in den Korallengärten nordwestlich der Stadt 3 Korallenaltäre und erschlagt dort 4 Korallenhexen.",
+        progress: "Ein angeschlagener Altar wächst über Nacht wieder zu. Macht Kleinholz daraus.",
+        complete: "Das Wasser steht heute eine Handbreit tiefer, ich habe es an der Mole nachgemessen. Aber erhört hat sie schon jemand: Über dem Gezeitenthron im Nordwesten hat sich etwas aus der Brandung gehoben, lang wie ein Mast. Sagt es Maris.",
         objs: &[
             Obj::Use { x: -985.0, z: -120.0, verb: "Altar zerschlagen", label: "Erster Korallenaltar zerschlagen", look: SpotLook::RuneStone },
             Obj::Use { x: -960.0, z: -112.0, verb: "Altar zerschlagen", label: "Zweiter Korallenaltar zerschlagen", look: SpotLook::RuneStone },
@@ -3124,355 +3124,355 @@ pub static QUESTS: &[QuestDef] = &[
             Obj::Kill { enemies: &[CoralWitch], count: 4, label: "Korallenhexen erschlagen" },
         ],
         area: area(-978.0, -108.0, 22.0),
-        ..q(Q::CoralCircle, "Der Korallenzirkel", 52, Tide, Npc::Tjalf, Npc::Tjalf)
+        ..q(Q::CoralCircle, "Gebete an die Flut", 52, Tide, Npc::Tjalf, Npc::Tjalf)
     },
     QuestDef {
         prereq: &[Q::CoralCircle], story: true, gold: 1300, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::Shoulders]),
-        text: "Der Gezeitenthron ist ein Felsen im Nordwesten, wo die Wellen höher schlagen als irgendwo sonst. Dort liegt das Nest von Nerathis, der Gezeitenschlange. Sie war immer da – ein Schatten im Wasser, den man grüßte und mied.\n\nAber jetzt bewachen Ertrunkene und Tiefenaale den Weg zum Thron, als wäre sie ihre Königin. Schlagt einen Weg frei: sechs Aale, vier Ritter. Dann sehen wir, was sie dort oben tut.",
-        summary: "Erschlagt 6 Tiefenaale und 4 Ertrunkene Ritter auf dem Weg zum Gezeitenthron.",
-        progress: "Die Aale leuchten, kurz bevor sie zubeißen. Achtet auf das Licht.",
-        complete: "Ihr habt sie gesehen? Sie liegt um den Thron geringelt und trinkt das Licht aus dem Wasser, wie die Perlen. Nerathis war nie böse. Sie war hungrig. Und jetzt füttert sie etwas mit Dunkelheit, bis sie platzt.",
+        text: "Der Gezeitenthron ist ein Fels im Nordwesten, an dem sich die See bricht, seit es Flutwacht gibt. Darunter wohnt Sildris, die Gezeitenschlange. Wir haben ihr bei jeder Ausfahrt den ersten Fang über Bord geworfen, und sie hat uns dafür die Netze gelassen. So war das abgemacht.\n\nJetzt stehen Ertrunkene auf dem Weg dorthin Posten, und in den Prielen wimmelt es von Tiefenaalen. Macht den Weg frei – sechs Aale, vier Ritter –, und seht nach, was mit ihr ist.",
+        summary: "Tötet 6 Tiefenaale und 4 Ertrunkene Ritter auf dem Weg zum Gezeitenthron im Nordwesten.",
+        progress: "Die Aale stehen im trüben Wasser. Wo es klar ist, seid Ihr sicherer.",
+        complete: "Um den Fels geringelt, sagt Ihr, und schwarz angelaufen bis zum Kamm. Dann ist sie verrußt wie alles, was zu lange an kalter Glut gelegen hat. Ihr Meer läuft ihr davon, weil der Grund sich hebt – und jemand hat ihr eingeredet, sie könne es zurückholen.",
         objs: &[
             Obj::Kill { enemies: &[DeepEel], count: 6, label: "Tiefenaale erschlagen" },
             Obj::Kill { enemies: &[DrownedKnight], count: 4, label: "Ertrunkene Ritter erschlagen" },
         ],
         area: area(-1030.0, -30.0, 24.0),
-        ..q(Q::ThroneOfTides, "Der Weg zum Gezeitenthron", 52, Tide, Npc::Maris, Npc::Maris)
+        ..q(Q::ThroneOfTides, "Der Weg durch die Brandung", 52, Tide, Npc::Maris, Npc::Maris)
     },
     QuestDef {
         prereq: &[Q::ThroneOfTides], story: true, gold: 6500, xp_mult: 1.35, tier: RewardTier::Epic, rep: 750, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Head]),
-        text: "Nerathis. Die Gezeitenschlange. Sie liegt auf dem Gezeitenthron und ruft die Flut, und die Flut gehorcht ihr. Wenn sie weiter so trinkt, versinkt Flutwacht wie die Hochstadt vor hundert Jahren.\n\nIhr Atem ist eine Sturmflut, und aus dem Wasser kommen ihre Aale, wenn sie ruft. Geht nicht allein. Und wenn sie fällt … sagt ihr, dass es mir leid tut. Sie hat unsere Boote hundert Jahre lang in Ruhe gelassen.",
-        summary: "Bezwingt Nerathis, die Gezeitenschlange, auf dem Gezeitenthron.",
-        progress: "Das Wasser zieht sich zurück. Das tut es nur, bevor es zurückkommt.",
-        complete: "Die Flut fällt. Zum ersten Mal seit Wochen sehen wir den alten Hafen wieder. Und die Perlen – Tjalf sagt, die neuen leuchten wieder, schwach, aber sie leuchten.\n\nIn Nerathis' Nest lag das hier: ein Knochensplitter, so groß wie ein Arm, mit Runen bedeckt. Nicht von hier. Von Norden, aus dem Riesengrab. Dort, wo die Dämmerung herkommt, sagen die Fischer. Ihr solltet nach Riesenwacht.",
-        objs: &[Obj::Kill { enemies: &[Nerathis], count: 1, label: "Nerathis bezwungen" }],
+        text: "Sildris ruft die Flut, und die Flut kommt. Noch drei solche Nächte, und Flutwacht liegt da, wo die Hochstadt lag. Ich habe den Rat gefragt, ob jemand einen anderen Weg weiß. Es weiß keiner.\n\nSie liegt auf dem Gezeitenthron. Ihr Atem ist eine Sturzsee, und wenn sie ruft, kommen die Aale aus den Prielen. Geht nicht allein hinauf. Und wenn es getan ist, werft etwas für sie ins Wasser. Sie hat ihre Seite der Abmachung drei Generationen lang gehalten.",
+        summary: "Steigt auf den Gezeitenthron im Nordwesten und bezwingt Sildris, die Gezeitenschlange.",
+        progress: "Wenn der Strand plötzlich breit wird, lauft. Das Wasser holt nur Anlauf.",
+        complete: "Das Wasser fällt, und es bleibt unten. Tjalf hat heute früh eine Muschel aufgemacht: Die Perle war lauwarm. Lauwarm! Er hat geheult wie ein Schiffsjunge.\n\nWas Ihr da aus ihrem Nest mitgebracht habt, ist kein Fischbein. Ein Knochen, armlang, voller eingeschnittener Zeichen, und er lag ihr quer im Schlund wie eine Trense. So etwas wächst nur an einem Ort: im Riesengrab, im Norden.",
+        objs: &[Obj::Kill { enemies: &[Nerathis], count: 1, label: "Sildris bezwungen" }],
         area: area(-1030.0, -72.0, 22.0),
-        ..q(Q::Nerathis, "Die Gezeitenschlange", 53, Tide, Npc::Maris, Npc::Maris)
+        ..q(Q::Nerathis, "Das Ende der Abmachung", 53, Tide, Npc::Maris, Npc::Maris)
     },
     QuestDef {
         prereq: &[Q::ToPerlwacht], gold: 1700, xp_mult: 0.6, tier: RewardTier::Rare, rep: 500, reward: Reward::Choice(&[Slot::OffHand, Slot::Chest, Slot::Trinket]),
-        text: "Am Tanggrund lebt eine Schildkröte, die älter ist als Flutwacht. Die Fischer nennen sie Altpanzer. Auf ihrem Rücken wächst ein ganzer Korallengarten, und ihr Panzer hat Harpunen aus drei Jahrhunderten abprallen lassen.\n\nIch will diesen Panzer. Nicht aus Gier – na gut, ein wenig aus Gier. Aber ein Schild daraus würde einen Drachen aufhalten.",
-        summary: "Erlegt Altpanzer, die uralte Schildkröte am Tanggrund.",
-        progress: "Sie bebt den Boden, wenn sie sich aufrichtet. Springt.",
-        complete: "Seht Euch das an. Drei Jahrhunderte Narben, und kein einziger Riss. Gebt mir einen Monat, dann ist das der beste Schild der Mark. Bis dahin: nehmt das.",
+        text: "Am Tanggrund liegt eine Schildkröte, die schon alt war, als die Glut noch oben brannte. Altpanzer nennen wir sie. Auf ihrem Rücken wuchs ein ganzer Korallenstock – der ist jetzt schwarz, und sie selbst ist es auch bald. Verrußt, sagt Tjalf. Sie rammt alles, was sich am Grund bewegt, Taucher, Karren, andere Schildkröten.\n\nIch mache Euch nichts vor: Ich will den Panzer. Aber liegen lassen kann man sie so auch nicht.",
+        summary: "Erlegt die uralte Schildkröte Altpanzer am Tanggrund südlich von Flutwacht.",
+        progress: "Wenn sie sich aufbäumt, kommt sie mit dem ganzen Gewicht herunter. Steht dann woanders.",
+        complete: "Unter dem Ruß ist das Horn heil, seht her, Ring an Ring wie bei einem Baum. Daraus mache ich einen Schild, der einen Rammbock aushält. Das dauert. Solange nehmt Euch etwas von dem, was fertig ist.",
         objs: &[Obj::Kill { enemies: &[Altpanzer], count: 1, label: "Altpanzer erlegt" }],
         area: area(-948.0, 118.0, 18.0),
-        ..q(Q::Altpanzer, "Der älteste Panzer", 52, Tide, Npc::Bosco, Npc::Bosco)
+        ..q(Q::Altpanzer, "Dreihundert Jahre Horn", 52, Tide, Npc::Bosco, Npc::Bosco)
     },
     QuestDef {
         prereq: &[Q::SharkSoup], gold: 1700, xp_mult: 0.6, tier: RewardTier::Rare, rep: 500, reward: Reward::Choice(&[Slot::MainHand, Slot::Ring, Slot::Feet]),
-        text: "Am Ufer der Lagune jagt ein Hai, der keine Flossen mehr braucht, um gefürchtet zu sein. Die Fischer nennen ihn den Kiefer der Tiefe. Er hat drei Boote gefressen, einen Steg und, wie man hört, einen Anker.\n\nWenn Ihr ihn erlegt, mache ich die größte Suppe, die Flutwacht je gesehen hat. Und Ihr bekommt den ersten Teller.",
-        summary: "Erlegt den Kiefer der Tiefe am Südufer der Lagune.",
-        progress: "Er riecht Euch, lange bevor Ihr ihn seht.",
-        complete: "Der Kiefer der Tiefe! Die ganze Stadt wird kommen. Ich brauche einen größeren Topf. Und Ihr – Ihr bekommt das hier. Und den ersten Teller, versprochen ist versprochen.",
+        text: "Am Südufer der Lagune ist ein Hai zurückgeblieben, als das Wasser fiel, der größte, den hier je einer gesehen hat. Kiefer der Tiefe heißt er bei den Fischern. Die Lagune ist ihm zu eng geworden, also frisst er sie leer: Fische, Reusen, Stege, zuletzt das Boot vom alten Henrik.\n\nSolange er lebt, fängt dort niemand etwas. Erlegt ihn, und meine Küche hat einen Mond lang ausgesorgt.",
+        summary: "Tötet den Hai, den die Fischer Kiefer der Tiefe nennen, am Südufer der Lagune.",
+        progress: "Er kommt im Flachen von unten. Fragt mich nicht, wie.",
+        complete: "Den bringen vier Mann nicht vom Fleck! Ich schicke den Karren und koche, bis der Kessel durch ist. Heute isst Flutwacht satt, zum ersten Mal, seit der Grund sich hebt. Und Ihr geht mir nicht ohne das hier.",
         objs: &[Obj::Kill { enemies: &[Tiefenkiefer], count: 1, label: "Kiefer der Tiefe erlegt" }],
         area: area(-936.0, 60.0, 18.0),
-        ..q(Q::Tiefenkiefer, "Der Kiefer der Tiefe", 53, Tide, Npc::Perla, Npc::Perla)
+        ..q(Q::Tiefenkiefer, "Der letzte große Fisch", 53, Tide, Npc::Perla, Npc::Perla)
     },
     QuestDef {
         prereq: &[Q::ToPerlwacht], gold: 1600, xp_mult: 1.4, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Chest, Slot::Legs]),
-        text: "Die „Seufzerin“ liegt östlich von hier, halb im Sand des Wrackfriedhofs. Bei jeder Flut seufzt sie, und wer nah genug geht, hört drinnen Stimmen.\n\nIhr Bootsmann Brackwasser hält das Deck, die Seufzerin selbst singt im Laderaum. Und unter dem Rumpf schwimmt etwas, das die Fischer Tiefenmaul nennen. Ich gehe nicht allein hinein. Ihr solltet es auch nicht.",
-        summary: "Bezwingt Tiefenmaul im Wrack der Seufzerin.",
-        progress: "Das Seufzen wird lauter, je tiefer man kommt.",
-        complete: "Ihr seid zurück, und das Wrack ist still. Zum ersten Mal seit hundert Jahren. Die Fischer werden es nicht glauben. Ich glaube es kaum selbst.",
-        objs: &[Obj::Kill { enemies: &[Tiefenmaul], count: 1, label: "Tiefenmaul bezwungen" }],
-        ..q(Q::SighingWreck, "Das Seufzen im Rumpf", 52, Tide, Npc::Rike, Npc::Rike)
+        text: "Seht Ihr den Rumpf dort, ein Stück östlich von hier, halb im Sand? Das ist die Raunerin. Sie sank in der Nacht, als die Glut absackte, mit einer Fracht, die in keinem Hafenbuch steht. Bei jeder Flut drückt das Wasser durch ihre Planken, und es klingt, als hole jemand Luft.\n\nAn Deck geht Bootsmann Kielschwein um, im Laderaum singt die Raunerin selbst. Und unter dem Kiel haust das Abgrundmaul. Das muss weg. Nehmt Leute mit.",
+        summary: "Betretet das Wrack der Raunerin am Wrackfriedhof und bezwingt Abgrundmaul.",
+        progress: "Hört Ihr? Sie holt wieder Luft. Wartet nicht, bis sie ausatmet.",
+        complete: "Still. Kein Seufzen, kein Singen, nur Wind in den Spanten. Ich sammle seit zwanzig Jahren, was das Meer hergibt, aber das hier gibt es nur her, weil Ihr drin wart.",
+        objs: &[Obj::Kill { enemies: &[Tiefenmaul], count: 1, label: "Abgrundmaul bezwungen" }],
+        ..q(Q::SighingWreck, "Fracht ohne Frachtbrief", 52, Tide, Npc::Rike, Npc::Rike)
     },
     QuestDef {
         prereq: &[Q::ToPerlwacht], gold: 1800, xp_mult: 1.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Shoulders, Slot::Hands]),
-        text: "Die Hochstadt versank in einer Nacht. Ihr König, Nerath, weigerte sich, sie zu verlassen – und so sitzt er noch heute auf seinem Thron, tief unter der Lagune, und regiert über Tang und Tote.\n\nDer Korallenwächter hält das Tor, Hohepriesterin Thalassa den Tempel. Bringt mir Kunde vom König. Und wenn es geht: seine Krone.",
-        summary: "Bezwingt König Nerath in der Versunkenen Hochstadt.",
-        progress: "Die Hochstadt ist schön, selbst jetzt. Lasst Euch nicht davon ablenken.",
-        complete: "Seine Krone … aus Perlmutt und Korallengold. Hundert Jahre unter Wasser, und sie glänzt noch. Ich werde sie studieren. Und vielleicht erfahren, warum er geblieben ist.",
-        objs: &[Obj::Kill { enemies: &[Nerath], count: 1, label: "König Nerath bezwungen" }],
-        ..q(Q::SunkenKing, "Der König unter der Lagune", 53, Tide, Npc::Delmar, Npc::Delmar)
+        text: "Als der alte König in der Glut verbrannte und das Land absackte, setzte sich Aldemar, sein Statthalter in der Hochstadt, noch in derselben Nacht die Krone auf. Am Morgen stand das Meer über den Dächern. König Aldemar ist sitzen geblieben.\n\nNun hebt sich die Stadt. Am Tor steht der Riffwächter, im Tempel Hohepriesterin Merune. Bezwingt den König – und seht Euch an, was er auf dem Kopf trägt.",
+        summary: "Bezwingt König Aldemar in der Gesunkenen Hochstadt westlich des Tanggrunds.",
+        progress: "Lasst Euch von den Säulengängen nicht aufhalten. Sie sind schön, und sie sind voller Toter.",
+        complete: "Perlmutt und Korallengold … und innen im Reif ein Name eingeschlagen, der nicht Aldemar lautet. Er hat sich eine fremde Krone aufgesetzt. Eine Nacht lang König, drei Generationen lang ertrunken – ich wüsste gern, ob es ihm das wert war.",
+        objs: &[Obj::Kill { enemies: &[Nerath], count: 1, label: "König Aldemar bezwungen" }],
+        ..q(Q::SunkenKing, "König für eine Nacht", 53, Tide, Npc::Delmar, Npc::Delmar)
     },
     QuestDef {
         prereq: &[Q::Nerathis], story: true, gold: 700, xp_mult: 0.25,
-        text: "Der Runenknochen aus Nerathis' Nest stammt aus dem Riesengrab, im Norden der Mark. Dort liegt ein Titan begraben, so groß, dass seine Rippen Berge sind. Und dort hält Knochenwächter Hagen mit seinen Leuten die Stadt Riesenwacht.\n\nNehmt die Straße nach Norden, durch den Rippenpass. Zeigt Hagen den Knochen. Wenn jemand weiß, wer die Dämmerung ruft, dann er.",
-        summary: "Reist nach Norden durch den Rippenpass nach Riesenwacht und sprecht mit Knochenwächter Hagen.",
+        text: "Tjalf hat den Knochen gewaschen und die Zeichen gezählt. Lesen kann sie hier keiner. Aber das Bein selbst kennt jedes Kind: So groß wächst nur, was im Riesengrab liegt, im Norden. Dort ist ein Titan begraben, dessen Rippen man von See aus für Berge hält, und in seinem Schatten hält Knochenwächter Hagen die Stadt Riesenwacht.\n\nNehmt die Straße nach Norden durch den Rippenpass und zeigt ihm, was der Schlange im Hals steckte.",
+        summary: "Geht nach Norden durch den Rippenpass nach Riesenwacht und sprecht mit Knochenwächter Hagen.",
         progress: "",
-        complete: "Ein Runenknochen. Von hier, ja. Vom Titanen selbst. Jemand hat ihn aus seinem Leib gebrochen und ins Meer getragen. Das ist nicht nur Grabschändung, Glutgeweckter. Das ist ein Weckruf. Willkommen in Riesenwacht.",
+        complete: "Zeigt her. … Das ist ein Fesselknochen. Aus dem Titanen geschnitten, mit einer Rune, die bindet. Wer den einer Schlange ins Maul legt, führt sie am Zügel. Und wer ihn aus dem Grab gebrochen hat, hat hier eine Kette gelöst. Kommt herein, Glutgeweckter. Riesenwacht hat Arbeit für Euch.",
         objs: &[Obj::Talk { npc: Npc::Hagen, label: "Mit Knochenwächter Hagen gesprochen" }],
         area: area(-895.0, -282.0, 12.0),
-        ..q(Q::ToGebeinwacht, "Runen aus dem Norden", 53, Tide, Npc::Maris, Npc::Hagen)
+        ..q(Q::ToGebeinwacht, "Der Knochen im Schlund", 53, Tide, Npc::Maris, Npc::Hagen)
     },
     // ==================================================================== Titanengrab (53–56)
     QuestDef {
         prereq: &[Q::ToGebeinwacht], gold: 1250, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Feet, Slot::Hands, Slot::Shoulders]),
-        text: "Der Rippenpass ist der einzige Weg zwischen Flutwacht und hier. Meine Schlitten fahren ihn jeden Tag. Fuhren, sollte ich sagen. Die Steinböcke stürzen sich von den Rippen auf alles, was sich bewegt, und die Aaskrähen picken, was übrig bleibt.\n\nSechs Böcke, fünf Krähen. Dann fahre ich wieder.",
-        summary: "Erlegt 6 Klippensteinböcke und 5 Aaskrähen im Rippenpass südlich von Riesenwacht.",
-        progress: "Die Böcke springen von oben. Schaut nach oben.",
-        complete: "Der Pass ist frei! Meine Hunde heulen vor Freude. Oder vor Hunger. Bei Hunden weiß man das nie so genau.",
+        text: "Meine Schlitten laufen auf Asche wie auf Schnee, und der Rippenpass südlich der Stadt ist der einzige Weg nach Flutwacht hinunter. Nur bebt neuerdings der Boden, weil das Land sich hebt, und das macht die Tiere toll: Klippensteinböcke springen auf alles, was fährt, Aaskrähen räumen hinterher auf.\n\nSechs Böcke und fünf Krähen weniger, und ich spanne wieder an.",
+        summary: "Erlegt im Rippenpass südlich von Riesenwacht 6 Klippensteinböcke und 5 Aaskrähen.",
+        progress: "Die Böcke kommen von oben. Wenn Steinchen rieseln, ist es so weit.",
+        complete: "Heute früh ist der erste Schlitten durch, ohne einen Kratzer. Die Hunde wollten gar nicht mehr stehen bleiben. Ich übrigens auch nicht.",
         objs: &[
             Obj::Kill { enemies: &[CliffIbex], count: 6, label: "Klippensteinböcke erlegt" },
             Obj::Kill { enemies: &[CarrionCrow], count: 5, label: "Aaskrähen erlegt" },
         ],
         area: area(-880.0, -196.0, 30.0),
-        ..q(Q::RibPass, "Der Rippenpass", 53, Titan, Npc::Oskar, Npc::Oskar)
+        ..q(Q::RibPass, "Freie Fahrt für Schlitten", 53, Titan, Npc::Oskar, Npc::Oskar)
     },
     QuestDef {
         prereq: &[Q::ToGebeinwacht], story: true, gold: 1300, xp_mult: 0.45, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::Head]),
-        text: "Westlich der Stadt liegt das Feld der Gefallenen. Dort starben die Krieger, die den Titanen einst zu Fall brachten, und dort begruben sie sich selbst, in seinen Schatten. Tausend Jahre lagen sie still.\n\nSeit die Runenknochen gestohlen werden, stehen sie auf. Titanenknechte, mit ihren Grabwölfen. Legt acht von ihnen zurück ins Grab, und fünf ihrer Wölfe. Sie haben es verdient, zu ruhen.",
-        summary: "Legt 8 Titanenknechte und 5 Grabwölfe auf dem Feld der Gefallenen zur Ruhe.",
-        progress: "Sie kämpfen wie Krieger. Sie waren Krieger.",
-        complete: "Danke. Sie liegen wieder. Aber nicht für lange, fürchte ich. Irgendjemand ruft sie – mit den Runen, die er aus dem Titanen bricht. Thyra liest die Runen. Fragt sie.",
+        text: "Das Feld der Gefallenen liegt westlich der Stadt. Dort ruhen die Krieger, die den Titanen niederwarfen, lange bevor es einen König in Ascharon gab. Sie ließen sich in seinem Schatten begraben, um ihn auch im Tod zu bewachen, und selbst als die Glut absackte, blieben sie liegen.\n\nSeit Knochen aus dem Grab gebrochen werden, stehen sie auf: Titanenknechte, und ihre Grabwölfe mit ihnen. Legt acht Knechte und fünf Wölfe wieder hin. Mit Achtung, wenn es geht.",
+        summary: "Bringt auf dem Feld der Gefallenen westlich von Riesenwacht 8 Titanenknechte und 5 Grabwölfe zur Ruhe.",
+        progress: "Sie schlagen sauber und halten den Schild hoch. Das hat ihnen kein Ruß beigebracht.",
+        complete: "Sie liegen. Ich habe ihnen Asche auf die Brust gestreut, wie es Brauch ist, aber ich mache mir nichts vor: Wer sie einmal geweckt hat, weckt sie wieder. Geht zu Thyra. Sie liest, was auf den Knochen steht.",
         objs: &[
             Obj::Kill { enemies: &[BoneWarrior], count: 8, label: "Titanenknechte zur Ruhe gelegt" },
             Obj::Kill { enemies: &[GraveWolf], count: 5, label: "Grabwölfe erlegt" },
         ],
         area: area(-968.0, -238.0, 24.0),
-        ..q(Q::FallenField, "Das Feld der Gefallenen", 54, Titan, Npc::Hagen, Npc::Hagen)
+        ..q(Q::FallenField, "Die den Riesen banden", 54, Titan, Npc::Hagen, Npc::Hagen)
     },
     QuestDef {
         prereq: &[Q::ToGebeinwacht], story: true, gold: 1300, xp_mult: 0.45, reward: Reward::Choice(&[Slot::OffHand, Slot::Neck, Slot::Trinket]),
-        text: "Die Runen auf den Knochen sind keine Inschriften. Sie sind Ketten. Die Krieger, die den Titanen fällten, haben ihn nicht getötet – sie haben ihn gefesselt. Mit Runen, eingeschnitten in seine eigenen Knochen.\n\nAuf dem Feld der Gefallenen liegen noch Runenknochen verstreut. Bringt mir sechs. Und zeichnet die Rune am großen Wirbel ab, westlich der Stadt. Ich muss wissen, wie viele Ketten noch halten.",
-        summary: "Sammelt 6 Runenknochen auf dem Feld der Gefallenen und zeichnet die Rune am großen Wirbel ab.",
-        progress: "Die Runen glühen, wenn man sie berührt. Das sollten sie nicht.",
-        complete: "Sechs Knochen, sechs gebrochene Ketten. Und am Wirbel … die Hauptkette. Sie hält noch. Aber sie ist dünn wie ein Faden. Wenn sie reißt, erwacht der Titan. Und wer ihn weckt, hat ihn an der Leine.",
+        text: "Ich habe Euren Knochen aus Flutwacht gelesen. Jede Rune ist ein Kettenglied. Die Krieger vom Feld haben den Titanen nie getötet, das konnten sie nicht – in seiner Brust brennt eine eigene Glut. Sie haben ihn gebunden, mit Zeichen, die sie in seine eigenen Knochen schnitten.\n\nAuf dem Feld der Gefallenen liegen herausgebrochene Runenknochen. Sammelt sechs für mich. Am großen Wirbel, westlich der Stadt, steht die größte Rune: Zeichnet sie ab. Ich muss wissen, was noch hält.",
+        summary: "Lest auf dem Feld der Gefallenen 6 Runenknochen auf und zeichnet die Rune am großen Wirbel ab.",
+        progress: "Wenn ein Knochen in Eurer Hand warm wird, liegt das an Euch, nicht an ihm. Bringt ihn trotzdem.",
+        complete: "Sechs Knochen, sechs gelöste Glieder. Und Eure Zeichnung vom Wirbel … das ist die Rune, an der alle anderen hängen. Sie hält, aber jemand hat schon an ihr gefeilt. Reißt sie, steht der Titan auf – und er gehorcht dem, der die Knochen hat.",
         objs: &[
             Obj::Gather { node: NodeKind::RuneBone, count: 6, label: "Runenknochen gesammelt" },
             Obj::Use { x: -950.0, z: -225.0, verb: "Rune abzeichnen", label: "Rune am großen Wirbel abgezeichnet", look: SpotLook::RuneStone },
         ],
         area: area(-962.0, -240.0, 24.0),
-        ..q(Q::RuneReader, "Ketten aus Knochen", 54, Titan, Npc::Thyra, Npc::Thyra)
+        ..q(Q::RuneReader, "Was auf den Knochen steht", 54, Titan, Npc::Thyra, Npc::Thyra)
     },
     QuestDef {
         prereq: &[Q::ToGebeinwacht], gold: 1250, xp_mult: 0.4, reward: Reward::Choice(&[Slot::MainHand, Slot::Hands, Slot::Shoulders]),
-        text: "Titanenbein ist hart, aber zu schwer für eine Klinge. Mammutelfenbein dagegen – leicht, zäh, und es nimmt das Herzfeuer an wie kein anderes Material.\n\nIn der Mammutsenke im Südosten weiden die Knochenmammuts. Halb Tier, halb Skelett, und ganz schlechte Laune. Bringt mir vier Stoßzähne.",
-        summary: "Bringt Brunna 4 Mammutelfenbeine aus der Mammutsenke südöstlich von Riesenwacht.",
-        progress: "Sie trampeln. Steht nie vor einem Mammut. Nie.",
-        complete: "Seht Ihr den Glanz? Daraus werden Klingen, die im Herzfeuer singen. Die erste gehört Euch, sobald sie fertig ist. Bis dahin – nehmt das hier.",
+        text: "Seit die Glut wieder steigt, zieht meine Esse zum ersten Mal richtig. Nur der Stoff fehlt: Titanenbein ist zu schwer für eine Klinge, Eisen wird hier oben spröde. Mammutelfenbein nicht.\n\nIn der Mammutsenke, südöstlich der Stadt, ziehen Knochenmammuts – mehr Gerippe als Tier, aber die Stoßzähne sind gut. Vier Stück brauche ich.",
+        summary: "Holt für Brunna 4 Mammutelfenbein von den Knochenmammuts in der Mammutsenke südöstlich der Stadt.",
+        progress: "Geht ihnen in die Flanke. Vorn ist alles Zahn und Stirn.",
+        complete: "Dicht, hell, kein Riss. Das nimmt die Hitze an, ohne zu springen. Gebt mir ein paar Nächte an der Esse – und sucht Euch solange etwas von der Wand aus.",
         objs: &[Obj::Collect { key: "q_ivory", name: "Mammutelfenbein", glyph: Glyph::Bone, count: 4, from: &[BoneMammoth], chance: 0.6 }],
         area: area(-850.0, -360.0, 26.0),
-        ..q(Q::MammothIvory, "Elfenbein für die Esse", 54, Titan, Npc::Brunna, Npc::Brunna)
+        ..q(Q::MammothIvory, "Zähne für die Esse", 54, Titan, Npc::Brunna, Npc::Brunna)
     },
     QuestDef {
         prereq: &[Q::RuneReader, Q::FallenField], story: true, gold: 1400, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Chest, Slot::Legs]),
-        text: "Ich weiß jetzt, wer die Ketten bricht. Auf dem Schädelberg, westlich von hier, stehen Knochenrufer – Schamanen, die die Toten rufen und mit ihnen die Runen aus dem Titanen brechen. Sie tragen Masken aus Schädeln und singen dabei.\n\nBrecht ihren Gesang: vier Rufer, fünf ihrer Knechte. Und seid schnell. Jede Rune, die sie lösen, ist eine Kette weniger.",
-        summary: "Erschlagt 4 Knochenrufer und 5 Titanenknechte am Schädelberg westlich von Riesenwacht.",
-        progress: "Unterbrecht ihren Gesang. Sie heilen sich, solange sie singen.",
-        complete: "Sie haben gesungen, bis zum Schluss? „Die Königin will den Titan.“ … Die Königin. Hagen hat dieses Wort schon einmal gehört – von den Händlern aus dem Süden, aus dem Zwielichtreich. Aber erst muss das Herz des Titanen geschützt werden.",
+        text: "Ich weiß, wer die Knochen bricht. Am Schädelberg, westlich von hier, stehen Knochenrufer. Unter ihren Schädelmasken tragen sie die schwarze Hand mit dem glühenden Teller – die letzten Rußigen, die nach dem Fall des Throns noch singen. Ihr Gesang stellt die Toten auf, und die Toten brechen für sie die Runen aus dem Titanen.\n\nBringt sie zum Schweigen: vier Rufer und fünf ihrer Titanenknechte. Jede Strophe kostet uns ein Kettenglied.",
+        summary: "Erschlagt am Schädelberg westlich von Riesenwacht 4 Knochenrufer und 5 Titanenknechte.",
+        progress: "Solange einer singt, wachsen den anderen die Wunden zu. Nehmt zuerst den Sänger.",
+        complete: "„Die Königin gibt ihm den Riesen“? So haben sie es gesungen? Dann verstehe ich es endlich. Ihr habt dem Aschenfürsten den Leib zerschlagen. Er braucht einen neuen, und hier liegt der größte, den die Welt je getragen hat – mit eigener Glut in der Brust. Lauft zu Hagen. Das Herz muss bewacht werden.",
         objs: &[
             Obj::Kill { enemies: &[BoneShaman], count: 4, label: "Knochenrufer erschlagen" },
             Obj::Kill { enemies: &[BoneWarrior], count: 5, label: "Titanenknechte erschlagen" },
         ],
         area: area(-1008.0, -342.0, 22.0),
-        ..q(Q::BoneCallers, "Die Knochenrufer", 55, Titan, Npc::Thyra, Npc::Thyra)
+        ..q(Q::BoneCallers, "Gesang am Schädelberg", 55, Titan, Npc::Thyra, Npc::Thyra)
     },
     QuestDef {
         prereq: &[Q::BoneCallers], story: true, gold: 1400, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Shoulders, Slot::Feet, Slot::OffHand]),
-        text: "Am Titanenherz im Südwesten, wo die Rippen des Riesen sich über einer Spalte schließen, stehen die Titanenwächter. Steinerne Krieger, die die Fesselnden einst zurückließen. Sie haben nie jemanden durchgelassen.\n\nJetzt kämpfen Steinriesen gegen sie. Und die Wächter verlieren. Helft ihnen nicht – das können sie nicht verstehen. Aber erschlagt die Riesen, bevor sie das Herz erreichen. Und wenn die Wächter Euch angreifen … nun. Zwei von ihnen halten wir aus.",
-        summary: "Erschlagt 2 Steinriesen und 2 Titanenwächter am Titanenherz.",
-        progress: "Das Herz schlägt. Ihr hört es in den Füßen.",
-        complete: "Die Riesen sind fort, das Herz schlägt weiter. Und Ihr habt es gesehen, nicht wahr? Wie hell es glüht. Heller als gestern. Der Titan träumt. Und in seinem Traum ruft er nach dem, der ihn zuerst fällte: Ymrok der Ungebrochene, sein Wächter, ist erwacht.",
+        text: "Im Südwesten, wo sich die Rippen über einer Spalte schließen, liegt das Hünenherz. Davor stehen die Titanenwächter, steinerne Posten, die die alten Krieger zurückließen. Sie lassen niemanden durch, auch uns nicht, und das war immer gut so.\n\nNun treiben die Rufer Steinriesen gegen sie, und die Wächter weichen. Erschlagt zwei der Riesen, ehe sie durchbrechen. Die Wächter werden es Euch nicht danken – sie kennen nur Eindringlinge. Zwei von ihnen werdet Ihr fällen müssen, um wieder herauszukommen. Zwei können wir verschmerzen.",
+        summary: "Erschlagt am Hünenherz im Südwesten 2 Steinriesen und 2 Titanenwächter.",
+        progress: "Legt die Hand auf den Fels. Was Ihr da spürt, ist kein Erdbeben.",
+        complete: "Dann hält die Spalte fürs Erste. Aber Ihr habt es gespürt, mit dem Funken, den Ihr tragt: Das Herz schlägt schneller. Und auf dem Feld der Gefallenen ist heute Nacht einer losgegangen, der tausend Jahre keinen Schritt getan hat. Hargund der Ungebrochene geht um.",
         objs: &[
             Obj::Kill { enemies: &[StoneGiant], count: 2, label: "Steinriesen erschlagen" },
             Obj::Kill { enemies: &[TitanSentinel], count: 2, label: "Titanenwächter erschlagen" },
         ],
         area: area(-952.0, -382.0, 22.0),
-        ..q(Q::HeartWatch, "Wacht am Titanenherz", 55, Titan, Npc::Hagen, Npc::Hagen)
+        ..q(Q::HeartWatch, "Posten, die keinen Freund kennen", 55, Titan, Npc::Hagen, Npc::Hagen)
     },
     QuestDef {
         prereq: &[Q::ToGebeinwacht], gold: 1800, xp_mult: 0.6, tier: RewardTier::Rare, rep: 500, reward: Reward::Choice(&[Slot::Trinket, Slot::Ring, Slot::Neck]),
-        text: "In der Mammutsenke zieht ein Riese seine Bahn, so alt und so groß, dass man ihn für einen Hügel hält, bis er sich bewegt. Wir nennen ihn den Alten Wanderer. Er war schon alt, als der Titan fiel.\n\nNormalerweise tut er niemandem etwas. Aber seit die Toten aufstehen, ist er wütend. Er hat zwei Schlitten zertreten und mein Schild über der Tür. Erlegt ihn, bevor er die Stadt erreicht. Es tut mir leid um ihn.",
-        summary: "Erlegt den Alten Wanderer in der Mammutsenke.",
-        progress: "Wenn er stampft, bebt der Boden bis hierher.",
-        complete: "Er ist gefallen … Ich habe mein Leben lang zugesehen, wie er zieht. Hier, nehmt das. Und trinkt einen auf ihn, ja? Auf den Alten Wanderer.",
+        text: "In der Mammutsenke zieht ein uraltes Tier seine Runde, hoch wie ein Wachturm. Der Alte Wanderer. Mein Großvater hat nach ihm die Aussaat bestimmt: Kam er an der Nordkante vorbei, war es Zeit. Getan hat er nie einem etwas.\n\nSeit der Boden sich hebt und die Toten umgehen, findet er seinen Weg nicht mehr. Er läuft im Kreis, immer näher an die Stadt, und tritt platt, was im Weg steht – gestern zwei Schlitten und meinen Vorratsschuppen. Erlegt ihn, ehe er an die Mauer kommt. Gern sage ich das nicht.",
+        summary: "Erlegt den Alten Wanderer in der Mammutsenke südöstlich von Riesenwacht.",
+        progress: "Die Krüge auf dem Bord klirren wieder. Er ist noch unterwegs.",
+        complete: "Jetzt ist es still in der Senke. Ich schenke heute Abend eine Runde auf ihn aus, und wer fragt, bekommt die Geschichte von der Aussaat zu hören. Das hier ist für Euch.",
         objs: &[Obj::Kill { enemies: &[AlterWanderer], count: 1, label: "Alter Wanderer erlegt" }],
         area: area(-850.0, -330.0, 18.0),
-        ..q(Q::AlterWanderer, "Der Alte Wanderer", 55, Titan, Npc::Grimwald, Npc::Grimwald)
+        ..q(Q::AlterWanderer, "Ein Hügel, der geht", 55, Titan, Npc::Grimwald, Npc::Grimwald)
     },
     QuestDef {
         prereq: &[Q::HeartWatch], story: true, gold: 7000, xp_mult: 1.35, tier: RewardTier::Epic, rep: 750, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Legs]),
-        text: "Ymrok der Ungebrochene. Der Wächter, den die Fesselnden aus dem Stein des Titanen selbst schlugen, damit er ihn bewache. Tausend Jahre stand er still am Feld der Gefallenen, westlich der Stadt.\n\nJetzt geht er. Er reißt Runenknochen aus dem Boden und bringt sie zum Herzen, als wollte er seinen Herrn wecken – oder als hätte ihm jemand gesagt, das sei seine Pflicht. Er ist aus Titanenstein. Er bricht nicht leicht. Aber er bricht.",
-        summary: "Bezwingt Ymrok den Ungebrochenen westlich von Riesenwacht.",
-        progress: "Sein Schritt ist ein Erdbeben. Steht nicht im Weg.",
-        complete: "Ungebrochen – bis heute. In seiner Brust lag das hier: ein Splitter aus schwarzem Glas, kalt wie Mondlicht. Nicht aus dem Titanen. Nicht aus der Mark. Thyra sagt, er stammt aus dem Süden, aus dem Zwielichtreich. Wer immer Ymrok befohlen hat, sitzt dort. Geht nach Abendglut. Lichthüterin Elowen wartet.",
-        objs: &[Obj::Kill { enemies: &[Ymrok], count: 1, label: "Ymrok bezwungen" }],
+        text: "Die alten Krieger schlugen Hargund den Ungebrochenen aus dem Gestein, auf dem der Titan liegt, und stellten ihn als letzten Posten auf das Feld der Gefallenen, westlich der Stadt. Er hat sich tausend Jahre nicht gerührt. Kinder haben auf seinen Füßen gesessen.\n\nJetzt geht er über das Feld, reißt Runenknochen aus der Erde und trägt sie zum Herzen. Kein Knochenrufer hat so viel Macht über ihn. Irgendwer hat ihm einen neuen Befehl gegeben. Haltet ihn auf, ehe er die letzte Rune bricht. Er heißt ungebrochen, nicht unzerbrechlich.",
+        summary: "Bezwingt Hargund den Ungebrochenen auf dem Feld der Gefallenen westlich von Riesenwacht.",
+        progress: "Wo er auftritt, springt der Boden. Bleibt in Bewegung.",
+        complete: "Er liegt, und der Wirbel hält. In seiner Brust steckte das hier wie ein Nagel: eine Scherbe aus dunklem Glas, und sie ist weder warm noch kalt. Thyra kennt das Zeug. Dämmerglas, sagt sie, und es kommt aus dem Süden, aus dem Zwielichtreich. Wer das einem Wächter ins Herz treibt, sitzt dort.",
+        objs: &[Obj::Kill { enemies: &[Ymrok], count: 1, label: "Hargund bezwungen" }],
         area: area(-1005.0, -268.0, 22.0),
-        ..q(Q::Ymrok, "Der Ungebrochene", 56, Titan, Npc::Hagen, Npc::Hagen)
+        ..q(Q::Ymrok, "Tausend Jahre Wache", 56, Titan, Npc::Hagen, Npc::Hagen)
     },
     QuestDef {
         prereq: &[Q::ToGebeinwacht], gold: 1800, xp_mult: 1.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Shoulders, Slot::Legs]),
-        text: "Im Schädelberg haben die Krieger des Titanen ihre Toten bestattet, Halle um Halle. Die Grabmutter wacht dort und singt ihnen Wiegenlieder, Grabwächter Garrak hält den Eingang.\n\nAber tief unten, in der letzten Halle, liegt Rippenbrecher – ein Mammut, so groß wie ein Haus, das die Krieger mit ihren Toten begruben. Es ist aufgestanden. Bringt es zurück in sein Grab.",
-        summary: "Bezwingt Rippenbrecher in den Schädelhallen.",
-        progress: "Die Wiegenlieder hallen bis zum Eingang.",
-        complete: "Rippenbrecher liegt wieder? Dann schlafen die Hallen. Danke. Und – Ihr habt nichts mitgenommen, oder? Gut. Fast nichts ist auch gut.",
-        objs: &[Obj::Kill { enemies: &[Rippenbrecher], count: 1, label: "Rippenbrecher bezwungen" }],
-        ..q(Q::SkullHalls, "Die Halle der Schädel", 55, Titan, Npc::Bjarki, Npc::Bjarki)
+        text: "Grabräuber, sagen sie in der Stadt. Ich sage: Ich sehe nach dem Rechten. Im Schädelberg liegen die Toten der alten Krieger, Halle um Halle, und es war dort immer ruhig genug für einen ehrlichen Mann mit Brecheisen.\n\nDamit ist es vorbei. Grabwächter Thurgol steht wieder am Eingang, die Grabamme singt Wiegenlieder, und in der untersten Halle ist Knochenstampfer aufgestanden – ein Mammut, das sie damals mit begraben haben. Legt es wieder hin. Nicht allein.",
+        summary: "Steigt in die Kieferhallen im Schädelberg hinab und bezwingt Knochenstampfer.",
+        progress: "Hört Ihr das Summen aus dem Eingang? Das ist die Grabamme. Sie kommt nie bis zur letzten Strophe.",
+        complete: "Kein Stampfen mehr von unten. Dann schlafen die Hallen wieder, und ich – ich lasse sie eine Weile schlafen, Ehrenwort. Was Ihr da in der Tasche habt, habe ich nicht gesehen.",
+        objs: &[Obj::Kill { enemies: &[Rippenbrecher], count: 1, label: "Knochenstampfer bezwungen" }],
+        ..q(Q::SkullHalls, "Schlaflied für ein Mammut", 55, Titan, Npc::Bjarki, Npc::Bjarki)
     },
     QuestDef {
         prereq: &[Q::ToGebeinwacht], gold: 2000, xp_mult: 1.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Hands]),
-        text: "Im Titanenherz schläft Orgrom. Er ist kein Wächter und kein Diener. Er ist das, was der Titan träumt, wenn er wütend ist. Wenn Orgrom erwacht, erwacht der Titan mit ihm.\n\nDer Herzwächter hält die Kammern, Glutader brennt in den Adern. Wir müssen hinein, bevor Orgrom ganz wach ist. Mit einer Gruppe. Mit der besten, die Ihr findet.",
-        summary: "Bezwingt Orgrom, den Schlafenden Titan, im Titanenherz.",
-        progress: "Spürt Ihr das Beben? Er dreht sich im Schlaf.",
-        complete: "Orgrom ist gefallen, und das Herz schlägt ruhiger. Der Titan schläft wieder – tief. Ich habe nie geglaubt, dass das jemand schafft. Ich glaube es immer noch nicht ganz.",
-        objs: &[Obj::Kill { enemies: &[Orgrom], count: 1, label: "Orgrom bezwungen" }],
-        ..q(Q::TitanHeart, "Das schlafende Herz", 56, Titan, Npc::Ragna, Npc::Ragna)
+        text: "Hagen bewacht das Herz von außen. Ich jage, was innen wächst. In den Kammern liegt Haldrum, und er ist kein Wächter und kein Toter. Er ist der Zorn des Titanen, der sich in der Glut seiner Brust einen eigenen Leib gebacken hat.\n\nDer Pulswächter hält die Vorkammern, Glutader brennt in den Gängen dahinter. Sucht Euch die Besten, die Ihr kennt, und geht hinein, solange Haldrum noch die Augen zu hat.",
+        summary: "Bezwingt Haldrum, den Schlafenden Titan, im Hünenherz südwestlich von Riesenwacht.",
+        progress: "Der Fels ist heute wärmer als gestern. Wartet nicht auf morgen.",
+        complete: "Der Schlag geht wieder langsam. So langsam, dass man dazwischen Luft holen kann. Ich jage das Herz seit zwölf Wintern und habe nie geglaubt, dass es einer leiser dreht. Ihr habt es getan.",
+        objs: &[Obj::Kill { enemies: &[Orgrom], count: 1, label: "Haldrum bezwungen" }],
+        ..q(Q::TitanHeart, "Was der Riese träumt", 56, Titan, Npc::Ragna, Npc::Ragna)
     },
     QuestDef {
         prereq: &[Q::Ymrok], story: true, gold: 800, xp_mult: 0.25,
-        text: "Der schwarze Glassplitter aus Ymroks Brust ist Dämmerglas. Es wird im Süden geschliffen, im Zwielichtreich, wo die Sonne nie ganz auf- und nie ganz untergeht. Dort, in Abendglut, hütet Elowen das letzte Licht der Mark.\n\nFolgt der Straße nach Süden, an Flutwacht vorbei, bis die Bäume silbern werden. Zeigt Elowen den Splitter. Sie wird wissen, wer ihn geschliffen hat. Ich fürchte, sie weiß es schon lange.",
-        summary: "Reist nach Süden nach Abendglut und sprecht mit Lichthüterin Elowen.",
+        text: "Thyra hat die Scherbe gegen das Feuer gehalten. Es geht kein Schein hindurch, aber es kommt einer heraus, grau wie die Stunde vor Sonnenaufgang. Dämmerglas. Das schleift man nur im Zwielichtreich, im Süden, wo es seit drei Generationen weder Tag noch Nacht wird. In Abendglut hält Lichthüterin Elowen die letzten Feuer am Brennen.\n\nNehmt die Straße nach Süden, an Flutwacht vorbei, bis die Bäume silbern werden. Zeigt ihr die Scherbe. Ich wette meinen Helm, dass sie die Hand kennt, die sie schliff.",
+        summary: "Reist auf der Straße nach Süden, an Flutwacht vorbei, nach Abendglut und sprecht mit Lichthüterin Elowen.",
         progress: "",
-        complete: "Dämmerglas. Aus der Krone. … Setzt Euch, Glutgeweckter. Es ist eine lange Geschichte, und sie endet nicht gut. Noch nicht. Willkommen in Abendglut.",
+        complete: "Dämmerglas, und zwar aus ihrem Reif gebrochen. Ich hatte gehofft, das nie in der Hand zu halten. … Setzt Euch ans Feuer, Glutgeweckter. Ihr habt einem König den Leib zerschlagen. Jetzt müsst Ihr von seiner Königin hören.",
         objs: &[Obj::Talk { npc: Npc::Elowen, label: "Mit Lichthüterin Elowen gesprochen" }],
         area: area(-895.0, 272.0, 12.0),
-        ..q(Q::ToLetztlicht, "Glas aus dem Süden", 56, Titan, Npc::Hagen, Npc::Elowen)
+        ..q(Q::ToLetztlicht, "Die Scherbe aus Hargunds Brust", 56, Titan, Npc::Hagen, Npc::Elowen)
     },
     // ==================================================================== Dämmerreich (56–60)
     QuestDef {
         prereq: &[Q::ToLetztlicht], gold: 1350, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Feet, Slot::Hands, Slot::Legs]),
-        text: "Die Schattenfüchse östlich der Stadt sind keine gewöhnlichen Füchse. Sie fressen Licht. Laternen, Kerzen, Glühwürmchen. Gestern einen Leuchtturmwärter – na gut, seine Laterne. Er ist noch ein wenig verwirrt.\n\nSechs Füchse. Dann haben wir hier wieder Licht am Wegrand.",
-        summary: "Erlegt 6 Schattenfüchse östlich von Abendglut.",
-        progress: "Sie springen aus dem Schatten. Bleibt im Licht, wo es eins gibt.",
-        complete: "Die Laternen brennen wieder bis zum Hain. Danke. Und falls Ihr den Leuchtturmwärter seht: Sagt ihm, er kann jetzt aufhören, sich unter dem Bett zu verstecken.",
+        text: "Wir halten die Straße mit Wegfeuern offen, alle hundert Schritt eine Schale Glutkohle. Östlich der Stadt gehen sie aus, eine nach der anderen.\n\nSchattenfüchse. Rußschwarz, flink, und sie fressen die Kohle aus den Schalen, als wäre es Speck. Den Feuerwart haben sie gleich mit verjagt. Erlegt sechs davon, dann zünde ich wieder an.",
+        summary: "Erlegt östlich von Abendglut 6 Schattenfüchse, die die Wegfeuer löschen.",
+        progress: "Sie sitzen im Dunkeln zwischen den Schalen. Wo keine Glut mehr ist, seid Ihr der hellste Fleck.",
+        complete: "Die Schalen brennen wieder bis hinaus zur letzten Biegung. Der Feuerwart sitzt seit drei Tagen im Wirtshaus und redet mit keinem. Ich sage ihm Bescheid – ob er Liora vorher noch die Zeche zahlt, ist seine Sache.",
         objs: &[Obj::Kill { enemies: &[ShadowFox], count: 6, label: "Schattenfüchse erlegt" }],
         area: area(-860.0, 200.0, 22.0),
-        ..q(Q::ShadowFoxes, "Füchse im Zwielicht", 56, Dusk, Npc::Corvin, Npc::Corvin)
+        ..q(Q::ShadowFoxes, "Diebe an den Wegfeuern", 56, Dusk, Npc::Corvin, Npc::Corvin)
     },
     QuestDef {
         prereq: &[Q::ToLetztlicht], gold: 1350, xp_mult: 0.4, reward: Reward::Potions(10),
-        text: "Mondwein braucht Glimmstaub, sonst ist es nur Wein. Und Glimmstaub gibt es nur von den Glimmfliegen im Glimmergrund, südöstlich von hier. Riesige Dinger, mit Flügeln wie Laternenschirme.\n\nSie sind nicht böse. Nur ein wenig … elektrisch, wenn man sie anfasst. Bringt mir sechs Handvoll.",
-        summary: "Bringt Liora 6 Handvoll Glimmstaub von den Glimmfliegen im Glimmergrund südöstlich von Abendglut.",
-        progress: "Der Staub kribbelt. Das ist normal. Glaube ich.",
-        complete: "Seht, wie er funkelt! Daraus mache ich Mondwein für den ganzen Winter. Ihr bekommt die erste Flasche – und das hier für unterwegs.",
+        text: "Wer drei Generationen im Halbdunkel sitzt, braucht etwas, das von innen wärmt. Bei uns ist das der Mondwein, und ohne Glimmstaub ist der bloß saurer Most.\n\nDen Staub tragen die Glimmfliegen auf den Flügeln, im Glimmergrund, südöstlich von hier. Groß wie Fensterläden, und wer sie anfasst, dem stehen die Haare zu Berge. Sechs Handvoll brauche ich.",
+        summary: "Sammelt für Liora 6 Handvoll Glimmstaub von den Glimmfliegen im Glimmergrund südöstlich von Abendglut.",
+        progress: "Wenn es in den Fingern zwickt, habt Ihr den richtigen Staub.",
+        complete: "Seht nur, er glimmt noch in der Schürze. Das reicht für ein ganzes Fass. Den ersten Becher stelle ich Euch zurück – und das hier nehmt gleich mit.",
         objs: &[Obj::Collect { key: "q_glimmer", name: "Glimmstaub", glyph: Glyph::Star, count: 6, from: &[GloomMoth], chance: 0.7 }],
         area: area(-845.0, 350.0, 24.0),
-        ..q(Q::GlimmerDust, "Staub für den Mondwein", 57, Dusk, Npc::Liora, Npc::Liora)
+        ..q(Q::GlimmerDust, "Ein Schluck gegen das Grau", 57, Dusk, Npc::Liora, Npc::Liora)
     },
     QuestDef {
         prereq: &[Q::ToLetztlicht], story: true, gold: 1400, xp_mult: 0.45, reward: Reward::Choice(&[Slot::Chest, Slot::Head, Slot::Shoulders]),
-        text: "Vor hundert Jahren ging die Sonne hier noch auf. Dann kam Nyxara aus dem Osten, mit einer Krone aus Dämmerglas, und nahm den Morgen. Nicht für sich – für ihre Krone. Jeder Sonnenaufgang, den die Mark verliert, macht sie stärker.\n\nIm Silberhain, westlich der Stadt, hüteten die Dryaden das letzte Morgenlicht. Jetzt dienen sie ihr. Mit ihren Hirschen, deren Geweihe im Dunkeln leuchten. Brecht ihre Wacht: fünf Hirsche, drei Dryaden. Ich muss wissen, was sie dort bewachen.",
-        summary: "Erlegt 5 Dämmerhirsche und 3 Zwielichtdryaden im Silberhain westlich von Abendglut.",
-        progress: "Die Dryaden heilen ihre Hirsche. Stört ihre Lieder.",
-        complete: "Sie bewachen nichts mehr. Das Licht im Hain ist fort – Nyxara hat es geholt, vor langer Zeit. Die Dryaden wussten es nicht. Sie haben einen leeren Schrein bewacht, hundert Jahre lang. … Aber im Mondsee blühen noch die Mondblüten. Wenn es irgendwo noch Licht gibt, dann dort.",
+        text: "Als der König in der Glut verbrannte, versank sein Hof hier im Süden – und mit ihm Thymera, seine Königin. Sie ist nicht ertrunken. Sie hat aus dem letzten Schein der sinkenden Glut eine Krone aus Dämmerglas geschliffen, und seit das Land sich wieder hebt, hält sie damit die Glut auf halber Höhe fest. Darum wird es bei uns nicht Tag. Sie spart den Morgen auf, für ihn.\n\nIm Silberhain, westlich der Stadt, wachten Dryaden über eine warme Quelle. Heute dienen sie ihr. Erlegt fünf ihrer Dämmerhirsche und drei Zwielichtdryaden, und seht nach, was sie dort hüten.",
+        summary: "Erlegt im Silberhain westlich von Abendglut 5 Dämmerhirsche und 3 Zwielichtdryaden.",
+        progress: "Solange eine Dryade singt, steht jeder Hirsch wieder auf. Bringt zuerst das Lied zum Schweigen.",
+        complete: "Kalt und trocken, sagt Ihr. Dann hat Thymera die Wärme längst aus dem Hain gezogen, und die Dryaden haben drei Generationen lang ein leeres Becken bewacht. Aber am Mondsee blühen die Mondblüten noch, und die wurzeln nur, wo der Grund warm ist.",
         objs: &[
             Obj::Kill { enemies: &[DuskStag], count: 5, label: "Dämmerhirsche erlegt" },
             Obj::Kill { enemies: &[TwilightDryad], count: 3, label: "Zwielichtdryaden erlegt" },
         ],
         area: area(-953.0, 207.0, 22.0),
-        ..q(Q::SilverGrove, "Der leere Schrein", 57, Dusk, Npc::Elowen, Npc::Elowen)
+        ..q(Q::SilverGrove, "Die Hüterinnen des Hains", 57, Dusk, Npc::Elowen, Npc::Elowen)
     },
     QuestDef {
         prereq: &[Q::SilverGrove], story: true, gold: 1450, xp_mult: 0.45, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::OffHand]),
-        text: "Die Mondblüten am Ufer des Mondsees öffnen sich nur in der Dämmerung – und seit hundert Jahren ist immer Dämmerung. Darum blühen sie so prächtig. Und darum halten sie das letzte Licht.\n\nPflückt sechs. Und legt eine an den alten Lichtstein am Ufer. Wenn das Licht noch lebt, wird der Stein es zeigen.",
-        summary: "Pflückt 6 Mondblüten am Mondsee und legt eine an den Lichtstein am Ufer.",
-        progress: "Pflückt sie vorsichtig. Sie verblassen, wenn man sie drückt.",
-        complete: "Der Stein hat geleuchtet? Dann lebt das Licht noch. Schwach, aber es lebt. Und wo Licht ist, kann der Morgen zurückkehren. Nyxara weiß das auch. Darum hat sie ihre Wisps auf den See geschickt.",
+        text: "Mondblüten wurzeln nur in warmem Grund. Dass am Ufer des Mondsees alles voll davon steht, heißt: Dort unten liegt Glut, näher als irgendwo sonst im Reich. Die Krone hält sie fest, aber gelöscht hat sie sie nicht.\n\nPflückt sechs Blüten. Eine davon legt Ihr an den alten Lichtstein am Ufer. An ihm lasen meine Vorgängerinnen ab, wie hoch die Glut steht.",
+        summary: "Pflückt am Mondsee südlich von Abendglut 6 Mondblüten und legt eine an den Lichtstein am Ufer.",
+        progress: "Fasst sie am Stiel. In der warmen Hand welken sie sofort, und Eure ist wärmer als die meisten.",
+        complete: "Er hat geglommen? Rot, nicht grau? Dann steht die Glut unter dem See so hoch, dass ein einziger Stoß sie freisetzt. Das weiß Thymera auch, und sie wird es nicht beim Zusehen lassen. Corvin meldet schon Ritter vor dem Abendturm.",
         objs: &[
             Obj::Gather { node: NodeKind::MoonPetal, count: 6, label: "Mondblüten gepflückt" },
             Obj::Use { x: -912.0, z: 340.0, verb: "Mondblüte anlegen", label: "Mondblüte an den Lichtstein gelegt", look: SpotLook::FallenSpark },
         ],
         area: area(-918.0, 350.0, 18.0),
-        ..q(Q::MoonBlossoms, "Mondblüten", 58, Dusk, Npc::Elowen, Npc::Elowen)
+        ..q(Q::MoonBlossoms, "Wo der Grund noch warm ist", 58, Dusk, Npc::Elowen, Npc::Elowen)
     },
     QuestDef {
         prereq: &[Q::ToLetztlicht], gold: 1400, xp_mult: 0.4, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::Shoulders]),
-        text: "Mondsilber schmiedet man nicht mit Kohle, sondern mit Mondseide als Bindung. Und Mondseide spinnen nur die Netzweberinnen in der Netzklamm, westlich von hier.\n\nSie sind groß. Sehr groß. Und ihre Netze sind stark genug, einen Ochsen zu halten. Bringt mir sechs Spulen, und ich mache Euch eine Rüstung, durch die keine Klinge kommt.",
-        summary: "Bringt Taren 6 Spulen Mondseide von den Netzweberinnen in der Netzklamm.",
-        progress: "Wenn Ihr klebt, schneidet nicht. Brennt.",
-        complete: "Sechs Spulen! Fein wie Mondlicht, zäh wie Stahl. Ich fange heute Nacht an. Und bis dahin – hier, das ist schon fertig.",
+        text: "Seit die Glut wegsackte, treibt man Mondsilber hier kalt, Schuppe für Schuppe, und gehalten wird es nicht von Nieten, sondern von Mondseide. Die spinnen nur die Netzweberinnen in der Netzklamm, westlich von hier.\n\nEs sind Spinnen, groß wie Kälber, und ihr Faden hält ein Fuhrwerk. Genau deshalb will ich ihn. Sechs Spulen, und Abendglut hat wieder brauchbares Rüstzeug.",
+        summary: "Besorgt Taren 6 Spulen Mondseide von den Netzweberinnen in der Netzklamm westlich von Abendglut.",
+        progress: "Hängt Ihr fest, zerrt nicht. Der Faden gibt nach, wenn man ihn ansengt.",
+        complete: "Sechs Spulen, und kein Faden gerissen. Fühlt mal: dünner als Haar, und ich bekomme es mit der Zange nicht durch. Ich setze mich gleich daran. Greift solange in die Auslage.",
         objs: &[Obj::Collect { key: "q_moonsilk", name: "Mondseide", glyph: Glyph::Web, count: 6, from: &[WebWeaver], chance: 0.65 }],
         area: area(-1000.0, 290.0, 22.0),
-        ..q(Q::MoonSilk, "Mondseide", 58, Dusk, Npc::Taren, Npc::Taren)
+        ..q(Q::MoonSilk, "Faden statt Feuer", 58, Dusk, Npc::Taren, Npc::Taren)
     },
     QuestDef {
         prereq: &[Q::SilverGrove], story: true, gold: 1450, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Hands, Slot::MainHand]),
-        text: "Der Dämmerturm, nordwestlich von hier, wirft keinen Schatten. Er ist selbst einer. Dort läutet Turmherrin Vesper jeden Abend die Glocke, und jeden Abend wird es ein wenig dunkler.\n\nVor seinem Tor stehen Dämmerritter und Pirscher. Ich will wissen, wie viele es sind und wer sie führt. Brecht ihre Wache: fünf Ritter, vier Pirscher. Wer fällt, erzählt mir nichts. Wer flieht, erzählt Vesper alles. Also: niemand flieht.",
-        summary: "Erschlagt 5 Dämmerritter und 4 Dämmerpirscher vor dem Dämmerturm.",
-        progress: "Die Pirscher kommen von hinten. Immer von hinten.",
-        complete: "Neun. Und keiner ist entkommen. Gut. In der Tasche eines Ritters: ein Befehl, mit dem Siegel der Krone. „Haltet das Mondlicht fern vom See.“ Sie fürchtet das Licht im See. Das ist das Beste, was ich seit hundert Jahren gehört habe.",
+        text: "Nordwestlich von hier steht der Abendturm. Jeden Abend läutet Turmherrin Serane dort die Glocke, und nach jedem Läuten brennen unsere Feuer ein Stück niedriger. Sie läutet der Königin die Glut zu.\n\nVor dem Tor ziehen Dämmerritter und Dämmerpirscher auf, mehr als je zuvor. Ich will wissen, wozu. Reden werden sie nicht, also nehmt Ihr ihnen ab, was sie bei sich tragen: fünf Ritter, vier Pirscher. Und lasst keinen laufen. Was einer von denen sieht, weiß am Abend der ganze Turm.",
+        summary: "Erschlagt vor dem Abendturm nordwestlich von Abendglut 5 Dämmerritter und 4 Dämmerpirscher.",
+        progress: "Den Ritter seht Ihr kommen. Den Pirscher merkt Ihr erst im Rücken.",
+        complete: "Neun, sauber gezählt. Und das hier steckte im Handschuh eines Ritters, gesiegelt mit ihrer Krone: „Der See wird gelöscht, ehe der Geweckte ihn erreicht.“ Sie hat Angst um ihren See, Glutgeweckter. Ich bin lange genug Späher, um zu wissen, wie gut diese Nachricht ist. Bringt sie Elowen.",
         objs: &[
             Obj::Kill { enemies: &[DuskKnight], count: 5, label: "Dämmerritter erschlagen" },
             Obj::Kill { enemies: &[DuskStalker], count: 4, label: "Dämmerpirscher erschlagen" },
         ],
         area: area(-1010.0, 186.0, 20.0),
-        ..q(Q::TowerWatch, "Wache vor dem Turm", 58, Dusk, Npc::Corvin, Npc::Corvin)
+        ..q(Q::TowerWatch, "Neun vor dem Tor", 58, Dusk, Npc::Corvin, Npc::Corvin)
     },
     QuestDef {
         prereq: &[Q::ToLetztlicht], gold: 1900, xp_mult: 0.6, tier: RewardTier::Rare, rep: 500, reward: Reward::Choice(&[Slot::Head, Slot::Trinket, Slot::Feet]),
-        text: "Im Silberhain zieht ein Hirsch, dessen Geweih leuchtet wie der Vollmond. Silbergeweih. Er war der Hüter des Hains, bevor die Dämmerung kam. Jetzt führt er Nyxaras Herden.\n\nMeine Kutsche fährt nicht mehr durch den Hain, seit er zwei meiner Laternen mit dem Geweih zerschmettert hat. Er ist schön. Und er muss fallen.",
-        summary: "Erlegt Silbergeweih im Silberhain.",
-        progress: "Sein Geweih blendet. Schaut auf seine Hufe.",
-        complete: "Das Geweih leuchtet noch. Ich hänge es an meine Kutsche. Dann brauche ich keine Laternen mehr. Danke, und nehmt das.",
+        text: "Durch den Silberhain führt meine kürzeste Strecke, und ich fahre sie nicht mehr. Dort geht ein Hirsch um, dem das Geweih glimmt wie blankes Mondsilber. Silbergeweih. Meine Mutter hat ihm noch Salz an den Weg gelegt.\n\nJetzt führt er die Dämmerhirsche an und geht auf alles los, was ein Licht trägt. Zwei Kutschlaternen hat er mir zerschlagen. Ein Jammer um das Tier. Aber er muss weg.",
+        summary: "Erlegt den Hirsch Silbergeweih im Silberhain westlich von Abendglut.",
+        progress: "Seht ihm nicht ins Geweih, sonst seht Ihr danach gar nichts mehr.",
+        complete: "Es glimmt immer noch, seht Ihr? Ich binde es vorn an den Kutschbock. Dann fährt er weiter durch seinen Hain, und ich sehe endlich die Schlaglöcher. Habt Dank – das ist für Euch.",
         objs: &[Obj::Kill { enemies: &[Silbergeweih], count: 1, label: "Silbergeweih erlegt" }],
         area: area(-960.0, 190.0, 18.0),
-        ..q(Q::Silbergeweih, "Silbergeweih", 58, Dusk, Npc::Selma, Npc::Selma)
+        ..q(Q::Silbergeweih, "Der Herr des Hains", 58, Dusk, Npc::Selma, Npc::Selma)
     },
     QuestDef {
         prereq: &[Q::MoonSilk], gold: 2000, xp_mult: 0.6, tier: RewardTier::Rare, rep: 500, reward: Reward::Choice(&[Slot::MainHand, Slot::OffHand, Slot::Ring]),
-        text: "Die Netzweberinnen haben eine Mutter. Sie sitzt im tiefsten Teil der Netzklamm, in einem Netz, das von Wand zu Wand reicht, und sie ist größer als ein Haus.\n\nIhre Seide ist die feinste der Welt. Ihr Gift auch. Wenn Ihr sie erlegt, schmiede ich Euch eine Klinge, die Mondlicht schneidet.",
-        summary: "Erlegt die Mutter der Netze in der Netzklamm.",
-        progress: "Ihre Kinder kommen, wenn sie ruft. Und sie ruft oft.",
-        complete: "Ihr habt sie! Und ihre Seide … seht, wie sie fällt. Wie Wasser. Daraus wird Euer Meisterstück. Und das hier – nehmt es, solange Ihr wartet.",
+        text: "Ganz hinten in der Netzklamm, wo die Wände zusammenrücken, hängt die Mutter der Netze. Ihr Netz spannt die Schlucht von einer Seite zur anderen zu, und alle Netzweberinnen stammen aus ihrem Gelege. Seit der Grund sich wärmt, wächst sie wieder.\n\nIhr Faden ist der feinste, den es gibt, ihr Gift das schnellste. Erlegt sie, ehe die Klamm ganz zu ist.",
+        summary: "Erlegt die Mutter der Netze im hintersten Teil der Netzklamm westlich von Abendglut.",
+        progress: "Zupft sie am Netz, kommt die ganze Brut. Zählt nicht nach, schlagt zu.",
+        complete: "Die Klamm ist offen, und Ihr steht noch. Gebt her … seht, wie das fällt. Wie Rauch. Daran arbeite ich bis zum Frühjahr, falls es hier je wieder eines gibt. Bis dahin tut es das hier.",
         objs: &[Obj::Kill { enemies: &[NetzMutter], count: 1, label: "Mutter der Netze erlegt" }],
         area: area(-1010.0, 298.0, 18.0),
-        ..q(Q::NetzMutter, "Die Mutter der Netze", 59, Dusk, Npc::Taren, Npc::Taren)
+        ..q(Q::NetzMutter, "Das Netz von Wand zu Wand", 59, Dusk, Npc::Taren, Npc::Taren)
     },
     QuestDef {
         prereq: &[Q::MoonBlossoms, Q::TowerWatch], story: true, gold: 1500, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::Shoulders]),
-        text: "Nyxara hat ihre Dämmerlichter auf den Mondsee geschickt – kleine Flammen aus Dunkelheit, die das Mondlicht aus dem Wasser trinken. Und mit ihnen eine größere: einen Schemen, der das Licht frisst, das die Mondblüten halten.\n\nWenn sie es ganz trinken, ist das letzte Licht der Mark fort. Löscht sechs Dämmerlichter und den Schemen. Und dann, Glutgeweckter, dann haben wir genug Licht, um zur Krone zu gehen.",
-        summary: "Löscht 6 Dämmerlichter am Mondsee und bezwingt den Mondfresser-Schemen.",
-        progress: "Sie flackern, wenn sie trinken. Dann sind sie verwundbar.",
-        complete: "Das Mondlicht kehrt in den See zurück. Seht Ihr es? Silbern, bis zum Grund. Und am Südufer leuchtet die Krone der Dämmerung, als hätte sie es bemerkt. Sie hat es bemerkt. Sie wird kommen. Oder wir gehen zu ihr.",
+        text: "Sie hat getan, was in dem Befehl stand. Über dem Mondsee treiben Dämmerlichter, kleine graue Flammen, die nichts wärmen. Sie saugen die Glut aus dem Seegrund und tragen sie zur Krone. Und mitten unter ihnen geht ein größerer um, der Mondfresser-Schemen, der die Mondblüten am Ufer kahl frisst.\n\nIst der See erst kalt, bleibt uns kein Ort mehr, an dem die Glut zu fassen wäre. Löscht sechs Dämmerlichter und bezwingt den Schemen. Danach, Glutgeweckter, reden wir über das Tor.",
+        summary: "Vernichtet am Mondsee 6 Dämmerlichter und stellt den Mondfresser-Schemen am Westufer.",
+        progress: "Wenn sie saugen, flackern sie. Das ist der Augenblick.",
+        complete: "Der Lichtstein glimmt wieder, ich sehe es von hier. Und im Westen, hinter dem See, ist die Krone des Zwielichts heller geworden – sie zieht jetzt mit aller Kraft, weil sie weiß, dass sie verliert. Sie kommt nicht zu uns heraus. Also gehen wir zu ihr.",
         objs: &[
             Obj::Kill { enemies: &[DuskWisp], count: 6, label: "Dämmerlichter gelöscht" },
             Obj::Hunt { en: DuskWisp, name: "Der Mondfresser-Schemen", x: -955.0, z: 332.0, label: "Mondfresser-Schemen bezwungen" },
         ],
         area: area(-960.0, 338.0, 22.0),
-        ..q(Q::LastMoonlight, "Das letzte Mondlicht", 59, Dusk, Npc::Elowen, Npc::Elowen)
+        ..q(Q::LastMoonlight, "Wärme unter dem Wasser", 59, Dusk, Npc::Elowen, Npc::Elowen)
     },
     QuestDef {
         prereq: &[Q::LastMoonlight], story: true, gold: 1600, xp_mult: 0.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Hands, Slot::Feet]),
-        text: "Vor dem Tor der Krone stehen ihre besten Ritter und die Dryaden, die ihren Hof heilen. Und darüber, auf den Zinnen, wacht etwas, das wir seit hundert Jahren nur als Schatten am Himmel kennen: Umbrael, ihr Drache.\n\nBrecht zuerst die Wache am Tor: fünf Ritter, drei Dryaden. Dann wird Umbrael herabkommen. Das will ich. Denn solange er fliegt, kommt niemand in die Krone.",
-        summary: "Erschlagt 5 Dämmerritter und 3 Zwielichtdryaden vor der Krone der Dämmerung.",
-        progress: "Hört Ihr die Flügel? Er weiß, dass Ihr da seid.",
-        complete: "Die Wache ist gebrochen. Und über der Krone kreist er – tiefer jetzt, wütend. Umbrael. Er wird am Mondsee landen, um zu trinken. Dort stellen wir ihn.",
+        text: "Die Krone des Zwielichts ist ihr Palast, westlich des Mondsees. Vor dem Tor stehen die Dämmerritter ihrer Leibwache, und Zwielichtdryaden flicken jeden wieder zusammen, den man nicht gründlich fällt. Über den Zinnen kreist Nuvarok, ihr Drache, seit drei Generationen ein Fleck am Himmel, der nie näher kommt.\n\nErschlagt fünf Ritter und drei Dryaden vor dem Tor. Sieht er seine Wache fallen, kommt er herunter. Und nur am Boden ist ihm beizukommen.",
+        summary: "Erschlagt vor dem Tor der Krone des Zwielichts 5 Dämmerritter und 3 Zwielichtdryaden.",
+        progress: "Der Wind kommt in Stößen. Das sind Flügel, kein Wetter.",
+        complete: "Die Leibwache liegt, und er hat es gesehen. Er zieht seine Kreise enger und tiefer. Ein Drache, der so lange wütet, bekommt Durst – und es gibt nur noch ein Wasser, das warm ist. Am Mondsee erwarten wir ihn.",
         objs: &[
             Obj::Kill { enemies: &[DuskKnight], count: 5, label: "Dämmerritter erschlagen" },
             Obj::Kill { enemies: &[TwilightDryad], count: 3, label: "Zwielichtdryaden erschlagen" },
         ],
         area: area(-995.0, 345.0, 24.0),
-        ..q(Q::CrownGate, "Vor dem Tor der Krone", 60, Dusk, Npc::Elowen, Npc::Elowen)
+        ..q(Q::CrownGate, "Die Wache unter den Zinnen", 60, Dusk, Npc::Elowen, Npc::Elowen)
     },
     QuestDef {
         prereq: &[Q::CrownGate], story: true, gold: 8000, xp_mult: 1.35, tier: RewardTier::Epic, rep: 1000, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Legs]),
-        text: "Umbrael, der Dämmerdrache. Er war einst ein Drache des Morgens – golden, sagen die Alten. Nyxara hat ihm den Morgen aus dem Herzen genommen, und jetzt ist er so dunkel wie sie.\n\nEr landet am Mondsee, um das Licht aus dem Wasser zu trinken. Dort, und nur dort, kann man ihn stellen. Sein Atem ist Dämmerung, und seine Lichter kommen, wenn er ruft. Sammelt Gefährten. Das ist der Kampf, für den die Mark Euch gerufen hat.",
-        summary: "Bezwingt Umbrael, den Dämmerdrachen, am Mondsee.",
-        progress: "Er trinkt. Mit jedem Schluck wird er stärker.",
-        complete: "Er ist gefallen … und seht, Glutgeweckter. Seine Schuppen. Unter dem Schwarz – Gold. Er war ein Morgendrache, bis zum Schluss. Vielleicht ist er jetzt frei.\n\nDie Krone ist schutzlos. Nyxara sitzt darin, mit ihrem Hof und ihren sechs Wächtern. Das ist kein Weg für einen allein, nicht einmal für Euch. Sammelt die Stärksten. Und dann holen wir uns den Morgen zurück.",
-        objs: &[Obj::Kill { enemies: &[Umbrael], count: 1, label: "Umbrael bezwungen" }],
+        text: "Nuvarok war ein Glutdrache, sagen die ältesten Schriften im Hüterhaus: geschlüpft, als die Weltenglut noch oben brannte, und so hell, dass man ihn am Mittag sah. Als sie absackte, wäre er erfroren. Thymera gab ihm Dämmerglas zu fressen. Seither lebt er, schwarz und kalt, und gehört ihr.\n\nEr landet am Mondsee, um die Wärme aus dem Wasser zu saufen. Dort stellt Ihr ihn. Sein Atem ist graues Feuer, und wenn er ruft, kommen die Dämmerlichter. Nehmt Gefährten mit. Solange er fliegt, betritt niemand die Krone.",
+        summary: "Stellt Nuvarok, den Dämmerdrachen, am Mondsee und bezwingt ihn.",
+        progress: "Er säuft. Mit jedem Zug wird der See kälter und er wärmer.",
+        complete: "Er liegt still … Seht hin, Glutgeweckter. Wo die Schuppen gesprungen sind, glimmt es rot darunter. Die Glut war die ganze Zeit in ihm, sie hat sie nur zugedeckt. Ich hoffe, er hat es am Ende noch gespürt.\n\nDer Himmel über der Krone ist leer. Drinnen sitzt Thymera mit ihrem Hof, und ihre Wächter stehen vor dem Thron. Das schafft keiner allein, auch Ihr nicht. Ruft zusammen, wer in Ascharon noch eine Klinge führt.",
+        objs: &[Obj::Kill { enemies: &[Umbrael], count: 1, label: "Nuvarok bezwungen" }],
         area: area(-965.0, 340.0, 20.0),
-        ..q(Q::Umbrael, "Der Dämmerdrache", 60, Dusk, Npc::Elowen, Npc::Elowen)
+        ..q(Q::Umbrael, "Der Drache am See", 60, Dusk, Npc::Elowen, Npc::Elowen)
     },
     QuestDef {
         prereq: &[Q::ToLetztlicht], gold: 2200, xp_mult: 1.5, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Shoulders, Slot::Chest]),
-        text: "Im Dämmerturm läutet Turmherrin Vesper die Abendglocke. Jeder Schlag nimmt der Mark ein wenig Licht. Kastellan Morvel hält das Tor, und in den Gewölben spinnt Nyss.\n\nWenn die Glocke verstummt, bleibt das Licht. Ich bringe Euch bis zum Tor. Den Rest macht Ihr – mit einer Gruppe.",
-        summary: "Bezwingt Turmherrin Vesper im Dämmerturm.",
-        progress: "Die Glocke schlägt. Zählt mit. Bei dreizehn ist es zu spät.",
-        complete: "Die Glocke schweigt. Und der Abend heute … war ein wenig heller. Ihr habt es auch gesehen, oder? Ich bilde mir das nicht ein.",
-        objs: &[Obj::Kill { enemies: &[Vesper], count: 1, label: "Turmherrin Vesper bezwungen" }],
-        ..q(Q::DuskTower, "Die Abendglocke", 58, Dusk, Npc::Ilvy, Npc::Ilvy)
+        text: "Ich zähle mit. Jeden Abend läutet Turmherrin Serane im Abendturm die Glocke, und mit jedem Schlag zieht sie Glut unter Abendglut weg, hinüber zur Krone. Früher waren es sieben Schläge. Gestern zwölf.\n\nKastellan Durvain hält das Tor, in den Gewölben sitzt Vhess, die Spinnerin. Bis zum Tor bringe ich Euch. Hinein geht Ihr mit Gefährten.",
+        summary: "Bezwingt Turmherrin Serane im Abendturm nordwestlich von Abendglut.",
+        progress: "Zwölf waren es gestern. Ich will nicht wissen, was beim nächsten geschieht.",
+        complete: "Heute Abend kam kein einziger Schlag. Ich habe trotzdem gezählt, aus Gewohnheit, und bin bei null geblieben. Das Herdfeuer bei Liora brennt höher, sagen sie. Ich glaube es ihnen.",
+        objs: &[Obj::Kill { enemies: &[Vesper], count: 1, label: "Turmherrin Serane bezwungen" }],
+        ..q(Q::DuskTower, "Zwölf Schläge", 58, Dusk, Npc::Ilvy, Npc::Ilvy)
     },
     QuestDef {
         prereq: &[Q::ToLetztlicht], gold: 2400, xp_mult: 1.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Legs, Slot::Hands]),
-        text: "Im Mondgrab schläft Sorn, der Mondlose – der, der den Mond verschlang, bevor Nyxara die Sonne nahm. Die Priester von Abendglut haben ihn mit dem letzten Mondlicht begraben, das sie hatten: Lunaris.\n\nAber Lunaris wird schwächer, und Sorn wird hungriger. Die Mondwitwe hält Wache, doch sie weint mehr, als sie wacht. Legt Sorn schlafen. Für immer, wenn es geht.",
-        summary: "Bezwingt Sorn, den Mondlosen, im Mondgrab.",
-        progress: "Wenn Lunaris erlischt, erwacht Sorn. Beeilt Euch.",
-        complete: "Sorn ist fort. Lunaris kann ruhen – und ihr Licht kehrt zum Mond zurück. Heute Nacht wird er heller sein als seit hundert Jahren. Schaut hinauf.",
-        objs: &[Obj::Kill { enemies: &[Sorn], count: 1, label: "Sorn bezwungen" }],
-        ..q(Q::MoonGrave, "Der Mondlose", 60, Dusk, Npc::Mondrik, Npc::Mondrik)
+        text: "Als die Glut absackte, kam aus dem versunkenen Hof einer herauf, der nichts Helles neben sich ertrug: Orlak, der Mondlose. Er fraß Lampen, Herdfeuer, zuletzt den Schein vom Himmel. Meine Vorgänger schlossen ihn im Mondlichtgrab ein und legten Albaris zu ihm, das letzte Mondlicht, damit es ihn bannt.\n\nAlbaris verblasst. Die Silberwitwe, die über beide wachen soll, weint nur noch. Geht hinein, mit Gefährten, und macht Orlak ein Ende, ehe er herauskommt.",
+        summary: "Bezwingt Orlak, den Mondlosen, im Mondlichtgrab südlich des Mondsees.",
+        progress: "Der Schein aus dem Grab wird fahler. Viel Zeit lässt Albaris uns nicht mehr.",
+        complete: "Orlak ist nicht mehr, und Albaris ist frei. Ich habe den Schein aus dem Grab aufsteigen sehen wie Rauch, nur heller. Schaut heute Nacht hinauf – ich glaube, da oben fehlt ein Stück weniger.",
+        objs: &[Obj::Kill { enemies: &[Sorn], count: 1, label: "Orlak bezwungen" }],
+        ..q(Q::MoonGrave, "Hunger im Mondlichtgrab", 60, Dusk, Npc::Mondrik, Npc::Mondrik)
     },
     QuestDef {
         prereq: &[Q::Umbrael], story: true, gold: 12000, xp_mult: 1.0, tier: RewardTier::Epic, rep: 1500, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Head, Slot::Trinket]),
-        text: "Die Krone der Dämmerung. Torwächter Gramm, die Zwillingsschatten, der Morgenfresser, Hofmagierin Selenne, Dämmerritter Kaelith – und hinter ihnen, auf dem Thron aus Dämmerglas, Nyxara selbst.\n\nSie hat den Morgen gestohlen, und jeden Tag, den sie ihn hält, wird die Mark dunkler. Flutwacht, Riesenwacht, Abendglut: Alle drei Städte schicken ihre Besten. Aber ohne Euch geht keiner hinein. Brecht die Krone. Holt uns den Morgen zurück.",
-        summary: "Bezwingt Nyxara, die Dämmerkönigin, in der Krone der Dämmerung (Schlachtzug).",
-        progress: "Die Krone glüht. Sie wartet auf Euch.",
-        complete: "… Seht nach Osten, Glutgeweckter.\n\nDa. Über dem Meer. Ein Rand aus Gold. Zum ersten Mal seit hundert Jahren geht über der Dämmermark die Sonne auf. Die Glocken von Abendglut läuten, in Flutwacht weinen die Fischer, und in Riesenwacht – Hagen hat es mir geschrieben – singt der Titan im Schlaf.\n\nIhr habt der Welt einen Morgen geschenkt. Es gibt nichts, womit wir das vergelten könnten. Aber nehmt das hier. Und kommt wieder. Die Mark wird Euch nie vergessen.",
-        objs: &[Obj::Kill { enemies: &[Nyxara], count: 1, label: "Nyxara bezwungen" }],
-        ..q(Q::DawnReturns, "Der Morgen kehrt zurück", 60, Dusk, Npc::Elowen, Npc::Elowen)
+        text: "Die Krone des Zwielichts steht offen. Vor Euch liegen Torwächter Harm, die Schattenzwillinge, der Frührotfresser, Hofmagierin Calwen und Dämmerritter Hadrec. Dahinter, auf dem Thron aus Dämmerglas, sitzt Thymera und hält die Glut für einen König fest, der keinen Leib mehr hat.\n\nUnter ihrem Thron liegt der Schacht, durch den er die Glut einst heraufzwingen wollte. Dort muss der Urfunke hinab. Alle drei Städte schicken ihre Besten mit. Und, Glutgeweckter – der Schacht wird etwas von Euch verlangen. Ihr wisst, was.",
+        summary: "Bezwingt Thymera, die Dämmerkönigin, im Schlachtzug Die Krone des Zwielichts.",
+        progress: "Der Thron glimmt bis hierher. Sie weiß, dass Ihr kommt, und sie geht nicht fort.",
+        complete: "… Dreht Euch um, Glutgeweckter. Nach Osten.\n\nEin roter Rand über dem Meer, und er wird breiter. Der Urfunke liegt wieder im Schacht, die Glut steht, wo sie hingehört, und der Aschenfürst hat nichts mehr, woran er ziehen könnte. Es fällt keine Asche mehr. In Flutwacht sind die Perlen warm, schreibt Maris, und Hagen meldet, dass der Titan ruhig atmet.\n\nIhr habt den Funken aus dem eigenen Leib dazugelegt, ich habe es gesehen. Was Euch jetzt wärmt, ist dieselbe Glut, die uns alle wärmt. Nehmt das hier. Ascharon hat wieder einen Morgen, und er ist Euer Werk.",
+        objs: &[Obj::Kill { enemies: &[Nyxara], count: 1, label: "Thymera bezwungen" }],
+        ..q(Q::DawnReturns, "Der Funke kehrt heim", 60, Dusk, Npc::Elowen, Npc::Elowen)
     },
     // ==================================================================== Tagesquests der Splitterwacht
     QuestDef {
@@ -3600,11 +3600,11 @@ pub static QUESTS: &[QuestDef] = &[
     },
     QuestDef {
         prereq: &[Q::ToSternenanker],
-        text: "Jede Nacht kriechen neue Schemen aus der Leere ans Moorufer, nördlich des Lichtpfads. Jede Nacht treiben wir sie zurück. So ist das am Rand der Welt.\n\nAcht, Glutgeweckter. Wie gestern. Wie morgen.",
-        summary: "Tagesquest: Treibt 8 Leerenschemen am Moorufer nördlich des Lichtpfads zurück.",
+        text: "Jede Nacht kriechen neue Schemen aus der Tiefe ans Moorufer, nördlich des Lichtpfads. Jede Nacht treiben wir sie zurück. So ist das am Rand der Welt.\n\nAcht, Glutgeweckter. Wie gestern. Wie morgen.",
+        summary: "Tagesquest: Treibt 8 Aschenschemen am Moorufer nördlich des Lichtpfads zurück.",
         progress: "Sie vergessen nie, wie es oben war. Darum kommen sie wieder.",
         complete: "Der Pfad ist frei. Für heute. Die Splitterwacht dankt Euch.",
-        objs: &[Obj::Kill { enemies: &[VoidShade], count: 8, label: "Leerenschemen zurückgetrieben" }],
+        objs: &[Obj::Kill { enemies: &[VoidShade], count: 8, label: "Aschenschemen zurückgetrieben" }],
         area: area(708.0, -150.0, 25.0),
         ..dq(Q::DailyAstralShades, "Wacht am Rand", 49, Astral, Npc::Aurelia)
     },
@@ -3620,7 +3620,7 @@ pub static QUESTS: &[QuestDef] = &[
     },
     QuestDef {
         prereq: &[Q::ToSternenanker],
-        text: "Die Astralquallen auf dem Nebelwirbel vermehren sich, wenn die Leere unruhig ist – und die Leere ist immer unruhig. Wenn sie zu viele werden, treiben sie auf die Brücken.\n\nErlegt acht auf dem Nebelwirbel, nördlich des Ankers.",
+        text: "Die Astralquallen auf dem Nebelwirbel vermehren sich, wenn die Tiefe unruhig ist – und die Tiefe ist immer unruhig. Wenn sie zu viele werden, treiben sie auf die Brücken.\n\nErlegt acht auf dem Nebelwirbel, nördlich des Ankers.",
         summary: "Tagesquest: Erlegt 8 Astralquallen auf dem Nebelwirbel nördlich des Sternenstegs.",
         progress: "Sie leuchten heller, kurz bevor sie zucken.",
         complete: "Acht weniger, und die Brücken sind frei. Vela wird es Euch danken – sie dankt allen, die ihr die Brücken freihalten.",
@@ -3692,308 +3692,308 @@ pub static QUESTS: &[QuestDef] = &[
     // ==================================================================== Handwerk
     QuestDef {
         gold: 15, xp_mult: 0.8, reward: Reward::Potions(3), min_level: 2,
-        text: "Tränke wachsen nicht auf Bäumen, Kind. Na gut – manche schon. Aber man muss sie pflücken!\n\nIm Tal wächst Silberblatt, in den Felsen steckt Kupfer, und gefallene Eichen gibt es genug. Sammelt mir ein wenig von allem. Dann zeige ich Euch, was man daraus macht.\n\n(Sammelstellen sind auf der Minikarte als farbige Punkte zu sehen: grün Kräuter, orange Erz, braun Holz.)",
-        summary: "Sammelt 3× Silberblatt, baut 2× Kupfererz ab und schlagt 2× Eichenholz.",
-        progress: "Silberblatt wächst gern am Wegrand. Kupfer findet Ihr in den Felsen westlich von hier.",
-        complete: "Sehr schön! Und jetzt das Wichtigste: Öffnet Euer Menü und blättert zu „Handwerk“. Dort könnt Ihr aus dem Gesammelten Tränke, Elixiere, Essen – und mit genug Übung sogar Waffen und Rüstungen herstellen. Je mehr Ihr herstellt, desto besser werdet Ihr.",
+        text: "Kaufen könnt Ihr in Kohlstatt bald nichts mehr, die Händler meiden die Aschestraßen. Wer hier etwas braucht, macht es selbst.\n\nDas Tal gibt noch her: Silberblatt, Kupfer, Eichen, die der Aschefall gefällt hat. Holt mir drei Büschel Silberblatt, zwei Brocken Kupfererz und zwei Scheite Eichenholz, dann zeige ich Euch den Rest.\n\n(Sammelstellen erscheinen auf der Minikarte als farbige Punkte: Kräuter grün, Erz orange, Holz braun.)",
+        summary: "Holt aus dem Glimmtal 3× Silberblatt, 2× Kupfererz und 2× Eichenholz.",
+        progress: "Silberblatt steht an den Wegrändern, Kupfer steckt in den Felsen westlich von hier.",
+        complete: "Das reicht für den Anfang. Nun schlagt Euer Menü auf und geht zu „Handwerk“: Dort macht Ihr aus dem Gesammelten Tränke, Elixiere und Essen, mit Übung auch Waffen und Rüstungen. Mit jedem Stück, das Ihr fertigt, werdet Ihr besser darin.",
         objs: &[
             Obj::Gather { node: NodeKind::Silverleaf, count: 3, label: "Silberblatt gesammelt" },
             Obj::Gather { node: NodeKind::CopperVein, count: 2, label: "Kupfererz abgebaut" },
             Obj::Gather { node: NodeKind::OakLog, count: 2, label: "Eichenholz geschlagen" },
         ],
         // (no circle on the map: the spots show as dots of their own)
-        ..q(Q::Crafting, "Die Kunst des Handwerks", 3, Meadow, Npc::Helga, Npc::Helga)
+        ..q(Q::Crafting, "Was das Tal noch hergibt", 3, Meadow, Npc::Helga, Npc::Helga)
     },
     // ==================================================================== Die Abenteurergilde
     QuestDef {
         gold: 20, min_level: 3,
-        text: "Man spricht von Euch, Glutgeweckter. Kaum erwacht, und schon redet das halbe Dorf von Euch. Doch unter dem Land liegen Hallen, in die niemand allein geht – nicht einmal Ihr.\n\nDie Abenteurergilde schickt Gruppen hinein: Hagen mit dem Schild, Schwester Ilvy mit ihren Heilungen, Fenn, Liora, Garrek. Sie gehen mit Euch, wenn Ihr es wollt.\n\nMeldet Euch bei Fährtenleserin Ina am Eingang der Wolfsbaue, an der Nordstraße nordwestlich des Dorfes. Sie erklärt Euch alles Weitere. Und an jedem anderen Tor im Land steht jemand von uns.",
-        summary: "Sprecht mit Fährtenleserin Ina am Eingang der Wolfsbaue nordwestlich von Kohlstatt.",
-        complete: "Ihr seid es also. Gut. Die Baue warten nicht ewig – und Graumähne darin auch nicht. Stellt Euch eine Gruppe zusammen, dann gehen wir hinein.",
+        text: "Der aus dem Riss – ich hatte Euch größer erwartet. Hört zu: Unter dem Land liegen die Aschentiefen, und manche Halle dort verschluckt jeden, der allein kommt. Ein Funke im Leib ändert daran nichts.\n\nDarum gibt es die Abenteurergilde. Hagen hält den Schild, Schwester Ilvy flickt, was er nicht abfängt, und Fenn, Liora und Garrek teilen aus. Sie gehen mit, wenn Ihr sie ruft.\n\nFährtenleserin Ina steht für uns am Eingang der Heulbaue, an der Nordstraße nordwestlich des Dorfes. Meldet Euch bei ihr. Vor jeder anderen Halle im Land findet Ihr ebenfalls einen von uns.",
+        summary: "Meldet Euch bei Fährtenleserin Ina am Eingang der Heulbaue nordwestlich von Kohlstatt.",
+        complete: "Odila schickt Euch, das sehe ich an Eurem Gesicht – sie sagt jedem, er sei zu klein. Unter uns liegen die Heulbaue, und was darin heult, wird nicht leiser. Sucht Euch Eure Gruppe aus, dann steigen wir ab.",
         objs: &[Obj::Talk { npc: Npc::Ina, label: "Mit Fährtenleserin Ina gesprochen" }],
         area: area(-291.0, 52.0, 10.0),
-        ..q(Q::Guild, "Die Abenteurergilde", 4, Meadow, Npc::Odila, Npc::Ina)
+        ..q(Q::Guild, "Niemand steigt allein", 4, Meadow, Npc::Odila, Npc::Ina)
     },
     // ==================================================================== Die Salzgrotte
     QuestDef {
         gold: 120, xp_mult: 1.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Shoulders]), min_level: 13,
-        text: "Rabenherz' Bootsmann Grollo hält die oberen Höhlen der Grotte. Er stapelt dort, was seine Leute von den Schiffen holen – und was sie von Brandhafen stehlen.\n\nEr wirft Pulverfässer und brüllt nach Verstärkung, wenn es eng wird. Haltet Abstand von dem, was er wirft.",
-        summary: "Besiegt Bootsmann Grollo in der Salzgrotte.",
-        progress: "Grollo sitzt noch auf seinen Kisten, nicht wahr?",
-        complete: "Grollo ist erledigt? Dann bekommt Brandhafen seine Ladung zurück. Gute Arbeit – und gute Gruppe.",
-        objs: &[Obj::Kill { enemies: &[Grollo], count: 1, label: "Bootsmann Grollo besiegt" }],
-        ..q(Q::GrottoSalt, "Salz und Schmuggelgut", 15, Coast, Npc::Maike, Npc::Maike)
+        text: "Die oberen Kammern der Gischtgrotte hält Murrik, der Bootsmann von Rabenherz. Dort lagert, was sie von den Wracks und aus unseren Speichern geholt haben, zwischen Kisten mit der schwarzen Hand.\n\nKommt Ihr ihm nah, wirft er Pulverfässer, und wird es knapp, schreit er seine Leute herbei. Bleibt weg von allem, was zischt.",
+        summary: "Besiegt Bootsmann Murrik in der Gischtgrotte.",
+        progress: "Solange er dort oben hockt, kommt keiner tiefer hinein.",
+        complete: "Murrik wirft nichts mehr? Dann lasse ich die Speicherware heraustragen und die Kultkisten versenken. Saubere Arbeit, von Euch allen.",
+        objs: &[Obj::Kill { enemies: &[Grollo], count: 1, label: "Bootsmann Murrik besiegt" }],
+        ..q(Q::GrottoSalt, "Murriks Stapelplatz", 15, Coast, Npc::Maike, Npc::Maike)
     },
     QuestDef {
         gold: 120, xp_mult: 1.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::Trinket]), min_level: 13,
-        text: "Tiefer in der Grotte, wo das Wasser steht, singt eine Hexe. Nerissa nennt sie sich, die Perlenhexe. Wer ihr zuhört, geht ins Wasser und kommt als Ertrunkener zurück.\n\nIhr Frost legt sich auf den Boden. Bleibt nicht darin stehen.",
-        summary: "Besiegt die Perlenhexe Nerissa in der Salzgrotte.",
-        progress: "Hört Ihr sie singen? Hört nicht hin.",
-        complete: "Still. Endlich still. Die Perlen, die sie trug, gehören den Ertrunkenen. Aber eine davon … nun, die hat sich jemand verdient.",
-        objs: &[Obj::Kill { enemies: &[Nerissa], count: 1, label: "Perlenhexe Nerissa besiegt" }],
-        ..q(Q::GrottoPearls, "Die Perlen der Hexe", 15, Coast, Npc::Maike, Npc::Maike)
+        text: "Weiter unten, wo die Grotte halb vollgelaufen ist, haust Ondara, die Perlmutthexe. Zwei meiner Kundschafter haben ihr zugehört. Sie gehen jetzt mit den Ertrunkenen.\n\nWo sie hinzeigt, überfriert der Boden. Wer darauf stehen bleibt, bleibt stehen.",
+        summary: "Besiegt die Perlmutthexe Ondara in der Gischtgrotte.",
+        progress: "Zählt beim Kämpfen laut, das hilft gegen ihr Lied.",
+        complete: "Kein Ton mehr von unten. Ihre Perlen lasse ich bei den Toten, denen hat sie sie abgenommen. Bis auf eine. Die habt Ihr Euch redlich geholt.",
+        objs: &[Obj::Kill { enemies: &[Nerissa], count: 1, label: "Perlmutthexe Ondara besiegt" }],
+        ..q(Q::GrottoPearls, "Gesang im stehenden Wasser", 15, Coast, Npc::Maike, Npc::Maike)
     },
     QuestDef {
         gold: 200, xp_mult: 2.0, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Legs]), min_level: 14, prereq: &[Q::GrottoSalt],
-        text: "Ganz unten in der Grotte, wo der Fels das Meer berührt, sitzt ein König auf einem Thron aus Muscheln. Morvath, der Ertrunkene. Er war ein Seefahrer, bevor die Flut ihn nahm – jetzt gehorcht ihm die Flut.\n\nEr wirft seinen Anker nach Euch, und um ihn steigt das Wasser. Seid schnell, und bleibt beieinander.",
-        summary: "Besiegt Morvath, den Ertrunkenen König, am tiefsten Punkt der Salzgrotte.",
-        progress: "Die Flut steigt jede Nacht ein wenig höher.",
-        complete: "Der König ist gefallen, und das Meer zieht sich zurück. Die Gilde wird davon erzählen – und von Euch.",
-        objs: &[Obj::Kill { enemies: &[Morvath], count: 1, label: "Morvath, der Ertrunkene König, besiegt" }],
-        ..q(Q::GrottoKing, "Der Ertrunkene König", 16, Coast, Npc::Maike, Npc::Maike)
+        text: "Am Grund der Gischtgrotte, wo Fels und Meer sich treffen, hat sich einer einen Thron aus Muscheln gebaut. Ulmgar. Er ging vor langer Zeit mit seinem Schiff unter, und die Glut hielt ihn unten. Nun hält ihn nichts mehr, und das Wasser tut, was er will.\n\nEr schleudert seinen Anker, und rings um ihn steigt die Flut. Trödelt nicht, und lasst Euch nicht auseinandertreiben.",
+        summary: "Besiegt Ulmgar, den Ertrunkenen König, am tiefsten Punkt der Gischtgrotte.",
+        progress: "Der Wasserstand am Eingang ist wieder eine Handbreit höher.",
+        complete: "Das Wasser läuft ab, ich sehe Stufen, die ich nie gesehen habe. Die Gilde schreibt das auf – mit Euren Namen obenan.",
+        objs: &[Obj::Kill { enemies: &[Morvath], count: 1, label: "Ulmgar, der Ertrunkene König, besiegt" }],
+        ..q(Q::GrottoKing, "Thron aus Muscheln", 16, Coast, Npc::Maike, Npc::Maike)
     },
     // ==================================================================== Die Glutschmiede
     QuestDef {
         gold: 220, xp_mult: 1.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Shoulders]), min_level: 18,
-        text: "Schmiedemeister Ferrox war einer von uns. Dann hat ihn der Aschenkult gefunden – oder er den Kult. Jetzt schmiedet er Klingen für sie in der Hammerhalle.\n\nSein Hammer schlägt Wellen in den Boden. Und wenn er die Esse anheizt, brennt der Boden.",
-        summary: "Besiegt Schmiedemeister Ferrox in der Glutschmiede.",
-        progress: "Das Dröhnen hört nicht auf.",
-        complete: "Ferrox … ein Jammer um ihn. Aber seine Klingen töten niemanden mehr.",
-        objs: &[Obj::Kill { enemies: &[Ferrox], count: 1, label: "Schmiedemeister Ferrox besiegt" }],
-        ..q(Q::ForgeHammer, "Der Hammer des Kults", 20, Ashen, Npc::Torvin, Npc::Torvin)
+        text: "Gorwin hat die halbe Feste das Schmieden gelehrt. Als die Essen überkochten, sagte er, die Glut rufe ihn, und ging zu den Rußigen. Jetzt macht er ihnen in der Hammerhalle Hacken und Klingen.\n\nSchlägt er auf, läuft der Stoß durch den Boden. Und facht er die Esse an, steht der Boden in Flammen.",
+        summary: "Besiegt Essenmeister Gorwin in der Schlackenesse.",
+        progress: "Ich höre ihn bis hierher. Drei Schläge, Pause, drei Schläge.",
+        complete: "Still. Er war ein guter Meister, ehe er hinhörte. Aus seiner Halle kommt jetzt wenigstens kein Kultstahl mehr.",
+        objs: &[Obj::Kill { enemies: &[Ferrox], count: 1, label: "Essenmeister Gorwin besiegt" }],
+        ..q(Q::ForgeHammer, "Schläge aus der Hammerhalle", 20, Ashen, Npc::Torvin, Npc::Torvin)
     },
     QuestDef {
         gold: 220, xp_mult: 1.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::Trinket]), min_level: 18,
-        text: "Im Herz der Esse wacht Kor, ein Wächter aus lebendem Feuer, den die Zwerge einst selbst entzündet haben. Der Kult hat ihn geweckt und gegen alles gerichtet, was atmet.\n\nWenn er Feuer um sich sammelt, lauft. Wenn er Glutlinge ruft, schlagt sie nieder, bevor sie zu ihm zurückkehren.",
-        summary: "Besiegt den Glutwächter Kor im Herz der Esse.",
-        progress: "Kor brennt noch, ich spüre es durch die Stiefel.",
-        complete: "Erloschen. Zum ersten Mal seit tausend Jahren ist das Herz der Esse kalt.",
-        objs: &[Obj::Kill { enemies: &[Kor], count: 1, label: "Glutwächter Kor besiegt" }],
-        ..q(Q::ForgeHeart, "Das Herz der Esse", 20, Ashen, Npc::Torvin, Npc::Torvin)
+        text: "Im Herz der Esse steht Zunn. Unsere Vorväter zogen ihn aus der Glut, damit das Feuer der Schmiede nie ausgeht. Seit die Rußigen an ihm gepfuscht haben, hält er jeden, der Luft holt, für Brennholz.\n\nZieht er Feuer um sich zusammen, dann rennt. Ruft er Glutlinge, erschlagt sie, ehe sie wieder bei ihm sind – sie füttern ihn.",
+        summary: "Besiegt den Glutwächter Zunn im Herz der Esse.",
+        progress: "Der Boden hier ist warm bis durch die Sohlen. Er steht noch.",
+        complete: "Aus. Das Herz der Esse war nie kalt, solange einer von uns zurückdenken kann. Besser kalt als in ihren Händen.",
+        objs: &[Obj::Kill { enemies: &[Kor], count: 1, label: "Glutwächter Zunn besiegt" }],
+        ..q(Q::ForgeHeart, "Der Wächter, der sich umdrehte", 20, Ashen, Npc::Torvin, Npc::Torvin)
     },
     QuestDef {
         gold: 320, xp_mult: 2.0, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Head]), min_level: 19, prereq: &[Q::ForgeHammer],
-        text: "Ignivar. Der Erste Funke. Aus ihm wurde die Weltenglut entfacht, sagen die Zwerge – und der Kult will ihn für sich. Er ist kein Wesen mehr, nur noch Feuer, das denkt.\n\nEr lässt den Himmel brennen. Wenn er den Feuersturm ruft, sucht die Mitte – dort, wo er steht, ist es am sichersten.",
-        summary: "Besiegt Ignivar, den Ersten Funken, in der Ersten Esse.",
-        progress: "Ihr riecht nach Rauch. Das ist ein gutes Zeichen. Glaube ich.",
-        complete: "Der Funke ist frei – und er dankt Euch, auf seine Art. Seht Ihr das Glühen an Eurer Klinge? Das war vorher nicht da.",
-        objs: &[Obj::Kill { enemies: &[Ignivar], count: 1, label: "Ignivar, der Erste Funke, besiegt" }],
-        ..q(Q::ForgeSpark, "Der Erste Funke", 21, Ashen, Npc::Torvin, Npc::Torvin)
+        text: "Ganz unten, in der Ersten Esse, brennt Lohvar. Der Erste Funke, sagen die Alten: das Feuer, an dem die Feste ihre erste Glut entzündet hat. Nur noch Flamme und Wille. Die Rußigen wollen ihn mit hinabnehmen.\n\nEr setzt die Luft über Euch in Brand. Ruft er den Feuersturm, lauft zu ihm hin, nicht fort – in der Mitte, wo er steht, bleibt es ruhig.",
+        summary: "Besiegt Lohvar, den Ersten Funken, in der Ersten Esse.",
+        progress: "Eure Brauen sind angesengt. Dann wart Ihr schon nah dran.",
+        complete: "Er ist niedergebrannt und doch nicht fort. Seht auf Eure Waffe, die Schneide glimmt. Ich glaube, er hat sich ausgesucht, bei wem er bleibt.",
+        objs: &[Obj::Kill { enemies: &[Ignivar], count: 1, label: "Lohvar, der Erste Funke, besiegt" }],
+        ..q(Q::ForgeSpark, "Was in der Ersten Esse brennt", 21, Ashen, Npc::Torvin, Npc::Torvin)
     },
     // ==================================================================== Die Eisherzkaverne
     QuestDef {
         gold: 300, xp_mult: 1.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Shoulders]), min_level: 22, prereq: &[Q::Ysolde],
-        text: "Hrimgar, der größte der Reiftrolle, hat sich in der Kaverne eine Höhle gegraben und sammelt dort, was er erschlägt. Er wirft Eisbrocken, so groß wie Ochsen.\n\nWenn er ausholt, aus dem Weg. Wenn er in Raserei gerät, noch weiter.",
-        summary: "Besiegt Hrimgar den Reiftroll in der Eisherzkaverne.",
-        progress: "Er brüllt manchmal. Man hört es bis nach Weißwacht.",
-        complete: "Hrimgar ist tot? Dann schlafen die Hirten heute Nacht zum ersten Mal seit Wochen.",
-        objs: &[Obj::Kill { enemies: &[Hrimgar], count: 1, label: "Hrimgar der Reiftroll besiegt" }],
-        ..q(Q::FrostTrollQ, "Hrimgars Hort", 24, Frost, Npc::Eirik, Npc::Eirik)
+        text: "In der Frostkernkaverne hat sich Bjargul eingenistet, der mächtigste Reiftroll der Zacken. Er schleppt hinein, was er draußen erschlägt, und stapelt es wie Brennholz. Seine Eisbrocken sind groß wie Scheunentore.\n\nHolt er aus, weg da. Fängt er an zu toben, noch weiter weg.",
+        summary: "Steigt in die Frostkernkaverne und besiegt Bjargul den Reiftroll.",
+        progress: "Bei Westwind hört man ihn in der Kaverne poltern.",
+        complete: "Bjargul liegt? Dann treiben die Hirten morgen wieder aus, und ich muss keine Stiefel mehr aus dem Schnee lesen.",
+        objs: &[Obj::Kill { enemies: &[Hrimgar], count: 1, label: "Bjargul der Reiftroll besiegt" }],
+        ..q(Q::FrostTrollQ, "Der Sammler in der Kaverne", 24, Frost, Npc::Eirik, Npc::Eirik)
     },
     QuestDef {
         gold: 300, xp_mult: 1.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::Trinket]), min_level: 22, prereq: &[Q::Ysolde],
-        text: "Im Spiegelsaal webt Ylva die Seelen der Erfrorenen zu einem Mantel aus Eis. Sie war Ysoldes Dienerin, und sie hat nicht vergessen, wer ihre Herrin gestürzt hat.\n\nSie lässt Schneestürme auf den Boden fallen und ruft die Seelen herbei. Befreit sie, indem Ihr sie zerschlagt.",
-        summary: "Besiegt die Seelenweberin Ylva im Spiegelsaal der Eisherzkaverne.",
-        progress: "Die Seelen singen. Es klingt wie Wind.",
-        complete: "Ihr Mantel ist zerrissen, die Seelen sind frei. Ich glaube, ich habe sie lachen gehört.",
-        objs: &[Obj::Kill { enemies: &[Ylva], count: 1, label: "Seelenweberin Ylva besiegt" }],
-        ..q(Q::FrostSouls, "Seelen im Eis", 24, Frost, Npc::Eirik, Npc::Eirik)
+        text: "Im Spiegelsaal der Kaverne sitzt Eirunn. Sie diente Hjelva und sammelte für sie, was den Erfrorenen an Wärme blieb. Ihre Herrin ist gefallen, doch Eirunn sammelt weiter – und näht sich aus den Seelen einen Mantel.\n\nSie lässt Schnee vom Gewölbe stürzen und hetzt die Seelen auf Euch. Zerschlagt sie, anders kommen sie nicht frei.",
+        summary: "Besiegt im Spiegelsaal der Frostkernkaverne die Geistweberin Eirunn.",
+        progress: "Es summt aus dem Saal. Wie ein Wiegenlied, nur falsch.",
+        complete: "Der Mantel ist aufgetrennt, Faden für Faden. Eben zog ein warmer Hauch aus der Kaverne. Das waren sie, glaube ich.",
+        objs: &[Obj::Kill { enemies: &[Ylva], count: 1, label: "Geistweberin Eirunn besiegt" }],
+        ..q(Q::FrostSouls, "Ein Mantel aus Erfrorenen", 24, Frost, Npc::Eirik, Npc::Eirik)
     },
     QuestDef {
         gold: 450, xp_mult: 2.0, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Legs]), min_level: 23, prereq: &[Q::FrostTrollQ],
-        text: "König Skarn herrschte über die Gipfel, lange bevor es Weißwacht gab. Der Frost ließ ihn nicht sterben, und jetzt sitzt er auf dem Thron des Frosts und wartet auf ein Heer, das nie kommt.\n\nEr schlägt Kreise aus Eis um sich und ruft seine alten Krieger. Wenn er den Winter ruft, lauft in seine Nähe – nur dort ist es warm.",
-        summary: "Besiegt König Skarn, den Gefrorenen, auf dem Thron des Frosts.",
-        progress: "Das Eisherz schlägt langsamer. Es weiß, dass Ihr kommt.",
-        complete: "Der König ist endlich gestorben. Das Herz der Kaverne schweigt. Weißwacht wird Euch ein Lied schreiben – ein langes, wie ich die Leute hier kenne.",
-        objs: &[Obj::Kill { enemies: &[Skarn], count: 1, label: "König Skarn besiegt" }],
-        ..q(Q::FrostKing, "Der gefrorene König", 25, Frost, Npc::Eirik, Npc::Eirik)
+        text: "König Hrodvar saß über diesen Gipfeln, als noch niemand von Weißwacht sprach. Er erfror auf seinem Thron, und weil hier oben nichts mehr die Toten ruhen lässt, sitzt er noch immer dort und hält Hof für ein Heer aus Knochen.\n\nEr zieht Ringe aus Eis um sich und ruft seine Krieger aus dem Boden. Ruft er aber den Winter selbst, lauft zu ihm hin, nicht fort: Nur dicht bei ihm gefriert nichts.",
+        summary: "Besiegt König Hrodvar, den Erstarrten, auf dem Thron des Frosts in der Frostkernkaverne.",
+        progress: "Das Eisherz pocht. Legt die Hand an die Wand, dann spürt Ihr es.",
+        complete: "Er ist vom Thron gefallen und liegen geblieben, wie es sich für Tote gehört. Das Pochen hat aufgehört. In Weißwacht dichten sie schon – macht Euch auf viele Strophen gefasst.",
+        objs: &[Obj::Kill { enemies: &[Skarn], count: 1, label: "König Hrodvar besiegt" }],
+        ..q(Q::FrostKing, "Der König, der nicht auftaut", 25, Frost, Npc::Eirik, Npc::Eirik)
     },
     // ==================================================================== Die Schleierfeste
     QuestDef {
         gold: 450, xp_mult: 1.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Shoulders]), min_level: 27,
-        text: "Moorhexe Grauna hält den Hexenturm der Schleierfeste. Sie verflucht den Boden, auf dem Ihr steht, und ihre Kröten fressen, was danach übrig ist.\n\nTretet aus ihren Flüchen, sobald sie aufglimmen.",
-        summary: "Besiegt die Moorhexe Grauna in der Schleierfeste.",
-        progress: "Riecht Ihr das? Fäulnis und Lavendel. Sie ist noch da.",
-        complete: "Ihr Turm ist gefallen. Der Weg in die Feste ist frei.",
-        objs: &[Obj::Kill { enemies: &[Grauna], count: 1, label: "Moorhexe Grauna besiegt" }],
-        ..q(Q::VeilWitch, "Die Hexe im Turm", 29, Moor, Npc::Celia, Npc::Celia)
+        text: "Den Hexenturm der Qualmfeste hält Moorhexe Murga. Wo sie hinzeigt, fängt der Boden an zu schwelen, und was dann noch steht, überlässt sie ihren Kröten.\n\nGlimmt es unter Euren Stiefeln, tretet sofort heraus.",
+        summary: "Besiegt die Moorhexe Murga im Hexenturm der Qualmfeste.",
+        progress: "Aus dem Turm quakt es noch. Also lebt sie.",
+        complete: "Der Turm schweigt. Damit steht uns das Innere der Feste offen.",
+        objs: &[Obj::Kill { enemies: &[Grauna], count: 1, label: "Moorhexe Murga besiegt" }],
+        ..q(Q::VeilWitch, "Der Turm der Kröten", 29, Moor, Npc::Celia, Npc::Celia)
     },
     QuestDef {
         gold: 450, xp_mult: 1.6, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::Trinket]), min_level: 27,
-        text: "In den Kerkern der Feste wartet Brak, der Ghulschlächter. Er war ein Mensch, einmal. Jetzt ist er Hunger mit einem Beil.\n\nEr springt auf den, der am weitesten weg steht. Und wenn er blutet, wird er schneller.",
-        summary: "Besiegt Brak den Ghulschlächter in der Schleierfeste.",
-        progress: "Man hört ihn kauen. Die ganze Nacht.",
-        complete: "Endlich Ruhe im Schlachthaus. Die Ritter meines Ordens werden die Toten dort begraben.",
-        objs: &[Obj::Kill { enemies: &[Brak], count: 1, label: "Brak der Ghulschlächter besiegt" }],
-        ..q(Q::VeilButcher, "Der Ghulschlächter", 29, Moor, Npc::Celia, Npc::Celia)
+        text: "Unten im Kerker der Feste haust Dorrak, den sie Ghulschlächter nennen. Der Kult ließ ihn die Gefangenen bewachen, bis der Ruß ihn fraß. Geblieben sind Magen und Beil.\n\nEr springt den an, der am weitesten von ihm steht. Und jede Wunde macht ihn flinker.",
+        summary: "Besiegt Dorrak den Ghulschlächter im Kerker der Qualmfeste.",
+        progress: "Nachts hört man unten das Beil. Tack. Tack.",
+        complete: "Das Beil ist still. Mein Orden holt die Toten aus dem Kerker und gibt ihnen ein Grab, das hält.",
+        objs: &[Obj::Kill { enemies: &[Brak], count: 1, label: "Dorrak der Ghulschlächter besiegt" }],
+        ..q(Q::VeilButcher, "Hunger im Kerker", 29, Moor, Npc::Celia, Npc::Celia)
     },
     QuestDef {
         gold: 700, xp_mult: 2.5, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Head]), min_level: 28, prereq: &[Q::VeilWitch, Q::Vael],
-        text: "Morwen, die Schleierfürstin. Vael war Malvorens Schwert – Morwen hütet seine Beute: Gold, Reliquien, die Schätze ganzer Städte, in dreihundert Jahren aus Ascharon geraubt. Alles liegt in ihrer Feste, und sie gibt nichts davon her, solange sie atmet.\n\nSie wirft Schatten, die den Boden zerreißen, und ruft die Ritter ihres Ordens. Wenn sie die Dunkelheit sammelt, sucht das Licht. Nur dort überlebt man ihren Zorn.",
-        summary: "Besiegt die Schleierfürstin Morwen im Thronsaal der Schleierfeste.",
-        progress: "Die Feste ist groß. Aber sie hat einen Thronsaal.",
-        complete: "Ihr habt es getan. Das Herz des Schleiers ist gebrochen. Was sie geraubt hat, gehört wieder Ascharon – und ein Teil davon Euch. Die Gilde wird Euch jetzt den Glutpfad zeigen.",
-        objs: &[Obj::Kill { enemies: &[Morwen], count: 1, label: "Schleierfürstin Morwen besiegt" }],
-        ..q(Q::VeilHeart, "Das Herz des Schleiers", 30, Moor, Npc::Celia, Npc::Celia)
+        text: "Rußfürstin Mirvane. Sevrik trug Tharvolds Schlüssel, sie verwahrt, was der Rußkult dem Land genommen hat: Saatgut, Glocken, Schmiedeeisen, das Silber ganzer Dörfer, alles in dieser Feste gestapelt, um es eines Tages der Glut hinterherzuwerfen. Freiwillig rückt sie keinen Nagel heraus.\n\nSie wirft Rußschatten, unter denen der Boden aufplatzt, und ruft ihre Ritter. Zieht sie aber das Dunkel um sich zusammen, rennt dorthin, wo noch Licht ist. Wer im Finstern steht, steht nicht lange.",
+        summary: "Dringt in den Thronsaal der Qualmfeste vor und besiegt Rußfürstin Mirvane.",
+        progress: "Verlauft Euch nicht. Der Thronsaal liegt ganz hinten.",
+        complete: "Morwen ist gefallen, und die Feste hat kein Herz mehr. Mein Orden bringt alles zurück in die Dörfer, Wagen für Wagen – Euer Anteil liegt schon bereit. Und fragt bei der Gilde nach dem Glutpfad: Wer das hier geschafft hat, dem zeigt man ihn.",
+        objs: &[Obj::Kill { enemies: &[Morwen], count: 1, label: "Rußfürstin Mirvane besiegt" }],
+        ..q(Q::VeilHeart, "Was der Kult gehortet hat", 30, Moor, Npc::Celia, Npc::Celia)
     },
     // ==================================================================== Der Glutpfad
     QuestDef {
         gold: 800, xp_mult: 1.0, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Legs]), min_level: 30,
-        text: "Ihr habt Stufe 30 erreicht, Glutgeweckter. Jenseits der Landengen warten noch Länder, die Euch das Fürchten lehren – aber die Hallen unter der Welt können mehr als das.\n\nGeht heroisch in einen Dungeon: alle Gegner mindestens auf Stufe 30, härter als alles, was Ihr kennt. Wer ihn bezwingt, dem öffnet sich der Glutpfad – Stufe um Stufe, ohne Ende, gegen die Uhr. Und mit jeder Stufe bessere Beute, über alles hinaus, was die Welt zu bieten hat.",
-        summary: "Bezwingt einen beliebigen Dungeon auf Heroisch (oder auf dem Glutpfad).",
-        progress: "Heroisch heißt nicht unmöglich. Nur fast.",
-        complete: "Der Glutpfad ist offen. Sammelt Glutmarken, wertet Eure Ausrüstung auf, und kommt wieder, wenn Ihr mehr wollt. Das wollen sie alle.",
-        objs: &[Obj::Clear { dungeon: None, heroic: true, count: 1, label: "Heroischen Dungeon bezwungen" }],
-        ..q(Q::EmberPath, "Der Glutpfad", 30, Meadow, Npc::Odila, Npc::Odila)
+        text: "Stufe 30. Damit seid Ihr weiter gekommen als die meisten, die bei mir angefangen haben. Oben im Land wartet noch genug, das Euch umbringen will, aber die Aschentiefen haben eine zweite Seite, die ich Anfängern verschweige.\n\nBetretet einen Dungeon heroisch: Jeder Gegner steht dann mindestens auf Stufe 30 und schlägt härter zu, als Ihr es gewohnt seid. Wer das übersteht, dem öffne ich den Glutpfad. Dort steigt Ihr Stufe um Stufe tiefer, gegen die Uhr und ohne Ende, und je tiefer, desto besser die Beute.",
+        summary: "Schließt einen Dungeon Eurer Wahl heroisch ab (der Glutpfad zählt auch).",
+        progress: "Heroisch verzeiht wenig. Nehmt Leute mit, die Ihr leiden könnt.",
+        complete: "Ihr steht noch, also steht Euch der Glutpfad offen. Für Glutmarken werten wir Eure Ausrüstung auf. Und Ihr kommt wieder, das sehe ich Euch an.",
+        objs: &[Obj::Clear { dungeon: None, heroic: true, count: 1, label: "Dungeon heroisch bezwungen" }],
+        ..q(Q::EmberPath, "Wo die Hallen härter werden", 30, Meadow, Npc::Odila, Npc::Odila)
     },
     QuestDef {
         gold: 2000, xp_mult: 1.0, tier: RewardTier::Epic, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::Trinket]), min_level: 30, prereq: &[Q::EmberPath],
-        text: "Eine Halle ist ein Anfang. Bezwingt die vier großen – Salzgrotte, Glutschmiede, Eisherzkaverne und Schleierfeste – auf Heroisch oder auf dem Glutpfad. Dann nenne ich Euch Meister des Glutpfads, und die Gilde gibt Euch, was sie für diesen Tag aufbewahrt hat.",
-        summary: "Bezwingt die vier großen Dungeons – Salzgrotte, Glutschmiede, Eisherzkaverne, Schleierfeste – auf Heroisch oder auf dem Glutpfad.",
-        progress: "Vier große Hallen. Vier Herzen. Wie viele habt Ihr schon?",
-        complete: "Meister des Glutpfads. Ich habe den Titel lange nicht mehr vergeben. Tragt ihn mit Stolz – und kommt wieder, wenn Euch die Stufen nicht hoch genug sind.",
+        text: "Eine bezwungene Halle beweist Mut, mehr nicht. Vier gelten bei uns als die großen: die Gischtgrotte, die Schlackenesse, die Frostkernkaverne und die Qualmfeste. Nehmt Euch jede davon heroisch oder auf dem Glutpfad vor.\n\nWer alle vier schafft, den führt die Gilde als Meister des Glutpfads.",
+        summary: "Bezwingt Gischtgrotte, Schlackenesse, Frostkernkaverne und Qualmfeste heroisch oder auf dem Glutpfad.",
+        progress: "Vier Namen stehen auf meiner Liste. Hinter wie vielen darf ich einen Strich machen?",
+        complete: "Alle vier. Den letzten Meister des Glutpfads habe ich eingetragen, als mein Haar noch dunkel war. Der Name gehört Euch – und der Pfad führt weiter hinab, wenn Ihr noch nicht genug habt.",
         objs: &[
-            Obj::Clear { dungeon: Some(DungeonId::Grotto), heroic: true, count: 1, label: "Salzgrotte (heroisch)" },
-            Obj::Clear { dungeon: Some(DungeonId::Forge), heroic: true, count: 1, label: "Glutschmiede (heroisch)" },
-            Obj::Clear { dungeon: Some(DungeonId::Frost), heroic: true, count: 1, label: "Eisherzkaverne (heroisch)" },
-            Obj::Clear { dungeon: Some(DungeonId::Veil), heroic: true, count: 1, label: "Schleierfeste (heroisch)" },
+            Obj::Clear { dungeon: Some(DungeonId::Grotto), heroic: true, count: 1, label: "Gischtgrotte (heroisch)" },
+            Obj::Clear { dungeon: Some(DungeonId::Forge), heroic: true, count: 1, label: "Schlackenesse (heroisch)" },
+            Obj::Clear { dungeon: Some(DungeonId::Frost), heroic: true, count: 1, label: "Frostkernkaverne (heroisch)" },
+            Obj::Clear { dungeon: Some(DungeonId::Veil), heroic: true, count: 1, label: "Qualmfeste (heroisch)" },
         ],
-        ..q(Q::EmberPathMaster, "Meister des Glutpfads", 30, Meadow, Npc::Odila, Npc::Odila)
+        ..q(Q::EmberPathMaster, "Vier Hallen, vier Siege", 30, Meadow, Npc::Odila, Npc::Odila)
     },
     // ==================================================================== v7: the sixteen new halls
     QuestDef {
         gold: 60, min_level: 3, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Legs]),
-        text: "Unter dem Wolfshain hat sich eine Wölfin zur Herrin der Baue gemacht: Graumähne, so groß wie ein Pferd. Ihr Rudel jagt nicht mehr, um zu fressen, sondern weil sie es befiehlt.\n\nGeht mit Eurer Gruppe hinunter und beendet es. Sie heult, wenn sie gereizt ist – dann ruft sie ihre Wölfe.",
-        summary: "Besiegt Graumähne, die Rudelmutter, in den Wolfsbauen.",
-        progress: "Hört Ihr das Heulen? Sie ist noch da unten.",
-        complete: "Graumähne ist tot? Dann schläft das Tal heute ruhiger. Gute Jagd – und gute Gruppe.",
-        objs: &[Obj::Kill { enemies: &[Graumaehne], count: 1, label: "Graumähne, die Rudelmutter, besiegt" }],
-        ..q(Q::DenMother, "Die Rudelmutter", 6, Meadow, Npc::Ina, Npc::Ina)
+        text: "Diese Fährten gefallen mir nicht. Die Wölfe des Hains tragen ihre Beute hinunter in die Baue und rühren sie selbst nicht an. Dort unten liegt Rußmähne, die Rudelmutter, hoch wie ein Kalb und grau von Ruß.\n\nSteigt mit Eurer Gruppe hinab und besiegt sie. Hebt sie den Kopf zum Heulen, dann macht Euch bereit: Darauf kommt das Rudel.",
+        summary: "Steigt in die Heulbaue hinab und besiegt Rußmähne, die Rudelmutter.",
+        progress: "Die Fährten führen noch immer nur hinein.",
+        complete: "Kein Heulen mehr von unten. Morgen sind die Wölfe im Hain wieder Wölfe, hungrig und feige, wie es sich gehört. Saubere Arbeit, von Euch allen.",
+        objs: &[Obj::Kill { enemies: &[Graumaehne], count: 1, label: "Rußmähne, die Rudelmutter, besiegt" }],
+        ..q(Q::DenMother, "Das Heulen unter dem Hain", 6, Meadow, Npc::Ina, Npc::Ina)
     },
     QuestDef {
         gold: 70, min_level: 4, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Head, Slot::Shoulders, Slot::Chest]),
-        text: "Die Toten der Müllerfamilie stehen auf, und unter ihnen geht einer, den sie im Dorf nur den Sackmann nennen. Was er in seinen Sack steckt, kommt nicht wieder.\n\nGeht in die Gruft unter der alten Mühle und macht dem ein Ende.",
-        summary: "Besiegt den Sackmann in der Mühlengruft.",
-        progress: "Der Sack ist noch nicht leer, oder?",
-        complete: "Er ist fort? Dann können die Kinder wieder am Bach spielen. Danke Euch.",
-        objs: &[Obj::Kill { enemies: &[Sackmann], count: 1, label: "Sackmann besiegt" }],
-        ..q(Q::MillTerror, "Der Sackmann", 7, Meadow, Npc::Matthis, Npc::Matthis)
+        text: "Die Müllersleute habe ich selbst begraben, und jeder lag, wie er sollte. Seit Asche aus der Gruft quillt, liegt keiner mehr. Zwischen ihnen geht einer um, den ich nie begraben habe: der Sackschlepper.\n\nSteigt in die Mahlsteingruft und besiegt ihn. Eher ruht da unten keiner.",
+        summary: "Steigt in die Mahlsteingruft und besiegt den Sackschlepper.",
+        progress: "Die Mühle klappert noch. Er ist also noch unterwegs.",
+        complete: "Dann ist er fort. Ich schaufle die Gräber wieder zu und hoffe, diesmal halten sie. Habt Dank – von mir und von denen da unten.",
+        objs: &[Obj::Kill { enemies: &[Sackmann], count: 1, label: "Sackschlepper besiegt" }],
+        ..q(Q::MillTerror, "Den ich nie begraben habe", 7, Meadow, Npc::Matthis, Npc::Matthis)
     },
     QuestDef {
         gold: 100, min_level: 8, prereq: &[Q::SilkMother], xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Hands, Slot::Head, Slot::Feet]),
-        text: "Ixra ist tot, sagt Moosbart? Dann war sie nur eine Tochter. Jedes Jahr kommen mehr Netzspinnen aus dem Schlund, und jedes Jahr sind sie größer. Ihre Mutter, Königin Zyrra, hockt ganz unten und legt Eier, die so groß sind wie Fässer.\n\nZerschlagt ihre Herrschaft, ehe der Wald ganz eingesponnen ist.",
-        summary: "Besiegt Zyrra, die Königin des Schlunds, im Netzschlund.",
-        progress: "Die Netze reichen schon bis an die Straße.",
-        complete: "Zyrra ist tot? Dann hat der Rußwald wieder Luft zum Flüstern.",
-        objs: &[Obj::Kill { enemies: &[Zyrra], count: 1, label: "Zyrra besiegt" }],
-        ..q(Q::SilkQueen, "Die Königin des Schlunds", 10, Forest, Npc::Brisa, Npc::Brisa)
+        text: "Moosbart schickt Euch, und Ixra ist tot? Gut. Vielleicht hört er mir jetzt zu. Ich wache seit sechs Jahren an diesem Loch, und jedes Jahr kriecht mehr heraus, und Größeres. Unten ist es warm vom Ruß, und im Warmen hockt Nesska, die Königin des Schlunds, auf Eiern so dick wie Mostfässer.\n\nSteigt hinab und erschlagt sie, sonst spinnt sie uns den Wald zu.",
+        summary: "Besiegt Nesska, Königin des Schlunds, tief im Gespinstschlund.",
+        progress: "Gestern hing ein Faden quer über die Straße. Dick wie mein Daumen.",
+        complete: "Kein Scharren mehr von unten. Sechs Jahre habe ich darauf gewartet, dass es in diesem Loch still wird.",
+        objs: &[Obj::Kill { enemies: &[Zyrra], count: 1, label: "Nesska besiegt" }],
+        ..q(Q::SilkQueen, "Was im Gespinstschlund brütet", 10, Forest, Npc::Brisa, Npc::Brisa)
     },
     QuestDef {
         gold: 110, min_level: 8, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Legs]),
-        text: "Ottokar nennt sich Baron, seit er meine alte Grenzfeste besetzt hat. Er raubt die Nordstraße leer und verkauft Gefangene an den Rußkult.\n\nNehmt eine Gruppe mit und holt ihn von seinem Thron.",
-        summary: "Besiegt Räuberbaron Ottokar in der Räuberfeste.",
-        progress: "Der Baron sitzt noch auf meinem Stuhl.",
-        complete: "Ottokar ist erledigt! Die Nordstraße gehört wieder den Händlern – und die Feste bald wieder der Wache.",
-        objs: &[Obj::Kill { enemies: &[Ottokar], count: 1, label: "Räuberbaron Ottokar besiegt" }],
-        ..q(Q::RobberBaron, "Der Räuberbaron", 11, Forest, Npc::Volker, Npc::Volker)
+        text: "Kaum war meine Wache aus der Grenzfeste abgezogen, saß Radbod darin und hieß sich Baron. Er plündert die Nordstraße, und wen er lebend fängt, verkauft er den Rußigen für ihre Gruben.\n\nGeht nicht allein. Holt ihn aus meiner Halle.",
+        summary: "Dringt mit einer Gruppe in die Raubritterfeste ein und besiegt Räuberbaron Radbod.",
+        progress: "Aus meinem Kamin steigt immer noch sein Rauch.",
+        complete: "Radbod liegt? Dann ist die Nordstraße wieder eine Straße und kein Hinterhalt. Die Feste holt sich die Wache zurück, sobald ich genug Leute beisammen habe.",
+        objs: &[Obj::Kill { enemies: &[Ottokar], count: 1, label: "Räuberbaron Radbod besiegt" }],
+        ..q(Q::RobberBaron, "Ein Stuhl in fremder Halle", 11, Forest, Npc::Volker, Npc::Volker)
     },
     QuestDef {
         gold: 140, min_level: 11, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Neck, Slot::Ring, Slot::Trinket]),
-        text: "Unter dem Leuchtturm liegen die Seefahrer der Küste – und seit die Glut schwächer wird, stehen sie wieder auf. Kapitän Tangbart ruft sie an Deck, als wäre die Gruft ein Schiff.\n\nBringt die Toten zur Ruhe. Und gebt Acht, wenn er die Flut ruft.",
-        summary: "Besiegt Kapitän Tangbart in den Gezeitenkatakomben.",
-        progress: "Die Flut kommt bald. Beeilt Euch.",
-        complete: "Er schläft wieder? Dann schläft auch mein Mann. Danke.",
-        objs: &[Obj::Kill { enemies: &[Salzbart], count: 1, label: "Kapitän Tangbart besiegt" }],
-        ..q(Q::SaltbeardsRest, "Tangbarts letzte Fahrt", 14, Coast, Npc::Hedda, Npc::Hedda)
+        text: "In den Tidenkatakomben unter dem Leuchtturm liegen unsere Seeleute, meiner auch. Seit die Glut zu tief liegt, pfeift Kapitän Krustenbart sie Nacht für Nacht aus den Nischen wie zur Ausfahrt.\n\nLegt ihn hin, dann legen sich die anderen auch. Und passt auf, wenn er das Wasser hereinruft.",
+        summary: "Besiegt Kapitän Krustenbart in den Tidenkatakomben.",
+        progress: "Geht, ehe die Flut die unteren Gänge füllt.",
+        complete: "Kein Pfeifen mehr. Dann liegt meiner wieder, wo ich ihn hingebettet habe. Habt Dank.",
+        objs: &[Obj::Kill { enemies: &[Salzbart], count: 1, label: "Kapitän Krustenbart besiegt" }],
+        ..q(Q::SaltbeardsRest, "Alle Mann an Deck", 14, Coast, Npc::Hedda, Npc::Hedda)
     },
     QuestDef {
         gold: 180, min_level: 15, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Hands, Slot::Shoulders]),
-        text: "Der Aschenkult wirft Opfer in den Magmaschlund, und etwas da unten nimmt sie an: das Vulkanherz, ein Wesen aus reiner Glut.\n\nWenn es zu viel frisst, bricht die Öde auf. Geht hinunter und löscht es.",
-        summary: "Besiegt das Vulkanherz im Magmaschlund.",
-        progress: "Der Boden ist heute wärmer als gestern.",
-        complete: "Das Herz ist erloschen? Dann bleibt die Öde, wo sie ist. Gute Arbeit.",
-        objs: &[Obj::Kill { enemies: &[Vulkanherz], count: 1, label: "Vulkanherz besiegt" }],
-        ..q(Q::HeartOfTheMaw, "Das Vulkanherz", 18, Ashen, Npc::Asra, Npc::Asra)
+        text: "Die Rußigen stoßen Menschen in den Schmelzschlund, und unten schluckt sie das Schlotherz, ein Klumpen Glut, der zu schlagen begonnen hat.\n\nNoch ein paar Opfer, und die Öde reißt bis zur Feste auf. Steigt hinab und bringt es zum Erlöschen.",
+        summary: "Besiegt das Schlotherz im Schmelzschlund.",
+        progress: "Ich bin über den Rand gegangen. Die Sohlen kleben.",
+        complete: "Es schlägt nicht mehr? Dann hält der Fels. Die Gilde merkt sich, wer dort unten war.",
+        objs: &[Obj::Kill { enemies: &[Vulkanherz], count: 1, label: "Schlotherz besiegt" }],
+        ..q(Q::HeartOfTheMaw, "Schlotherz", 18, Ashen, Npc::Asra, Npc::Asra)
     },
     QuestDef {
         gold: 230, min_level: 20, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Chest, Slot::Legs, Slot::Head]),
-        text: "Eisjarl Thorvald hat die alte Gletscherfeste bezogen und einen Riesen geweckt, der dort im Eis schlief: Fjalar. Wenn der Riese marschiert, marschiert der Winter mit.\n\nSteigt hinauf, durch die Halle des Eisjarls, und fällt den Riesen.",
-        summary: "Besiegt Fjalar den Gletscherriesen in der Gletscherfeste.",
-        progress: "Hört Ihr das Knirschen? Das ist er.",
-        complete: "Fjalar ist gefallen! Darüber singe ich, solange ich eine Stimme habe.",
-        objs: &[Obj::Kill { enemies: &[Fjalar], count: 1, label: "Fjalar besiegt" }],
-        ..q(Q::GiantInTheIce, "Der Riese im Eis", 23, Frost, Npc::Eyvind, Npc::Eyvind)
+        text: "In der alten Firnfeste hat sich Eisjarl Isbrand breitgemacht. Schlimmer: Er hat Skjeldur aus dem Eis gehauen, einen Riesen, der dort schlief. Mit jedem Schritt, den der tut, kriecht der Gletscher talwärts.\n\nGeht hinauf, durch die Halle des Eisjarls, und bringt den Riesen zu Fall.",
+        summary: "Steigt durch die Firnfeste hinauf und besiegt Skjeldur den Gletscherriesen.",
+        progress: "Das Eis knackt im Takt. So geht nur einer.",
+        complete: "Der Riese liegt! Das gibt ein Lied mit mindestens zwölf Strophen, und in jeder kommt Ihr vor.",
+        objs: &[Obj::Kill { enemies: &[Fjalar], count: 1, label: "Skjeldur besiegt" }],
+        ..q(Q::GiantInTheIce, "Wenn der Gletscher geht", 23, Frost, Npc::Eyvind, Npc::Eyvind)
     },
     QuestDef {
         gold: 270, min_level: 24, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Neck, Slot::Trinket, Slot::Ring]),
-        text: "Ich bin Novizin bei Bruder Anselm, in der Kapelle von Rauchfurt – wir beten noch heute für die Schwestern der Abtei. Vor hundert Jahren hat ihre Äbtissin Morgane den Schleier hereingebeten, und mit all ihren Schwestern ist sie daran gestorben. Jetzt läutet unten in der Gruft die Glocke, die niemand zieht, und die Schwestern steigen herauf – nicht zum Gebet, sondern zum Fressen.\n\nErlöst sie. Und erlöst die Äbtissin. Hundert Jahre Buße sind genug.",
-        summary: "Besiegt Äbtissin Morgane in der Abteigruft.",
-        progress: "Die Glocke läutet noch.",
-        complete: "Es ist still. Die Glocke schweigt, zum ersten Mal, seit ich Novizin bin. Ich werde für Morgane beten und für ihre Schwestern – und für Euch.",
-        objs: &[Obj::Kill { enemies: &[Morgane], count: 1, label: "Äbtissin Morgane besiegt" }],
-        ..q(Q::TheAbbess, "Die Äbtissin", 27, Moor, Npc::Liesel, Npc::Liesel)
+        text: "Ich bin Novizin bei Bruder Anselm in Rauchfurt, und jeden Abend sprechen wir die Namen der Schwestern von der Abtei. Als vor drei Generationen ihre Flamme kleiner wurde, ließ Äbtissin Hildrun in der Gruft graben, der Glut hinterher, tiefer und tiefer. Was sie fand, war Ruß. Nun schlägt unten die Glocke, obwohl kein Seil mehr daran hängt, und die Schwestern folgen ihr herauf, hungrig wie Ghule.\n\nBringt sie zur Ruhe, und die Äbtissin mit ihnen. Sie hat lange genug gegraben.",
+        summary: "Steigt in die Stiftsgruft hinab und besiegt Äbtissin Hildrun.",
+        progress: "Hört Ihr? Sie schlägt wieder.",
+        complete: "Sie schweigt. Seit ich das Novizenkleid trage, habe ich diese Glocke gehört, jede Nacht. Heute Abend sprechen wir Hildruns Namen mit den anderen, und Euren hänge ich an.",
+        objs: &[Obj::Kill { enemies: &[Morgane], count: 1, label: "Äbtissin Hildrun besiegt" }],
+        ..q(Q::TheAbbess, "Die Glocke in der Gruft", 27, Moor, Npc::Liesel, Npc::Liesel)
     },
     QuestDef {
         gold: 320, min_level: 29, prereq: &[Q::GoblinEmbers], xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Hands, Slot::Feet]),
-        text: "Häuptling Krummzahn hat unter der Steppe ein Labyrinth gegraben, voller Pulver, Beute und Raptoren. Da unten frisst er die Glutsteine, die seine Goblins ihm bringen, und er will Funkenwacht noch vor dem Winter.\n\nSteigt in die Baue und bringt mir seinen Zahn. Den krummen.",
-        summary: "Besiegt Häuptling Krummzahn in den Krummzahnbauen.",
-        progress: "Riecht Ihr das Pulver? Er rüstet.",
-        complete: "Der krumme Zahn! Das Kopfgeld gehört Euch – und Funkenwacht hat einen Winter Ruhe.",
-        objs: &[Obj::Kill { enemies: &[Krummzahn], count: 1, label: "Häuptling Krummzahn besiegt" }],
-        ..q(Q::ChiefOfTheWarrens, "Der Häuptling der Baue", 32, Steppe, Npc::Rask, Npc::Rask)
+        text: "Unter diesem Hügel hat Häuptling Scharthauer die halbe Steppe ausgehöhlt: Gänge, Pulverfässer, Raubgut, Raptoren. Ganz unten sitzt er selbst und schluckt jeden Glutstein, den seine Leute heranschleppen. Sobald der erste Schnee fällt, will er über Funkenwacht herfallen.\n\nSteigt hinab. Als Beweis genügt mir der Zahn, nach dem er heißt.",
+        summary: "Steigt in die Scharthauerbaue hinab und besiegt Häuptling Scharthauer.",
+        progress: "Schwefel in der Luft. Die mischen da unten schon wieder.",
+        complete: "Krumm wie eine Sichel – das ist er. Das Kopfgeld habt Ihr Euch verdient, und die Wacht kann über den Winter ruhig schlafen.",
+        objs: &[Obj::Kill { enemies: &[Krummzahn], count: 1, label: "Häuptling Scharthauer besiegt" }],
+        ..q(Q::ChiefOfTheWarrens, "Kopfgeld auf einen Zahn", 32, Steppe, Npc::Rask, Npc::Rask)
     },
     QuestDef {
         gold: 330, min_level: 31, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Chest, Slot::Shoulders, Slot::Legs]),
-        text: "Im Hügelgrab am Hals der Steppe lagen die alten Trollkönige. Jetzt ist der größte von ihnen wieder auf den Beinen: Hrungnir, und seine Knochenwächter mit ihm.\n\nLegt ihn zurück in sein Grab.",
-        summary: "Besiegt Trollkönig Hrungnir im Trollhügelgrab.",
-        progress: "Der Hügel bebt, wenn er geht.",
-        complete: "Er liegt wieder. Diesmal versiegeln wir den Hügel richtig.",
-        objs: &[Obj::Kill { enemies: &[Hrungnir], count: 1, label: "Hrungnir besiegt" }],
-        ..q(Q::TrollKing, "Der Trollkönig", 33, Steppe, Npc::Gerda, Npc::Gerda)
+        text: "Ohne die Glut bleibt kein Toter liegen, auch kein Trollkönig. Im Hügelgrab am Hals der Steppe geht Dolgrund wieder um, der mächtigste von ihnen, und seine Knochenwächter folgen ihm.\n\nSchickt ihn zurück, wo er hingehört.",
+        summary: "Steigt ins Trollkönigsgrab und besiegt Trollkönig Dolgrund.",
+        progress: "Spürt Ihr den Boden? So klingt es, wenn er einen Schritt tut.",
+        complete: "Ruhe im Hügel. Diesmal mauern wir den Eingang zu und stellen ein Licht davor.",
+        objs: &[Obj::Kill { enemies: &[Hrungnir], count: 1, label: "Dolgrund besiegt" }],
+        ..q(Q::TrollKing, "Ein König steht auf", 33, Steppe, Npc::Gerda, Npc::Gerda)
     },
     QuestDef {
         gold: 340, min_level: 32, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Head, Slot::Neck]),
-        text: "Im Herzen des Wurzeltempels steht der Erste Baum, den die Dryaden Vater nennen. Seit die Mutter der Dryaden krank ist, ruft der Erste Baum nach ihr – und die Wurzeln der Wildnis antworten ihm. Sie kriechen unter der Palisade von Dampfhain hindurch und sprengen die Gärten.\n\nGeht hinein und fällt ihn – oder was immer man mit einem Baum tut, der kämpft.",
-        summary: "Fällt den Ersten Baum im Wurzeltempel.",
-        progress: "Die Wurzeln wachsen schon unter dem Tor durch.",
-        complete: "Gefällt! Die Wildnis wird sich beruhigen – langsam, wie alles, was wächst.",
+        text: "Mitten im Lianentempel wächst der Ahnenbaum. Die Dryaden nennen ihn Vater. Seit in der Mutter der Dryaden ein Funke brennt, ruft er nach ihr, tief im Boden, und jede Wurzel der Wildnis drängt zu ihm hin. In Dampfhain heben sich schon die Beete, und die Pfähle der Palisade stehen schief.\n\nSteigt hinab und fällt ihn. Ich forsche seit Jahren an diesem Baum und hätte nie gedacht, dass ich das einmal sage.",
+        summary: "Dringt in den Lianentempel vor und fällt den Ahnenbaum.",
+        progress: "Heute früh kam eine Wurzel durch meinen Zeltboden. Wartet nicht zu lange.",
+        complete: "Er ist gefallen. Die Wurzeln ziehen sich zurück, nicht heute, aber Jahr um Jahr – Bäume haben es nie eilig.",
         objs: &[Obj::Kill { enemies: &[ErsterBaum], count: 1, label: "Erster Baum gefällt" }],
-        ..q(Q::FirstTree, "Der Erste Baum", 34, Jungle, Npc::Liv, Npc::Liv)
+        ..q(Q::FirstTree, "Wurzeln unter der Palisade", 34, Jungle, Npc::Liv, Npc::Liv)
     },
     QuestDef {
         gold: 350, min_level: 33, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Hands, Slot::Feet, Slot::Shoulders]),
-        text: "Tief in der Flattergrotte frisst sich etwas Großes durch den Fels, und die Fledermäuse fliehen vor ihm nach draußen – auf unsere Felder.\n\nFindet den Höhlenschlund und beendet das Graben.",
-        summary: "Besiegt den Höhlenschlund in der Flattergrotte.",
-        progress: "Der Fels knirscht bis hier herauf.",
-        complete: "Still da unten. Die Flatterer kehren schon zurück in ihre Grotte.",
-        objs: &[Obj::Kill { enemies: &[Hoehlenschlund], count: 1, label: "Höhlenschlund besiegt" }],
-        ..q(Q::GrottoMaw, "Der Höhlenschlund", 35, Jungle, Npc::Nuno, Npc::Nuno)
+        text: "Unten in der Schwirrgrotte wühlt sich etwas durch das Gestein, dass mir die Fackel wackelt. Die Fledermäuse schwärmen davor ins Freie und fallen über unsere Felder her.\n\nSucht den Grottenrachen und sorgt dafür, dass er aufhört zu wühlen.",
+        summary: "Steigt in die Schwirrgrotte hinab und besiegt den Grottenrachen.",
+        progress: "Legt die Hand an die Wand. Merkt Ihr, wie es mahlt?",
+        complete: "Nichts mehr zu hören. Und seht, die ersten Flatterer ziehen wieder hinein, wo sie hingehören.",
+        objs: &[Obj::Kill { enemies: &[Hoehlenschlund], count: 1, label: "Grottenrachen besiegt" }],
+        ..q(Q::GrottoMaw, "Was die Flatterer vertreibt", 35, Jungle, Npc::Nuno, Npc::Nuno)
     },
     QuestDef {
         gold: 360, min_level: 34, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Chest, Slot::Head, Slot::Trinket]),
-        text: "Im Glaspalast regiert wieder ein Sultan – aus Scherben zusammengesetzt. Seine Prophetin ruft die Toten des Sandes zu den Waffen, und nachts marschieren sie in Reihen über die Karawanenstraße, als zöge ein Heer nach Sengmark.\n\nZerbrecht ihn. Gründlich.",
-        summary: "Zerbrecht den Scherbensultan im Glaspalast.",
-        progress: "Das Glas singt heute schief. Und auf der Straße klappern wieder die Knochen.",
-        complete: "In Scherben. Wie es sich für ihn gehört. Und die Toten auf der Straße liegen, wo sie hingefallen sind. Die Karawanen fahren wieder bei Nacht.",
-        objs: &[Obj::Kill { enemies: &[Scherbensultan], count: 1, label: "Scherbensultan zerbrochen" }],
-        ..q(Q::ShardSultan, "Der Scherbensultan", 36, Desert, Npc::Selin, Npc::Selin)
+        text: "Im Scherbenpalast lagen die alten Sultane begraben. Seit dem Funkenflug hält einer dort wieder Hof, aus Scherben gefügt. Seine Prophetin holt die Toten aus dem Sand, und nachts ziehen sie in Reihen die Karawanenstraße herauf.\n\nSchlagt den Bruchglassultan in Stücke. Kleine. Er setzt sich sonst wieder zusammen.",
+        summary: "Schlagt den Bruchglassultan im Scherbenpalast in Stücke.",
+        progress: "Heute Nacht standen sie wieder auf der Straße, Reihe um Reihe. Im Palast wird Hof gehalten.",
+        complete: "So klein? Gut. Die Toten auf der Straße sind umgefallen, wo sie standen. Eine Weile gibt das Glas Ruhe – bis es sich wieder an ihn erinnert.",
+        objs: &[Obj::Kill { enemies: &[Scherbensultan], count: 1, label: "Bruchglassultan zerbrochen" }],
+        ..q(Q::ShardSultan, "Ein Hof aus Scherben", 36, Desert, Npc::Selin, Npc::Selin)
     },
     QuestDef {
         gold: 370, min_level: 35, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::Legs, Slot::Feet, Slot::Ring]),
-        text: "Unter den Dünen liegt das Nest, aus dem alle Sandwürmer kommen. Ihre Mutter legt mehr Eier, seit der Funke in die Wüste fiel, und die Karawanen verschwinden eine nach der anderen.\n\nSteigt hinab und tötet die Mutter.",
-        summary: "Tötet die Wurmmutter im Wurmnest.",
-        progress: "Die Dünen beben wieder.",
-        complete: "Tot? Dann reisen die Karawanen wieder. Sengmark schuldet Euch etwas.",
-        objs: &[Obj::Kill { enemies: &[Wurmmutter], count: 1, label: "Wurmmutter getötet" }],
-        ..q(Q::WormMother, "Die Wurmmutter", 37, Desert, Npc::Tariq, Npc::Tariq)
+        text: "Seit der Funke fiel, ist das Nest unter den Dünen warm wie ein Backofen, und die Mutter legt und legt. Jeder Wurf braucht Futter, und Futter fährt hier auf Rädern.\n\nSteigt ins Wühlernest und erlegt die Wühlermutter.",
+        summary: "Steigt ins Wühlernest hinab und erlegt die Wühlermutter.",
+        progress: "Legt die Hand auf den Sand. Spürt Ihr das Pochen? Sie legt wieder.",
+        complete: "Der Sand liegt still. Heute kommt ein Wagenzug an, der gestern noch gefehlt hätte. Die Fuhrleute erfahren nie, wem sie das verdanken. Ich schon.",
+        objs: &[Obj::Kill { enemies: &[Wurmmutter], count: 1, label: "Wühlermutter getötet" }],
+        ..q(Q::WormMother, "Futter auf Rädern", 37, Desert, Npc::Tariq, Npc::Tariq)
     },
     QuestDef {
         gold: 390, min_level: 37, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Chest, Slot::Shoulders]),
-        text: "Glutschwinges Schwester Schwelgard hütet die Gelege im Bauch des Kamms, und jede Brut ist größer als die letzte. Wenn sie schlüpfen, brennt Wurmhort.\n\nGeht hinunter und beendet die Brut.",
-        summary: "Besiegt Schwelgard die Brutmutter in den Brutkammern.",
-        progress: "Ich höre Schalen knacken.",
-        complete: "Schwelgard ist tot. Glutschwinge wird das spüren – gut so.",
-        objs: &[Obj::Kill { enemies: &[Schwelgard], count: 1, label: "Schwelgard besiegt" }],
-        ..q(Q::BroodMother, "Die Brutmutter", 39, Dragon, Npc::Hakon, Npc::Hakon)
+        text: "Tief im Kamm hütet Sengrid die Gelege, Brandschwinges Schwester. Seit der Kult ihr Glut zuträgt, schlüpft jeder Wurf größer, und eines Morgens fliegt er über Wurmhort.\n\nSteigt hinab und macht Sengrid ein Ende.",
+        summary: "Tötet Sengrid die Brutmutter in den Gelegekammern.",
+        progress: "Legt das Ohr an den Fels. Dieses Knistern sind keine Steine.",
+        complete: "Sengrid liegt bei ihren Schalen. Das merkt man bis zum Gipfel hinauf. Soll man dort oben ruhig wissen, dass hier noch gejagt wird.",
+        objs: &[Obj::Kill { enemies: &[Schwelgard], count: 1, label: "Sengrid besiegt" }],
+        ..q(Q::BroodMother, "Schalen im Fels", 39, Dragon, Npc::Hakon, Npc::Hakon)
     },
     QuestDef {
         gold: 400, min_level: 38, xp_mult: 0.7, tier: RewardTier::Rare, reward: Reward::Choice(&[Slot::MainHand, Slot::Head, Slot::Legs]),
-        text: "Erzpriester Ashkar predigt, dass die Welt brennen muss, damit die Glut neu entfacht wird. Er nährt Glutschwinge mit Gebeten und mit Gefangenen. Kaldrak hat ihren Namen draußen am Opferstein gerufen – beigebracht hat ihn ihm Ashkar.\n\nNehmt eine Gruppe, stürmt die Kultfeste und bringt den Erzpriester zum Schweigen.",
-        summary: "Besiegt Erzpriester Ashkar in der Kultfeste des Drachen.",
-        progress: "Sie singen wieder. Hört Ihr?",
-        complete: "Er schweigt. Endlich. Ohne seine Gebete wird Glutschwinge schwächer sein – vielleicht schwach genug.",
-        objs: &[Obj::Kill { enemies: &[Ashkar], count: 1, label: "Erzpriester Ashkar besiegt" }],
-        ..q(Q::SilenceTheVoice, "Der Erzpriester", 40, Dragon, Npc::Mirela, Npc::Mirela)
+        text: "Ich habe selbst vor Orvashs Kanzel gekniet, also glaubt mir: Der Erzpriester meint, was er sagt. Die Glut sei gerufen worden, und wer ihr den Weg bereite, verbrenne als Erster und Seligster. Dafür füttert er Brandschwinge, mit Funken und mit Gefangenen.\n\nGeht nicht allein. Stürmt die Brandfeste und sorgt dafür, dass er aufhört zu predigen.",
+        summary: "Tötet Erzpriester Orvash in der Brandfeste des Lindwurms.",
+        progress: "Hört Ihr den Gesang vom Hang? Das Lied kenne ich. Danach wird geopfert.",
+        complete: "Still. Zum ersten Mal, seit ich über ihre Mauer geklettert bin. Die anderen dort drinnen glauben ihm noch immer – aber jetzt sagt ihnen keiner mehr, was als Nächstes brennen soll.",
+        objs: &[Obj::Kill { enemies: &[Ashkar], count: 1, label: "Erzpriester Orvash besiegt" }],
+        ..q(Q::SilenceTheVoice, "Der Mann auf der Kanzel", 40, Dragon, Npc::Mirela, Npc::Mirela)
     },
 ];
 

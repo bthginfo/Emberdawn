@@ -1172,7 +1172,7 @@ fn draw_menu(
                             Tab::Character => vec![(Btn::X, "Ablegen"), (Btn::Y, "Heimstein")],
                             Tab::Bags => vec![(Btn::A, "Benutzen/Anlegen"), (Btn::X, if ms.confirm.is_some() { "Wirklich zerstören?" } else { "Zerstören" }), (Btn::Y, "Sortieren")],
                             Tab::Spells => if ms.assign.is_some() { vec![(Btn::A, "Auf Platz legen"), (Btn::B, "Abbrechen")] } else { vec![(Btn::A, "Auf Leiste legen"), (Btn::X, "Rune")] },
-                            Tab::Talents => vec![(Btn::A, "Rang lernen"), (Btn::X, "Wucht"), (Btn::Y, "2. Ausprägung"), (Btn::RT, if ms.confirm.is_some() { "Wirklich zurücksetzen?" } else { "Zurücksetzen" })],
+                            Tab::Talents => vec![(Btn::A, "Rang lernen"), (Btn::X, "1. Ausprägung"), (Btn::Y, "2. Ausprägung"), (Btn::RT, if ms.confirm.is_some() { "Wirklich zurücksetzen?" } else { "Zurücksetzen" })],
                             Tab::Quests => vec![(Btn::X, "Verfolgen"), (Btn::Y, if ms.confirm.is_some() { "Wirklich abbrechen?" } else { "Abbrechen" })],
                             Tab::Craft => vec![(Btn::A, "Herstellen"), (Btn::Y, "5× herstellen")],
                             Tab::Mounts => vec![(Btn::A, "Satteln"), (Btn::L3, "Reittier rufen (in der Welt)")],
@@ -2397,7 +2397,7 @@ fn draw_map(body: &mut ChildSpawnerCommands, ga: &GameAssets, c: &Character, map
             }
             // the tower
             m.spawn((Node { display: show(1.7), ..pin(TOWER_POS, 200.0, 24.0) }, MinZoom(1.7))).with_children(|l| {
-                l.spawn((text(ga, "Schleierturm", FontKind::Title, 15.0, Color::srgb(0.88, 0.66, 1.0)), shadow));
+                l.spawn((text(ga, "Rußturm", FontKind::Title, 15.0, Color::srgb(0.88, 0.66, 1.0)), shadow));
             });
             // quest givers
             for npc in crate::data::npcs::NPCS {

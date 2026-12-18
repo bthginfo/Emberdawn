@@ -88,7 +88,7 @@ pub static WARRIOR: &[Sk] = &[
 pub static MAGE: &[Sk] = &[
     sk(FireBlast, 0, "Funkenstich", G, 4.0, Some(0.0), "Ein Funke schlägt ins Ziel: {dmg} Feuerschaden, +25 % Krit. Erzeugt 4 % Essenz."),
     sk(Frostbolt, 0, "Frostsplitter", G, 4.0, None, "Ein Splitter aus Eis: {dmg} Frostschaden, 40 % langsamer für 5 Sek. Erzeugt 4 % Essenz."),
-    sk(VoidBolt, 0, "Leerenfunke", G, 4.0, None, "Ein Funke aus der Leere: {dmg} Schattenschaden, er springt auf einen weiteren Gegner. Erzeugt 4 % Essenz."),
+    sk(VoidBolt, 0, "Aschenfunke", G, 4.0, None, "Ein Funke aus der Tiefe: {dmg} Schattenschaden, er springt auf einen weiteren Gegner. Erzeugt 4 % Essenz."),
     sk(Fireball, 1, "Glutball", Some(12.0), 0.0, None, "Ein Ball aus Glut: {dmg} Feuerschaden, das Ziel brennt 6 Sek. für {dot}. Kostet 12 % Essenz."),
     sk(Phoenix, 1, "Glutvogel", Some(14.0), 0.0, Some(0.0), "Ein Vogel aus Feuer fliegt 30 m weit durch alle Feinde auf seinem Weg: {dmg} Feuerschaden. Kostet 14 % Essenz."),
     sk(ArcaneExplosion, 1, "Funkenbruch", Some(14.0), 0.0, None, "Eine Welle reiner Magie: {dmg} Arkanschaden an allem im Umkreis von 8 m. Kostet 14 % Essenz."),
@@ -340,28 +340,50 @@ pub fn nodes() -> &'static [TalentDef] {
                     req: None,
                     spec: None,
                 });
-                // the two enhancements: more damage, or a quicker (or a skill without a cooldown: a sharper) one
-                let cd = super::abilities::def(s.ab).cooldown;
+                // the two enhancements, each skill's own by what it is: a striking one hits harder (named after its
+                // school), one that strikes nothing mends; the second brings more, comes back sooner or costs less
+                let tuned = super::abilities::def(s.ab);
+                let cd = tuned.cooldown;
+                let strikes = base.coef > 0.0;
+                let (an, ae, ad) = if strikes {
+                    let n = match base.school {
+                        School::Fire => "Weißglut",
+                        School::Frost => "Tiefer Frost",
+                        School::Nature => "Wildwuchs",
+                        School::Shadow => "Schwarzer Ruß",
+                        School::Arcane => "Sternkern",
+                        School::Holy => "Reine Glut",
+                        _ => "Wucht",
+                    };
+                    (n, AbilityDamage(s.ab, 30.0), format!("{}: +30 % Wirkung.", s.name))
+                } else {
+                    ("Labsal", Mend(s.ab, 8.0), format!("{}: heilt Euch beim Einsatz um 8 % Eurer Gesundheit.", s.name))
+                };
                 let a = TalentDef {
                     id: leak(format!("ed:{:?}:a", s.ab)),
-                    name: "Wucht",
+                    name: an,
                     class,
                     tree: TREE_ENH,
                     row: s.tier,
                     col: col * 2,
                     max_rank: 1,
-                    effect: AbilityDamage(s.ab, 30.0),
+                    effect: ae,
                     glyph: base.glyph,
                     school: base.school,
-                    desc: leak(format!("{}: +30 % Schaden.", s.name)),
+                    desc: leak(ad),
                     req: Some(id),
                     spec: None,
                 };
-                let (bn, be, bd) = if cd >= 4.0 {
+                let res = class.resource().name();
+                let (bn, be, bd) = if s.gain > 0.0 {
+                    ("Zustrom", Gain(s.ab, 50.0), format!("{}: bringt die Hälfte mehr {res}.", s.name))
+                } else if cd >= 4.0 {
                     let v = (cd * 0.3 * 10.0).round() / 10.0;
                     ("Takt", Cooldown(s.ab, v), format!("{}: Abklingzeit −{} Sek.", s.name, crate::util::dec1(v)))
-                } else if s.gain > 0.0 {
-                    ("Fluss", Regen(10.0), format!("{}: Ihr gewinnt 10 % mehr {} aus allen Quellen.", s.name, class.resource().name()))
+                } else if tuned.cost > 0.0 {
+                    ("Rückfluss", Refund(s.ab, 35.0), format!("{}: gibt 35 % der Kosten zurück.", s.name))
+                } else if strikes {
+                    ("Blutzoll", Mend(s.ab, 3.0), format!("{}: heilt Euch beim Einsatz um 3 % Eurer Gesundheit.", s.name))
                 } else {
                     ("Schärfe", Crit(3.0), format!("{}: +3 % kritische Trefferchance (für alles).", s.name))
                 };

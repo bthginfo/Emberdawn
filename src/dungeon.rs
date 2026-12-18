@@ -172,7 +172,7 @@ impl Affix {
             Affix::Bursting => "Sterbende Gegner bersten: tretet aus dem Kreis!",
             Affix::Quaking => "Immer wieder bebt der Boden und trifft die ganze Gruppe.",
             Affix::Volcanic => "Im Kampf bricht Feuer unter Euch aus dem Boden.",
-            Affix::Veiled => "Im Kampf treten Schemen des Schleiers aus der Dunkelheit.",
+            Affix::Veiled => "Im Kampf treten Schemen des Rußes aus der Dunkelheit.",
         }
     }
 }
@@ -484,7 +484,7 @@ fn elite_ai(
             en.enraged = true;
         }
         if let Some((_, by)) = shields.iter().find(|(c, _)| c.distance(tf.translation) < 15.0) {
-            auras.apply(crate::combat::Aura::new("elite_shield", "Schleierschild", crate::combat::AuraKind::Shield(u.max_hp * 0.15), 10.0, School::Arcane, crate::data::abilities::Glyph::Shield, true).from(*by));
+            auras.apply(crate::combat::Aura::new("elite_shield", "Rußschild", crate::combat::AuraKind::Shield(u.max_hp * 0.15), 10.0, School::Arcane, crate::data::abilities::Glyph::Shield, true).from(*by));
         }
     }
 }
@@ -545,7 +545,7 @@ fn boss_ways(
                 dmg.write(DamageMsg { src: Some(k), dst: k, amount, school: School::Fire, kind: DmgKind::Heal, crit: false, quiet: false });
             }
             vfx::aoe_burst(&mut commands, &vfxa, kp, 4.0, School::Fire, 1.3);
-            toasts.write(Toast::emote("Ein Glutling verschmilzt mit Kor und nährt ihn! Fangt sie ab!"));
+            toasts.write(Toast::emote("Ein Glutling verschmilzt mit Zunn und nährt ihn! Fangt sie ab!"));
         }
     }
     // Grauna's ward
@@ -558,7 +558,7 @@ fn boss_ways(
             auras.apply(crate::combat::Aura::new("ward", "Hexenschild", crate::combat::AuraKind::DamageTaken(0.0), 0.4, School::Shadow, crate::data::abilities::Glyph::Shield, true));
         } else {
             en.phase += 1;
-            toasts.write(Toast::emote("Die Fluchgeister sind gebannt – Graunas Schild bricht!"));
+            toasts.write(Toast::emote("Die Fluchgeister sind gebannt – Murgas Schild bricht!"));
         }
     }
     // Brak's hunt
@@ -572,7 +572,7 @@ fn boss_ways(
             let far = party.iter().filter(|p| !p.2.dead && p.1.translation.distance(tf.translation) < 45.0).max_by(|a, b| a.1.translation.distance(tf.translation).partial_cmp(&b.1.translation.distance(tf.translation)).unwrap_or(std::cmp::Ordering::Equal));
             if let Some((t, _, tu)) = far {
                 threat.taunt(t, 6.0);
-                toasts.write(Toast::emote(&format!("Brak hat {} ins Visier genommen – weicht ihm aus!", tu.name)));
+                toasts.write(Toast::emote(&format!("Dorrak hat {} ins Visier genommen – weicht ihm aus!", tu.name)));
             }
         }
     }
@@ -1465,7 +1465,7 @@ fn run_clock(
                 let e = spawn_enemy(&mut commands, &b.server, &b.pa, &mut b.meshes, En::MalvorenEcho, level, at, usize::MAX);
                 let (hp, dm) = run.diff.scale();
                 commands.entity(e).try_insert((DungeonMob { boss: None }, DungeonPiece, Scaled { hp: hp * 0.8, dmg: dm, elite: None }, crate::combat::ai::AddSpawn));
-                toasts.write(Toast::emote("Ein Schemen des Schleiers tritt aus der Dunkelheit!"));
+                toasts.write(Toast::emote("Ein Schemen des Rußes tritt aus der Dunkelheit!"));
             }
         }
     }
@@ -1714,7 +1714,9 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
             lines.push(format!("Bund mit {}: Stufe {after}", party::def(id).name));
         }
     }
-    toasts.write(Toast::banner(&format!("{} bezwungen", d.name), &lines.join(" · ")));
+    // (Emberdawn 4.1: the banner says how the run went; what it brought stands in the log, not over the fight)
+    toasts.write(Toast::banner(&format!("{} bezwungen", d.name), &lines[0]));
+    toasts.write(Toast::info(&lines[1..].join(" · ")));
     // (the first time, what the two rewards are for)
     if !c.tutorial_done.iter().any(|x| x == "marks_told") {
         c.tutorial_done.push("marks_told".into());

@@ -2,8 +2,15 @@
 
 (neuester Eintrag oben)
 
+## 5.0.0
+- Neuer Held: Lesen sich die ersten Quests in Kohlstatt (Älteste Yrle, Hauptmann Garrik) als eigene Geschichte? Passen Texte auf dem Handy in die Fenster, ohne abgeschnitten zu werden?
+- In Kohlstatt hinter ein Haus laufen und am Tor der Mahlsteingruft stehen: Verschwindet das Haus, solange es den Helden verdeckt, und kommt es ohne Flackern zurück? Auch zu zweit im geteilten Bildschirm?
+- Menü → Fertigkeiten: Ausprägungen ansehen (X/Y). Merkt man „Rückfluss“ und „Zustrom“ an der Glut, „Labsal“ am Leben?
+- Dungeon abschließen: Ist das Siegesbanner jetzt kurz, und stehen Marken und Kristalle unten links im Protokoll?
+- Alter Spielstand aus 4.0: Lädt er, stimmen Questlog und entdeckte Orte mit den neuen Namen?
+
 ## 4.0.0 (mit 3.1–3.3)
-- Neuen Helden anlegen: Startet Ihr im aschgrauen Glimmtal in Kohlstatt? Führt die dritte Quest („Der erste Abstieg“ bei Hauptmann Varn) in den ersten Minuten in die Mühlengruft, und ist sie mit Stufe 2–3 machbar?
+- Neuen Helden anlegen: Startet Ihr im aschgrauen Glimmtal in Kohlstatt? Führt die dritte Quest („Der erste Abstieg“ bei Hauptmann Garrik) in den ersten Minuten in die Mühlengruft, und ist sie mit Stufe 2–3 machbar?
 - Menü → Fertigkeiten: Punkte vergeben (A), ab Rang 3 eine Ausprägung (X/Y), alles zurücksetzen (RT). Menü → Leiste: Fertigkeiten auf Plätze legen. Fühlt sich der Wechsel aus Glut erzeugen und verbrauchen gut an, oder fehlt Glut/Essenz?
 - Beute auf dem Boden: Lesen sich die Namen über den Funden auf dem Handy? Hebt Drauftreten zuverlässig auf, auch zu zweit?
 - Feste Kamera draußen und im Dungeon: Fehlt das Drehen irgendwo (Wände, Bäume verdecken den Helden)?

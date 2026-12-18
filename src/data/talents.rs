@@ -31,6 +31,12 @@ pub enum TalentEffect {
     AbilityDamage(Ab, f32),
     /// learns a new ability
     Grants(Ab),
+    /// (Emberdawn 4.1) using this ability gives back x% of what it cost
+    Refund(Ab, f32),
+    /// (Emberdawn 4.1) using this ability brings x% more of its resource
+    Gain(Ab, f32),
+    /// (Emberdawn 4.1) using this ability heals x% of the most life there is
+    Mend(Ab, f32),
     /// special flags handled in code
     Flag(TalentFlag),
 }

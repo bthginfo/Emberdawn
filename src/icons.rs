@@ -660,6 +660,8 @@ pub fn talent_image(t: &crate::data::talents::TalentDef, locked: bool) -> Image 
         Cooldown(ab, _) => (Some(ab), Badge::Cooldown),
         CastTime(ab, _) => (Some(ab), Badge::CastTime),
         AbilityDamage(ab, _) => (Some(ab), Badge::Up(rgb(t.school.color()))),
+        Refund(ab, _) | Gain(ab, _) => (Some(ab), Badge::Regen),
+        Mend(ab, _) => (Some(ab), Badge::Health),
         SchoolDamage(school, _) => (None, Badge::Up(rgb(school.color()))),
         AllDamage(_) => (None, Badge::Up([1.0, 0.78, 0.3])),
         Crit(_) => (None, Badge::Crit),

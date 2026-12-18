@@ -403,6 +403,19 @@ pub struct Landmark {
 /// Emberdawn 3.3 gave the world its own names: Emberwake's name of each place, land and person, and the new one.
 /// Saves keep the places found by name (see `save::upgrade_world_names`).
 pub const OLD_NAMES: &[(&str, &str)] = &[
+    // (5.0: the halls' and masters' names, where a place is called after them)
+    ("Thron des Ignarok", "Thron des Glostrak"),
+    ("Schleierturm", "Rußturm"),
+    ("Goblinlager Krummzahn", "Goblinlager Scharthauer"),
+    ("Hort der Glutschwinge", "Hort der Brandschwinge"),
+    ("Sturmadlerhorst", "Blitzfederhorst"),
+    ("Wolkentempel", "Dunsttempel"),
+    ("Leere Kanzel", "Kahle Kanzel"),
+    ("Seelenbrunnen", "Totenbrunnen"),
+    ("Versunkene Hochstadt", "Gesunkene Hochstadt"),
+    ("Titanenherz", "Hünenherz"),
+    ("Dämmerturm", "Abendturm"),
+    ("Krone der Dämmerung", "Krone des Zwielichts"),
     ("Aldmere", "Ascharon"),
     ("Schleierkult", "Rußkult"),
     ("Leerenfürsten", "Aschenfürsten"),
@@ -447,11 +460,11 @@ pub const OLD_NAMES: &[(&str, &str)] = &[
     ("Perlwacht", "Flutwacht"),
     ("Gebeinwacht", "Riesenwacht"),
     ("Letztlicht", "Abendglut"),
-    ("Roderick", "Varn"),
-    ("Brunhild", "Hedda"),
+    ("Roderick", "Garrik"),
+    ("Brunhild", "Wilrun"),
     ("Wenzel", "Torben"),
-    ("Maren", "Asra"),
-    ("Helga", "Ysolde"),
+    ("Maren", "Yrle"),
+    ("Helga", "Saskia"),
     ("Tobin", "Kolja"),
 ];
 
@@ -482,14 +495,14 @@ pub const LANDMARKS: &[Landmark] = &[
     Landmark { name: "Glutspalten", pos: Vec2::new(150.0, 120.0), radius: 40.0 },
     Landmark { name: "Skorpionsenke", pos: Vec2::new(330.0, 300.0), radius: 40.0 },
     Landmark { name: "Kultlager der Asche", pos: Vec2::new(340.0, 150.0), radius: 34.0 },
-    Landmark { name: "Thron des Ignarok", pos: Vec2::new(150.0, 340.0), radius: 30.0 },
+    Landmark { name: "Thron des Glostrak", pos: Vec2::new(150.0, 340.0), radius: 30.0 },
     Landmark { name: "Weißwacht", pos: Vec2::new(215.0, -215.0), radius: 34.0 },
     Landmark { name: "Heulende Hänge", pos: Vec2::new(130.0, -130.0), radius: 40.0 },
     Landmark { name: "Yetihöhlen", pos: Vec2::new(330.0, -150.0), radius: 36.0 },
     Landmark { name: "Gefrorener See", pos: Vec2::new(300.0, -320.0), radius: 40.0 },
     Landmark { name: "Kristallpalast", pos: Vec2::new(150.0, -350.0), radius: 30.0 },
     Landmark { name: "Schwelsee", pos: Vec2::new(0.0, 0.0), radius: 95.0 },
-    Landmark { name: "Schleierturm", pos: Vec2::new(0.0, 0.0), radius: 28.0 },
+    Landmark { name: "Rußturm", pos: Vec2::new(0.0, 0.0), radius: 28.0 },
     // Sturmküste
     Landmark { name: "Brandhafen", pos: Vec2::new(-668.0, 40.0), radius: 38.0 },
     Landmark { name: "Krabbenstrand", pos: Vec2::new(-560.0, -210.0), radius: 50.0 },
@@ -510,13 +523,13 @@ pub const LANDMARKS: &[Landmark] = &[
     Landmark { name: "Funkenwacht", pos: Vec2::new(-250.0, -820.0), radius: 40.0 },
     Landmark { name: "Goldgrasebene", pos: Vec2::new(-420.0, -880.0), radius: 60.0 },
     Landmark { name: "Raptorenklamm", pos: Vec2::new(-120.0, -930.0), radius: 45.0 },
-    Landmark { name: "Goblinlager Krummzahn", pos: Vec2::new(-470.0, -760.0), radius: 40.0 },
+    Landmark { name: "Goblinlager Scharthauer", pos: Vec2::new(-470.0, -760.0), radius: 40.0 },
     Landmark { name: "Die Hünengräber", pos: Vec2::new(-300.0, -990.0), radius: 40.0 },
     // Drachenkamm
     Landmark { name: "Wurmhort", pos: Vec2::new(250.0, -800.0), radius: 40.0 },
     Landmark { name: "Aschenschlot", pos: Vec2::new(420.0, -900.0), radius: 50.0 },
     Landmark { name: "Trollbrücke", pos: Vec2::new(120.0, -900.0), radius: 40.0 },
-    Landmark { name: "Hort der Glutschwinge", pos: Vec2::new(320.0, -975.0), radius: 40.0 },
+    Landmark { name: "Hort der Brandschwinge", pos: Vec2::new(320.0, -975.0), radius: 40.0 },
     // Smaragdwildnis
     Landmark { name: "Dampfhain", pos: Vec2::new(-250.0, 810.0), radius: 40.0 },
     Landmark { name: "Froschgrund", pos: Vec2::new(-430.0, 880.0), radius: 55.0 },
@@ -530,9 +543,9 @@ pub const LANDMARKS: &[Landmark] = &[
     // Himmelsbruch
     Landmark { name: "Wolkenhorst", pos: Vec2::new(778.0, -716.0), radius: 40.0 },
     Landmark { name: "Schwebende Klippen", pos: Vec2::new(940.0, -620.0), radius: 60.0 },
-    Landmark { name: "Sturmadlerhorst", pos: Vec2::new(960.0, -560.0), radius: 36.0 },
+    Landmark { name: "Blitzfederhorst", pos: Vec2::new(960.0, -560.0), radius: 36.0 },
     Landmark { name: "Der Riss", pos: Vec2::new(866.0, -846.0), radius: 55.0 },
-    Landmark { name: "Wolkentempel", pos: Vec2::new(940.0, -960.0), radius: 40.0 },
+    Landmark { name: "Dunsttempel", pos: Vec2::new(940.0, -960.0), radius: 40.0 },
     Landmark { name: "Federsteppe", pos: Vec2::new(700.0, -900.0), radius: 50.0 },
     // Urzeitkessel
     Landmark { name: "Kesselwacht", pos: Vec2::new(778.0, 712.0), radius: 40.0 },
@@ -555,19 +568,19 @@ pub const LANDMARKS: &[Landmark] = &[
     // Astralweite
     Landmark { name: "Sternensteg", pos: Vec2::new(905.0, 20.0), radius: 50.0 },
     Landmark { name: "Nebelwirbel", pos: Vec2::new(868.0, -170.0), radius: 40.0 },
-    Landmark { name: "Leere Kanzel", pos: Vec2::new(1000.0, -120.0), radius: 38.0 },
+    Landmark { name: "Kahle Kanzel", pos: Vec2::new(1000.0, -120.0), radius: 38.0 },
     Landmark { name: "Sternensturz", pos: Vec2::new(880.0, -330.0), radius: 42.0 },
     Landmark { name: "Thron des Aschenfürsten", pos: Vec2::new(995.0, -290.0), radius: 46.0 },
     Landmark { name: "Zeitenbruch", pos: Vec2::new(850.0, 200.0), radius: 42.0 },
     Landmark { name: "Spiegelgarten", pos: Vec2::new(992.0, 165.0), radius: 44.0 },
-    Landmark { name: "Seelenbrunnen", pos: Vec2::new(915.0, 330.0), radius: 46.0 },
+    Landmark { name: "Totenbrunnen", pos: Vec2::new(915.0, 330.0), radius: 46.0 },
     Landmark { name: "Kometenklippe", pos: Vec2::new(1018.0, 30.0), radius: 30.0 },
     // Gezeitengrund
     Landmark { name: "Flutwacht", pos: Vec2::new(-878.0, -58.0), radius: 40.0 },
     Landmark { name: "Der Seufzerdamm", pos: Vec2::new(-770.0, -146.0), radius: 34.0 },
     Landmark { name: "Korallengärten", pos: Vec2::new(-975.0, -120.0), radius: 45.0 },
     Landmark { name: "Wrackfriedhof", pos: Vec2::new(-845.0, 55.0), radius: 42.0 },
-    Landmark { name: "Versunkene Hochstadt", pos: Vec2::new(-995.0, 100.0), radius: 40.0 },
+    Landmark { name: "Gesunkene Hochstadt", pos: Vec2::new(-995.0, 100.0), radius: 40.0 },
     Landmark { name: "Tanggrund", pos: Vec2::new(-930.0, 110.0), radius: 40.0 },
     Landmark { name: "Gezeitenthron", pos: Vec2::new(-1028.0, -70.0), radius: 30.0 },
     // Titanengrab
@@ -576,15 +589,15 @@ pub const LANDMARKS: &[Landmark] = &[
     Landmark { name: "Mammutsenke", pos: Vec2::new(-850.0, -360.0), radius: 45.0 },
     Landmark { name: "Feld der Gefallenen", pos: Vec2::new(-965.0, -235.0), radius: 42.0 },
     Landmark { name: "Schädelberg", pos: Vec2::new(-1012.0, -340.0), radius: 42.0 },
-    Landmark { name: "Titanenherz", pos: Vec2::new(-975.0, -398.0), radius: 30.0 },
+    Landmark { name: "Hünenherz", pos: Vec2::new(-975.0, -398.0), radius: 30.0 },
     // Dämmerreich
     Landmark { name: "Abendglut", pos: Vec2::new(-895.0, 272.0), radius: 40.0 },
     Landmark { name: "Silberhain", pos: Vec2::new(-955.0, 200.0), radius: 45.0 },
     Landmark { name: "Glimmergrund", pos: Vec2::new(-845.0, 350.0), radius: 40.0 },
     Landmark { name: "Netzklamm", pos: Vec2::new(-1000.0, 290.0), radius: 38.0 },
     Landmark { name: "Mondsee", pos: Vec2::new(-925.0, 352.0), radius: 36.0 },
-    Landmark { name: "Dämmerturm", pos: Vec2::new(-1012.0, 180.0), radius: 32.0 },
-    Landmark { name: "Krone der Dämmerung", pos: Vec2::new(-1005.0, 345.0), radius: 30.0 },
+    Landmark { name: "Abendturm", pos: Vec2::new(-1012.0, 180.0), radius: 32.0 },
+    Landmark { name: "Krone des Zwielichts", pos: Vec2::new(-1005.0, 345.0), radius: 30.0 },
 ];
 
 /// Spirit healers in the wilderness (resurrection points besides the hub graveyards).

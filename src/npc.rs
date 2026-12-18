@@ -657,7 +657,7 @@ fn bridge_block(character: Res<Character>, mut q: Query<&mut Transform, With<Pla
         tf.translation.z = bz + 0.2;
         if *cd <= 0.0 {
             *cd = 3.0;
-            toasts.write(Toast::error("Eine Barriere aus Schleiermagie versperrt die Brücke."));
+            toasts.write(Toast::error("Eine Barriere aus Rußmagie versperrt die Brücke."));
         }
     }
 }

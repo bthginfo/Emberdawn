@@ -705,12 +705,12 @@ pub static ABILITIES: &[AbilityDef] = &[
     AbilityDef { cost: 30.0, cooldown: 60.0, coef: 0.5, radius: 6.0, duration: 4.0, target: TargetMode::AroundSelf, ..ab(Ab::UnleashedStorm, "Entfesselter Sturm", Class::Warrior, 30, School::Physical, Glyph::Tornado,
         "Sturmbrecher. Ihr werdet zum Wirbelsturm: 4 Sek. lang trefft Ihr jede halbe Sekunde alle Gegner im Umkreis von 6 m für {dmg} Schaden und zieht sie zu Euch heran; so lange bewegt Ihr Euch 30 % schneller.") },
     // Magier · Astralweber
-    AbilityDef { cost: 8.0, cast: 1.5, range: SPELL_RANGE, coef: 1.4, radius: 8.0, ..ab(Ab::VoidBolt, "Leerenblitz", Class::Mage, 30, School::Shadow, Glyph::Void,
-        "Astralweber. Ein Blitz aus der Leere: {dmg} Schattenschaden; dann springt er auf einen weiteren Gegner im Umkreis von 8 m über und trifft ihn mit halber Wucht.") },
+    AbilityDef { cost: 8.0, cast: 1.5, range: SPELL_RANGE, coef: 1.4, radius: 8.0, ..ab(Ab::VoidBolt, "Aschenblitz", Class::Mage, 30, School::Shadow, Glyph::Void,
+        "Astralweber. Ein Blitz aus der Tiefe: {dmg} Schattenschaden; dann springt er auf einen weiteren Gegner im Umkreis von 8 m über und trifft ihn mit halber Wucht.") },
     AbilityDef { cost: 12.0, cooldown: 20.0, range: SPELL_RANGE, coef: 0.8, radius: 8.0, duration: 8.0, target: TargetMode::Ground, ..ab(Ab::AstralWeb, "Astralnetz", Class::Mage, 30, School::Arcane, Glyph::Weave,
         "Astralweber. Fäden aus Sternenlicht verweben alle Gegner im Umkreis von 8 m um den Zielort 8 Sek. lang: {dmg} Arkanschaden, sie sind um 30 % verlangsamt, und 30 % allen Schadens, den einer von ihnen durch Euch erleidet, erleiden auch die anderen.") },
     AbilityDef { cooldown: 90.0, gcd: false, duration: 12.0, target: TargetMode::Caster, ..ab(Ab::AstralAscension, "Astrale Entrückung", Class::Mage, 30, School::Shadow, Glyph::Ascend,
-        "Astralweber. Ihr tretet halb aus dieser Welt: 12 Sek. lang +20 % Tempo, und jeder Eurer Zauber, der ein Ziel trifft, schickt ein Echo aus der Leere hinterher, das es 1 Sek. später noch einmal mit 30 % der Wucht trifft.") },
+        "Astralweber. Ihr tretet halb aus dieser Welt: 12 Sek. lang +20 % Tempo, und jeder Eurer Zauber, der ein Ziel trifft, schickt ein Echo aus der Tiefe hinterher, das es 1 Sek. später noch einmal mit 30 % der Wucht trifft.") },
     // Waldläufer · Fallensteller
     AbilityDef { cost: 15.0, cooldown: 8.0, range: SPELL_RANGE, coef: 1.2, coef2: 0.8, radius: 3.0, duration: 6.0, target: TargetMode::Ground, ..ab(Ab::SpikeTrap, "Stachelfalle", Class::Ranger, 30, School::Physical, Glyph::Caltrop,
         "Fallensteller. Werft eine Stachelfalle an den Zielort; tritt ein Gegner hinein, schnappt sie zu: {dmg} Schaden an allen Gegnern im Umkreis von 3 m, die 6 Sek. lang für {dot} bluten. Bis zu drei Fallen liegen eine halbe Minute lang bereit.") },
@@ -793,7 +793,7 @@ pub static ABILITIES: &[AbilityDef] = &[
     // Schamane · Vulkanrufer
     AbilityDef { cost: 9.0, cooldown: 10.0, range: SPELL_RANGE, coef: 1.9, coef2: 1.5, radius: 4.0, duration: 5.0, target: TargetMode::Ground, ..ab(Ab::LavaGeyser, "Lavageysir", Class::Shaman, 40, School::Fire, Glyph::Boil,
         "Vulkanrufer. Sofort: Lava bricht am Zielort aus dem Boden: {dmg} Feuerschaden an allen Gegnern im Umkreis von 4 m, und 5 Sek. lang bleibt sie glühend liegen: {dot} Feuerschaden über die Zeit an jedem darin.") },
-    AbilityDef { cost: 13.0, cooldown: 25.0, range: SPELL_RANGE, coef: 1.5, coef2: 1.8, radius: 6.0, duration: 6.0, target: TargetMode::Ground, ..ab(Ab::PyreCrown, "Glutkrone", Class::Shaman, 40, School::Fire, Glyph::Crown,
+    AbilityDef { cost: 13.0, cooldown: 25.0, range: SPELL_RANGE, coef: 1.5, coef2: 1.8, radius: 6.0, duration: 6.0, target: TargetMode::Ground, ..ab(Ab::PyreCrown, "Schlackenkranz", Class::Shaman, 40, School::Fire, Glyph::Crown,
         "Vulkanrufer. Sofort: ein Kranz aus glühendem Gestein bricht um den Zielort auf: {dmg} Feuerschaden an allen Gegnern im Umkreis von 6 m, und jeder brennt: {dot} Feuerschaden über 6 Sek.") },
     AbilityDef { cost: 20.0, cooldown: 60.0, range: SPELL_RANGE, coef: 4.0, radius: 8.0, duration: 1.5, target: TargetMode::Ground, ..ab(Ab::CinderFall, "Aschefall", Class::Shaman, 40, School::Fire, Glyph::Meteor,
         "Vulkanrufer. Ein Stein aus Asche und Feuer stürzt vom Himmel und schlägt nach einem Atemzug am Zielort ein: {dmg} Feuerschaden an allen Gegnern im Umkreis von 8 m, die 1,5 Sek. lang betäubt sind.") },
@@ -812,12 +812,12 @@ pub static ABILITIES: &[AbilityDef] = &[
     AbilityDef { cost: 22.0, cooldown: 75.0, coef: 1.0, radius: 15.0, duration: 10.0, target: TargetMode::Caster, ..ab(Ab::StormFront, "Unwetter", Class::Druid, 40, School::Nature, Glyph::Cloud,
         "Wetterwächter. Ein Gewitter bricht über Euch los und zieht 10 Sek. lang mit Euch: fast jede Sekunde fährt ein Blitz in einen Gegner im Umkreis von 15 m, je {dmg} Naturschaden an allen nahe seinem Einschlag.") },
     // Totenbeschwörer · Leerenrufer
-    AbilityDef { cost: 8.0, cooldown: 8.0, coef: 1.9, radius: 22.0, duration: 3.0, target: TargetMode::Caster, ..ab(Ab::Rift, "Leerenriss", Class::Necromancer, 40, School::Shadow, Glyph::Void,
-        "Leerenrufer. Sofort: die Welt reißt 22 m weit vor Euch auf, auf Euer Ziel zu: {dmg} Schattenschaden an jedem Gegner auf dem Riss, der 3 Sek. lang um 30 % verlangsamt ist.") },
+    AbilityDef { cost: 8.0, cooldown: 8.0, coef: 1.9, radius: 22.0, duration: 3.0, target: TargetMode::Caster, ..ab(Ab::Rift, "Aschenriss", Class::Necromancer, 40, School::Shadow, Glyph::Void,
+        "Tiefenrufer. Sofort: die Welt reißt 22 m weit vor Euch auf, auf Euer Ziel zu: {dmg} Schattenschaden an jedem Gegner auf dem Riss, der 3 Sek. lang um 30 % verlangsamt ist.") },
     AbilityDef { cost: 15.0, cooldown: 40.0, range: SPELL_RANGE, coef: 0.35, coef2: 2.0, radius: 9.0, duration: 4.0, target: TargetMode::Ground, ..ab(Ab::Singularity, "Singularität", Class::Necromancer, 40, School::Shadow, Glyph::Vortex,
-        "Leerenrufer. Sofort: ein Punkt der Leere öffnet sich am Zielort und reißt 4 Sek. lang alle Gegner im Umkreis von 9 m zu sich, jede Sekunde {dmg} Schattenschaden; dann fällt er in sich zusammen: {dot} Schattenschaden an allen bei ihm.") },
+        "Tiefenrufer. Sofort: ein Punkt der Tiefe öffnet sich am Zielort und reißt 4 Sek. lang alle Gegner im Umkreis von 9 m zu sich, jede Sekunde {dmg} Schattenschaden; dann fällt er in sich zusammen: {dot} Schattenschaden an allen bei ihm.") },
     AbilityDef { cost: 18.0, cooldown: 45.0, range: SPELL_RANGE, coef: 1.0, coef2: 3.0, radius: 6.0, duration: 10.0, ..ab(Ab::BlackFlame, "Schwarze Flamme", Class::Necromancer, 40, School::Shadow, Glyph::Flame,
-        "Leerenrufer. Sofort: schwarzes Feuer bricht aus dem Ziel und frisst sich durch alle Gegner im Umkreis von 6 m: {dmg} Schattenschaden, und jeder brennt: {dot} Schattenschaden über 10 Sek.") },
+        "Tiefenrufer. Sofort: schwarzes Feuer bricht aus dem Ziel und frisst sich durch alle Gegner im Umkreis von 6 m: {dmg} Schattenschaden, und jeder brennt: {dot} Schattenschaden über 10 Sek.") },
     // Totenbeschwörer · Säurebeschwörer
     AbilityDef { cost: 9.0, cooldown: 8.0, range: SPELL_RANGE, coef: 1.5, coef2: 1.2, radius: 5.0, duration: 6.0, target: TargetMode::Ground, ..ab(Ab::ToxicBloom, "Giftblüte", Class::Necromancer, 40, School::Nature, Glyph::Flower,
         "Säurebeschwörer. Sofort: eine Blüte aus Gift platzt am Zielort auf: {dmg} Naturschaden an allen Gegnern im Umkreis von 5 m, und jeder ist vergiftet: {dot} Naturschaden über 6 Sek.") },

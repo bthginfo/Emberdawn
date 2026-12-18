@@ -499,7 +499,7 @@ impl Plugin for WorldPlugin {
             .add_systems(Update, poll_terrain_task)
             .add_systems(OnEnter(AppState::Loading), (vista::despawn_vista, spawn_world).chain())
             .add_plugins(vista::VistaPlugin)
-            .add_systems(Update, (sky_follow, crypt_sky, towns::flicker, add_pushers, towns::stream_towns, stream_trees, towns::find_gate_leaves, towns::swing_gates).run_if(in_state(AppState::Playing)));
+            .add_systems(Update, (sky_follow, crypt_sky, towns::flicker, add_pushers, towns::stream_towns, stream_trees, towns::find_gate_leaves, towns::swing_gates, props::mark_houses, props::hide_houses).run_if(in_state(AppState::Playing)));
     }
 }
 

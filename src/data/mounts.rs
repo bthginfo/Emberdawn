@@ -81,7 +81,7 @@ pub const MOUNTS: &[MountDef] = &[
         tint: None, glow: None, skin: 1, school: School::Fire, stride: 12.0,
     },
     MountDef {
-        id: "glutdrache", name: "Jungdrache", desc: "Ein Drache aus Glutschwinges Brut, noch zu jung zum Fliegen und schon schneller als alles, was läuft.",
+        id: "glutdrache", name: "Jungdrache", desc: "Ein Drache aus Brandschwinges Brut, noch zu jung zum Fliegen und schon schneller als alles, was läuft.",
         model: CharModel::Dragon, scale: 0.95, seat: Vec3::new(0.0, 1.3, 0.1), speed: 2.4, call: 1.8, price: 250 * G, level: 40,
         tint: Some([0.62, 0.2, 0.14]), glow: None, skin: 0, school: School::Fire, stride: 13.0,
     },

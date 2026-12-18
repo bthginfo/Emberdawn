@@ -887,9 +887,14 @@ fn cast_for<F: QueryFilter>(
     } else {
         let ok = execute(ab, pe, ptf, &mut unit, stats, &character, tgt, ground, &others, &mut auras, &mut fx, &mut mv, &mut anim, &pets, &proc_assets, &server);
         if ok {
-            unit.res -= cost;
+            // (Emberdawn 4.1: a skill's enhancement may give back cost, bring more, or mend)
+            let extra = stats.ab_use.iter().filter(|(a, _)| *a == ab).fold([0.0f32; 3], |s, (_, v)| [s[0] + v[0], s[1] + v[1], s[2] + v[2]]);
+            unit.res -= cost * (1.0 - extra[0]).max(0.0);
             unit.res = unit.res.max(0.0);
-            gain_resource(&mut unit, d.gain, stats);
+            gain_resource(&mut unit, d.gain * (1.0 + extra[1]), stats);
+            if extra[2] > 0.0 && !unit.dead {
+                unit.hp = (unit.hp + unit.max_hp * extra[2]).min(unit.max_hp);
+            }
             if start_cooldown(&mut caster, &character, ab, &mut fx.rng) {
                 echo_shown(&mut fx, ptf.translation);
             }

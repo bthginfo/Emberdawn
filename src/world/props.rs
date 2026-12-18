@@ -84,6 +84,21 @@ impl Crowns {
         let k = ((c.x / Self::CELL).floor() as i32, (c.y / Self::CELL).floor() as i32);
         self.cells.entry(k).or_default().push((c, r, bottom, leaves));
     }
+    /// (Emberdawn 4.1) The solid thing standing at this spot, if any: its circle's radius and where it begins.
+    pub fn solid_at(&self, at: Vec2) -> Option<(f32, f32)> {
+        let k = ((at.x / Self::CELL).floor() as i32, (at.y / Self::CELL).floor() as i32);
+        self.cells.get(&k)?.iter().find(|(c, _, _, leaves)| !leaves && c.distance(at) < 0.3).map(|(_, r, b, _)| (*r, *b))
+    }
+    /// (Emberdawn 4.1) A house that is drawn away while it stands between the eye and a hero (see `hide_houses`):
+    /// the camera no longer stops before it.
+    pub fn open_up(&mut self, at: Vec2) {
+        let k = ((at.x / Self::CELL).floor() as i32, (at.y / Self::CELL).floor() as i32);
+        if let Some(v) = self.cells.get_mut(&k) {
+            for e in v.iter_mut().filter(|e| !e.3 && e.0.distance(at) < 0.3) {
+                e.3 = true;
+            }
+        }
+    }
     /// Whether this point is inside something solid (crowns of leaves do not count).
     pub fn hit(&self, p: Vec3) -> bool {
         let kx = (p.x / Self::CELL).floor() as i32;
@@ -1467,4 +1482,132 @@ pub fn generate(terrain: &Terrain, colliders: &mut Colliders, density: f32) -> (
         }
     }
     (out, trees)
+}
+
+// ------------------------------------------------------------------------------------------------ houses in the way
+
+/// (Emberdawn 4.1) A house or tower that is drawn away while it stands between a camera and its hero: the camera is
+/// fixed, so nobody can turn it to look round a roof.
+#[derive(Component)]
+pub struct Hides {
+    pub center: Vec2,
+    pub radius: f32,
+    pub bottom: f32,
+    pub top: f32,
+}
+
+/// A model that was looked at and is no house.
+#[derive(Component)]
+pub struct NoHouse;
+
+/// Each house's model, once it stands where it belongs, learns the room it takes up (from the circle the camera used
+/// to stop before, or from its size). Those of a dungeon's gate hang on the gate, so it is where they are in the
+/// world that counts.
+pub fn mark_houses(
+    mut commands: Commands,
+    new: Query<(Entity, &GlobalTransform, &bevy::world_serialization::WorldAssetRoot), (With<super::towns::WorldModel>, Without<Hides>, Without<NoHouse>)>,
+    crowns: Option<ResMut<Crowns>>,
+) {
+    let Some(mut crowns) = crowns else { return };
+    for (e, gt, root) in &new {
+        let Some(path) = root.0.path().map(|p| p.to_string()) else { continue };
+        // (how wide and how tall, in the model's own units: a house, a tower, the mausoleum over a crypt's gate)
+        let dims = if path.contains("grave/crypt.gltf") {
+            Some((5.3, 8.2))
+        } else if !path.contains("building_") || ["well", "scaffolding", "stage", "grain", "destroyed"].iter().any(|w| path.contains(w)) {
+            None
+        } else if path.contains("tower") || path.contains("castle") || path.contains("windmill") {
+            Some((0.6, 2.2))
+        } else {
+            Some((0.6, 1.2))
+        };
+        let Some((wide, tall)) = dims else {
+            commands.entity(e).try_insert(NoHouse);
+            continue;
+        };
+        let (scale, _, pos) = gt.to_scale_rotation_translation();
+        // (not yet put in its place this frame)
+        if pos.length() < 0.01 {
+            continue;
+        }
+        let at = Vec2::new(pos.x, pos.z);
+        let s = scale.y;
+        let radius = crowns.solid_at(at).map(|(r, _)| r).unwrap_or(s * wide);
+        crowns.open_up(at);
+        commands.entity(e).try_insert(Hides { center: at, radius, bottom: pos.y + 1.6, top: pos.y + s * tall });
+    }
+}
+
+/// Whether the line from a hero's chest to the eye passes through this house.
+pub fn blocks_sight(h: &Hides, hero: Vec3, eye: Vec3) -> bool {
+    let to = eye - hero;
+    let len = to.length();
+    if len < 1.0 {
+        return false;
+    }
+    let dir = to / len;
+    let mut d = 0.6;
+    while d < len {
+        let p = hero + dir * d;
+        if p.y > h.bottom && p.y < h.top && Vec2::new(p.x, p.z).distance(h.center) < h.radius {
+            return true;
+        }
+        d += 0.4;
+    }
+    false
+}
+
+/// Houses between a camera and the hero it follows are not drawn (and come back when the way is clear).
+pub fn hide_houses(
+    mut houses: Query<(&Hides, &mut Visibility)>,
+    cams: Query<&GlobalTransform, Or<(With<crate::player::GameCamera>, With<crate::player::PartnerCamera>)>>,
+    heroes: Query<&GlobalTransform, Or<(With<crate::combat::Player>, With<crate::combat::PlayerTwo>)>>,
+) {
+    // (each camera with the hero it looks at: the one nearest to its line of sight)
+    let mut lines: Vec<(Vec3, Vec3)> = Vec::new();
+    for cam in &cams {
+        let eye = cam.translation();
+        let fwd = cam.forward().as_vec3();
+        let best = heroes.iter().map(|h| h.translation() + Vec3::Y * 1.0).min_by(|a, b| {
+            let da = (*a - eye).cross(fwd).length();
+            let db = (*b - eye).cross(fwd).length();
+            da.total_cmp(&db)
+        });
+        if let Some(h) = best {
+            if (h - eye).cross(fwd).length() < 4.0 {
+                lines.push((h, eye));
+            }
+        }
+    }
+    if std::env::var("EMBERDAWN_HIDE_DEBUG").is_ok() {
+        let n = houses.iter().count();
+        let close: Vec<String> = houses.iter().filter(|(h, _)| lines.iter().any(|(hero, _)| Vec2::new(hero.x, hero.z).distance(h.center) < 25.0)).map(|(h, v)| format!("c={:.0},{:.0} r={:.1} b={:.1} t={:.1} {:?}", h.center.x, h.center.y, h.radius, h.bottom, h.top, *v)).collect();
+        bevy::log::info!("HIDE houses {n} lines {:?} close {:?}", lines, close);
+    }
+    for (h, mut vis) in &mut houses {
+        let near = lines.iter().any(|(hero, _)| Vec2::new(hero.x, hero.z).distance(h.center) < 60.0);
+        let hide = near && lines.iter().any(|(hero, eye)| blocks_sight(h, *hero, *eye));
+        let want = if hide { Visibility::Hidden } else { Visibility::Inherited };
+        if *vis != want {
+            *vis = want;
+        }
+    }
+}
+
+#[cfg(test)]
+mod hide_tests {
+    use super::*;
+
+    /// A house behind which the hero stands (seen from the fixed camera) is in the way; one beside them is not.
+    #[test]
+    fn a_house_before_the_hero_is_in_the_way() {
+        let hero = Vec3::new(0.0, 1.0, 0.0);
+        let eye = hero + Vec3::new(8.0, 14.0, 8.0);
+        let before = Hides { center: Vec2::new(3.0, 3.0), radius: 3.0, bottom: 1.6, top: 9.0 };
+        let beside = Hides { center: Vec2::new(-6.0, 5.0), radius: 3.0, bottom: 1.6, top: 9.0 };
+        let behind = Hides { center: Vec2::new(-4.0, -4.0), radius: 3.0, bottom: 1.6, top: 9.0 };
+        assert!(blocks_sight(&before, hero, eye));
+        assert!(!blocks_sight(&beside, hero, eye));
+        assert!(!blocks_sight(&behind, hero, eye));
+    }
 }

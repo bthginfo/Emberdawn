@@ -1660,6 +1660,7 @@ mod tests {
                     TalentEffect::CastTime(ab, _) => effective_cast(&c, ab, &s1) < effective_cast(&base, ab, &s0),
                     TalentEffect::AbilityDamage(ab, _) => base_amount(ab, &s1, class) > base_amount(ab, &s0, class),
                     TalentEffect::Grants(ab) => c.knows(ab) && !base.knows(ab),
+                    TalentEffect::Refund(..) | TalentEffect::Gain(..) | TalentEffect::Mend(..) => s1.ab_use.len() > s0.ab_use.len(),
                     TalentEffect::Flag(f) => talent_flag(&c, f) && !talent_flag(&base, f) && src.matches(&format!("TalentFlag::{f:?}")).count() >= 1,
                 };
                 assert!(changed, "{} ({:?}): learning it changes nothing", t.id, t.effect);

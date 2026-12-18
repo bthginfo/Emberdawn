@@ -1957,9 +1957,9 @@ fn spawn_victory(mut commands: Commands, ga: Res<GameAssets>, controls: Res<Cont
             // (Malvoren's fall; and at the very end, the scattered sparks brought home)
             let last = c.quest_done(crate::data::quests::Q::Glutschwinge);
             let (title, body) = if last {
-                ("Die verstreuten Funken", "Glutschwinge ist gefallen. Aus ihr und aus Euch stiegen die Funken auf, die der Schleier geraubt hatte, und zogen heim zum Schwelsee, zur Weltenglut. Über der Steppe, der Wildnis, der Wüste und dem Kamm wurde es in dieser Nacht hell, und niemand in Ascharon fürchtete das Dunkel.\n\nDie Glut ist ganz. Und Ihr habt sie heimgebracht.")
+                ("Der Himmel reißt", "Brandschwinge ist gefallen. Alle Funken, die der Kult ihr zugetragen hatte, stiegen in einer Säule bis in die Wolken, und im Osten ging der Himmel auf wie eine Naht. Sie war nur der Ofen. Die Glut hat einen Weg nach außen gefunden.\n\nJenseits des Risses hängen die Splitterlande über dem Meer. Dort baut der Aschenfürst seinen Leib.")
             } else {
-                ("Die Glut brennt wieder", "Malvoren ist gefallen. Die drei Splitter verschmolzen zur Glutkrone, und ihr Licht flutete über den Schwelsee, über Wälder und Gipfel. In Kohlstatt läuten die Glocken, in Schlackenfeste dröhnen die Essen, und in Weißwacht taut das Eis.\n\nDoch in derselben Nacht zogen Funken nach Norden, über die Landenge hinaus, und kehrten nicht heim. Die Glutwächterin am Schwelsee wird Euch mehr sagen.")
+                ("Der Rußturm fällt", "Tharvold ist gefallen. Die drei Splitter sitzen im Urfunken-Gefäß, und über dem Schwelsee hebt sich der Rauch. In Kohlstatt läuten die Glocken, in Schlackenfeste dröhnen die Essen, in Weißwacht knackt das Eis.\n\nDoch aus dem Riss hat etwas geantwortet: Tharvold war nur die Hand des Aschenfürsten. Und aus dem Turm stoben Funken nach Norden, über die Landenge. Die Glutwächterin am Schwelsee weiß mehr.")
             };
             p.spawn((text(&ga, title, FontKind::Title, 52.0, EMBER), TextShadow { offset: Vec2::new(2.0, 2.0), color: Color::BLACK }));
             p.spawn(text(&ga, body, FontKind::Body, 21.0, PARCH));

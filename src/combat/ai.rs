@@ -91,7 +91,7 @@ impl BigCast {
             BigCast::SoulChains => "Seelenfessel",
             BigCast::ThroneCall => "Ruf des Throns",
             BigCast::CurseWave => "Fluchwelle",
-            BigCast::VeilSong => "Lied des Schleiers",
+            BigCast::VeilSong => "Lied des Rußes",
             BigCast::Venom => "Giftwelle",
             BigCast::Roar => "Schreckensgebrüll",
             BigCast::Mend => "Heilende Kraft",
@@ -1036,7 +1036,7 @@ fn boss_script(
         En::Morthos => {
             if en.special_cd <= 0.0 {
                 en.special_cd = 11.0;
-                say(toasts, "Der Schleier verschlingt euch!");
+                say(toasts, "Der Ruß verschlingt euch!");
                 for _ in 0..3 {
                     let off = rng.in_circle(7.0);
                     tele(commands, tp + Vec3::new(off.x, 0.0, off.y), Shape::Circle, 3.5, 2.0, hit * 0.9, School::Shadow, 3);
@@ -1102,7 +1102,7 @@ fn boss_script(
             if en.phase == 1 && hp < 0.3 {
                 en.phase = 2;
                 en.enraged = true;
-                say(toasts, "Die Glut gehört dem Schleier!");
+                say(toasts, "Die Glut gehört dem Ruß!");
             }
             if en.phase == 2 && en.special2_cd <= 0.0 {
                 en.special2_cd = 10.0;
@@ -1292,21 +1292,21 @@ fn boss_script(
             }
             if en.special2_cd <= 0.0 {
                 en.special2_cd = 13.0;
-                say(toasts, "Der Boden gehört dem Schleier!");
+                say(toasts, "Der Boden gehört dem Ruß!");
                 tele(commands, pos, Shape::Cone(fdir, 0.22), 20.0, 1.5, hit * 2.6, School::Shadow, 1);
                 anim.trigger(Anim::Attack2H);
                 sfx.write(Sfx::at("telegraph", pos));
             }
             if en.phase == 0 && hp < 0.5 {
                 en.phase = 1;
-                say(toasts, "Schleier, schütze deinen Fürsten!");
+                say(toasts, "Ruß, schütze deinen Fürsten!");
                 adds.push((En::VeilKnight, lvl.saturating_sub(1), pos + Vec3::new(5.0, 0.0, 0.0)));
                 adds.push((En::VeilCaster, lvl.saturating_sub(1), pos + Vec3::new(-5.0, 0.0, 0.0)));
             }
             if en.phase == 1 && hp < 0.25 {
                 en.phase = 2;
                 say(toasts, "Ihr werdet im Schatten vergehen!");
-                toasts.write(Toast::emote("Vael sammelt die Schatten um sich – lauft!"));
+                toasts.write(Toast::emote("Sevrik sammelt die Schatten um sich – lauft!"));
                 tele(commands, pos, Shape::Circle, 13.0, 3.2, hit * 3.0, School::Shadow, 1);
                 shake.trauma = (shake.trauma + 0.35).min(1.0);
             }
@@ -1350,7 +1350,7 @@ fn boss_script(
             }
             if en.special2_cd <= 0.0 {
                 en.special2_cd = 15.0;
-                toasts.write(Toast::emote("Nerissa ruft die Tiefe herbei – nur dicht bei ihr ist man sicher!"));
+                toasts.write(Toast::emote("Ondara ruft die Tiefe herbei – nur dicht bei ihr ist man sicher!"));
                 tele(commands, pos, Shape::Ring(4.0), 17.0, 2.6, hit * 2.0, School::Frost, 1);
             }
             if en.phase == 0 && hp < 0.5 {
@@ -1385,7 +1385,7 @@ fn boss_script(
             }
             if !en.enraged && hp < 0.2 {
                 en.enraged = true;
-                toasts.write(Toast::emote("Morvath tobt wie die Brandung!"));
+                toasts.write(Toast::emote("Ulmgar tobt wie die Brandung!"));
             }
         }
         // ---------------------------------------------------------------- Die Glutschmiede
@@ -1422,7 +1422,7 @@ fn boss_script(
             // a nova of fire to run from; meteors; the glowlings it calls back to itself
             if en.special_cd <= 0.0 {
                 en.special_cd = 12.0;
-                toasts.write(Toast::emote("Kor sammelt Glut um sich – weg von ihm!"));
+                toasts.write(Toast::emote("Zunn sammelt Glut um sich – weg von ihm!"));
                 tele(commands, pos, Shape::Circle, 10.0, 2.6, hit * 2.6, School::Fire, 1);
                 shake.trauma = (shake.trauma + 0.2).min(1.0);
             }
@@ -1438,7 +1438,7 @@ fn boss_script(
             if (en.phase == 0 && hp < 0.7) || (en.phase == 1 && hp < 0.4) || (en.phase == 2 && hp < 0.15) {
                 en.phase += 1;
                 // (glowlings out of the walls, making for Kor to feed him: they must be caught on the way)
-                toasts.write(Toast::emote("Glutlinge strömen zu Kor – haltet sie auf, bevor sie ihn erreichen!"));
+                toasts.write(Toast::emote("Glutlinge strömen zu Zunn – haltet sie auf, bevor sie ihn erreichen!"));
                 for i in 0..4 {
                     let a = i as f32 / 4.0 * std::f32::consts::TAU + rng.f();
                     adds.push((En::Glutling, lvl.saturating_sub(2).max(1), pos + Vec3::new(a.cos() * 19.0, 0.0, a.sin() * 19.0)));
@@ -1462,7 +1462,7 @@ fn boss_script(
                 en.special2_cd = if en.phase >= 1 { 18.0 } else { 12.0 };
                 if en.phase >= 1 {
                     say(toasts, "BRENNT, IHR FUNKEN!");
-                    toasts.write(Toast::emote("Feuersturm! Nur in Ignivars Nähe ist es sicher!"));
+                    toasts.write(Toast::emote("Feuersturm! Nur in Lohvars Nähe ist es sicher!"));
                     tele(commands, pos, Shape::Ring(5.0), 24.0, 3.0, hit * 3.0, School::Fire, 1);
                     shake.trauma = (shake.trauma + 0.35).min(1.0);
                 } else {
@@ -1481,7 +1481,7 @@ fn boss_script(
             begin_big(en, anim, toasts, unit, BigCast::Quake, 22.0);
             if en.special2_cd <= 0.0 {
                 en.special2_cd = 12.0;
-                say(toasts, "Hrimgar wirft! Hrimgar trifft!");
+                say(toasts, "Bjargul wirft! Bjargul trifft!");
                 for _ in 0..3 {
                     let off = rng.in_circle(5.0);
                     tele(commands, tp + Vec3::new(off.x, 0.0, off.y), Shape::Circle, 3.5, 1.8, hit * 1.7, School::Frost, 1);
@@ -1499,7 +1499,7 @@ fn boss_script(
             }
             if !en.enraged && hp < 0.3 {
                 en.enraged = true;
-                toasts.write(Toast::emote("Hrimgar gerät in Raserei!"));
+                toasts.write(Toast::emote("Bjargul gerät in Raserei!"));
                 shake.add(0.4);
             }
         }
@@ -1514,7 +1514,7 @@ fn boss_script(
             }
             if en.special2_cd <= 0.0 {
                 en.special2_cd = 15.0;
-                toasts.write(Toast::emote("Ylva webt einen Seelensturm – lauft von ihr weg!"));
+                toasts.write(Toast::emote("Eirunn webt einen Seelensturm – lauft von ihr weg!"));
                 tele(commands, pos, Shape::Circle, 12.0, 2.6, hit * 2.2, School::Frost, 1);
             }
             if (en.phase == 0 && hp < 0.66) || (en.phase == 1 && hp < 0.33) {
@@ -1570,7 +1570,7 @@ fn boss_script(
                 let n = if en.phase == 0 { 2 } else { 3 };
                 en.phase += 1;
                 say(toasts, "Geister des Moors, schützt eure Herrin!");
-                toasts.write(Toast::emote("Grauna ist unverwundbar, solange ihre Fluchgeister leben – zerstört sie!"));
+                toasts.write(Toast::emote("Murga ist unverwundbar, solange ihre Fluchgeister leben – zerstört sie!"));
                 for i in 0..n {
                     let a = i as f32 / n as f32 * std::f32::consts::TAU + 0.5;
                     adds.push((En::MoorWisp, lvl.saturating_sub(1).max(1), pos + Vec3::new(a.cos() * 10.0, 0.0, a.sin() * 10.0)));
@@ -1613,7 +1613,7 @@ fn boss_script(
             }
             if en.special2_cd <= 0.0 {
                 en.special2_cd = 13.0;
-                say(toasts, "Der Schleier zerreißt euch!");
+                say(toasts, "Der Ruß zerreißt euch!");
                 tele(commands, pos, Shape::Cone(fdir, 0.22), 20.0, 1.5, hit * 2.6, School::Shadow, 1);
                 anim.trigger(Anim::Attack2H);
             }

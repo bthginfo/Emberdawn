@@ -30,7 +30,7 @@ pub fn coop_of(slot: usize) -> Option<(usize, bool)> {
         _ => None,
     }
 }
-pub const SAVE_VERSION: u32 = 5;
+pub const SAVE_VERSION: u32 = 6;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ActiveQuest {
@@ -648,6 +648,17 @@ pub fn upgrade_world_names(c: &mut Character) {
     c.version = 5;
 }
 
+/// Version 6 (Emberdawn 5.0): the halls and their masters have their own names, and with them some places.
+pub fn upgrade_hall_names(c: &mut Character) {
+    if c.version >= 6 {
+        return;
+    }
+    for l in c.landmarks.iter_mut() {
+        *l = crate::world::layout::renamed(l);
+    }
+    c.version = 6;
+}
+
 pub fn load_character(slot: usize) -> Option<Character> {
     let p = slot_path(slot);
     let read = |p: &std::path::Path| std::fs::read_to_string(p).ok().and_then(|s| serde_json::from_str::<Character>(&s).ok());
@@ -680,6 +691,7 @@ pub fn load_character(slot: usize) -> Option<Character> {
     // points are given back and spent as a player starting out might, to be spent anew in the tree at no cost)
     upgrade_to_skill_tree(&mut c);
     upgrade_world_names(&mut c);
+    upgrade_hall_names(&mut c);
     c.talents.retain(|id, r| crate::data::talents::talent(id).is_some_and(|t| *r <= t.max_rank));
     // (a specialisation's talents only of the way taken, and that way only of the hero's class)
     if c.spec.is_some_and(|s| s.class() != c.class) {
@@ -886,6 +898,19 @@ mod tests {
         c.landmarks = vec!["Herdmoor".into(), "Die Hohle Gruft".into(), "Spiegelsee".into()];
         upgrade_world_names(&mut c);
         assert_eq!(c.version, 5);
+        for l in &c.landmarks {
+            assert!(crate::world::layout::LANDMARKS.iter().any(|m| m.name == l), "{l} is no place any more");
+        }
+    }
+
+    /// Places called after a hall or its master (found under 4.0) are still found under the names of 5.0.
+    #[test]
+    fn places_named_after_halls_stay_found() {
+        let mut c = Character::new(0, "Alt".into(), Class::Warrior);
+        c.version = 5;
+        c.landmarks = vec![["Schleier", "turm"].concat(), ["Seelen", "brunnen"].concat(), ["Dämmer", "turm"].concat(), "Kohlstatt".into()];
+        upgrade_hall_names(&mut c);
+        assert_eq!(c.version, 6);
         for l in &c.landmarks {
             assert!(crate::world::layout::LANDMARKS.iter().any(|m| m.name == l), "{l} is no place any more");
         }

@@ -23,6 +23,15 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v5.0.0 – Eigene Geschichte
+Der Rest aus Emberwake ist umgebaut:
+- **Eigene Geschichte:** Die Weltenglut ist vor drei Generationen in die Tiefe gesackt; der Held ist ein Glutgeweckter mit einem Funken im Leib, der Rußkult gräbt nach den Splittern des Urfunkens für den Aschenfürsten (`docs/GESCHICHTE.md`). Alle 289 Quests sind danach neu geschrieben: Titel, Auftragstext, Zusammenfassung, Zwischen- und Abgabetext. Ziele, Orte und Belohnungen sind gleich geblieben.
+- **Eigene Namen für alle Dungeons und Bosse:** aus der Mühlengruft wird die Mahlsteingruft, aus den Wolfsbauen die Heulbaue, aus dem Sackmann der Sackschlepper usw. (37 Dungeons, 137 Bosse). „Schleier“ und „Leere“ gibt es nicht mehr: Gegner, Fertigkeiten und Orte heißen nach Ruß, Asche und Tiefe.
+- **Namen der Startstadt bereinigt:** Vier Namen aus 3.3 gab es doppelt. Die Älteste heißt jetzt Yrle, der Hauptmann Garrik, die Schmiedin Wilrun, die Wirtin Saskia.
+- **Ausprägungen je Fertigkeit eigen:** statt überall „Wucht“ und „Takt“ jetzt nach Art der Fertigkeit: Schaden nach Schule benannt (Weißglut, Tiefer Frost, Wildwuchs, Schwarzer Ruß …), „Zustrom“ (bringt die Hälfte mehr Glut/Fokus), „Rückfluss“ (gibt 35 % der Kosten zurück), „Labsal“ und „Blutzoll“ (heilen beim Einsatz), „Takt“ nur noch bei langen Abklingzeiten.
+- **Häuser verdecken den Helden nicht mehr:** Steht ein Haus oder Turm zwischen Kamera und Held, wird es ausgeblendet, statt dass die Kamera auf das Dach fährt.
+- **Siegesbild aufgeräumt:** Das Banner zeigt nur noch Zeit, Gegner und Tode; Marken, Kristalle und Bund stehen im Protokoll.
+
 ### v4.0.0 – Eigenständig
 Zusammen mit 3.1–3.3 das erste Emberdawn, das sich nicht mehr wie Emberwake spielt. Nach dem Testpanel:
 - **Glut im Rhythmus:** Normale Hiebe bringen nur noch 3 Glut (vorher 9), erlittene Treffer höchstens 6 (vorher 20). Glut füllt sich durch die Grundfertigkeiten und wird von den Kernfertigkeiten verbraucht, statt in jedem Kampf voll zu stehen. Fokus-Gewinn profitiert jetzt auch von „Fluss“ und ähnlichen Boni.
@@ -32,10 +41,10 @@ Zusammen mit 3.1–3.3 das erste Emberdawn, das sich nicht mehr wie Emberwake sp
 - **Splitscreen:** Meldungen von Spieler 2 stehen unter seinem Rahmen statt darauf.
 
 ### v3.3.0 – Eigene Welt, eigener Anfang
-- **Die Welt heißt Ascharon:** Alle Länder und Städte haben eigene Namen, etwa Glimmtal, Rußwald, Schlackenöde, Brandküste, Kohlstatt (Startstadt), Rußwacht, Schlackenfeste und Brandhafen. Die Leute der Startstadt heißen anders (Asra, Hauptmann Varn, Kolja, Ysolde, Hedda, Torben). Der Gegner heißt Rußkult, sein Herr Aschenfürst.
+- **Die Welt heißt Ascharon:** Alle Länder und Städte haben eigene Namen, etwa Glimmtal, Rußwald, Schlackenöde, Brandküste, Kohlstatt (Startstadt), Rußwacht, Schlackenfeste und Brandhafen. Die Leute der Startstadt heißen anders (Yrle, Hauptmann Garrik, Kolja, Saskia, Wilrun, Torben). Der Gegner heißt Rußkult, sein Herr Aschenfürst.
 - **Das Glimmtal sieht anders aus:** Aschgraues, trockenes Gras mit Rostflecken statt sattem Grün, verbrannte kahle Bäume, Herbstlaub statt Blütenbäumen. Die Minikarte zeigt dasselbe.
 - **Kampagne in fünf Akten:** I Glimmende Asche (Stufe 1–15), II Die Schlackenlande (15–30), III Funkenflug (30–40), IV Die Splitterlande (40–50), V Zwielicht (50–60). Der Akt steht beim Betreten eines Landes, auf der Karte und im Questbuch.
-- **Erster Dungeon in Minuten:** Direkt nach der Meldung bei Hauptmann Varn schickt er Euch mit „Der erste Abstieg“ in die Mühlengruft. Sie ist jetzt für Stufe 2–4 und wird wie alle Dungeons bei jedem Besuch neu ausgewürfelt.
+- **Erster Dungeon in Minuten:** Direkt nach der Meldung bei Hauptmann Garrik schickt er Euch mit „Der erste Abstieg“ in die Mühlengruft. Sie ist jetzt für Stufe 2–4 und wird wie alle Dungeons bei jedem Besuch neu ausgewürfelt.
 - **Alte Spielstände:** Entdeckte Orte bleiben unter den neuen Namen entdeckt.
 
 ### v3.2.0 – Eigene Klassen, Fertigkeitsbaum

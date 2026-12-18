@@ -150,6 +150,9 @@ pub fn compute_stats(c: &Character, auras: &Auras) -> (Stats, f32, f32) {
             TalentEffect::Armor(v) => taken *= 1.0 - v * r / 100.0,
             TalentEffect::Speed(v) => speed += v * r / 100.0,
             TalentEffect::AbilityDamage(ab, v) => s.ab_bonus.push((ab, v * r / 100.0)),
+            TalentEffect::Refund(ab, v) => s.ab_use.push((ab, [v * r / 100.0, 0.0, 0.0])),
+            TalentEffect::Gain(ab, v) => s.ab_use.push((ab, [0.0, v * r / 100.0, 0.0])),
+            TalentEffect::Mend(ab, v) => s.ab_use.push((ab, [0.0, 0.0, v * r / 100.0])),
             // (Emberdawn 3.2: a skill's ranks past the first)
             TalentEffect::Grants(ab) if r > 1.0 => s.ab_bonus.push((ab, crate::data::skilltree::RANK_DMG * (r - 1.0))),
             _ => {}

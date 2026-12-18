@@ -91,6 +91,8 @@ pub struct Stats {
     pub regen_mult: f32,
     /// talents that make one ability stronger: (ability, +fraction)
     pub ab_bonus: Vec<(crate::data::abilities::Ab, f32)>,
+    /// (Emberdawn 4.1) what using an ability does besides: (share of the cost given back, share more gained, share of life healed)
+    pub ab_use: Vec<(crate::data::abilities::Ab, [f32; 3])>,
     /// Emberdawn, from gear: % more damage on a critical hit
     pub crit_dmg: f32,
     /// life gained with every hit that lands
@@ -120,6 +122,7 @@ impl Default for Stats {
             spell_base: 10.0,
             regen_mult: 1.0,
             ab_bonus: Vec::new(),
+            ab_use: Vec::new(),
             crit_dmg: 0.0,
             life_hit: 0.0,
             regen_flat: 0.0,

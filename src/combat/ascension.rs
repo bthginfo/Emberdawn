@@ -670,7 +670,7 @@ pub fn execute(
             g.delay = 0.12;
             g.crit_chance = crit;
             g.vfx_scale = 0.0;
-            g.aura = Some(Aura::new("pyre_burn", "Glutkrone", AuraKind::Dot(per), secs, School::Fire, Glyph::Crown, false).from(pe));
+            g.aura = Some(Aura::new("pyre_burn", "Schlackenkranz", AuraKind::Dot(per), secs, School::Fire, Glyph::Crown, false).from(pe));
             fx.commands.spawn((g, DespawnOnExit(AppState::Playing)));
             field(&mut fx.commands, ground, asc_field(pe, AscKind::Pyre, secs, 99.0, 0.0, d.radius, 0.0));
             let r = d.radius;
@@ -774,7 +774,7 @@ pub fn execute(
                 let (amount, cr) = roll(fx, amt, crit);
                 fx.dmg.write(DamageMsg::new(pe, f.e, amount, School::Shadow, DmgKind::Direct, cr));
                 if let Ok(mut a) = auras.get_mut(f.e) {
-                    a.apply(Aura::new("rift", "Leerenriss", AuraKind::Slow(0.3), d.duration, School::Shadow, Glyph::Void, false).from(pe));
+                    a.apply(Aura::new("rift", "Aschenriss", AuraKind::Slow(0.3), d.duration, School::Shadow, Glyph::Void, false).from(pe));
                 }
             }
             magic::with(&mut fx.commands, move |m| m.rift(pos + ahead * 0.8, ahead, len));
