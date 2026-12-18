@@ -1956,7 +1956,10 @@ fn spawn_victory(mut commands: Commands, ga: Res<GameAssets>, controls: Res<Cont
         .with_children(|p| {
             // (Malvoren's fall; and at the very end, the scattered sparks brought home)
             let last = c.quest_done(crate::data::quests::Q::Glutschwinge);
-            let (title, body) = if last {
+            let end = c.quest_done(crate::data::quests::Q::DawnReturns);
+            let (title, body) = if end {
+                ("Ascharon hat wieder einen Morgen", "Der Urfunke liegt im Schacht unter Thymeras Thron, und die Weltenglut steht wieder, wo sie hingehört. Es fällt keine Asche mehr. Über dem Meer wird der Rand rot und breiter, zum ersten Mal seit drei Generationen. Den Funken, der Euch aus dem Riss zurückgeholt hat, habt Ihr dazugelegt. Was Euch jetzt wärmt, wärmt alle.\n\nDie Tiefen unter dem Land ordnen sich weiter bei jedem Abstieg neu. Sie warten auf Euch.")
+            } else if last {
                 ("Der Himmel reißt", "Brandschwinge ist gefallen. Alle Funken, die der Kult ihr zugetragen hatte, stiegen in einer Säule bis in die Wolken, und im Osten ging der Himmel auf wie eine Naht. Sie war nur der Ofen. Die Glut hat einen Weg nach außen gefunden.\n\nJenseits des Risses hängen die Splitterlande über dem Meer. Dort baut der Aschenfürst seinen Leib.")
             } else {
                 ("Der Rußturm fällt", "Tharvold ist gefallen. Die drei Splitter sitzen im Urfunken-Gefäß, und über dem Schwelsee hebt sich der Rauch. In Kohlstatt läuten die Glocken, in Schlackenfeste dröhnen die Essen, in Weißwacht knackt das Eis.\n\nDoch aus dem Riss hat etwas geantwortet: Tharvold war nur die Hand des Aschenfürsten. Und aus dem Turm stoben Funken nach Norden, über die Landenge. Die Glutwächterin am Schwelsee weiß mehr.")
@@ -1977,6 +1980,9 @@ fn victory_input(mut controls: ResMut<Controls>, mut next: ResMut<NextState<Play
         character.victory = true;
         if character.quest_done(crate::data::quests::Q::Glutschwinge) {
             character.ending = true;
+        }
+        if character.quest_done(crate::data::quests::Q::DawnReturns) {
+            character.finale = true;
         }
         ms.forced = None;
         next.set(PlayState::World);

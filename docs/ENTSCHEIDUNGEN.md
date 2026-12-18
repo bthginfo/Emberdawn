@@ -16,3 +16,6 @@
 - **2026-12-18 – Eigene Namen für Dungeons und Bosse (5.0).** Alle Dungeon- und Bossnamen sind ersetzt (Tabellen in `world::layout::OLD_NAMES` für gespeicherte Ortsnamen). Die Wörter „Schleier“ und „Leere“ kommen im Spiel nicht mehr vor. Modelle, Kampfabläufe und Grundrisse der Bosse und Dungeons sind dieselben wie in Emberwake.
 - **2026-12-18 – Häuser ausblenden (5.0, ergänzt „Kamera fest“).** Die Kamera fährt nicht mehr vor Häusern heran; Häuser und Türme zwischen Kamera und Held werden nicht gezeichnet (`world::props::hide_houses`). Vor Stadtmauern fährt sie weiter heran.
 - **2026-12-18 – Ausprägungen (5.0).** Jede Fertigkeit hat weiter zwei Ausprägungen, aber nach ihrer Art: neue Wirkungen `Refund`, `Gain`, `Mend` in `TalentEffect`. Kennungen (`ed:<Ab>:a`/`:b`) bleiben, alte Spielstände behalten ihre Wahl mit der neuen Wirkung.
+- **2026-12-18 – Eigene Namen für einfache Gegner (5.1).** Nutzer: „weiter optimieren“. Auch die einfachen Gegner, Dungeon-Elite und Jagdziele heißen nicht mehr wie in Emberwake; gewöhnliche Tier- und Berufsnamen bleiben. Spielstand-Version 7 (`save::upgrade_foe_names`). Gegenstände behalten ihre Namen.
+- **2026-12-18 – Abspann nach Akt V (5.1).** `Character::finale` merkt das gesehene Ende (Quest `DawnReturns`); `victory` und `ending` bleiben die Aktschlüsse nach Akt I/II und III.
+

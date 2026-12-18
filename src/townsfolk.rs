@@ -237,7 +237,7 @@ fn town_line(town: usize, k: usize) -> &'static str {
         Some(crate::world::layout::HubId::Reifwacht) => &["Kalt. Wie immer.", "Der Boden wärmt nicht mehr. Met schon.", "Der Gletscher ist wieder ein Stück näher."],
         Some(crate::world::layout::HubId::Sturmhafen) => &["Salz in der Luft und Ruß im Netz.", "Der Fang kam wieder grau herauf.", "Seit das Feuer am Kap aus ist, schlaf ich schlecht."],
         Some(crate::world::layout::HubId::Nebelfurt) => &["Nicht von den Bohlen treten, Fremder.", "Im Qualm sieht man Lichter. Geht ihnen nicht nach.", "Die Glocke der Abtei läutet wieder. Keiner zieht sie."],
-        Some(crate::world::layout::HubId::Dornwacht) => &["Leiser. Der Wald hat Ohren.", "Die Dornlinge schlagen jetzt zu.", "Nachts glimmt es bei der Rußgruft. Ich schau nicht hin."],
+        Some(crate::world::layout::HubId::Dornwacht) => &["Leiser. Der Wald hat Ohren.", "Die Knorrlinge schlagen jetzt zu.", "Nachts glimmt es bei der Rußgruft. Ich schau nicht hin."],
         Some(crate::world::layout::HubId::Bernsteinwacht) => &["Die Raptoren laufen jetzt durchs Feuer. Durchs Feuer!", "Die Herden bleiben im Pferch. Das Futter nicht lange.", "Wieder ein Funke im Gras heute früh. Faustgroß."],
         Some(crate::world::layout::HubId::Drachenhort) => &["Schaut nachts nicht zu lang nach oben.", "Brandschwinge hat wieder einen Hof geholt.", "Hier steht neben jedem Bett ein Eimer Wasser. Neben meinem zwei."],
         Some(crate::world::layout::HubId::Smaragdhain) => &["Der Hain grüßt Euch, Fremder.", "Fasst nichts an, was glimmt.", "Gestern war der Pfad noch frei. Heute Ranken."],

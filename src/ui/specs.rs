@@ -255,7 +255,7 @@ fn draw(
                 } else if screen.confirm {
                     let old = taken.map(|o| o.name()).unwrap_or_default();
                     format!(
-                        "Wirklich zum Weg „{}“ wechseln? Kosten: {}. Die {} verteilten Punkte und die drei Fähigkeiten von „{old}“ ruhen, bis Ihr zurückwechselt; dann ist alles wieder so verteilt.",
+                        "Wirklich zum Weg „{}“ wechseln? Kosten: {}. Die {} verteilten Punkte und die drei Fertigkeiten von „{old}“ ruhen, bis Ihr zurückwechselt; dann ist alles wieder so verteilt.",
                         sel.name(),
                         crate::util::money_str(cost),
                         spent

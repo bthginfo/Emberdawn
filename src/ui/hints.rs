@@ -44,8 +44,8 @@ const HINTS: &[HintDef] = &[
     HintDef {
         id: "target",
         title: "Kampf",
-        lines: &[(Btn::RB, "Ziel wählen (Fähigkeiten wählen auch automatisch)"), (Btn::RT, "RT · X · Y · B: Fähigkeiten, dazwischen greift Ihr von selbst an")],
-        touch: &["Großer Knopf unten rechts: Fähigkeit 1", "Runde Knöpfe daneben: weitere Fähigkeiten · Knopf „1/3“: andere Leiste", "Dazwischen greift Ihr von selbst an (abschaltbar in den Optionen)", "Auge-Knopf: nächstes Ziel"],
+        lines: &[(Btn::RB, "Ziel wählen (Fertigkeiten wählen auch automatisch)"), (Btn::RT, "RT · X · Y · B: Fertigkeiten, dazwischen greift Ihr von selbst an")],
+        touch: &["Großer Knopf unten rechts: Fertigkeit 1", "Runde Knöpfe daneben: weitere Fertigkeiten · Knopf „1/3“: andere Leiste", "Dazwischen greift Ihr von selbst an (abschaltbar in den Optionen)", "Auge-Knopf: nächstes Ziel"],
     },
     HintDef { id: "loot", title: "Beute!", lines: &[(Btn::A, "Über die Beute laufen: aufheben")], touch: &["Über leuchtende Beute laufen, Gold sammelt sich von selbst"] },
     HintDef {
@@ -61,7 +61,7 @@ const HINTS: &[HintDef] = &[
         touch: &["Feder-Knopf: Ausweichen! Rote Flächen kündigen starke Angriffe an."],
     },
     HintDef { id: "quest_ready", title: "Quest erfüllt", lines: &[(Btn::Select, "Gelbes ? = abgeben. Die Karte zeigt, wo.")], touch: &["Gelbes ? = abgeben. Minikarte antippen: Karte"] },
-    HintDef { id: "menu", title: "Ausrüstung & Fähigkeiten", lines: &[(Btn::Start, "Menü: Taschen, Leiste, Fertigkeiten, Quests")], touch: &["Menü-Knopf oben rechts (drei Striche): Taschen, Leiste, Fertigkeiten, Quests"] },
+    HintDef { id: "menu", title: "Ausrüstung & Fertigkeiten", lines: &[(Btn::Start, "Menü: Taschen, Leiste, Fertigkeiten, Quests")], touch: &["Menü-Knopf oben rechts (drei Striche): Taschen, Leiste, Fertigkeiten, Quests"] },
     HintDef { id: "talent", title: "Fertigkeitspunkt frei", lines: &[(Btn::Start, "Menü → Fertigkeiten: eine neue Fertigkeit lernen, dann unter Leiste auf einen Platz legen")], touch: &["Menü → Fertigkeiten: eine neue Fertigkeit lernen, dann unter Leiste auf einen Platz legen"] },
     HintDef { id: "skilltree_told", title: "Neuer Fertigkeitsbaum", lines: &[(Btn::Start, "Eure Punkte wurden im neuen Baum verteilt. Menü → Fertigkeiten: frei neu setzen (RT setzt alles zurück, kostenlos)")], touch: &["Eure Punkte wurden im neuen Baum verteilt. Menü → Fertigkeiten: frei neu setzen, kostenlos"] },
     HintDef { id: "mount", title: "Glutross", lines: &[(Btn::L3, "Reittier rufen (außerhalb des Kampfes)")], touch: &["Pfoten-Knopf unten: Reittier rufen (außerhalb des Kampfes)"] },

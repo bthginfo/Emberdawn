@@ -403,6 +403,9 @@ pub struct Landmark {
 /// Emberdawn 3.3 gave the world its own names: Emberwake's name of each place, land and person, and the new one.
 /// Saves keep the places found by name (see `save::upgrade_world_names`).
 pub const OLD_NAMES: &[(&str, &str)] = &[
+    // (5.1: places called after a foe that has its own name now)
+    (concat!("Grubbel", "s Pfuhl"), "Suhlbarts Pfuhl"),
+    (concat!("Altgrimm", "s Höhle"), "Aschenbrumms Höhle"),
     // (5.0: the halls' and masters' names, where a place is called after them)
     ("Thron des Ignarok", "Thron des Glostrak"),
     ("Schleierturm", "Rußturm"),
@@ -483,8 +486,8 @@ pub const LANDMARKS: &[Landmark] = &[
     Landmark { name: "Goldähren-Felder", pos: Vec2::new(-170.0, 300.0), radius: 40.0 },
     Landmark { name: "Wolfshain", pos: Vec2::new(-330.0, 170.0), radius: 40.0 },
     Landmark { name: "Schlammsenke", pos: Vec2::new(-150.0, 170.0), radius: 40.0 },
-    Landmark { name: "Grubbels Pfuhl", pos: Vec2::new(-110.0, 120.0), radius: 26.0 },
-    Landmark { name: "Altgrimms Höhle", pos: Vec2::new(-342.0, 300.0), radius: 22.0 },
+    Landmark { name: "Suhlbarts Pfuhl", pos: Vec2::new(-110.0, 120.0), radius: 26.0 },
+    Landmark { name: "Aschenbrumms Höhle", pos: Vec2::new(-342.0, 300.0), radius: 22.0 },
     Landmark { name: "Rußwacht", pos: Vec2::new(-215.0, -175.0), radius: 34.0 },
     Landmark { name: "Netzgrund", pos: Vec2::new(-140.0, -100.0), radius: 40.0 },
     Landmark { name: "Moosgrund", pos: Vec2::new(-320.0, -110.0), radius: 40.0 },

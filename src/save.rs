@@ -30,7 +30,7 @@ pub fn coop_of(slot: usize) -> Option<(usize, bool)> {
         _ => None,
     }
 }
-pub const SAVE_VERSION: u32 = 6;
+pub const SAVE_VERSION: u32 = 7;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ActiveQuest {
@@ -83,6 +83,9 @@ pub struct Character {
     /// the scattered sparks brought home (Glutschwinge fallen), and the tale's end seen
     #[serde(default)]
     pub ending: bool,
+    /// (Emberdawn 5.1) the morning brought back (the last quest of act V handed in), and the tale's true end seen
+    #[serde(default)]
+    pub finale: bool,
     pub last_saved: u64,
     pub achievements: Vec<String>,
     /// the bonds with the guild's companions: (who, dungeons cleared together)
@@ -192,6 +195,7 @@ impl Character {
             tutorial_done: Vec::new(),
             victory: false,
             ending: false,
+            finale: false,
             last_saved: 0,
             achievements: Vec::new(),
             bonds: Vec::new(),
@@ -659,6 +663,17 @@ pub fn upgrade_hall_names(c: &mut Character) {
     c.version = 6;
 }
 
+/// Version 7 (Emberdawn 5.1): the common foes have their own names, and with them two places.
+pub fn upgrade_foe_names(c: &mut Character) {
+    if c.version >= 7 {
+        return;
+    }
+    for l in c.landmarks.iter_mut() {
+        *l = crate::world::layout::renamed(l);
+    }
+    c.version = 7;
+}
+
 pub fn load_character(slot: usize) -> Option<Character> {
     let p = slot_path(slot);
     let read = |p: &std::path::Path| std::fs::read_to_string(p).ok().and_then(|s| serde_json::from_str::<Character>(&s).ok());
@@ -692,6 +707,7 @@ pub fn load_character(slot: usize) -> Option<Character> {
     upgrade_to_skill_tree(&mut c);
     upgrade_world_names(&mut c);
     upgrade_hall_names(&mut c);
+    upgrade_foe_names(&mut c);
     c.talents.retain(|id, r| crate::data::talents::talent(id).is_some_and(|t| *r <= t.max_rank));
     // (a specialisation's talents only of the way taken, and that way only of the hero's class)
     if c.spec.is_some_and(|s| s.class() != c.class) {
@@ -911,6 +927,19 @@ mod tests {
         c.landmarks = vec![["Schleier", "turm"].concat(), ["Seelen", "brunnen"].concat(), ["Dämmer", "turm"].concat(), "Kohlstatt".into()];
         upgrade_hall_names(&mut c);
         assert_eq!(c.version, 6);
+        for l in &c.landmarks {
+            assert!(crate::world::layout::LANDMARKS.iter().any(|m| m.name == l), "{l} is no place any more");
+        }
+    }
+
+    /// Places called after a foe (found under 5.0) are still found under the names of 5.1.
+    #[test]
+    fn places_named_after_foes_stay_found() {
+        let mut c = Character::new(0, "Alt".into(), Class::Warrior);
+        c.version = 6;
+        c.landmarks = vec![["Grubbel", "s Pfuhl"].concat(), ["Altgrimm", "s Höhle"].concat(), "Kohlstatt".into()];
+        upgrade_foe_names(&mut c);
+        assert_eq!(c.version, 7);
         for l in &c.landmarks {
             assert!(crate::world::layout::LANDMARKS.iter().any(|m| m.name == l), "{l} is no place any more");
         }

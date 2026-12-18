@@ -98,8 +98,8 @@ pub struct CompDef {
 pub static COMPANIONS: [CompDef; 5] = [
     CompDef {
         id: Comp::Hagen,
-        name: "Hagen Eisenwall",
-        short: "Hagen",
+        name: "Bertram Eisenwall",
+        short: "Bertram",
         title: "Schildwächter der Gilde",
         role: Role::Tank,
         class: Class::Warrior,
@@ -110,8 +110,8 @@ pub static COMPANIONS: [CompDef; 5] = [
     },
     CompDef {
         id: Comp::Ilvy,
-        name: "Schwester Ilvy",
-        short: "Ilvy",
+        name: "Schwester Meret",
+        short: "Meret",
         title: "Heilerin der Glut",
         role: Role::Healer,
         class: Class::Mage,
@@ -134,8 +134,8 @@ pub static COMPANIONS: [CompDef; 5] = [
     },
     CompDef {
         id: Comp::Liora,
-        name: "Liora Funkenhand",
-        short: "Liora",
+        name: "Runhild Funkenhand",
+        short: "Runhild",
         title: "Feuermagierin",
         role: Role::Caster,
         class: Class::Mage,

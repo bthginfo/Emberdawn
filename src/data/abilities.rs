@@ -483,7 +483,7 @@ pub static ABILITIES: &[AbilityDef] = &[
     AbilityDef { cost: 10.0, cooldown: 12.0, coef: 1.0, radius: 8.0, target: TargetMode::AroundSelf, ..ab(Ab::Thunderstorm, "Gewittersturm", Class::Shaman, 14, School::Nature, Glyph::Swirl,
         "Donner bricht um Euch los: {dmg} Naturschaden an allen Gegnern im Umkreis von 8 m, die zurückgeschleudert werden.") },
     AbilityDef { cooldown: 20.0, gcd: false, duration: 15.0, target: TargetMode::Caster, ..ab(Ab::GhostWolf, "Geisterwolf-Gestalt", Class::Shaman, 16, School::Nature, Glyph::Paw,
-        "Ihr nehmt die Gestalt eines Geisterwolfs an: +40 % Bewegungstempo für 15 Sek. Jede andere Fähigkeit oder ein erneuter Druck beendet die Gestalt.") },
+        "Ihr nehmt die Gestalt eines Geisterwolfs an: +40 % Bewegungstempo für 15 Sek. Jede andere Fertigkeit oder ein erneuter Druck beendet die Gestalt.") },
     AbilityDef { cooldown: 120.0, gcd: false, duration: 30.0, coef: 0.6, target: TargetMode::Caster, ..ab(Ab::FireElemental, "Feuerelementar", Class::Shaman, 20, School::Fire, Glyph::Crown,
         "Beschwört 30 Sek. lang einen Feuerelementar, der an Eurer Seite kämpft.") },
     // ---------------------------------------------------------------- Druid

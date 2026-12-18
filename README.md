@@ -23,6 +23,14 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v5.1.0 – Nachschliff der eigenen Geschichte
+- **Eigene Namen für die einfachen Gegner:** 102 Gegner, 81 Elite und 56 Seltene in den Dungeons sowie 17 Jagdziele heißen neu (Gruftbeschwörer → Beinhausbeschwörer, Aschenkultist → Rußzelot, Glutling → Zunderling, Altgrimm → Aschenbrumm …). Gewöhnliche Namen wie Yeti, Wegelagerer oder Sandwurm bleiben.
+- **Geschichte gegengelesen:** zehn Quests korrigiert, in denen sich die Länder widersprachen (falscher Bossname im Rauchmoor, Übergang von Akt IV zu V, Zeitangaben zum Himmelsriss, Zählung der Funken).
+- **Abspann an der richtigen Stelle:** Das Ende kommt jetzt nach der letzten Quest von Akt V („Ascharon hat wieder einen Morgen“). Die Bildschirme nach dem Rußturm und nach Brandschwinge bleiben als Aktschluss.
+- **Glutriss schwerer:** mehr Gegner je Welle, zwei Stufen über dem Helden, ab der zweiten Welle ein Champion, in der letzten zwei. Der Abschluss steht als Banner statt als graue Zeile.
+- **Gildengefährten umbenannt:** Drei hießen wie Leute in den Städten; sie heißen jetzt Bertram Eisenwall, Schwester Meret und Runhild Funkenhand.
+- **Wortwahl:** überall „Fertigkeit“ statt teils „Fähigkeit“; die Fertigkeit „Glutkrone“ heißt Schlackenkranz, das Set „Sternenleere“ Sternenasche.
+
 ### v5.0.0 – Eigene Geschichte
 Der Rest aus Emberwake ist umgebaut:
 - **Eigene Geschichte:** Die Weltenglut ist vor drei Generationen in die Tiefe gesackt; der Held ist ein Glutgeweckter mit einem Funken im Leib, der Rußkult gräbt nach den Splittern des Urfunkens für den Aschenfürsten (`docs/GESCHICHTE.md`). Alle 289 Quests sind danach neu geschrieben: Titel, Auftragstext, Zusammenfassung, Zwischen- und Abgabetext. Ziele, Orte und Belohnungen sind gleich geblieben.

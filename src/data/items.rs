@@ -769,7 +769,7 @@ pub const SETS: [&str; 23] = [
     "Urzeithorn",
     "Sporenchitin",
     "Prismenglanz",
-    "Sternenleere",
+    "Sternenasche",
     "Aschenfürst",
     "Tiefenperle",
     "Titanengebein",

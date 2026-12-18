@@ -884,7 +884,7 @@ struct LoadingTimer(f32);
 
 const TIPS: &[&str] = &[
     "Rote Bodenmarkierungen kündigen mächtige Angriffe an – weicht mit LB aus!",
-    "Haltet LT gedrückt, um Eure zweite Fähigkeitenleiste zu nutzen.",
+    "Haltet LT gedrückt, um Eure zweite Fertigkeitenleiste zu nutzen.",
     "Außerhalb des Kampfes regeneriert Ihr schnell. Atmet durch zwischen den Kämpfen.",
     "Gelbe Ausrufezeichen markieren neue Quests, gelbe Fragezeichen fertige.",
     "Grüne Pfeile in den Taschen zeigen Verbesserungen an.",

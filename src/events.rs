@@ -164,7 +164,7 @@ fn rifts(
                 p.0.marks += marks;
             }
             xp.write(crate::progression::GainXp { amount: 40 + level * 25, at: Some(r.pos) });
-            toasts.write(Toast::progress(&format!("Aschenriss geschlossen · +{} · +{marks} Glutmarken · {}", crate::util::money_str(gold), if kept { name } else { format!("Taschen voll – Fund zerlegt, +{melt} Glutmarken") })));
+            toasts.write(Toast::banner("Aschenriss geschlossen", &format!("+{} · +{marks} Glutmarken · {}", crate::util::money_str(gold), if kept { name } else { format!("Taschen voll – Fund zerlegt, +{melt} Glutmarken") })));
             sfx.write(Sfx::ui("loot_rare"));
             vfx::aoe_burst(&mut commands, &vfxa, r.pos, 5.0, School::Holy, 1.4);
             close(&mut commands, r);
@@ -180,8 +180,10 @@ fn rifts(
         }
         let two = living.len().max(1) as u32;
         // (Emberdawn 3.0: a step above the heroes and more of them each wave; the panel found 2.0's rift too easy)
-        let n = 3 + 2 * r.wave + two;
-        let level = character.level.max(1) + 1;
+        // (Emberdawn 5.1: the bot still closed it at nine tenths of its life: more foes, two steps above, a champion
+        // from the second wave on and two in the last)
+        let n = 4 + 3 * r.wave + two;
+        let level = character.level.max(1) + 2;
         for k in 0..n {
             let a = k as f32 / n as f32 * std::f32::consts::TAU + rifts.rng.range(-0.3, 0.3);
             let d = rifts.rng.range(5.0, 8.0);
@@ -193,7 +195,7 @@ fn rifts(
             let id = *rifts.rng.pick(&beasts);
             let e = spawn_enemy(&mut commands, &server, &pa, &mut meshes, id, level, at, usize::MAX);
             commands.entity(e).try_insert((AddSpawn, RiftFoe));
-            if r.wave == WAVES && k == 0 {
+            if (r.wave >= 2 && k == 0) || (r.wave == WAVES && k == 1) {
                 let kind = *rifts.rng.pick(&[EliteKind::Molten, EliteKind::Frozen, EliteKind::Swift, EliteKind::Cleave]);
                 crate::dungeon::make_champion(&mut commands, e, id, kind, 1.4, 1.15, &mut rifts.rng);
             }

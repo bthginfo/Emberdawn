@@ -2,6 +2,11 @@
 
 (neuester Eintrag oben)
 
+## 5.1.0
+- Glutriss auf der Wiese schließen: Ist er jetzt fordernd, aber allein schaffbar (Champions ab Welle 2)? Liest sich das Abschlussbanner?
+- Spielstand aus 5.0 oder 4.0 laden: Questlog, entdeckte Orte und Gefährten (Bertram, Meret, Runhild) in Ordnung?
+- Fallen beim Spielen Gegnernamen auf, die nicht zum Tier oder Wesen passen?
+
 ## 5.0.0
 - Neuer Held: Lesen sich die ersten Quests in Kohlstatt (Älteste Yrle, Hauptmann Garrik) als eigene Geschichte? Passen Texte auf dem Handy in die Fenster, ohne abgeschnitten zu werden?
 - In Kohlstatt hinter ein Haus laufen und am Tor der Mahlsteingruft stehen: Verschwindet das Haus, solange es den Helden verdeckt, und kommt es ohne Flackern zurück? Auch zu zweit im geteilten Bildschirm?

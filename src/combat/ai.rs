@@ -1016,7 +1016,7 @@ fn boss_script(
             }
             if !en.enraged && hp < 0.3 {
                 en.enraged = true;
-                toasts.write(Toast::emote("Altgrimm richtet sich brüllend auf und gerät in Raserei!"));
+                toasts.write(Toast::emote("Aschenbrumm richtet sich brüllend auf und gerät in Raserei!"));
                 shake.add(0.5);
             }
         }
@@ -1027,7 +1027,7 @@ fn boss_script(
             }
             if (en.phase == 0 && hp < 0.6) || (en.phase == 1 && hp < 0.3) {
                 en.phase += 1;
-                toasts.write(Toast::emote("Seidenmutter Ixra ruft ihre Brut!"));
+                toasts.write(Toast::emote("Kokonmutter Zirrha ruft ihre Brut!"));
                 for i in 0..2 {
                     adds.push((En::Spider, lvl.saturating_sub(2), pos + Vec3::new(i as f32 * 4.0 - 2.0, 0.0, 3.0)));
                 }
@@ -1438,7 +1438,7 @@ fn boss_script(
             if (en.phase == 0 && hp < 0.7) || (en.phase == 1 && hp < 0.4) || (en.phase == 2 && hp < 0.15) {
                 en.phase += 1;
                 // (glowlings out of the walls, making for Kor to feed him: they must be caught on the way)
-                toasts.write(Toast::emote("Glutlinge strömen zu Zunn – haltet sie auf, bevor sie ihn erreichen!"));
+                toasts.write(Toast::emote("Zunderlinge strömen zu Zunn – haltet sie auf, bevor sie ihn erreichen!"));
                 for i in 0..4 {
                     let a = i as f32 / 4.0 * std::f32::consts::TAU + rng.f();
                     adds.push((En::Glutling, lvl.saturating_sub(2).max(1), pos + Vec3::new(a.cos() * 19.0, 0.0, a.sin() * 19.0)));

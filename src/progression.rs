@@ -345,7 +345,9 @@ fn victory_check(character: Res<Character>, mut next: ResMut<NextState<PlayState
     }
     let first = character.quest_done(Q::Malvoren) && !character.victory;
     let last = character.quest_done(Q::Glutschwinge) && !character.ending;
-    if first || last {
+    // (Emberdawn 5.1: the tale ends with act V; the two before are an act's close)
+    let end = character.quest_done(Q::DawnReturns) && !character.finale;
+    if first || last || end {
         ms.forced = Some("finale");
         next.set(PlayState::Victory);
     }

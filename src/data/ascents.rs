@@ -263,7 +263,7 @@ pub static ASC_TALENTS: &[TalentDef] = &[
     at(st(WindRunner, "wl_haste", "Atem des Sturms", 2, 0, 3, Haste(2.0), G::Hourglass, Na, "+2 % Tempo pro Rang.")),
     at(st(WindRunner, "wl_cyclone", "Zyklon", 2, 1, 1, Grants(Ab::Cyclone), G::Tornado, Na, "Erlernt Zyklon: ein Wirbelsturm zieht über das Feld und reißt die Feinde mit.")),
     at(st(WindRunner, "wl_crit", "Falkenblick", 2, 2, 3, Crit(1.5), G::Eye, Na, "+1,5 % kritische Trefferchance pro Rang.")),
-    at(needs(st(WindRunner, "wl_tail", "Rückenwind", 3, 0, 1, Flag(TalentFlag::Tailwind), G::Boot, Na, "Jede Fähigkeit des Windläufers gibt Euch 4 Sek. lang 30 % Bewegungstempo."), "wl_cyclone")),
+    at(needs(st(WindRunner, "wl_tail", "Rückenwind", 3, 0, 1, Flag(TalentFlag::Tailwind), G::Boot, Na, "Jede Fertigkeit des Windläufers gibt Euch 4 Sek. lang 30 % Bewegungstempo."), "wl_cyclone")),
     at(needs(st(WindRunner, "wl_cyclone2", "Tosender Sturm", 3, 1, 3, AbilityDamage(Ab::Cyclone, 12.0), G::Tornado, Na, "Zyklon verursacht 12 % mehr Schaden pro Rang."), "wl_cyclone")),
     at(st(WindRunner, "wl_all", "Herr der Winde", 3, 2, 2, AllDamage(3.0), G::Crown, Na, "+3 % Schaden pro Rang.")),
     at(st(WindRunner, "wl_cyclonecd", "Sturmzeit", 4, 0, 2, Cooldown(Ab::Cyclone, 4.0), G::Tornado, Na, "Abklingzeit von Zyklon −4 Sek. pro Rang.")),

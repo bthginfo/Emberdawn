@@ -35,3 +35,9 @@ Begriffe, die es in Emberdawn **nicht** gibt: Schleier, Schleierkult, Schleierge
 - Bilder aus Asche, Ruß, Glut, Schlacke, Rauch, Kohle, Funken. Wetter: Aschefall statt Regen, wo es passt.
 - Nebenquests erzählen, wie das Absacken der Glut das Leben der Leute trifft (Ernte, Brunnen, Vieh, Tote, die nicht ruhen), nicht beliebige Botengänge.
 - Jede Quest hat einen eigenen Titel. Kein Titel aus der alten Fassung wird übernommen, außer er besteht nur aus dem Anzeigenamen eines Gegners oder Ortes.
+
+## Stand der Quests (5.1, nach dem Gegenlesen)
+
+- Die ersten drei Splitter kommen aus Rußgruft (Akt I), Schlackenöde und Eiszacken (Akt II) und sitzen im Urfunken-Gefäß bei Glutwächterin Amalie; das Rauchmoor liefert den Schlüssel zum Rußturm. In Akt III nimmt der Held drei Funken auf (Steppe, Dschungel, Wüste). Die fünf großen Splitter liegen in den Splitterlanden.
+- Offen: Gefäß und Funken werden nach Akt III nicht mehr erwähnt; der Schlachtzug am Thron hat keine eigene Quest, Akt V setzt ihn aber voraus.
+

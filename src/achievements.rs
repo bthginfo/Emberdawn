@@ -93,8 +93,8 @@ pub static ACHIEVEMENTS: &[AchievementDef] = &[
     AchievementDef { id: "newlands", name: "Jenseits der Landenge", desc: "Betretet die Funkensteppe und die Dampfwildnis.", check: |c| c.hubs.contains(&crate::world::layout::HubId::Bernsteinwacht) && c.hubs.contains(&crate::world::layout::HubId::Smaragdhain) },
     AchievementDef { id: "kills100", name: "Wächter des Tals", desc: "Besiegt 100 Gegner.", check: |c| c.kills >= 100 },
     AchievementDef { id: "kills500", name: "Schrecken der Wildnis", desc: "Besiegt 500 Gegner.", check: |c| c.kills >= 500 },
-    AchievementDef { id: "grubbel", name: "Schlammkönig gestürzt", desc: "Besiegt Grubbel.", check: |c| c.quest_done(Q::Grubbel) },
-    AchievementDef { id: "altgrimm", name: "Legende von Kohlstatt", desc: "Erlegt Altgrimm.", check: |c| c.quest_done(Q::Altgrimm) },
+    AchievementDef { id: "grubbel", name: "Schlammkönig gestürzt", desc: "Besiegt Suhlbart.", check: |c| c.quest_done(Q::Grubbel) },
+    AchievementDef { id: "altgrimm", name: "Legende von Kohlstatt", desc: "Erlegt Aschenbrumm.", check: |c| c.quest_done(Q::Altgrimm) },
     AchievementDef { id: "crypt", name: "Die Gruft ist still", desc: "Besiegt alle drei Wächter der Rußgruft.", check: |c| c.quest_done(Q::HollowCrypt) },
     AchievementDef { id: "mount", name: "Glutreiter", desc: "Erhaltet das Glutross.", check: |c| c.has_mount },
     AchievementDef { id: "stable3", name: "Stallbesitzer", desc: "Besitzt drei Reittiere.", check: |c| crate::data::mounts::count(c) >= 3 },
@@ -104,7 +104,7 @@ pub static ACHIEVEMENTS: &[AchievementDef] = &[
     AchievementDef { id: "explorer", name: "Kartograf von Ascharon", desc: "Entdeckt alle Orte.", check: |c| c.landmarks.len() >= LANDMARKS.len() },
     AchievementDef { id: "rare", name: "Blauer Schimmer", desc: "Besitzt einen seltenen Gegenstand.", check: |c| has_rarity(c, Rarity::Rare) },
     AchievementDef { id: "epic", name: "Violettes Wunder", desc: "Besitzt einen epischen Gegenstand.", check: |c| has_rarity(c, Rarity::Epic) },
-    AchievementDef { id: "ravenheart", name: "Ende eines Freibeuters", desc: "Besiegt Kapitän Rabenherz.", check: |c| c.quest_done(Q::Ravenheart) },
+    AchievementDef { id: "ravenheart", name: "Ende eines Freibeuters", desc: "Besiegt Kapitän Dornhals.", check: |c| c.quest_done(Q::Ravenheart) },
     AchievementDef { id: "surfmother", name: "Die Brandung schweigt", desc: "Besiegt die Mutter der Dünung.", check: |c| c.quest_done(Q::SurfMother) },
     AchievementDef { id: "bogmother", name: "Holzfäller des Moores", desc: "Fällt die Torfmutter.", check: |c| c.quest_done(Q::BogMother) },
     AchievementDef { id: "vael", name: "Rauch verfliegt", desc: "Besiegt Rauchfürst Sevrik.", check: |c| c.quest_done(Q::Vael) },
@@ -153,7 +153,7 @@ pub static ACHIEVEMENTS: &[AchievementDef] = &[
     AchievementDef { id: "ssylla", name: "Die Fäulnis weicht", desc: "Bezwingt die Modermutter Mulsa.", check: |c| c.quest_done(Q::Ssylla) },
     AchievementDef { id: "aurelith", name: "Der falsche Ton verstummt", desc: "Bezwingt die Kristallmutter Sirilith.", check: |c| c.quest_done(Q::Aurelith) },
     AchievementDef { id: "vorathul", name: "Der Anker hält", desc: "Bezwingt Quorbul, den Nachtkraken, und bringt den letzten großen Splitter heim.", check: |c| c.quest_done(Q::Vorathul) },
-    AchievementDef { id: "shattered_rares", name: "Jäger der Splitterlande", desc: "Erlegt Aeris, den Alten Dreihorn, Xith, Diamantmähne und Ylith.", check: |c| {
+    AchievementDef { id: "shattered_rares", name: "Jäger der Splitterlande", desc: "Erlegt Kjarra, den Narbigen Dreihorn, Tkirr, Funkelmähne und Syluun.", check: |c| {
         [Q::Aeris, Q::OldHorn, Q::Xith, Q::Diamondmane, Q::Ylith].iter().all(|q| c.quest_done(*q))
     } },
     AchievementDef { id: "throne", name: "Vor dem Thron", desc: "Steht am Fuß des Throns des Aschenfürsten.", check: |c| c.quest_done(Q::BeforeTheThrone) },
@@ -172,7 +172,7 @@ pub static ACHIEVEMENTS: &[AchievementDef] = &[
     AchievementDef { id: "nerathis", name: "Ebbe", desc: "Bezwingt Sildris, die Gezeitenschlange.", check: |c| c.quest_done(Q::Nerathis) },
     AchievementDef { id: "ymrok", name: "Gebrochen", desc: "Bezwingt Hargund den Ungebrochenen.", check: |c| c.quest_done(Q::Ymrok) },
     AchievementDef { id: "umbrael", name: "Gold unter Schwarz", desc: "Bezwingt Nuvarok, den Dämmerdrachen.", check: |c| c.quest_done(Q::Umbrael) },
-    AchievementDef { id: "mark_rares", name: "Jäger der Dämmermark", desc: "Erlegt Altpanzer, den Kiefer der Tiefe, den Alten Wanderer, Silbergeweih und die Mutter der Netze.", check: |c| {
+    AchievementDef { id: "mark_rares", name: "Jäger der Dämmermark", desc: "Erlegt Moosbuckel, den Rachen der Tiefsee, den Grauen Rundgänger, Mondgeweih und die Mutter der Fäden.", check: |c| {
         [Q::Altpanzer, Q::Tiefenkiefer, Q::AlterWanderer, Q::Silbergeweih, Q::NetzMutter].iter().all(|q| c.quest_done(*q))
     } },
     AchievementDef { id: "mark_halls", name: "Hallen der Dämmerung", desc: "Bezwingt alle sechs Dungeons der Dämmermark.", check: |c| {

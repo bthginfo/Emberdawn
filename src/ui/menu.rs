@@ -617,7 +617,7 @@ fn menu_input(
                         if let talents::TalentEffect::Grants(ab) = t.effect {
                             if !c.on_bar(ab) {
                                 c.place_on_bar(ab);
-                                ms.message = Some((format!("Neue Fähigkeit: {} (Zauberbuch)", crate::data::abilities::def(ab).name), 3.0));
+                                ms.message = Some((format!("Neue Fertigkeit: {} (Zauberbuch)", crate::data::abilities::def(ab).name), 3.0));
                             }
                         }
                     }
@@ -1045,7 +1045,7 @@ fn draw_menu(
         Tab::Bags => format!("{} von {} Plätzen belegt", c.bag.iter().flatten().count(), c.bag.len()),
         Tab::Spells => {
             let all = spellbook(c);
-            format!("{} von {} Fähigkeiten erlernt", all.iter().filter(|d| c.knows(d.id)).count(), all.len())
+            format!("{} von {} Fertigkeiten erlernt", all.iter().filter(|d| c.knows(d.id)).count(), all.len())
         }
         Tab::Talents if ms.spec_view && ms.asc_view => match c.ascent {
             None => "Pfad des Aufstiegs wählbar: Gildenmeisterin Odila, Kohlstatt".to_string(),
@@ -1586,7 +1586,7 @@ fn draw_spells(
         }
         // (the druid's animal shapes bring bars of their own: this one is their own shape's)
         if c.class == crate::data::Class::Druid {
-            right.spawn(text(ga, "In Bär- oder Wolfsgestalt zeigt die Leiste die Fähigkeiten des Tieres; ihr letzter Platz führt zurück in die eigene Gestalt.", FontKind::Ui, 14.0, PARCH_DIM));
+            right.spawn(text(ga, "In Bär- oder Wolfsgestalt zeigt die Leiste die Fertigkeiten des Tieres; ihr letzter Platz führt zurück in die eigene Gestalt.", FontKind::Ui, 14.0, PARCH_DIM));
         }
         // current bar layout
         right.spawn(text(ga, if assign.is_some() { "Drückt die gewünschte Tastenkombination (z. B. LT + X, RB + Y) oder wählt einen Platz; ↑/↓ wechselt die Leiste:" } else { "Aktionsleisten (wechseln mit ^, LT + ←/→ oder dem Leisten-Knopf):" }, FontKind::Ui, 14.0, if assign.is_some() { GOLD_HI } else { MUTED }));
@@ -1860,7 +1860,7 @@ fn draw_talents(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut Ic
             let d = crate::data::abilities::def(ab);
             right.spawn(Node { flex_direction: FlexDirection::Row, column_gap: px(8), align_items: AlignItems::Center, ..default() }).with_children(|r| {
                 icon_box(r, icons.ability(images, d, c.talent_rank(t.id) == 0), 40.0, false, Color::NONE);
-                r.spawn(text(ga, format!("Neue Fähigkeit: {}", d.name), FontKind::Bold, 15.0, GOLD_HI));
+                r.spawn(text(ga, format!("Neue Fertigkeit: {}", d.name), FontKind::Bold, 15.0, GOLD_HI));
             });
         }
         let avail = total.saturating_sub(spent).max(1);
@@ -1913,7 +1913,7 @@ fn draw_spec_tree(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut 
                 "Gildenmeisterin Odila in Kohlstatt lehrt Euch jetzt einen der drei Wege. Die erste Wahl kostet nichts.".to_string()
             };
             right.spawn(text(ga, when, FontKind::Body, 15.0, PARCH));
-            right.spawn(text(ga, "Jeder Weg bringt einen eigenen Talentbaum mit eigenen Punkten und drei neue Fähigkeiten. Punkte gibt es für jede Stufe ab 30, die ersten heroischen Siege in sechs Dungeons und die Meilensteine des Glutpfads.", FontKind::Ui, 13.5, PARCH_DIM));
+            right.spawn(text(ga, "Jeder Weg bringt einen eigenen Talentbaum mit eigenen Punkten und drei neue Fertigkeiten. Punkte gibt es für jede Stufe ab 30, die ersten heroischen Siege in sechs Dungeons und die Meilensteine des Glutpfads.", FontKind::Ui, 13.5, PARCH_DIM));
         });
         return;
     };
@@ -1991,7 +1991,7 @@ fn draw_spec_tree(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut 
             let ad = crate::data::abilities::def(ab);
             right.spawn(Node { flex_direction: FlexDirection::Row, column_gap: px(8), align_items: AlignItems::Center, ..default() }).with_children(|r| {
                 icon_box(r, icons.ability(images, ad, c.talent_rank(t.id) == 0), 40.0, false, Color::NONE);
-                r.spawn(text(ga, format!("Neue Fähigkeit: {}", ad.name), FontKind::Bold, 15.0, GOLD_HI));
+                r.spawn(text(ga, format!("Neue Fertigkeit: {}", ad.name), FontKind::Bold, 15.0, GOLD_HI));
             });
             right.spawn(text(ga, super::specs::skill_text(ab, stats, c.class), FontKind::Ui, 14.0, PARCH_DIM));
         }
@@ -2701,8 +2701,8 @@ fn draw_options(body: &mut ChildSpawnerCommands, ga: &GameAssets, s: &Settings, 
                 &[
                     "Linke Bildschirmhälfte: Daumen ziehen zum Laufen",
                     "Rechte Hälfte wischen: Kamera · zwei Finger: Zoom",
-                    "Großer Knopf unten rechts: Fähigkeit 1",
-                    "Knöpfe im Bogen: Fähigkeiten 2–8",
+                    "Großer Knopf unten rechts: Fertigkeit 1",
+                    "Knöpfe im Bogen: Fertigkeiten 2–8",
                     "Dazwischen greift Ihr von selbst an (oben: „Automatischer Angriff“)",
                     "Feder: Ausweichrolle · Auge: nächstes Ziel",
                     "Tränke unten: Heilen / Erfrischen · Pfote: Reittier",
@@ -2717,8 +2717,8 @@ fn draw_options(body: &mut ChildSpawnerCommands, ga: &GameAssets, s: &Settings, 
                 "Steuerung (Xbox-Controller)",
                 &[
                     "Linker Stick: Bewegen · Rechter Stick: Kamera",
-                    "RT · X · Y · B: Fähigkeiten 1–4",
-                    "LT halten + RT/X/Y/B: Fähigkeiten 5–8",
+                    "RT · X · Y · B: Fertigkeiten 1–4",
+                    "LT halten + RT/X/Y/B: Fertigkeiten 5–8",
                     "Dazwischen greift Ihr von selbst an (links: „Automatischer Angriff“)",
                     "A: Interagieren / Springen · LB: Ausweichrolle",
                     "RB: Nächstes Ziel (halten: Ziel löschen)",

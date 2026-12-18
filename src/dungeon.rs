@@ -545,7 +545,7 @@ fn boss_ways(
                 dmg.write(DamageMsg { src: Some(k), dst: k, amount, school: School::Fire, kind: DmgKind::Heal, crit: false, quiet: false });
             }
             vfx::aoe_burst(&mut commands, &vfxa, kp, 4.0, School::Fire, 1.3);
-            toasts.write(Toast::emote("Ein Glutling verschmilzt mit Zunn und nährt ihn! Fangt sie ab!"));
+            toasts.write(Toast::emote("Ein Zunderling verschmilzt mit Zunn und nährt ihn! Fangt sie ab!"));
         }
     }
     // Grauna's ward
