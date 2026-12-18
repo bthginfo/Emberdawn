@@ -294,14 +294,30 @@ pub fn layer(_app: &mut bevy::prelude::App) -> Option<bevy::log::BoxedLayer> {
 pub struct LiveBox;
 
 /// The errors met so far, in a small red box at the top of the screen (every state), as they come.
-pub fn show_live(mut commands: bevy::prelude::Commands, boxes: bevy::prelude::Query<bevy::prelude::Entity, bevy::prelude::With<LiveBox>>, mut shown: bevy::prelude::Local<usize>, ga: Option<bevy::prelude::Res<crate::assets::GameAssets>>) {
+/// (Emberdawn: the box goes away by itself after 12 s without a new line; what it said stays in `crash.txt` and is
+/// shown again on the title screen of the next start)
+pub fn show_live(
+    mut commands: bevy::prelude::Commands,
+    boxes: bevy::prelude::Query<bevy::prelude::Entity, bevy::prelude::With<LiveBox>>,
+    mut shown: bevy::prelude::Local<usize>,
+    mut since: bevy::prelude::Local<f32>,
+    time: bevy::prelude::Res<bevy::prelude::Time<bevy::prelude::Real>>,
+    ga: Option<bevy::prelude::Res<crate::assets::GameAssets>>,
+) {
     use bevy::prelude::*;
     let Some(ga) = ga else { return };
     let lines = LIVE.lock().map(|l| l.clone()).unwrap_or_default();
     if lines.len() == *shown {
+        *since += time.delta_secs();
+        if *since > 12.0 {
+            for b in &boxes {
+                commands.entity(b).try_despawn();
+            }
+        }
         return;
     }
     *shown = lines.len();
+    *since = 0.0;
     for b in &boxes {
         commands.entity(b).despawn();
     }

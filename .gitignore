@@ -10,3 +10,5 @@ android/local.properties
 /assets/_preview
 .claude/worktrees/
 /target-check
+/target-prof
+/trace-*.json

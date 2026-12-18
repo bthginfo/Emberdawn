@@ -23,6 +23,20 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v1.0.0 – Die erste runde Fassung
+- **Truhe beim Wirt:** Jeder Wirt bewahrt bis zu 70 Ausrüstungsteile für Euch auf („Meine Truhe: einlagern / herausnehmen“), in allen Städten dieselbe Truhe.
+- **Abschluss mit Zusammenfassung:** Das Siegesbanner zeigt Zeit, besiegte Gegner und Tode des Laufs. Beim ersten Mal wird erklärt, wofür Glutmarken und Glutkristalle gut sind.
+- **Tiefen wachsen mit:** Ab Tiefe 2 kämpfen die Gegner auch auf „Normal“ auf Eurer Stufe (plus eine je Tiefe), je Tiefe +16 % Leben und +10 % Schaden. Ihre Namen tragen den Zusatz „der Tiefe“.
+- **Weniger Müll:** Deutlich weniger graue Plunderteile, etwas öfter blau und gelb.
+- **Sturmangriff aus der Nähe:** Wird nicht mehr verweigert, sondern wird zum kurzen Stoß mit Betäubung.
+- **Wut klingt ab:** Außerhalb des Kampfes fällt die Wut jetzt schnell (8 statt 3 pro Sekunde).
+- **Aufgeräumter Bildschirm:** Fertigkeiten unten rechts statt unter dem Helden, „Leiste 1/3“ nur noch, wenn eine andere Leiste belegt ist, „Plündern“ erst nach dem Kampf. Im Splitscreen gilt das auch für den zweiten Spieler. Der Bewegungshinweis erscheint nicht mehr im Dungeon, dafür beim ersten Start ein kurzer Einstieg in die Aschentiefen.
+- **Weniger Effekt-Teppich:** Glut-Champions legen nur noch halb so oft Feuerpfützen, Schild-Champions zeichnen ein kleines Zeichen statt eines Kreises über den halben Bildschirm. Mit dem letzten Boss verlöschen Feuer und Warnkreise der Gegner sofort, und ein Boss, der mit einem Schlag fällt, ruft nicht mehr nach Verstärkung.
+- **Portale flach am Boden:** Eingang, Ausgang und Glutriss liegen als Siegel auf dem Boden statt als lila Schliere in der Luft.
+- **Fehlertafel:** verschwindet nach 12 Sekunden von selbst (bleibt für den nächsten Start gespeichert).
+- **Fehler behoben:** „Entity despawned“ beim Ausblenden von Meldungen.
+- **Leistung:** Teile außerhalb des Bildausschnitts werden im Dungeon jetzt passend zur Schrägsicht ausgeblendet.
+
 ### v0.3.0 – Wege und Qualen
 - **Schwierigkeitsgrade:** Am Dungeontor jetzt „Hart“ (für alle) und ab Stufe 20/30/40/50 „Qual I–IV“. Gegner kämpfen auf Eurer Stufe und sind deutlich stärker; dafür mehr Erfahrung, mehr magisches Finden (bis +240 %), öfter episch und legendär, mehr Glutmarken und Glutkristalle.
 - **Wegpunkte:** Jede erreichte Stadt ist ein Wegpunkt. In der Karte eine Stadt unter das goldene Fadenkreuz schieben und A drücken: Ihr reist hin (nicht im Kampf).

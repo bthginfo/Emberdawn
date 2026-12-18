@@ -58,10 +58,10 @@ pub fn roll_loot_ranked(c: &Character, enemy: crate::data::enemies::En, level: u
     if rng.chance(gold_chance) || rank != Rank::Normal {
         loot.gold = ((level as f32).powf(1.35) * rng.range(6.0, 14.0) * rank_mult) as u64;
     }
-    // junk
+    // junk (Emberdawn: far less grey rubbish in the bags)
     if rng.chance(match d.family {
-        Family::Beast | Family::Slime => 0.5,
-        _ => 0.3,
+        Family::Beast | Family::Slime => 0.2,
+        _ => 0.12,
     }) {
         loot.items.push(items::junk(d.family, level, rng));
     }
@@ -93,11 +93,11 @@ pub fn roll_loot_ranked(c: &Character, enemy: crate::data::enemies::En, level: u
             let r = rng.f();
             if legendary(rng, 0.0015) {
                 drop(Rarity::Legendary, &mut loot, rng);
-            } else if r < 0.03 * find {
+            } else if r < 0.04 * find {
                 drop(Rarity::Rare, &mut loot, rng);
-            } else if r < 0.15 * find.sqrt() + 0.03 * find {
+            } else if r < 0.16 * find.sqrt() + 0.04 * find {
                 drop(Rarity::Uncommon, &mut loot, rng);
-            } else if r < 0.24 {
+            } else if r < 0.22 {
                 drop(Rarity::Common, &mut loot, rng);
             }
         }

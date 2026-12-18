@@ -438,7 +438,7 @@ fn regen(time: Res<Time>, mut q: Query<(&mut Unit, &Stats), With<Caster>>) {
             }
             ResourceKind::Rage => {
                 if ooc {
-                    u.res = (u.res - 3.0 * dt).max(0.0);
+                    u.res = (u.res - 8.0 * dt).max(0.0);
                 }
             }
             _ => {}

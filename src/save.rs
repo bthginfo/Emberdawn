@@ -95,6 +95,8 @@ pub struct Character {
     pub party_set: bool,
     /// what they have done in the dungeons
     pub dungeons: Vec<crate::dungeon::DungeonRecord>,
+    /// the chest at the inns (Emberdawn): gear laid by, the same at every inn
+    pub stash: Vec<Item>,
     /// marks of ember, from the dungeons
     pub marks: u32,
     /// the dungeons cleared on a day (for the first clear's double marks): (day, which)
@@ -191,6 +193,7 @@ impl Character {
             party: Vec::new(),
             party_set: false,
             dungeons: Vec::new(),
+            stash: Vec::new(),
             marks: 0,
             daily: Vec::new(),
             mats: Vec::new(),

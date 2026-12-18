@@ -93,6 +93,8 @@ pub enum DView {
     Upgrade,
     /// the journal of a dungeon: how its masters are fought (and back to the gate as it was)
     Journal(crate::data::dungeons::DungeonId, usize),
+    /// the inn's chest (Emberdawn): laying gear in (true) or taking it out, at a page of the list
+    Stash(bool, usize),
 }
 
 pub fn spawn_npcs(
@@ -704,7 +706,8 @@ fn interact(
     }
     for (e, tf, loot, _) in &corpses {
         let d = tf.translation.distance(pos);
-        if d < 3.6 && !loot.is_empty() {
+        // (Emberdawn: not in the thick of a fight, where the prompt would only stand over the fray)
+        if d < 3.6 && !loot.is_empty() && !unit.in_combat() {
             consider(d - 0.5, Act::Loot(e), "Plündern".into());
         }
     }

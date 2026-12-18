@@ -966,7 +966,7 @@ fn party_frames(
         commands
             .spawn((
                 // (below the place where the hints come up, so that neither hides the other)
-                Node { position_type: PositionType::Absolute, left: px(14), top: px(if phone { 236 } else { 268 }), flex_direction: FlexDirection::Column, row_gap: px(5), ..default() },
+                Node { position_type: PositionType::Absolute, left: px(14), top: px(if phone { 236 } else { 300 }), flex_direction: FlexDirection::Column, row_gap: px(5), ..default() },
                 PartyFrames,
                 Pickable::IGNORE,
                 GlobalZIndex(5),

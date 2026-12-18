@@ -213,6 +213,8 @@ pub struct Run {
     pub level: u32,
     /// how deep down: 1 the hall as one comes in, each rift below it one more (Emberdawn)
     pub depth: u32,
+    /// foes slain on this level (for the summary at the end)
+    pub slain: u32,
     /// seconds for the moods' strikes
     quake: f32,
     volcano: f32,
@@ -253,8 +255,22 @@ pub struct Descent;
 /// How much stronger the foes are at a depth (life, blows) and how many levels higher.
 pub fn depth_scale(depth: u32) -> (f32, f32, u32) {
     let k = depth.saturating_sub(1) as i32;
-    (1.12f32.powi(k), 1.07f32.powi(k), k as u32)
+    (1.16f32.powi(k), 1.10f32.powi(k), k as u32)
 }
+
+/// The foe level of a hall on Normal (Emberdawn): from the second depth down the hall grows with the hero, so that
+/// a hero who has outgrown it still finds it hard below.
+fn normal_levels(d: &DungeonDef, c: &Character, depth: u32) -> (u32, u32) {
+    if depth > 1 {
+        (c.level.max(d.levels.0), c.level.max(d.levels.1))
+    } else {
+        d.levels
+    }
+}
+
+/// A foe from below the first depth: "… der Tiefe" by its name (Emberdawn).
+#[derive(Component)]
+pub struct Ashen;
 
 /// Every piece of a hall (taken down when the hero leaves).
 #[derive(Component)]
@@ -299,8 +315,8 @@ fn two_heroes_harder(partner: Option<Res<crate::save::Partner>>, mut q: Query<(&
     }
 }
 
-fn apply_scaling(mut commands: Commands, mut q: Query<(Entity, &Scaled, &mut Unit, &mut Stats, &mut Transform), Added<Scaled>>) {
-    for (e, s, mut u, mut st, mut tf) in &mut q {
+fn apply_scaling(mut commands: Commands, mut q: Query<(Entity, &Scaled, &mut Unit, &mut Stats, &mut Transform, Has<Ashen>), Added<Scaled>>) {
+    for (e, s, mut u, mut st, mut tf, ashen) in &mut q {
         u.max_hp *= s.hp;
         u.hp = u.max_hp;
         st.weapon_min *= s.dmg;
@@ -312,6 +328,9 @@ fn apply_scaling(mut commands: Commands, mut q: Query<(Entity, &Scaled, &mut Uni
             u.radius *= grow;
             u.height *= grow;
             tf.scale = Vec3::splat(grow);
+        }
+        if ashen && !u.name.contains(" der ") && !u.name.contains(" des ") && !u.name.contains(" die ") {
+            u.name = format!("{} der Tiefe", u.name);
         }
         commands.entity(e).remove::<Scaled>();
     }
@@ -399,14 +418,15 @@ fn elite_ai(
                 vfx::hand_sigil_on(&mut commands, e, Vec3::new(0.0, u.height * 0.65, 0.75), School::Nature, 2.2, 2.8, 1.2);
             }
             EliteKind::Molten if el.cd <= 0.0 => {
-                el.cd = 1.4;
-                let mut g = GroundEffect::new(e, Faction::Hostile, pos, 2.1, hit * 0.3, School::Fire);
+                // (Emberdawn: fewer pools, so that a pack of them does not lay a carpet of fire over the hero)
+                el.cd = 2.6;
+                let mut g = GroundEffect::new(e, Faction::Hostile, pos, 2.1, hit * 0.4, School::Fire);
                 g.delay = 0.7;
                 g.ticks = 6;
                 g.interval = 0.6;
                 g.telegraph = Some(vfx::telegraph(&mut commands, &vfxa, &mut meshes, pos, Shape::Circle, 2.1, 0.7));
                 commands.spawn((g, DespawnOnExit(AppState::Playing)));
-                vfx::ground_sigil(&mut commands, &vfxa, pos, 2.1, School::Fire, 4.3);
+                vfx::ground_sigil(&mut commands, &vfxa, pos, 2.1, School::Fire, 4.1);
             }
             EliteKind::Frozen if el.cd <= 0.0 && tp.distance(pos) < 22.0 => {
                 el.cd = 7.0;
@@ -438,7 +458,8 @@ fn elite_ai(
             EliteKind::Shielder if el.cd <= 0.0 => {
                 el.cd = 13.0;
                 shields.push((pos, e));
-                vfx::ground_sigil(&mut commands, &vfxa, pos, 6.0, School::Arcane, 1.6);
+                // (Emberdawn: a small sign under the shielder, not a circle over half the screen)
+                vfx::ground_sigil(&mut commands, &vfxa, pos, 2.4, School::Arcane, 1.2);
             }
             _ => {}
         }
@@ -1133,8 +1154,9 @@ fn build(commands: &mut Commands, ra: &mut Raise, colliders: &mut Colliders, d: 
     let out = d.world(d.start) + Vec3::new(0.0, 0.0, 5.0);
     let entrance = Vec3::new(d.entrance.x, 0.0, d.entrance.y);
     commands.spawn((Transform::from_translation(out), Visibility::default(), crate::npc::Portal { to: entrance + Vec3::new(0.0, 0.0, -5.0), label: "Den Dungeon verlassen", yaw: std::f32::consts::PI }, DungeonPiece, DespawnOnExit(AppState::Playing)));
-    let seal = crate::magic::seal::Seal::new(School::Shadow, 1.5, 1.6, f32::INFINITY).spin(0.35).strength(0.95);
-    let s = crate::magic::seal::spawn(commands, seal, Transform::from_translation(out + Vec3::Y * 1.7), None);
+    // (Emberdawn: flat on the floor; standing, from above it was only a streak)
+    let seal = crate::magic::seal::Seal::new(School::Shadow, 1.4, 1.6, f32::INFINITY).spin(0.35).strength(0.95).on_ground();
+    let s = crate::magic::seal::spawn(commands, seal, Transform::from_translation(out + Vec3::Y * 0.05), None);
     commands.entity(s).insert(DungeonPiece);
 }
 
@@ -1152,7 +1174,10 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
     let (hp, dmg) = (hp * dh, dmg * dd);
     let top = crate::data::quests::MAX_LEVEL;
     let (lo, hi) = match diff {
-        Difficulty::Normal => ((d.levels.0 + up).min(top), (d.levels.1 + up).min(top)),
+        Difficulty::Normal => {
+            let (a, b) = normal_levels(d, c, depth);
+            ((a + up).min(top), (b + up).min(top))
+        }
         // (Emberdawn: the harder ways grow with the hero)
         Difficulty::Hard | Difficulty::Torment(_) => ((c.level.max(d.levels.0) + up).min(top), (c.level.max(d.levels.1) + up).min(top)),
         _ => ((hard_level(d, c) + up).min(top), (hard_level(d, c) + up).min(top)),
@@ -1184,6 +1209,9 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
                 let fort = if aff.contains(&Affix::Fortified) { 1.25 } else { 1.0 };
                 let (mh, md) = (hp * 0.7 * fort * group, dmg * (0.9 + 0.1 * party));
                 commands.entity(e).insert((DungeonMob { boss: None }, DungeonPiece));
+                if depth > 1 {
+                    commands.entity(e).insert(Ashen);
+                }
                 if let Some(kind) = champions {
                     make_champion(commands, e, *en, kind, mh, md, &mut rng);
                 } else {
@@ -1204,6 +1232,9 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
                 Elite { kind: el.kind, cd: rng.range(4.0, 7.0), cried: false },
                 Scaled { hp: hp * 1.35 * fort * group * hk, dmg: dmg * dk, elite: Some((el.name, rank, grow)) },
             ));
+            if depth > 1 {
+                commands.entity(e).insert(Ashen);
+            }
         }
     }
     for (i, (en, at)) in d.bosses.iter().enumerate() {
@@ -1213,6 +1244,9 @@ fn people(commands: &mut Commands, server: &AssetServer, pa: &ProcAssets, meshes
         // (the throne's masters are a raid's: tougher, and they hit harder)
         let raid = if d.id.is_raid() { (1.6, 1.15) } else { (1.0, 1.0) };
         commands.entity(e).insert((DungeonMob { boss: Some(i) }, DungeonPiece, Scaled { hp: hp * ty.0 * raid.0 * (0.4 + 0.2 * party), dmg: dmg * ty.1 * raid.1, elite: None }));
+        if depth > 1 {
+            commands.entity(e).insert(Ashen);
+        }
     }
 }
 
@@ -1300,12 +1334,12 @@ fn come_and_go(
                 toasts.write(Toast::info(&format!("Launen des Glutpfads: {}", aff.iter().map(|a| a.name()).collect::<Vec<_>>().join(", "))));
             }
             let base = match diff {
-                Difficulty::Normal => d.levels.1,
+                Difficulty::Normal => normal_levels(d, &character, depth).1,
                 Difficulty::Hard | Difficulty::Torment(_) => character.level.max(d.levels.1),
                 _ => hard_level(d, &character),
             };
             let level = (base + depth_scale(depth).2).min(crate::data::quests::MAX_LEVEL);
-            commands.insert_resource(Run { id: d.id, diff, affixes: aff, t: 0.0, deaths: 0, killed: [false; 8], done: false, quake: 20.0, volcano: 8.0, veil: 35.0, level, depth });
+            commands.insert_resource(Run { id: d.id, diff, affixes: aff, t: 0.0, deaths: 0, killed: [false; 8], done: false, quake: 20.0, volcano: 8.0, veil: 35.0, level, depth, slain: 0 });
         }
         // (out of one hall and straight into another, or out into the world, or a new visit of the same hall begun
         // while the last was still under way, as from its gate's keeper without a step outside between (Emberdawn:
@@ -1437,6 +1471,7 @@ fn on_deaths(
     server: Res<AssetServer>,
     mut rng: ResMut<Rng>,
     mut quest_ev: MessageWriter<crate::quests::QuestEvent>,
+    grounds: Query<(Entity, &GroundEffect)>,
 ) {
     let Some(mut run) = run else {
         died.clear();
@@ -1453,6 +1488,7 @@ fn on_deaths(
             continue;
         }
         let Ok((_, m, u, tf)) = mobs.get(d.entity) else { continue };
+        run.slain += 1;
         // bursting: whoever falls of the others bursts (the blast is one of the living's: the dead strike no one)
         let living = mobs.iter().find(|x| !x.2.dead && x.0 != d.entity).map(|x| x.0);
         if let (None, true, Some(src)) = (m.boss, run.affixes.contains(&Affix::Bursting), living) {
@@ -1475,6 +1511,15 @@ fn on_deaths(
             run.done = true;
             let dd = dungeons::def(run.id);
             cleared(&mut commands, &server, &mut character, &mut run, dd, tf.translation, &mut toasts, &mut rng);
+            // (Emberdawn: with the last master the foes' fire and warnings go out, so the victory is to be seen)
+            for (ge, g) in &grounds {
+                if g.faction == Faction::Hostile {
+                    if let Some(t) = g.telegraph {
+                        commands.entity(t).try_despawn();
+                    }
+                    commands.entity(ge).try_despawn();
+                }
+            }
             // (the second player's hero has cleared it as well: the same record, and with it the same points for the
             // specialisation, marks, crystals and a piece of their own from the chest)
             let (rec, diff) = (record_mut(&mut character, dd.id).clone(), run.diff);
@@ -1548,7 +1593,16 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
     if d.id.is_raid() {
         marks *= 3;
     }
-    let mut lines = vec![format!("+{marks} Glutmarken{}", if first_today { " (Tagesbonus ×2)" } else { "" })];
+    // (Emberdawn: the summary of the run first: time, foes, falls)
+    let secs = run.t.max(0.0) as u32;
+    let mut lines = vec![
+        format!("{}:{:02} min · {} Gegner · {}", secs / 60, secs % 60, run.slain, match run.deaths {
+            0 => "ohne Tod".to_string(),
+            1 => "1 Tod".to_string(),
+            n => format!("{n} Tode"),
+        }),
+        format!("+{marks} Glutmarken{}", if first_today { " (Tagesbonus ×2)" } else { "" }),
+    ];
     {
         let r = record_mut(c, d.id);
         r.deepest = r.deepest.max(run.depth);
@@ -1612,6 +1666,11 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
         }
     }
     toasts.write(Toast::banner(&format!("{} bezwungen", d.name), &lines.join(" · ")));
+    // (the first time, what the two rewards are for)
+    if !c.tutorial_done.iter().any(|x| x == "marks_told") {
+        c.tutorial_done.push("marks_told".into());
+        toasts.write(Toast::info("Glutmarken: in jeder Gilde Ausrüstung aufwerten. Glutkristalle: die besten Rezepte der Handwerke."));
+    }
     // the chest
     let mut loot = Loot { gold: (c.level as f32 * 9.0 * rng.range(0.8, 1.2)) as u64, items: Vec::new() };
     loot.items.push(spoil(c, run.diff, d, rng));
@@ -1639,8 +1698,8 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
     let out = at + Vec3::new(4.0, 0.0, 0.0);
     let entrance = Vec3::new(d.entrance.x, 0.0, d.entrance.y - 5.0);
     commands.spawn((Transform::from_translation(out), Visibility::default(), crate::npc::Portal { to: entrance, label: "Den Dungeon verlassen", yaw: std::f32::consts::PI }, DungeonPiece, DespawnOnExit(AppState::Playing)));
-    let seal = crate::magic::seal::Seal::new(School::Holy, 1.5, 1.6, f32::INFINITY).spin(0.35).strength(0.95);
-    let s = crate::magic::seal::spawn(commands, seal, Transform::from_translation(out + Vec3::Y * 1.7), None);
+    let seal = crate::magic::seal::Seal::new(School::Holy, 1.4, 1.6, f32::INFINITY).spin(0.35).strength(0.95).on_ground();
+    let s = crate::magic::seal::spawn(commands, seal, Transform::from_translation(out + Vec3::Y * 0.05), None);
     commands.entity(s).insert(DungeonPiece);
     // (Emberdawn: and on the other side a rift down, into the hall laid out anew one level deeper)
     if !d.id.is_raid() {
@@ -1783,6 +1842,15 @@ pub struct RoomRocks {
 
 /// Does something at `p` stand between the camera and a hero at `hero` (the camera looks from `ISO_YAW`)? `along` is
 /// how far in front of the hero it may begin, `wide` how far to the side it may be.
+fn in_picture(p: Vec2, hero: Vec2) -> bool {
+    let y = crate::player::ISO_YAW;
+    let toward_eye = Vec2::new(y.sin(), y.cos());
+    let d = p - hero;
+    let along = d.dot(toward_eye);
+    let side = (d - toward_eye * along).length();
+    along > -34.0 && along < 18.0 && side < 36.0 && d.length() < DRAW_NEAR
+}
+
 fn before_hero(p: Vec2, hero: Vec2, along_min: f32, wide: f32) -> bool {
     let y = crate::player::ISO_YAW;
     let toward_eye = Vec2::new(y.sin(), y.cos());
@@ -1813,7 +1881,9 @@ fn cull_pieces(
     let heroes: Vec<Vec2> = std::iter::once(here).chain(second.iter().map(|t| Vec2::new(t.translation.x, t.translation.z))).collect();
     for (tf, mut v, tall, rocks) in &mut pieces {
         let at = Vec2::new(tf.translation.x, tf.translation.z);
-        let near = heroes.iter().any(|h| at.distance(*h) < DRAW_NEAR);
+        // (Emberdawn: the picture from above reaches farther up the screen than down it: a box about the hero, turned
+        // to the camera, rather than a ring, and only half as many pieces drawn)
+        let near = heroes.iter().any(|h| in_picture(at, *h));
         // (Emberdawn: what stands between the camera and a hero is taken away while it does)
         let hides = (tall && heroes.iter().any(|h| before_hero(at, *h, 1.5, 7.0)))
             || rocks.is_some_and(|r| {

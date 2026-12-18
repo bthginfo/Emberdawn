@@ -756,11 +756,7 @@ fn cast_for<F: QueryFilter>(
                 }
             }
             let (_, ot, ou) = others.get(t).unwrap();
-            // (but the charge goes out even at close range to stop a spell)
-            if matches!(ab, Ab::Charge | Ab::FeralCharge) && flat(ot.translation()).distance(flat(ptf.translation)) < 8.0 && !(fx.casting.foes.contains(&t) && fx.casting.ready <= 0.0) {
-                fail("Zu nah für einen Sturmangriff.", &mut fx, &mut caster);
-                return;
-            }
+            // (Emberdawn: a charge from close range is no longer refused; it becomes a short stomp on the spot)
             let thresh = if talent_flag(&character, TalentFlag::SuddenDeath) { 0.35 } else { 0.25 };
             if ab == Ab::Execute && ou.hp_frac() > thresh {
                 fail("Das Ziel ist noch zu stark.", &mut fx, &mut caster);

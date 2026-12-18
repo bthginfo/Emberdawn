@@ -2,6 +2,13 @@
 
 (neuester Eintrag oben)
 
+## 1.0.0
+- Beim Wirt „Meine Truhe: einlagern“: Ein Teil hineinlegen, in einer anderen Stadt beim Wirt wieder herausnehmen.
+- Einen Dungeon ganz durchspielen: Zeigt das Siegesbanner Zeit, Gegner und Tode? Verschwinden die Feuerkreise des Bosses sofort?
+- In Tiefe 2: Heißen die Gegner „… der Tiefe“ und sind sie spürbar zäher?
+- Fertigkeiten unten rechts: Mit dem Daumen gut zu lesen, nichts mehr unter dem Helden?
+- Zu zweit im Splitscreen: Sind beim zweiten Spieler nur belegte Knöpfe zu sehen, unten rechts in seiner Hälfte?
+
 ## 0.3.0
 - Am Dungeontor die Schwierigkeit umschalten: „Hart“ gleich, „Qual I“ ab Stufe 20. Fühlt sich „Hart“ gefährlich an?
 - Karte öffnen, eine bekannte Stadt unter das goldene Fadenkreuz schieben, A: Reist Ihr hin?

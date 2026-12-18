@@ -50,7 +50,17 @@ enum Opt {
     Specs,
     /// the paths of ascent (the same, from level 40)
     Ascents,
+    /// (Emberdawn) the inn's chest: open it at laying in or taking out, lay a piece of the bags in, take one out, the
+    /// next page
+    Stash(bool),
+    StashPut(usize),
+    StashTake(usize),
+    StashPage(usize),
 }
+
+/// How many pieces the chest holds, and how many of a list a page shows.
+pub const STASH_MAX: usize = 70;
+const STASH_PAGE: usize = 8;
 
 fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
     let d = npcs::def(st.npc);
@@ -71,6 +81,8 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
             }
             if d.innkeeper {
                 v.push((Opt::Inn, "Ich möchte hier ansässig werden. (Heimstein)".into()));
+                v.push((Opt::Stash(true), format!("Meine Truhe: einlagern ({}/{STASH_MAX})", c.stash.len())));
+                v.push((Opt::Stash(false), "Meine Truhe: herausnehmen".into()));
             }
             if d.stable.is_some() {
                 v.push((Opt::Coach, "Ich brauche eine Kutsche.".into()));
@@ -128,6 +140,28 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
             v
         }
         DView::Journal(..) => vec![(Opt::Back, "Zurück".into())],
+        DView::Stash(put, page) => {
+            let all: Vec<(Opt, String)> = if *put {
+                c.bag
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(i, it)| it.as_ref().filter(|it| matches!(it.kind, crate::data::items::ItemKind::Equip(_))).map(|it| (Opt::StashPut(i), format!("{} · {} (Stufe {})", it.name, it.rarity.name(), it.ilvl))))
+                    .collect()
+            } else {
+                c.stash.iter().enumerate().map(|(i, it)| (Opt::StashTake(i), format!("{} · {} (Stufe {})", it.name, it.rarity.name(), it.ilvl))).collect()
+            };
+            let pages = all.len().div_ceil(STASH_PAGE).max(1);
+            let page = (*page).min(pages - 1);
+            let mut v: Vec<(Opt, String)> = all.into_iter().skip(page * STASH_PAGE).take(STASH_PAGE).collect();
+            if v.is_empty() {
+                v.push((Opt::Back, if *put { "Keine Ausrüstung in den Taschen.".into() } else { "Die Truhe ist leer.".into() }));
+            }
+            if pages > 1 {
+                v.push((Opt::StashPage((page + 1) % pages), format!("Weiter (Seite {} von {pages})", page + 1)));
+            }
+            v.push((Opt::Back, "Zurück".into()));
+            v
+        }
         DView::Upgrade => {
             let mut v: Vec<(Opt, String)> = c
                 .equipment
@@ -271,6 +305,37 @@ fn dialogue_input(
             vendor.page = 0;
             vendor.dirty = true;
             next.set(PlayState::Vendor);
+        }
+        Opt::Stash(put) => {
+            st.view = DView::Stash(put, 0);
+            st.cursor = 0;
+        }
+        Opt::StashPage(p) => {
+            if let DView::Stash(put, _) = st.view {
+                st.view = DView::Stash(put, p);
+                st.cursor = 0;
+            }
+        }
+        Opt::StashPut(i) => {
+            if character.stash.len() >= STASH_MAX {
+                toasts.write(Toast::error("Die Truhe ist voll."));
+            } else if let Some(it) = character.bag.get_mut(i).and_then(|s| s.take()) {
+                toasts.write(Toast::info(&format!("{} liegt in der Truhe.", it.name)));
+                character.stash.push(it);
+                save.write(SaveNow);
+            }
+        }
+        Opt::StashTake(i) => {
+            if i < character.stash.len() {
+                let it = character.stash[i].clone();
+                if character.add_item(it.clone()) {
+                    character.stash.remove(i);
+                    toasts.write(Toast::info(&format!("{} ist wieder in den Taschen.", it.name)));
+                    save.write(SaveNow);
+                } else {
+                    toasts.write(Toast::error("Die Taschen sind voll."));
+                }
+            }
         }
         Opt::Inn => {
             if let Some(h) = npcs::def(st.npc).hub {
@@ -468,6 +533,7 @@ fn sign_of(opt: &Opt) -> Sign {
         Opt::Progress(_) => Sign::Mark("?", MUTED),
         Opt::Trade => Sign::Glyph(Glyph::Coin, GOLD_HI),
         Opt::Inn => Sign::Glyph(Glyph::Hearth, EMBER),
+        Opt::Stash(_) | Opt::StashPut(_) | Opt::StashTake(_) | Opt::StashPage(_) => Sign::Glyph(Glyph::Gem, GOLD_HI),
         Opt::Coach | Opt::Travel(_) => Sign::Glyph(Glyph::Horse, GOLD_HI),
         Opt::Stable | Opt::Steed(_) => Sign::Glyph(Glyph::Paw, EMBER),
         Opt::Dungeon(_) | Opt::Enter => Sign::Glyph(Glyph::Swords, EMBER),
@@ -812,6 +878,11 @@ fn draw_dialogue(
                                     p.spawn(text(&ga, crate::data::dungeons::tactics(*b), FontKind::Body, 15.0, PARCH));
                                 }
                                 p.spawn(text(&ga, "Anführer (goldener Rahmen) heilen ihre Gruppe, schirmen sie ab oder treiben sie in Raserei – tötet sie zuerst. In jeder Halle wartet ein seltener Gegner in einem Seitenraum: er bringt einen Glutkristall.", FontKind::Ui, 13.5, PARCH_DIM));
+                            }
+                            DView::Stash(put, _) => {
+                                p.spawn(text(&ga, format!("Truhe · {}/{STASH_MAX}", c.stash.len()), FontKind::Title, 20.0, EMBER));
+                                let line = if *put { "Was Ihr hier ablegt, wartet in jedem Gasthaus auf Euch." } else { "Wählt, was zurück in die Taschen soll." };
+                                p.spawn(text(&ga, line, FontKind::Body, body_size - 1.0, PARCH));
                             }
                             DView::Upgrade => {
                                 p.spawn(text(&ga, format!("Glutmarken: {}", c.marks), FontKind::Title, 20.0, EMBER));

@@ -235,24 +235,23 @@ fn spawn_partner_hud(mut commands: Commands, ga: Res<GameAssets>, partner: Optio
                     });
                     c.spawn((text(&ga, "", FontKind::Bold, 15.0, PARCH), shadow(), P2Text::Cast));
                 });
-                bottom.spawn((text(&ga, "Leiste 1/3", FontKind::Bold, 14.0, GOLD_HI), shadow(), P2BarSet));
-                bottom.spawn(Node { flex_direction: FlexDirection::Row, column_gap: px(24), align_items: AlignItems::End, ..default() }).with_children(|row| {
+                bottom.spawn((text(&ga, "Leiste 1/3", FontKind::Bold, 14.0, GOLD_HI), shadow(), P2BarSet, Node { display: Display::None, align_self: AlignSelf::FlexEnd, margin: UiRect::right(px(40)), ..default() }));
+                // (Emberdawn: as the first player's, in the corner at the bottom right of the half)
+                bottom.spawn(Node { flex_direction: FlexDirection::Row, column_gap: px(24), align_items: AlignItems::End, align_self: AlignSelf::FlexEnd, margin: UiRect::right(px(28)), ..default() }).with_children(|row| {
                     for cluster in 0..3 {
-                        row.spawn((Node { width: px(SLOT * 3.0 + 12.0), height: px(SLOT * 3.0 + 4.0), ..default() }, P2Cluster(cluster), UiTransform::default())).with_children(|c| {
+                        row.spawn((Node { width: px(SLOT * 3.0 + 12.0), height: px(SLOT * 3.0 + 4.0), display: if cluster == 0 { Display::Flex } else { Display::None }, ..default() }, P2Cluster(cluster), UiTransform::default())).with_children(|c| {
                             c.spawn(Node { position_type: PositionType::Absolute, left: px(SLOT + 6.0), top: px(SLOT + 2.0), width: px(SLOT), height: px(SLOT), justify_content: JustifyContent::Center, align_items: AlignItems::Center, ..default() })
                                 .with_children(|m| {
                                     if cluster == 1 {
                                         badge(m, &ga, Btn::LT, device, 22.0);
                                     } else if cluster == 2 {
                                         badge(m, &ga, Btn::RB, device, 22.0);
-                                    } else {
-                                        m.spawn((Node { width: px(9), height: px(9), border_radius: BorderRadius::MAX, ..default() }, BackgroundColor(GOLD.with_alpha(0.6))));
                                     }
                                 });
                             let order = [(Btn::RT, 1.0, 2.0), (Btn::X, 0.0, 1.0), (Btn::Y, 1.0, 0.0), (Btn::B, 2.0, 1.0)];
                             for (i, (b, gx, gy)) in order.iter().enumerate() {
                                 let slot = cluster * 4 + i;
-                                c.spawn(Node { position_type: PositionType::Absolute, left: px(gx * (SLOT + 6.0)), top: px(gy * (SLOT + 1.0)), width: px(SLOT), height: px(SLOT), ..default() }).with_children(|s| {
+                                c.spawn((Node { position_type: PositionType::Absolute, left: px(gx * (SLOT + 6.0)), top: px(gy * (SLOT + 1.0)), width: px(SLOT), height: px(SLOT), ..default() }, P2Slot(slot), Visibility::Hidden)).with_children(|s| {
                                     s.spawn((ImageNode::default(), Node { width: percent(100), height: percent(100), ..default() }, P2Icon(slot)));
                                     s.spawn((
                                         Node { position_type: PositionType::Absolute, left: px(4), right: px(4), top: px(4), height: percent(0), border_radius: BorderRadius::all(px(22)), ..default() },
@@ -430,7 +429,8 @@ fn update_partner_bar(
     mut slot_icons: Query<(&P2Icon, &mut ImageNode)>,
     mut nodes: Query<(&P2Node, &mut Node)>,
     mut texts: Query<(&P2Text, &mut Text)>,
-    mut clusters: Query<(&P2Cluster, &mut UiTransform)>,
+    mut clusters: Query<(&P2Cluster, &mut UiTransform, &mut Node), Without<P2Node>>,
+    mut slots: Query<(&P2Slot, &mut Visibility)>,
 ) {
     let Some(partner) = partner else { return };
     let c = &partner.0;
@@ -500,8 +500,24 @@ fn update_partner_bar(
         };
         set_text(&mut t, s);
     }
+    // (Emberdawn: a place without a skill the hero can use yet is not shown, nor a ring with none in it)
+    let mut ring_used = [false; 3];
+    for (sl, mut v) in &mut slots {
+        let usable = bar[sl.0].is_some_and(|a| def(a).level <= c.level && c.knows(a));
+        if usable {
+            ring_used[(sl.0 / 4).min(2)] = true;
+        }
+        let want = if usable { Visibility::Inherited } else { Visibility::Hidden };
+        if *v != want {
+            *v = want;
+        }
+    }
     let held = if pc.c.pressed(Btn::RB) { 2 } else if pc.c.pressed(Btn::LT) { 1 } else { 0 };
-    for (cl, mut tf) in &mut clusters {
+    for (cl, mut tf, mut n) in &mut clusters {
+        let shown = if cl.0 == 0 || ring_used[cl.0.min(2)] { Display::Flex } else { Display::None };
+        if n.display != shown {
+            n.display = shown;
+        }
         let active = cl.0 == held;
         let want = Vec2::splat(if active { 1.04 } else { 0.9 });
         if tf.scale != want {
@@ -510,12 +526,16 @@ fn update_partner_bar(
     }
 }
 
+/// A place on the second player's bar (hidden while it holds no skill they can use).
+#[derive(Component)]
+struct P2Slot(usize);
+
 /// The text over the second player's bar that says which of their three bars is in use.
 #[derive(Component)]
 struct P2BarSet;
 
 /// The second player changes to another of their three bars: LT and left or right on their controller.
-fn partner_switch_bars(partner: Option<ResMut<Partner>>, mut pc: ResMut<PartnerControls>, state: Option<Res<State<PlayState>>>, mut texts: Query<&mut Text, With<P2BarSet>>) {
+fn partner_switch_bars(partner: Option<ResMut<Partner>>, mut pc: ResMut<PartnerControls>, state: Option<Res<State<PlayState>>>, mut texts: Query<(&mut Text, &mut Node), With<P2BarSet>>) {
     let Some(mut partner) = partner else { return };
     if state.is_some_and(|s| *s.get() == PlayState::World) && pc.c.pressed(Btn::LT) {
         let dir = if pc.c.take(Btn::Right) { 1 } else if pc.c.take(Btn::Left) { -1 } else { 0 };
@@ -525,8 +545,11 @@ fn partner_switch_bars(partner: Option<ResMut<Partner>>, mut pc: ResMut<PartnerC
         }
     }
     let want = format!("Leiste {}/{}", partner.0.bar_set + 1, BAR_SETS);
-    for mut t in &mut texts {
+    // (Emberdawn: shown only to a hero who has put skills on another bar)
+    let others = partner.0.bar_sets.iter().enumerate().any(|(i, b)| i != partner.0.bar_set && b.iter().any(|x| x.is_some()));
+    for (mut t, mut n) in &mut texts {
         set_text(&mut t, want.clone());
+        show(&mut n, others);
     }
 }
 

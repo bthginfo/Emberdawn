@@ -44,7 +44,7 @@ const HINTS: &[HintDef] = &[
     HintDef {
         id: "target",
         title: "Kampf",
-        lines: &[(Btn::RB, "Ziel wählen (Fähigkeiten wählen auch automatisch)"), (Btn::RT, "RT · X · Y · B: Fähigkeiten, dazwischen greift Ihr von selbst an"), (Btn::LT, "LT halten: zweites Tastenkreuz · RB halten: drittes · LT + ←/→: andere Leiste")],
+        lines: &[(Btn::RB, "Ziel wählen (Fähigkeiten wählen auch automatisch)"), (Btn::RT, "RT · X · Y · B: Fähigkeiten, dazwischen greift Ihr von selbst an")],
         touch: &["Großer Knopf unten rechts: Fähigkeit 1", "Runde Knöpfe daneben: weitere Fähigkeiten · Knopf „1/3“: andere Leiste", "Dazwischen greift Ihr von selbst an (abschaltbar in den Optionen)", "Auge-Knopf: nächstes Ziel"],
     },
     HintDef { id: "loot", title: "Beute!", lines: &[(Btn::A, "Funkelnde Gegner plündern")], touch: &["Zu funkelnden Gegnern laufen und „Plündern“ antippen"] },
@@ -99,8 +99,23 @@ fn trigger_hints(
     corpses: Query<(&Transform, &Loot), Without<Player>>,
     telegraphs: Query<&crate::vfx::TeleFill>,
     state: Res<State<PlayState>>,
+    mut toasts: MessageWriter<crate::ui::Toast>,
+    run: Option<Res<crate::dungeon::Run>>,
 ) {
     st.elapsed += time.delta_secs();
+    // (Emberdawn: a new hero hears once what lies under the land)
+    if st.elapsed > 2.5 && *state.get() == PlayState::World && !character.tutorial_done.iter().any(|x| x == "intro_depths") {
+        let c = character.bypass_change_detection();
+        c.tutorial_done.push("intro_depths".into());
+        toasts.write(crate::ui::Toast::banner(
+            "Die Aschentiefen",
+            "Unter Aldmere glimmt es. Die alten Gewölbe ordnen sich bei jedem Besuch neu, und hinter ihren Meistern öffnet sich ein Glutriss – tiefer, immer tiefer.",
+        ));
+    }
+    // (the greeting out in the land ends as one goes down into a dungeon)
+    if run.is_some() && st.current.is_some_and(|c| c.0 == "move") {
+        st.current = None;
+    }
     if let Some((_, t)) = st.current.as_mut() {
         *t -= time.delta_secs();
         if *t <= 0.0 {
@@ -117,7 +132,10 @@ fn trigger_hints(
     let p = ptf.translation;
     let mut want: Option<&'static str> = None;
     if !done(c, "move") {
-        want = Some("move");
+        // (Emberdawn: the greeting and the camera stick belong to the open land, not to a dungeon)
+        if run.is_none() {
+            want = Some("move");
+        }
     } else if !done(c, "talk") && c.quests.is_empty() && c.done.is_empty() && st.elapsed > 9.0 && crate::data::dungeons::at(Vec2::new(p.x, p.z)).is_none() {
         if npcs.iter().any(|(t, tag)| t.translation.distance(p) < 25.0 && !crate::quests::offers(c, tag.0).is_empty()) {
             want = Some("talk");

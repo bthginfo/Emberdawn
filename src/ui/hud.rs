@@ -87,6 +87,9 @@ struct Cluster(usize);
 /// The text that says which of the three bars is in use ("Leiste 2/3").
 #[derive(Component)]
 struct BarSetText;
+/// The little panel with it (Emberdawn: shown only to a hero who has put skills on another bar).
+#[derive(Component)]
+struct BarSetPanel;
 /// The druid's shape over the action buttons (shown only in an animal's: then the buttons are that animal's).
 #[derive(Component)]
 struct FormLabel;
@@ -523,11 +526,12 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                         l.spawn(text(&ga, "", FontKind::Bold, 15.0, GOLD_HI));
                     });
                 bottom
-                    .spawn((Node { flex_direction: FlexDirection::Row, column_gap: px(24), align_items: AlignItems::End, ..default() }, ActionRow, UiTransform::default()))
+                    // (Emberdawn: in the corner at the bottom right, out from under the hero in the middle)
+                    .spawn((Node { flex_direction: FlexDirection::Row, column_gap: px(24), align_items: AlignItems::End, align_self: AlignSelf::FlexEnd, margin: UiRect::right(px(28)), ..default() }, ActionRow, UiTransform::default()))
                     .with_children(|row| {
                         // (as wide as the third cross of buttons on the right, so that the room for the hero stays in
                         // the middle of the screen: it says which of the three bars is in use, and how to change it)
-                        row.spawn(Node { width: px(SLOT * 3.0 + 14.0), flex_direction: FlexDirection::Column, align_items: AlignItems::End, row_gap: px(4), margin: UiRect::bottom(px(14)), ..default() }).with_children(|b| {
+                        row.spawn((Node { width: px(SLOT * 3.0 + 14.0), flex_direction: FlexDirection::Column, align_items: AlignItems::End, row_gap: px(4), margin: UiRect::bottom(px(14)), ..default() }, BarSetPanel)).with_children(|b| {
                             b.spawn((
                                 Node { padding: UiRect::axes(px(12), px(3)), border: UiRect::all(px(1)), border_radius: BorderRadius::all(px(10)), ..default() },
                                 BackgroundColor(Color::srgba(0.06, 0.04, 0.12, 0.75)),
@@ -572,8 +576,6 @@ fn spawn_hud(mut commands: Commands, ga: Res<GameAssets>, mut icons: ResMut<Icon
                                             badge(m, &ga, Btn::LT, device, 24.0);
                                         } else if cluster == 2 {
                                             badge(m, &ga, Btn::RB, device, 24.0);
-                                        } else {
-                                            m.spawn((Node { width: px(10), height: px(10), border_radius: BorderRadius::MAX, ..default() }, BackgroundColor(GOLD.with_alpha(0.6))));
                                         }
                                     });
                                 let order = [(Btn::RT, 1.0, 2.0), (Btn::X, 0.0, 1.0), (Btn::Y, 1.0, 0.0), (Btn::B, 2.0, 1.0)];
@@ -1770,7 +1772,7 @@ fn fade_items(mut commands: Commands, time: Res<Time<Real>>, mut q: Query<(Entit
     for (e, mut f, tc, bg, tf, shadow) in &mut q {
         f.life += time.delta_secs();
         if f.life >= f.max {
-            commands.entity(e).despawn();
+            commands.entity(e).try_despawn();
             continue;
         }
         let t = f.life / f.max;
@@ -2061,7 +2063,15 @@ fn switch_bars(
     state: Res<State<PlayState>>,
     mut sfx: MessageWriter<crate::audio::Sfx>,
     mut texts: Query<&mut Text, With<BarSetText>>,
+    mut panels: Query<&mut Node, With<BarSetPanel>>,
 ) {
+    let others = ch.bar_sets.iter().enumerate().any(|(i, b)| i != ch.bar_set && b.iter().any(|x| x.is_some()));
+    let shown = if others { Display::Flex } else { Display::None };
+    for mut n in &mut panels {
+        if n.display != shown {
+            n.display = shown;
+        }
+    }
     if *state.get() == PlayState::World {
         let mut dir = controls.bar_cycle;
         if controls.pressed(Btn::LT) {

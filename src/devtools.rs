@@ -17,6 +17,8 @@ pub struct AutoTest {
     /// (crawl: foes left when last one fell, and seconds since: a minute without one is a failure)
     pub left_seen: usize,
     pub stall: f32,
+    /// what the crawl reached, for its verdict: halls cleared, the deepest depth, deaths, stalls
+    pub verdict: (u32, u32, u32, u32),
     pub scenario: String,
     pub class: Class,
     pub t: f32,
@@ -66,7 +68,7 @@ fn setup(mut commands: Commands, mut settings: ResMut<crate::settings::Settings>
     info!("AUTOTEST scenario={s} class={class:?} shots={shots}");
     // (the blows and bolts between spells would be taken for what a tested spell did, and cloud its pictures)
     settings.auto_attack = !matches!(s.as_str(), "selfcheck" | "forms" | "fxsheet" | "specs" | "spells");
-    commands.insert_resource(AutoTest { stuck_at: Vec2::ZERO, stuck_t: 0.0, unstick: 0.0, left_seen: 0, stall: 0.0, scenario: s, class, t: 0.0, step: 0, shots, hold: vec![], move_axis: Vec2::ZERO, run_dir: None, look_axis: Vec2::ZERO, log: vec![], step_t: 0.0, fight_t: 0.0, fight_i: 0, touch_up: vec![], drag: None, drag_step: None, slot: None, lineup: None, dummy: None, aerial: None });
+    commands.insert_resource(AutoTest { stuck_at: Vec2::ZERO, stuck_t: 0.0, unstick: 0.0, left_seen: 0, stall: 0.0, verdict: (0, 0, 0, 0), scenario: s, class, t: 0.0, step: 0, shots, hold: vec![], move_axis: Vec2::ZERO, run_dir: None, look_axis: Vec2::ZERO, log: vec![], step_t: 0.0, fight_t: 0.0, fight_i: 0, touch_up: vec![], drag: None, drag_step: None, slot: None, lineup: None, dummy: None, aerial: None });
 }
 
 /// Inject virtual input after real input was gathered.
@@ -520,6 +522,7 @@ fn drive(
                     }
                     let stalled = at.stall > 60.0 && !cleared;
                     if stalled {
+                        at.verdict.3 += 1;
                         error!("AUTOTEST crawl STALL: no foe fell for 60 s at {:.1},{:.1}", ppos.x, ppos.z);
                     }
                     if at.step_t > secs || cleared || stalled || (alive.is_empty() && hall.is_some()) {
@@ -528,6 +531,11 @@ fn drive(
                         if let Some(r) = extra.run.as_ref() {
                             let lvl = character.as_ref().map(|c| c.level).unwrap_or(0);
                             info!("AUTOTEST crawl: {:?} {} seed {} masters {:?} left {} t {:.0}s deaths {} level {}", r.id, r.diff.name(), hall.map(|d| d.seed).unwrap_or(0), r.killed, alive.len(), r.t, r.deaths, lvl);
+                            if r.done {
+                                at.verdict.0 += 1;
+                            }
+                            at.verdict.1 = at.verdict.1.max(r.depth);
+                            at.verdict.2 = at.verdict.2.max(r.deaths);
                         }
                         done = true;
                     }
@@ -1186,6 +1194,14 @@ fn drive(
                 Step::Exit => {
                     let alive = enemies.iter().filter(|(_, u)| !u.dead).count();
                     info!("AUTOTEST done: enemies alive {alive}, playstate {:?}", play.as_ref().map(|p| *p.get()));
+                    // (Emberdawn: a verdict for the crawl: a hall cleared, the second depth reached, no stall and not
+                    // one error or warning caught on the way (those the game would show in its red box))
+                    if at.scenario == "crawl" {
+                        let errors = crate::crashlog::LIVE.lock().map(|l| l.len()).unwrap_or(0);
+                        let (cleared, depth, deaths, stalls) = at.verdict;
+                        let pass = cleared >= 1 && depth >= 2 && stalls == 0 && errors == 0;
+                        info!("AUTOTEST verdict: {} (halls cleared {cleared}, deepest {depth}, deaths {deaths}, stalls {stalls}, errors {errors})", if pass { "PASS" } else { "FAIL" });
+                    }
                     exit.write(AppExit::Success);
                     done = true;
                 }

@@ -1669,6 +1669,10 @@ fn kit_script(
     k: crate::combat::bosskit::BossKit,
 ) {
     use crate::combat::bosskit::Mech;
+    // (Emberdawn: a master struck down from high life in one blow calls no more for help, nor lays anything)
+    if unit.dead || unit.hp <= 0.0 {
+        return;
+    }
     let hp = unit.hp_frac();
     let lvl = unit.level;
     if let Some(b) = k.big {
