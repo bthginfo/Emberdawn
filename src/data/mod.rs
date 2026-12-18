@@ -15,6 +15,7 @@ pub mod quests;
 pub mod spawns;
 pub mod specs;
 pub mod talents;
+pub mod skilltree;
 
 use bevy::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -31,34 +32,28 @@ pub enum Class {
 
 impl Class {
     pub const ALL: [Class; 6] = [Class::Warrior, Class::Mage, Class::Ranger, Class::Shaman, Class::Druid, Class::Necromancer];
+    /// Emberdawn's own classes (3.2): the enum keeps Emberwake's names for the saves.
     pub fn name(self) -> &'static str {
-        match self {
-            Class::Warrior => "Krieger",
-            Class::Mage => "Magier",
-            Class::Ranger => "Waldläufer",
-            Class::Shaman => "Schamane",
-            Class::Druid => "Druide",
-            Class::Necromancer => "Totenbeschwörer",
-        }
+        crate::data::skilltree::class_name(self)
     }
     pub fn tagline(self) -> &'static str {
         match self {
-            Class::Warrior => "Nahkampf · Wut · robust",
-            Class::Mage => "Fernkampf · Mana · Elementarmagie",
-            Class::Ranger => "Fernkampf · Fokus · Naturmagie & Begleiter",
-            Class::Shaman => "Fernkampf · Mana · Totems, Blitz & Lava",
-            Class::Druid => "Verwandlung · Mana · Bär, Wolf & Mondmagie",
-            Class::Necromancer => "Beschwörung · Mana · Untote, Seuche & Blut",
+            Class::Warrior => "Nahkampf · Glut · Schwünge und Sprünge",
+            Class::Mage => "Fernkampf · Essenz · Glut, Frost und Sterne",
+            Class::Ranger => "Fernkampf · Fokus · Salven, Fallen und Aschenwolf",
+            Class::Shaman => "Fernkampf · Essenz · Blitz, Lava und Totems",
+            Class::Druid => "Gestaltwandel · Essenz · Bär, Wolf und Mondlicht",
+            Class::Necromancer => "Beschwörung · Essenz · Knochen, Seuche und Schatten",
         }
     }
     pub fn description(self) -> &'static str {
         match self {
-            Class::Warrior => "Ein gepanzerter Kämpfer, der mitten ins Getümmel stürmt. Jeder Treffer facht seine Wut an, die er in verheerende Schläge, Wirbelwinde und glühenden Zorn verwandelt.",
-            Class::Mage => "Ein Gelehrter der Elemente. Feuer verbrennt, Frost verlangsamt, Arkanes durchschlägt alles. Zerbrechlich – doch aus der Ferne unerreicht.",
-            Class::Ranger => "Ein Jäger aus den Wäldern mit Armbrust, Giftpfeilen und einem treuen Geisterwolf. Bewegt sich ständig und lässt die Natur für sich kämpfen.",
-            Class::Shaman => "Ein Rufer der Elemente. Totems aus Glut, Erde und Wasser stehen ihm bei; Blitze springen von Feind zu Feind, Lava bricht aus dem Boden, und heilendes Wasser hält ihn auf den Beinen.",
-            Class::Druid => "Ein Hüter des Hains, der seine Gestalt wechselt: als Bär hält er alles aus, als Wolf zerreißt er seine Beute, und in eigener Gestalt ruft er Mond, Wurzeln und den Wald selbst zu Hilfe.",
-            Class::Necromancer => "Ein Meister des Todes. Gefallene erheben sich als Skelette an seiner Seite, Seuchen fressen sich durch Feinde, und was er ihnen an Leben nimmt, wird zu seinem eigenen.",
+            Class::Warrior => "Ein Kämpfer aus den Aschenfeldern, der mit jedem Hieb die Glut in sich anfacht und sie in gewaltigen Schwüngen, Sprüngen und Erdstößen entlädt. Hält viel aus und steht mitten im Rudel.",
+            Class::Mage => "Ein Wirker der Funken, die aus der Asche steigen. Kleine Funken sammeln Essenz, große Zauber verbrennen, erstarren und zerschmettern ganze Rudel. Zerbrechlich, aber aus der Ferne verheerend.",
+            Class::Ranger => "Ein Jäger der Aschensteppe mit Bogen, Fallen und einem Wolf aus Asche. Schnelle Schüsse schärfen seinen Fokus, Salven und Windklingen räumen ihn wieder ab.",
+            Class::Shaman => "Ein Rufer des Gewitters über der Asche. Funkenblitze laden ihn auf, Kettenblitze und Lava entladen es; Totems und Ahnen stehen ihm bei.",
+            Class::Druid => "Ein Hüter des letzten Grüns, der seine Gestalt wechselt: als Bär hält er alles aus, als Wolf zerreißt er seine Beute, in eigener Gestalt ruft er Dornen, Mondlicht und Sturm.",
+            Class::Necromancer => "Ein Binder der Gebeine, die unter der Asche liegen. Schattenfunken nähren seine Essenz, Knochenspeere und Seuchen verzehren sie, und die Toten stehen für ihn auf.",
         }
     }
     pub fn resource(self) -> ResourceKind {
@@ -107,8 +102,8 @@ pub enum ResourceKind {
 impl ResourceKind {
     pub fn name(self) -> &'static str {
         match self {
-            ResourceKind::Rage => "Wut",
-            ResourceKind::Mana => "Mana",
+            ResourceKind::Rage => "Glut",
+            ResourceKind::Mana => "Essenz",
             ResourceKind::Focus => "Fokus",
             ResourceKind::None => "",
         }

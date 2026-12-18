@@ -1734,22 +1734,10 @@ fn class_spells() -> Vec<crate::data::abilities::Ab> {
     v
 }
 
-/// Spend a character's talent points as a player might: down one tree as far as it goes (`EMBERDAWN_TREE`, else the
-/// first), then the others.
+/// Spend a character's skill points as a player might (Emberdawn 3.2: `skilltree::auto_spend`).
 fn spend_talents(c: &mut crate::save::Character) {
-    use crate::data::talents;
     c.talents.clear();
-    let first: u32 = std::env::var("EMBERDAWN_TREE").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
-    let order = [first, (first + 1) % 3, (first + 2) % 3];
-    let mut left = talents::points_for_level(c.level);
-    for tree in order {
-        loop {
-            let pick = talents::class_talents(c.class).filter(|t| t.tree == tree).find(|t| talents::blocked(t, |id| c.talent_rank(id), c.points_in_tree(tree), left).is_none());
-            let Some(t) = pick else { break };
-            *c.talents.entry(t.id.to_string()).or_insert(0) += 1;
-            left -= 1;
-        }
-    }
+    crate::data::skilltree::auto_spend(c);
 }
 
 fn scenario(name: &str) -> Vec<Step> {

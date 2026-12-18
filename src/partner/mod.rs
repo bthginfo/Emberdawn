@@ -12,7 +12,7 @@ use crate::combat::ai::{AiState, Enemy};
 use crate::combat::classes::{self, Shape};
 use crate::combat::{Auras, Died, Faction, Player, PlayerTwo, Stats, Target, ThreatMod, Unit};
 use crate::coop::{Coop, CoopCam};
-use crate::data::abilities::{class_abilities, def, Ab, Form, TargetMode, MELEE_RANGE};
+use crate::data::abilities::{def, Ab, Form, TargetMode, MELEE_RANGE};
 use crate::data::items::{Consumable, ItemKind};
 use crate::data::quests::{xp_to_next, Reward, MAX_LEVEL};
 use crate::data::{CharModel, Class, School};
@@ -168,28 +168,10 @@ pub fn add_xp(c: &mut Character, amount: u32) -> (Vec<u32>, u32) {
     (levels, 0)
 }
 
-/// What a level brings a hero, as the first player's banner says it.
+/// What a level brings a hero, as the first player's banner says it (Emberdawn 3.2: a skill point, and what opens).
 fn level_lines(c: &Character, lvl: u32) -> Vec<String> {
-    let mut lines = vec![];
-    for a in class_abilities(c.class) {
-        if a.level == lvl && crate::data::specs::spec_of_ability(a.id).is_none() && crate::data::ascents::ascent_of_ability(a.id).is_none() {
-            lines.push(format!("Neue Fähigkeit: {}", a.name));
-        }
-    }
-    if lvl >= 5 {
-        lines.push("+1 Talentpunkt".into());
-    }
-    if lvl > crate::data::specs::UNLOCK_LEVEL && (lvl <= 40 || (lvl <= 50 && lvl % 2 == 0)) {
-        lines.push("+1 Spezialisierungspunkt".into());
-    } else if lvl == crate::data::specs::UNLOCK_LEVEL {
-        lines.push("Spezialisierung wählbar".into());
-    }
-    if lvl == crate::data::ascents::UNLOCK_LEVEL {
-        lines.push("Aufstieg wählbar".into());
-    } else if lvl > crate::data::ascents::UNLOCK_LEVEL {
-        lines.push("+1 Aufstiegspunkt".into());
-    }
-    lines
+    let _ = c;
+    crate::data::skilltree::level_lines(lvl)
 }
 
 /// The place of the action bar the hero left to itself presses next: the first whose ability `usable` allows.
@@ -441,6 +423,10 @@ fn partner_xp(
             notes.write(P2Note::new(format!("+{marks} Glutmarke{}", if marks > 1 { "n" } else { "" }), crate::ui::theme::GOLD_HI));
         } else if c.level < MAX_LEVEL || !levels.is_empty() {
             notes.write(P2Note::new(format!("+{} EP", e.amount), Color::srgb(0.75, 0.55, 1.0)));
+        }
+        // (Emberdawn 3.2: a hero no one plays spends their skill points themselves)
+        if st.ai && !levels.is_empty() {
+            crate::data::skilltree::auto_spend(c);
         }
         for lvl in levels {
             let lines = level_lines(c, lvl);

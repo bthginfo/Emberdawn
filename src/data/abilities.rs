@@ -335,6 +335,7 @@ pub enum Glyph {
     Anvil,
 }
 
+#[derive(Clone)]
 pub struct AbilityDef {
     pub id: Ab,
     pub name: &'static str,
@@ -826,12 +827,21 @@ pub static ABILITIES: &[AbilityDef] = &[
         "Säurebeschwörer. Ein Schwarm aus Gift steigt von Euch auf und jagt 8 Sek. lang bis zu acht Gegner im Umkreis von 20 m: jeden, den er umschwirrt, jede Sekunde für {dmg} Naturschaden.") },
 ];
 
+/// An ability as Emberdawn has it (3.2: the skills of the skill tree renamed, without cast times, with their own costs
+/// and gains; see `skilltree::tuned`). `ABILITIES` keeps Emberwake's numbers.
 pub fn def(id: Ab) -> &'static AbilityDef {
+    static TUNED: std::sync::OnceLock<Vec<AbilityDef>> = std::sync::OnceLock::new();
+    let all = TUNED.get_or_init(|| ABILITIES.iter().map(super::skilltree::tuned).collect());
+    all.iter().find(|a| a.id == id).expect("ability def")
+}
+
+/// An ability with Emberwake's numbers and names (what the retired talent, specialisation and ascent tables refer to).
+pub fn base_def(id: Ab) -> &'static AbilityDef {
     ABILITIES.iter().find(|a| a.id == id).expect("ability def")
 }
 
 pub fn class_abilities(class: Class) -> impl Iterator<Item = &'static AbilityDef> {
-    ABILITIES.iter().filter(move |a| a.class == class)
+    ABILITIES.iter().filter(move |a| a.class == class).map(|a| def(a.id))
 }
 
 /// How many places a bar has: three crosses of four buttons (on the controller: the buttons alone, with LT held,
@@ -847,70 +857,12 @@ pub fn widen(bar: [Option<Ab>; 8]) -> [Option<Ab>; BAR_SLOTS] {
     out
 }
 
-/// Default action bar for a fresh character (slots 0..8; the four past them start empty).
+/// Default action bar for a fresh character (slots 0..8; the four past them start empty). Emberdawn 3.2: only the
+/// class's first basic skill, which a new hero has learned; the rest is laid on as skills are learned.
 pub fn default_bar(class: Class) -> [Option<Ab>; 8] {
-    match class {
-        Class::Warrior => [
-            Some(Ab::HeroicStrike),
-            Some(Ab::Charge),
-            Some(Ab::Cleave),
-            Some(Ab::ThunderClap),
-            Some(Ab::Whirlwind),
-            Some(Ab::Execute),
-            Some(Ab::ShieldWall),
-            Some(Ab::Enrage),
-        ],
-        Class::Mage => [
-            Some(Ab::Fireball),
-            Some(Ab::Frostbolt),
-            Some(Ab::ArcaneMissiles),
-            Some(Ab::FrostNova),
-            Some(Ab::FireBlast),
-            Some(Ab::Flamestrike),
-            Some(Ab::Blink),
-            Some(Ab::IceBarrier),
-        ],
-        Class::Ranger => [
-            Some(Ab::AimedShot),
-            Some(Ab::QuickShot),
-            Some(Ab::SerpentSting),
-            Some(Ab::MultiShot),
-            Some(Ab::KillShot),
-            Some(Ab::EntanglingRoots),
-            Some(Ab::Disengage),
-            Some(Ab::Rejuvenation),
-        ],
-        Class::Shaman => [
-            Some(Ab::LightningBolt),
-            Some(Ab::EarthShock),
-            Some(Ab::FlameShock),
-            Some(Ab::SearingTotem),
-            Some(Ab::ChainLightning),
-            Some(Ab::EarthbindTotem),
-            Some(Ab::HealingWave),
-            Some(Ab::HealingStreamTotem),
-        ],
-        Class::Druid => [
-            Some(Ab::Wrath),
-            Some(Ab::Moonfire),
-            Some(Ab::Maul),
-            Some(Ab::Shred),
-            Some(Ab::Regrowth),
-            Some(Ab::Entangle),
-            Some(Ab::Starfire),
-            Some(Ab::Barkskin),
-        ],
-        Class::Necromancer => [
-            Some(Ab::ShadowBolt),
-            Some(Ab::Corruption),
-            Some(Ab::RaiseSkeleton),
-            Some(Ab::DrainLife),
-            Some(Ab::BoneSpear),
-            Some(Ab::Fear),
-            Some(Ab::CorpseExplosion),
-            Some(Ab::BoneArmor),
-        ],
-    }
+    let mut bar = [None; 8];
+    bar[0] = Some(super::skilltree::first_skill(class));
+    bar
 }
 
 /// The druid's shapes: their own, the bear's and the wolf's. The shape decides which bar is shown (`active_bar`) and
@@ -1083,18 +1035,19 @@ mod tests {
     }
 
     /// Every default bar holds abilities of its own class only, and each class has something to press at level 1.
+    /// (Emberdawn 3.2: a new hero has learned one basic skill of the skill tree; the rest are learned with the points
+    /// of the next levels, one each. Emberwake's bar of eight by level 3 is gone with its way of learning.)
     #[test]
     fn default_bars_fit_their_class() {
         for class in Class::ALL {
             let bar = default_bar(class);
             for ab in bar.iter().flatten() {
                 assert_eq!(def(*ab).class, class, "{ab:?}");
-                assert!(super::super::talents::granted_by(*ab).is_none(), "{ab:?}: a talent's ability on a new hero's bar");
                 assert!(in_spellbook(*ab));
             }
-            // (something to press from the first level on, and a second button by the third)
-            assert!(bar[0].is_some_and(|a| def(a).level == 1), "{class:?}: the first place is usable at level 1");
-            assert!(bar.iter().flatten().filter(|a| def(**a).level <= 3).count() >= 3, "{class:?}: three abilities by level 3");
+            let c = crate::save::Character::new(0, "Probe".into(), class);
+            assert!(bar[0].is_some_and(|a| c.knows(a)), "{class:?}: the first place is usable at level 1");
+            assert!(bar.iter().flatten().all(|a| c.knows(*a)), "{class:?}: nothing unknown on a new hero's bar");
         }
     }
 
@@ -1178,11 +1131,7 @@ mod tests {
                 assert!(super::super::talents::granted_by(d.id).is_none(), "{:?}: needs no talent", d.id);
                 assert!(super::super::specs::spec_of_ability(d.id).is_none(), "{:?}", d.id);
                 assert_eq!(form_use(d.id), if class == Class::Druid { FormUse::Own } else { FormUse::Any });
-                let mut c = crate::save::Character::new(0, "Probe".into(), class);
-                c.level = d.level - 1;
-                assert!(!c.knows(d.id));
-                c.level = 50;
-                assert!(c.knows(d.id), "{:?}: learned at level 50", d.id);
+                // (Emberdawn 3.2: whether a hero knows them is the skill tree's matter, see `skilltree`)
             }
         }
     }

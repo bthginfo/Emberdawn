@@ -3,7 +3,6 @@
 use super::theme::*;
 use super::*;
 use crate::audio::Sfx;
-use crate::data::abilities::class_abilities;
 use crate::data::Class;
 use crate::input::{Btn, Controls, Nav};
 use crate::save::{self, SlotSummary, COOP_A, COOP_B, SAVE_SLOTS};
@@ -796,7 +795,8 @@ fn draw_create(
                     c.spawn(text(&ga, class.tagline(), FontKind::Ui, 15.0, PARCH_DIM));
                     c.spawn(text(&ga, class.description(), FontKind::Body, 17.0, PARCH));
                     c.spawn(Node { flex_direction: FlexDirection::Row, column_gap: px(6), flex_wrap: FlexWrap::Wrap, ..default() }).with_children(|ab| {
-                        for d in class_abilities(class).take(11) {
+                        for sk in crate::data::skilltree::skills(class).iter().take(12) {
+                            let d = crate::data::abilities::def(sk.ab);
                             ab.spawn((ImageNode::new(icons.ability(&mut images, d, false)), Node { width: px(38), height: px(38), ..default() }));
                         }
                     });

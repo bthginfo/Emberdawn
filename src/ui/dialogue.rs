@@ -150,7 +150,8 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
                 v.push((Opt::Bounties, if ready > 0 { format!("! Kopfgelder des Tages ({ready} einzulösen)") } else { format!("Kopfgelder des Tages ({}/3 erfüllt)", (0..3).filter(|i| log.done(*i)).count()) }));
             }
             // (the guild's master teaches the ways of mastery, from level 30)
-            if st.npc == npcs::Npc::Odila && c.level >= crate::data::specs::UNLOCK_LEVEL {
+            // (Emberdawn 3.2: no ways of mastery and no ascents any more: the skill tree has taken their place)
+            if false && st.npc == npcs::Npc::Odila && c.level >= crate::data::specs::UNLOCK_LEVEL {
                 let label = match c.spec {
                     None => "! Lehrt mich die Wege der Meisterschaft (Spezialisierung).".to_string(),
                     Some(s) => format!("Wege der Meisterschaft (Euer Weg: {})", s.name()),
@@ -158,7 +159,7 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
                 v.insert(0, (Opt::Specs, label));
             }
             // (and from level 40 the paths of ascent, on top of the way taken)
-            if st.npc == npcs::Npc::Odila && c.level >= crate::data::ascents::UNLOCK_LEVEL {
+            if false && st.npc == npcs::Npc::Odila && c.level >= crate::data::ascents::UNLOCK_LEVEL {
                 let label = match c.ascent {
                     None => "! Zeigt mir die Pfade des Aufstiegs (zweite Spezialisierung).".to_string(),
                     Some(s) => format!("Pfade des Aufstiegs (Euer Aufstieg: {})", s.name()),

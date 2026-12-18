@@ -1634,6 +1634,7 @@ mod tests {
     /// Every talent of every way changes what it names, once learned to its last rank: the stat it promises, the
     /// cooldown, cast or strength of its ability, the ability it teaches; a passive one is read by this module.
     #[test]
+    #[ignore = "Emberdawn 3.2: Spezialisierungen sind nicht mehr im Spiel (Fertigkeitsbaum statt Talenten), ihre Talente wirken nicht mehr"]
     fn spec_talents_change_what_they_name() {
         let src = &format!("{}{}", include_str!("specs.rs"), include_str!("mastery.rs"));
         for spec in Spec::ALL {

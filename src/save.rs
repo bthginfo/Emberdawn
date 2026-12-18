@@ -30,7 +30,7 @@ pub fn coop_of(slot: usize) -> Option<(usize, bool)> {
         _ => None,
     }
 }
-pub const SAVE_VERSION: u32 = 3;
+pub const SAVE_VERSION: u32 = 4;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ActiveQuest {
@@ -175,7 +175,8 @@ impl Character {
             bar: default_bar(class),
             bar_sets: vec![widen(default_bar(class)), [None; BAR_SLOTS], [None; BAR_SLOTS]],
             bar_set: 0,
-            talents: HashMap::default(),
+            // (Emberdawn 3.2: the first basic skill comes learned)
+            talents: HashMap::from_iter([(format!("ed:{:?}", crate::data::skilltree::first_skill(class)), 1)]),
             quests: Vec::new(),
             done: Vec::new(),
             tracked: None,
@@ -347,7 +348,12 @@ impl Character {
 
     /// Points spent in the class's three trees (those of the specialisation are counted apart).
     pub fn talent_points_spent(&self) -> u32 {
-        self.talents.iter().filter(|(id, _)| crate::data::talents::talent(id).is_none_or(|t| t.spec.is_none())).map(|(_, r)| *r).sum()
+        self.talents.iter().filter(|(id, _)| crate::data::skilltree::node(id).is_some()).map(|(_, r)| *r).sum()
+    }
+
+    /// Skill points not yet spent (Emberdawn 3.2: one with every level).
+    pub fn skill_points_left(&self) -> u32 {
+        crate::data::skilltree::points_for_level(self.level).saturating_sub(self.talent_points_spent())
     }
 
     /// Points spent in one of the class's three trees.
@@ -471,9 +477,18 @@ impl Character {
 
     /// Whether the character knows an ability: their class's, of their level, and (for one a talent teaches) with
     /// that talent learned.
+    ///
+    /// Emberdawn 3.2: a skill is known once its first point is spent in the skill tree; the druid's ways in and out of
+    /// the animals' shapes come with the shapes.
     pub fn knows(&self, ab: Ab) -> bool {
         let d = crate::data::abilities::def(ab);
-        d.class == self.class && d.level <= self.level && crate::data::talents::granted_by(ab).is_none_or(|t| self.talent_rank(t.id) > 0)
+        if d.class != self.class {
+            return false;
+        }
+        match crate::data::skilltree::teaches(ab) {
+            Some(t) => self.talent_rank(t.id) > 0,
+            None => matches!(ab, Ab::LeaveForm | Ab::Growl) && self.class == Class::Druid,
+        }
     }
 
     /// Handed in: for good, or (a daily quest) today.
@@ -605,6 +620,23 @@ pub fn save_character_async(c: &Character) -> Result<(), String> {
         .map_err(|e| e.to_string())
 }
 
+/// Version 4 (Emberdawn 3.2): the own skill tree in place of Emberwake's talents, specialisations and ascents; the
+/// points are given back and spent as a player starting out might, to be spent anew in the tree at no cost.
+pub fn upgrade_to_skill_tree(c: &mut Character) {
+    if c.version >= 4 {
+        return;
+    }
+    c.talents.clear();
+    c.spec = None;
+    c.ascent = None;
+    c.ascent_kept.clear();
+    crate::data::skilltree::auto_spend(c);
+    if !c.tutorial_done.iter().any(|x| x == "skilltree_told") {
+        c.tutorial_done.push("skilltree_regiven".into());
+    }
+    c.version = 4;
+}
+
 pub fn load_character(slot: usize) -> Option<Character> {
     let p = slot_path(slot);
     let read = |p: &std::path::Path| std::fs::read_to_string(p).ok().and_then(|s| serde_json::from_str::<Character>(&s).ok());
@@ -633,6 +665,9 @@ pub fn load_character(slot: usize) -> Option<Character> {
         }
         c.version = 3;
     }
+    // (version 4, Emberdawn 3.2: the own skill tree in place of Emberwake's talents, specialisations and ascents; the
+    // points are given back and spent as a player starting out might, to be spent anew in the tree at no cost)
+    upgrade_to_skill_tree(&mut c);
     c.talents.retain(|id, r| crate::data::talents::talent(id).is_some_and(|t| *r <= t.max_rank));
     // (a specialisation's talents only of the way taken, and that way only of the hero's class)
     if c.spec.is_some_and(|s| s.class() != c.class) {
@@ -830,6 +865,26 @@ mod tests {
         assert_eq!(names.len(), n);
     }
 
+    /// A save from before Emberdawn's skill tree (3.2) loads with Emberwake's talents, way and ascent gone and its
+    /// points spent anew in the skill tree: every skill on its bar known, no point left.
+    #[test]
+    fn saves_from_before_the_skill_tree_are_given_one() {
+        let mut old = serde_json::to_value(Character::new(0, "Alt".into(), Class::Mage)).unwrap();
+        let m = old.as_object_mut().unwrap();
+        m.insert("version".into(), serde_json::json!(3));
+        m.insert("level".into(), serde_json::json!(24));
+        m.insert("talents".into(), serde_json::json!({ "m_fire": 5, "m_ignite": 1 }));
+        m.insert("spec".into(), serde_json::json!("Timeweaver"));
+        let mut c: Character = serde_json::from_value(old).expect("an old save loads");
+        upgrade_to_skill_tree(&mut c);
+        assert_eq!(c.version, 4);
+        assert_eq!(c.spec, None);
+        assert_eq!(c.talent_rank("m_fire"), 0);
+        assert_eq!(c.skill_points_left(), 0);
+        assert!(c.slots().iter().flatten().count() >= 5);
+        assert!(c.slots().iter().flatten().all(|a| c.knows(*a)));
+    }
+
     /// A way left and gone back to has its talents as they were learned; the other way's are not mixed in.
     #[test]
     fn a_way_gone_back_to_keeps_its_talents() {
@@ -862,6 +917,7 @@ mod tests {
     /// A save from before the specialisations loads: no way taken, its class talents kept, nothing to spend yet; and
     /// one with a way round-trips with its own tree's talents.
     #[test]
+    #[ignore = "Emberdawn 3.2: Klassentalente und Spezialisierungen sind nicht mehr im Spiel; ersetzt durch saves_from_before_the_skill_tree_are_given_one"]
     fn old_saves_load_and_specs_round_trip() {
         let mut old = serde_json::to_value(Character::new(0, "Alt".into(), Class::Mage)).unwrap();
         let m = old.as_object_mut().unwrap();

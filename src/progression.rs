@@ -2,7 +2,7 @@
 
 use crate::audio::Sfx;
 use crate::combat::{Aura, AuraKind, Auras, Died, Player, Unit};
-use crate::data::abilities::{class_abilities, Glyph};
+use crate::data::abilities::Glyph;
 use crate::data::quests::{xp_to_next, MAX_LEVEL, Q};
 use crate::data::School;
 use crate::player::Mover;
@@ -96,25 +96,8 @@ fn gain_xp(
                 character.xp = 0;
             }
             let mut lines = vec![format!("Ihr habt Stufe {lvl} erreicht!")];
-            // (the specialisations' abilities come with their talents, not with a level)
-            for a in class_abilities(character.class) {
-                if a.level == lvl && crate::data::specs::spec_of_ability(a.id).is_none() && crate::data::ascents::ascent_of_ability(a.id).is_none() {
-                    lines.push(format!("Neue Fähigkeit: {}", a.name));
-                }
-            }
-            if lvl >= 5 {
-                lines.push("+1 Talentpunkt".into());
-            }
-            if lvl == crate::data::specs::UNLOCK_LEVEL {
-                lines.push("Spezialisierung wählbar (Gildenmeisterin Odila, Herdmoor)".into());
-            } else if lvl > crate::data::specs::UNLOCK_LEVEL && (lvl <= 40 || (lvl <= 50 && lvl % 2 == 0)) {
-                lines.push("+1 Spezialisierungspunkt".into());
-            }
-            if lvl == crate::data::ascents::UNLOCK_LEVEL {
-                lines.push("Pfad des Aufstiegs wählbar (Gildenmeisterin Odila)".into());
-            } else if lvl > crate::data::ascents::UNLOCK_LEVEL {
-                lines.push("+1 Aufstiegspunkt".into());
-            }
+            // (Emberdawn 3.2: a skill point, and what opens in the skill tree)
+            lines.extend(crate::data::skilltree::level_lines(lvl));
             toasts.write(Toast::banner(&format!("Stufe {lvl}"), &lines[1..].join(" · ")));
             sfx.write(Sfx::ui("level_up"));
             if let Ok((mut u, tf)) = player.single_mut() {

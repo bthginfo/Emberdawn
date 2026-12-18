@@ -23,7 +23,8 @@ use bevy::platform::collections::HashMap;
 use bevy::prelude::*;
 
 /// (Emberdawn: a brisker fight than Emberwake's 1.2 s)
-pub const GCD: f32 = 0.8;
+/// (Emberdawn 3.2: a short beat between skills, not Emberwake's global cooldown)
+pub const GCD: f32 = 0.45;
 /// Emberdawn: cast times are this share of those in the ability data.
 pub const CAST_TEMPO: f32 = 0.6;
 
@@ -679,9 +680,9 @@ fn cast_for<F: QueryFilter>(
         }
     };
     if !character.knows(ab) {
-        let why = match talents::granted_by(ab) {
-            Some(t) if d.level <= character.level => format!("{} wird mit dem Talent „{}“ erlernt.", d.name, t.name),
-            _ => format!("{} wird auf Stufe {} erlernt.", d.name, d.level),
+        let why = match crate::data::skilltree::teaches(ab) {
+            Some(t) => format!("{} wird im Fertigkeitsbaum erlernt (ab Stufe {}).", d.name, crate::data::skilltree::opens_at(t)),
+            None => format!("{} gehört nicht zu Euren Fertigkeiten.", d.name),
         };
         fail(&why, &mut fx, &mut caster);
         return;
@@ -973,6 +974,10 @@ fn gain_resource(unit: &mut Unit, amount: f32, stats: &Stats) {
     let amount = if unit.res_kind == ResourceKind::Rage { amount * stats.regen_mult } else { amount };
     if amount > 0.0 && matches!(unit.res_kind, ResourceKind::Rage | ResourceKind::Focus) {
         unit.res = (unit.res + amount).min(unit.max_res);
+    }
+    // (Emberdawn 3.2: a caster's basic skills bring Essenz, as percent of the most there is)
+    if amount > 0.0 && unit.res_kind == ResourceKind::Mana {
+        unit.res = (unit.res + amount / 100.0 * unit.max_res * stats.regen_mult).min(unit.max_res);
     }
 }
 

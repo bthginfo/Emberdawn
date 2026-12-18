@@ -23,6 +23,14 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v3.2.0 – Eigene Klassen, Fertigkeitsbaum
+- **Sechs eigene Klassen:** Aschenbrecher, Funkenwirker, Aschenjäger, Sturmrufer, Wildwandler und Knochenbinder, jede mit eigener Beschreibung. Die Wut heißt jetzt „Glut“, das Mana „Essenz“.
+- **Fertigkeitsbaum statt Talenten und Spezialisierung:** Je Stufe ein Punkt. Der Baum hat sechs Ränge (Grund ab Stufe 1, Kern 3, Taktik 6, Wehr 10, Mächte 15, Ultimativ 22), je Klasse 17 Fertigkeiten. Jede Fertigkeit lässt sich bis Rang 5 steigern (+12 % Schaden je Rang). Ab Rang 3 wählt Ihr eine von zwei Ausprägungen, etwa „Wucht“ (+30 % Schaden) oder „Takt“ (−30 % Abklingzeit). Dazu sechs passive Fähigkeiten je Klasse, ab Stufe 4.
+- **Neuer Kampfrhythmus:** Grundfertigkeiten erzeugen Glut oder Essenz, Kernfertigkeiten verbrauchen sie. Keine Zauberzeit mehr: alles wirkt sofort, die globale Abklingzeit ist kürzer (0,45 s).
+- **Neuer Held:** Ihr beginnt mit einer einzigen Grundfertigkeit auf der Leiste und baut Euch die Leiste selbst.
+- **Menü:** Reiter „Fertigkeiten“ (A Rang lernen, X/Y Ausprägung, RT alles zurücksetzen) und „Leiste“ (Belegung).
+- **Alte Spielstände:** Ein Held aus 3.1 oder früher bekommt seine Punkte einmal im neuen Baum verteilt; zurücksetzen ist jederzeit kostenlos.
+
 ### v3.1.0 – Eigener Look, Beute auf dem Boden
 - **Beute fällt auf den Boden:** Besiegte Gegner verstreuen Gold und Gegenstände um sich. Über jedem Fund steht sein Name in der Farbe seiner Seltenheit, ab „Selten“ steigt eine Lichtsäule auf. Gold sammelt Ihr im Vorbeilaufen ein, Gegenstände beim Drauftreten. Leichen werden nicht mehr geplündert.
 - **Feste Kamera überall:** Auch draußen dreht sich die Kamera nicht mehr. Norden ist immer oben rechts, die Karte liest sich wie die Welt. Die drei Kamera-Optionen sind weg.

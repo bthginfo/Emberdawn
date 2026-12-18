@@ -409,13 +409,16 @@ pub fn class_talents(class: Class) -> impl Iterator<Item = &'static TalentDef> {
 
 /// A talent by its id, of the class trees or a specialisation's.
 pub fn talent(id: &str) -> Option<&'static TalentDef> {
-    TALENTS.iter().chain(super::specs::SPEC_TALENTS).chain(super::ascents::ASC_TALENTS).find(|t| t.id == id)
+    TALENTS.iter().chain(super::specs::SPEC_TALENTS).chain(super::ascents::ASC_TALENTS).find(|t| t.id == id).or_else(|| super::skilltree::node(id))
 }
 
 /// Every talent a hero of the class can have: its three trees and both of its specialisations' (those of the way not
 /// taken are never learned, so reading their ranks costs nothing).
+///
+/// Emberdawn 3.2: what a hero has is the nodes of their class's skill tree (`skilltree`); Emberwake's trees,
+/// specialisations and ascents are kept as data only.
 pub fn hero_talents(class: Class) -> impl Iterator<Item = &'static TalentDef> {
-    TALENTS.iter().chain(super::specs::SPEC_TALENTS).chain(super::ascents::ASC_TALENTS).filter(move |t| t.class == class)
+    super::skilltree::class_nodes(class)
 }
 
 /// Whether the talent is of a specialisation's tree.
@@ -491,7 +494,8 @@ mod class_tests {
     /// one that strengthens an ability or names its time is about an ability of its own class, named in its text.
     #[test]
     fn talents_change_what_they_say() {
-        use super::super::abilities::def;
+        // (Emberdawn 3.2: these tables are Emberwake's and kept as data; they speak of Emberwake's abilities)
+        use super::super::abilities::base_def as def;
         for t in TALENTS.iter().chain(super::super::specs::SPEC_TALENTS).chain(super::super::ascents::ASC_TALENTS) {
             let (ab, left) = match t.effect {
                 TalentEffect::Cooldown(ab, v) => (ab, def(ab).cooldown - v * t.max_rank as f32),

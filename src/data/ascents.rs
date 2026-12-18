@@ -371,7 +371,8 @@ pub static ASC_TALENTS: &[TalentDef] = &[
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::data::abilities::def;
+    // (Emberdawn 3.2: the ascents are Emberwake's and kept as data; they speak of Emberwake's abilities)
+    use crate::data::abilities::base_def as def;
 
     /// Each class has two ascents, each with three abilities of its class at level 40, each taught by a talent of its
     /// tree; the trees are as the ways' (thirteen talents, 28 ranks), and no ability is in two of them.

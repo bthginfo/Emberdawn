@@ -50,8 +50,8 @@ impl Tab {
         match self {
             Tab::Character => "Charakter",
             Tab::Bags => "Taschen",
-            Tab::Spells => "Zauberbuch",
-            Tab::Talents => "Talente",
+            Tab::Spells => "Leiste",
+            Tab::Talents => "Fertigkeiten",
             Tab::Quests => "Quests",
             Tab::Craft => "Handwerk",
             Tab::Mounts => "Reittiere",
@@ -131,10 +131,11 @@ impl Default for MenuState {
 }
 
 /// The spellbook's abilities: the class's, and of the specialisations' only those of the way taken.
+///
+/// Emberdawn 3.2: the skills of the class's skill tree, in its order (the learned ones can be laid on the bar).
 fn spellbook(c: &Character) -> Vec<&'static crate::data::abilities::AbilityDef> {
-    class_abilities(c.class)
-        .filter(|d| in_spellbook(d.id) && crate::data::specs::spec_of_ability(d.id).is_none_or(|s| Some(s) == c.spec) && crate::data::ascents::ascent_of_ability(d.id).is_none_or(|s| Some(s) == c.ascent))
-        .collect()
+    let _ = class_abilities;
+    crate::data::skilltree::skills(c.class).iter().map(|k| def(k.ab)).filter(|d| in_spellbook(d.id)).collect()
 }
 
 /// The tree of the way taken (`asc`: of the ascent taken), in the order of its places (none before one is taken).
@@ -532,10 +533,10 @@ fn menu_input(
                     ms.assign_slot = c.slots().iter().position(|x| *x == Some(ab)).unwrap_or(0);
                     sfx.write(Sfx::ui("ui_confirm"));
                 } else {
-                    ms.message = Some((match talents::granted_by(ab) {
-                        Some(t) if def(ab).level <= c.level => format!("Wird mit dem Talent „{}“ erlernt.", t.name),
-                        _ => format!("Wird auf Stufe {} erlernt.", def(ab).level),
-                    }, 2.0));
+                    ms.message = Some((match crate::data::skilltree::teaches(ab) {
+                        Some(t) => format!("Erst im Fertigkeitsbaum lernen (ab Stufe {}).", crate::data::skilltree::opens_at(t)),
+                        None => "Gehört nicht zu Euren Fertigkeiten.".to_string(),
+                    }, 2.2));
                     sfx.write(Sfx::ui("ui_error"));
                 }
                 ms.dirty = true;
@@ -632,20 +633,14 @@ fn menu_input(
             }
         }
         Tab::Talents => {
-            if x {
-                ms.spec_view = true;
-                ms.tapped = None;
-                ms.follow = true;
-                ms.dirty = true;
-                sfx.write(Sfx::ui("ui_tab"));
-                return;
-            }
-            let list: Vec<&talents::TalentDef> = talents::class_talents(c.class).collect();
+            // (Emberdawn 3.2: the skill tree – skills in six tiers, the passives beside them, the chosen skill's two
+            // enhancements under X and Y)
+            use crate::data::skilltree as st;
+            let list = tree_list(c);
+            let rt = controls.take(Btn::RT);
+            let cur = cur.min(list.len() - 1);
             if let Some(nv) = nav {
-                // (the three trees side by side make one grid: nine columns, five tiers; go to the nearest talent that
-                // way)
-                let at = |t: &talents::TalentDef| ((t.tree * 3 + t.col) as i32, t.row as i32);
-                let (cx, cy) = at(list[cur.min(list.len() - 1)]);
+                let (cx, cy) = tree_pos(list[cur]);
                 let (dx, dy) = match nv {
                     Nav::Up => (0, -1),
                     Nav::Down => (0, 1),
@@ -656,14 +651,10 @@ fn menu_input(
                     .iter()
                     .enumerate()
                     .filter_map(|(i, t)| {
-                        let (x, y) = at(t);
+                        let (x, y) = tree_pos(t);
                         let (ox, oy) = (x - cx, y - cy);
                         let along = ox * dx + oy * dy;
-                        if along <= 0 {
-                            return None;
-                        }
-                        let across = (ox * dy).abs() + (oy * dx).abs();
-                        Some((along * 2 + across * 3, i))
+                        (along > 0).then(|| (along * 2 + ((ox * dy).abs() + (oy * dx).abs()) * 3, i))
                     })
                     .min()
                     .map(|(_, i)| i)
@@ -673,36 +664,44 @@ fn menu_input(
                     sfx.write(Sfx::ui("ui_move"));
                 }
             }
-            if a {
-                let t = list[cur.min(list.len() - 1)];
-                let spent = c.talent_points_spent();
-                let avail = talents::points_for_level(c.level).saturating_sub(spent);
-                let rank = c.talent_rank(t.id);
-                match talents::blocked(t, |id| c.talent_rank(id), c.points_in_tree(t.tree), avail) {
+            let t = list[cur];
+            let learn = |id: &str, ms: &mut MenuState, c: &mut Character, sfx: &mut MessageWriter<Sfx>| {
+                let Some(n) = st::node(id) else { return };
+                let left = c.skill_points_left();
+                match st::blocked(n, |i| c.talent_rank(i), c.level, left) {
                     Some(m) => {
-                        ms.message = Some((m, 2.0));
+                        ms.message = Some((m, 2.2));
                         sfx.write(Sfx::ui("ui_error"));
                     }
                     None => {
-                        c.talents.insert(t.id.to_string(), rank + 1);
+                        let r = c.talent_rank(n.id);
+                        c.talents.insert(n.id.to_string(), r + 1);
                         sfx.write(Sfx::ui("talent"));
-                        // (a talent that teaches an ability puts it on the bar, if there is room)
-                        if let talents::TalentEffect::Grants(ab) = t.effect {
-                            if !c.on_bar(ab) {
+                        if let talents::TalentEffect::Grants(ab) = n.effect {
+                            if r == 0 && !c.on_bar(ab) {
                                 c.place_on_bar(ab);
-                                ms.message = Some((format!("Neue Fähigkeit: {} (Zauberbuch)", crate::data::abilities::def(ab).name), 3.0));
+                                ms.message = Some((format!("Gelernt: {} – liegt auf der Leiste", crate::data::abilities::def(ab).name), 3.0));
                             }
                         }
                     }
                 }
                 ms.dirty = true;
+            };
+            if a {
+                learn(t.id, &mut ms, c, &mut sfx);
             }
-            if y {
+            if (x || y) && st::kind(t) == st::Kind::Skill {
+                let id = format!("{}:{}", t.id, if x { "a" } else { "b" });
+                learn(&id, &mut ms, c, &mut sfx);
+            }
+            if rt {
                 if ms.confirm.is_some_and(|(t, _, _)| t == Tab::Talents) {
-                    // (the class's trees only: the specialisation's points are changed at the guild)
-                    c.talents.retain(|id, _| talents::talent(id).is_some_and(|t| t.spec.is_some()));
+                    c.talents.retain(|id, _| st::node(id).is_none());
+                    // (the first basic skill stays: something to press)
+                    c.talents.insert(format!("ed:{:?}", st::first_skill(c.class)), 1);
+                    st::place_learned(c);
                     ms.confirm = None;
-                    ms.message = Some(("Talente zurückgesetzt.".into(), 2.0));
+                    ms.message = Some(("Fertigkeiten zurückgesetzt – alle Punkte sind wieder frei.".into(), 2.5));
                     sfx.write(Sfx::ui("ui_back"));
                 } else {
                     ms.confirm = Some((Tab::Talents, 0, 2.5));
@@ -1065,7 +1064,7 @@ fn draw_menu(
                 n => format!("{}  ·  {n} Punkte zu vergeben", s.name()),
             },
         },
-        Tab::Talents => match talents::points_for_level(c.level).saturating_sub(c.talent_points_spent()) {
+        Tab::Talents => match c.skill_points_left() {
             0 => "Alle Punkte vergeben".to_string(),
             1 => "1 Punkt zu vergeben".to_string(),
             n => format!("{n} Punkte zu vergeben"),
@@ -1154,7 +1153,7 @@ fn draw_menu(
                             Tab::Bags => draw_bags(body, &ga, &mut icons, &mut images, c, cur, ms.confirm.is_some_and(|x| x.0 == Tab::Bags), &lay),
                             Tab::Spells => draw_spells(body, &ga, &mut icons, &mut images, c, cur, stats.map(|s| s.0), ms.assign, ms.assign_slot, device, &lay),
                             Tab::Talents if ms.spec_view => draw_spec_tree(body, &ga, &mut icons, &mut images, c, ms.spec_cursor, stats.map(|s| s.0), &lay, ms.asc_view),
-                            Tab::Talents => draw_talents(body, &ga, &mut icons, &mut images, c, cur, &lay),
+                            Tab::Talents => draw_skill_tree(body, &ga, &mut icons, &mut images, c, cur, &lay),
                             Tab::Quests => draw_quests(body, &ga, &mut icons, &mut images, c, cur, &lay),
                             Tab::Craft => draw_craft(body, &ga, c, cur, &lay),
                             Tab::Mounts => draw_mounts(body, &ga, &mut icons, &mut images, c, cur, &lay),
@@ -1173,15 +1172,7 @@ fn draw_menu(
                             Tab::Character => vec![(Btn::X, "Ablegen"), (Btn::Y, "Heimstein")],
                             Tab::Bags => vec![(Btn::A, "Benutzen/Anlegen"), (Btn::X, if ms.confirm.is_some() { "Wirklich zerstören?" } else { "Zerstören" }), (Btn::Y, "Sortieren")],
                             Tab::Spells => if ms.assign.is_some() { vec![(Btn::A, "Auf Platz legen"), (Btn::B, "Abbrechen")] } else { vec![(Btn::A, "Auf Leiste legen"), (Btn::X, "Rune")] },
-                            // (no "learn" where nothing can be learned: no way taken, or no points left)
-                            Tab::Talents if ms.spec_view && ms.asc_view && (c.ascent.is_none() || c.ascent_points_left() == 0) => vec![(Btn::X, "Grundtalente")],
-                            Tab::Talents if ms.spec_view && ms.asc_view => vec![(Btn::A, "Rang lernen"), (Btn::X, "Grundtalente")],
-                            Tab::Talents if ms.spec_view && (c.spec.is_none() || c.spec_points_left() == 0) => vec![(Btn::X, if c.level >= crate::data::ascents::UNLOCK_LEVEL { "Aufstieg" } else { "Grundtalente" })],
-                            Tab::Talents if ms.spec_view => vec![(Btn::A, "Rang lernen"), (Btn::X, if c.level >= crate::data::ascents::UNLOCK_LEVEL { "Aufstieg" } else { "Grundtalente" })],
-                            Tab::Talents if c.talent_points_spent() >= talents::points_for_level(c.level) => {
-                                vec![(Btn::Y, if ms.confirm.is_some() { "Wirklich zurücksetzen?" } else { "Zurücksetzen" }), (Btn::X, "Spezialisierung")]
-                            }
-                            Tab::Talents => vec![(Btn::A, "Rang lernen"), (Btn::Y, if ms.confirm.is_some() { "Wirklich zurücksetzen?" } else { "Zurücksetzen" }), (Btn::X, "Spezialisierung")],
+                            Tab::Talents => vec![(Btn::A, "Rang lernen"), (Btn::X, "Wucht"), (Btn::Y, "2. Ausprägung"), (Btn::RT, if ms.confirm.is_some() { "Wirklich zurücksetzen?" } else { "Zurücksetzen" })],
                             Tab::Quests => vec![(Btn::X, "Verfolgen"), (Btn::Y, if ms.confirm.is_some() { "Wirklich abbrechen?" } else { "Abbrechen" })],
                             Tab::Craft => vec![(Btn::A, "Herstellen"), (Btn::Y, "5× herstellen")],
                             Tab::Mounts => vec![(Btn::A, "Satteln"), (Btn::L3, "Reittier rufen (in der Welt)")],
@@ -1548,10 +1539,11 @@ fn draw_spells(
                     }
                 });
                 if locked {
-                    let why = match talents::granted_by(d.id) {
-                        Some(t) if t.spec.is_some() => "Spezialisierung".to_string(),
-                        Some(_) if d.level <= c.level => "Talent".to_string(),
-                        Some(_) => format!("Talent · St. {}", d.level),
+                    let why = match crate::data::skilltree::teaches(d.id) {
+                        Some(t) => {
+                            let at = crate::data::skilltree::opens_at(t);
+                            if at <= c.level { "Im Baum lernen".to_string() } else { format!("Baum · St. {at}") }
+                        }
                         None => format!("Stufe {}", d.level),
                     };
                     row.spawn(text(ga, why, FontKind::Bold, 13.0, RED));
@@ -1663,6 +1655,141 @@ fn draw_spells(
     });
 }
 
+/// The skill tree's places in the order the cursor counts them: the skills tier by tier, then the passives.
+fn tree_list(c: &Character) -> Vec<&'static talents::TalentDef> {
+    use crate::data::skilltree as st;
+    let mut v: Vec<&talents::TalentDef> = st::class_nodes(c.class).filter(|t| st::kind(t) == st::Kind::Skill).collect();
+    v.sort_by_key(|t| (t.row, t.col));
+    v.extend(st::class_nodes(c.class).filter(|t| st::kind(t) == st::Kind::Passive));
+    v
+}
+
+/// Where a place of the skill tree stands: skills in three columns, tier under tier; the passives in a fourth.
+fn tree_pos(t: &talents::TalentDef) -> (i32, i32) {
+    use crate::data::skilltree as st;
+    match st::kind(t) {
+        st::Kind::Passive => (4, t.row as i32),
+        _ => (t.col as i32, t.row as i32),
+    }
+}
+
+/// The skill tree (Emberdawn 3.2): the six tiers of skills with their ranks, the passives beside them, and what the
+/// chosen place does, with a skill's two enhancements.
+fn draw_skill_tree(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut Icons, images: &mut Assets<Image>, c: &Character, cur: usize, lay: &Lay) {
+    use crate::data::skilltree as st;
+    let list = tree_list(c);
+    let cur = cur.min(list.len() - 1);
+    let sel_t = list[cur];
+    let icon = ((lay.bh - 60.0) / 6.0 - 24.0).min((lay.bw - 380.0) / 4.0 - 16.0).clamp(28.0, 46.0);
+    let cell = icon + 14.0;
+    let left = c.skill_points_left();
+    let ring_of = |rank: u32, max: u32, live: bool| if rank >= max { GOLD_HI } else if rank > 0 { GREEN } else if live { Color::srgba(1.0, 1.0, 1.0, 0.3) } else { Color::srgba(1.0, 1.0, 1.0, 0.08) };
+    let num_col = |rank: u32, max: u32, live: bool| if rank >= max { GOLD_HI } else if rank > 0 { GREEN } else if live { PARCH_DIM } else { MUTED };
+    body.spawn((
+        Node { flex_direction: FlexDirection::Row, column_gap: px(10), padding: UiRect::all(px(8)), border: UiRect::all(px(1)), border_radius: BorderRadius::all(px(12)), flex_shrink: 0.0, ..default() },
+        BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.24)),
+        BorderColor::all(GOLD.with_alpha(0.4)),
+    ))
+    .with_children(|g| {
+        // the tiers of skills (the level each opens at beside it)
+        g.spawn(Node { flex_direction: FlexDirection::Column, row_gap: px(4), ..default() }).with_children(|col| {
+            for tier in 0..6u32 {
+                let open = c.level >= st::TIER_LEVELS[tier as usize];
+                col.spawn(Node { flex_direction: FlexDirection::Row, column_gap: px(6), align_items: AlignItems::Center, ..default() }).with_children(|r| {
+                    r.spawn(Node { width: px(26), justify_content: JustifyContent::Center, ..default() }).with_children(|n| {
+                        n.spawn(text(ga, format!("{}", st::TIER_LEVELS[tier as usize]), FontKind::Bold, 12.0, if open { GOLD } else { MUTED }));
+                    });
+                    for (i, t) in list.iter().enumerate().filter(|(_, t)| st::kind(t) == st::Kind::Skill && t.row == tier) {
+                        let rank = c.talent_rank(t.id);
+                        let enh = ["a", "b"].iter().any(|k| c.talent_rank(&format!("{}:{k}", t.id)) > 0);
+                        r.spawn((Node { flex_direction: FlexDirection::Column, align_items: AlignItems::Center, width: px(cell), ..default() }, crate::touch::Tappable::Select(crate::touch::TapScope::Menu, i))).with_children(|cl| {
+                            icon_box(cl, icons.talent(images, t, !open && rank == 0), icon, i == cur, ring_of(rank, t.max_rank, open));
+                            cl.spawn(text(ga, format!("{}/{}{}", rank, t.max_rank, if enh { " ◆" } else { "" }), FontKind::Bold, 12.5, num_col(rank, t.max_rank, open)));
+                        });
+                    }
+                });
+            }
+        });
+        // the passives
+        g.spawn((Node { flex_direction: FlexDirection::Column, row_gap: px(4), padding: UiRect::left(px(10)), border: UiRect::left(px(1)), ..default() }, BorderColor::all(GOLD.with_alpha(0.25)))).with_children(|col| {
+            for (i, t) in list.iter().enumerate().filter(|(_, t)| st::kind(t) == st::Kind::Passive) {
+                let rank = c.talent_rank(t.id);
+                let open = c.level >= st::opens_at(t);
+                col.spawn((Node { flex_direction: FlexDirection::Column, align_items: AlignItems::Center, width: px(cell), ..default() }, crate::touch::Tappable::Select(crate::touch::TapScope::Menu, i))).with_children(|cl| {
+                    icon_box(cl, icons.talent(images, t, !open && rank == 0), icon * 0.9, i == cur, ring_of(rank, t.max_rank, open));
+                    cl.spawn(text(ga, format!("{}/{}", rank, t.max_rank), FontKind::Bold, 12.5, num_col(rank, t.max_rank, open)));
+                });
+            }
+        });
+    });
+    // what the chosen place does
+    body.spawn(lay.scroll(1, Node { row_gap: px(7), flex_grow: 1.0, min_width: px(200), ..default() })).with_children(|right| {
+        let t = sel_t;
+        let rank = c.talent_rank(t.id);
+        let skill = st::kind(t) == st::Kind::Skill;
+        right.spawn(text(ga, t.name, FontKind::Title, 22.0, if skill { t.school.color() } else { GOLD_HI }));
+        let what = if skill { format!("{} · ab Stufe {} · Rang {}/{}", st::TIER_NAMES[t.row as usize], st::opens_at(t), rank, t.max_rank) } else { format!("Passiv · ab Stufe {} · Rang {}/{}", st::opens_at(t), rank, t.max_rank) };
+        right.spawn(text(ga, what, FontKind::Bold, 14.0, PARCH_DIM));
+        if let talents::TalentEffect::Grants(ab) = t.effect {
+            let d = crate::data::abilities::def(ab);
+            let stats = crate::player::compute_stats(c, &crate::combat::Auras::default()).0;
+            right.spawn(text(ga, crate::combat::abilities::tooltip(ab, &stats, c.class), FontKind::Body, 16.5, PARCH));
+            let pct = if c.class.resource() == crate::data::ResourceKind::Mana { " %" } else { "" };
+            let mut facts = Vec::new();
+            if d.cost > 0.0 {
+                facts.push(format!("Kostet {}{pct} {}", crate::util::dec1(d.cost), c.class.resource().name()));
+            }
+            if d.gain > 0.0 {
+                facts.push(format!("Erzeugt {}{pct} {}", crate::util::dec1(d.gain), c.class.resource().name()));
+            }
+            if d.cooldown > 0.0 {
+                facts.push(format!("Abklingzeit {} Sek.", crate::util::dec1(crate::combat::abilities::effective_cooldown(c, ab))));
+            }
+            if rank > 0 && rank < t.max_rank {
+                facts.push(format!("nächster Rang: +{:.0} % Schaden", st::RANK_DMG * 100.0));
+            }
+            if !facts.is_empty() {
+                right.spawn(text(ga, facts.join(" · "), FontKind::Ui, 14.0, GOLD));
+            }
+        } else {
+            right.spawn(text(ga, t.desc, FontKind::Body, 16.5, PARCH));
+        }
+        if let Some(why) = st::blocked(t, |id| c.talent_rank(id), c.level, left.max(1)) {
+            if rank < t.max_rank {
+                right.spawn(text(ga, why, FontKind::Ui, 14.5, Color::srgb(1.0, 0.5, 0.42)));
+            }
+        }
+        if skill {
+            right.spawn(text(ga, format!("Ausprägungen (ab Rang {}, nur eine)", st::ENH_RANK), FontKind::Title, 15.0, GOLD));
+            for (k, b, tap) in [("a", Btn::X, 2000usize), ("b", Btn::Y, 2001)] {
+                let Some(e) = st::node(&format!("{}:{k}", t.id)) else { continue };
+                let have = c.talent_rank(e.id) > 0;
+                let open = st::blocked(e, |id| c.talent_rank(id), c.level, left.max(1)).is_none();
+                right
+                    .spawn((
+                        Node { flex_direction: FlexDirection::Row, column_gap: px(8), align_items: AlignItems::Center, padding: UiRect::axes(px(8), px(5)), border: UiRect::all(px(1)), border_radius: BorderRadius::all(px(8)), ..default() },
+                        BackgroundColor(Color::srgba(0.0, 0.0, 0.0, if have { 0.4 } else { 0.18 })),
+                        BorderColor::all(if have { GOLD_HI } else if open { GOLD.with_alpha(0.5) } else { Color::srgba(1.0, 1.0, 1.0, 0.1) }),
+                        crate::touch::Tappable::Select(crate::touch::TapScope::Menu, tap),
+                    ))
+                    .with_children(|r| {
+                        badge(r, ga, b, if lay.phone { crate::input::Device::Touch } else { crate::input::Device::Gamepad }, 18.0);
+                        r.spawn(text(ga, format!("{}{}", e.name, if have { " ✓" } else { "" }), FontKind::Bold, 14.5, if have { GOLD_HI } else if open { PARCH } else { MUTED }));
+                        r.spawn(text(ga, e.desc, FontKind::Ui, 13.5, PARCH_DIM));
+                    });
+            }
+        }
+        right.spawn(card()).with_children(|k| {
+            k.spawn(text(ga, format!("{}: {}", c.class.name(), c.class.tagline()), FontKind::Title, 15.0, GOLD));
+            k.spawn(text(ga, format!("Investiert: {} von {}. Jede Stufe bringt einen Punkt. Zurücksetzen kostet nichts.", c.talent_points_spent(), st::points_for_level(c.level)), FontKind::Ui, 13.5, PARCH_DIM));
+            if c.talent_points_spent() > 1 {
+                k.spawn((text(ga, "▸ Alle Punkte zurücksetzen", FontKind::Bold, 13.5, Color::srgb(1.0, 0.65, 0.45)), crate::touch::Tappable::Select(crate::touch::TapScope::Menu, 3000)));
+            }
+        });
+    });
+}
+
+#[allow(dead_code)]
 fn draw_talents(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut Icons, images: &mut Assets<Image>, c: &Character, cur: usize, lay: &Lay) {
     // (sized to the page: five tiers of three, three trees)
     // (and to its width: nine columns and the details beside them, or the third tree's name was cut on the tablet)
@@ -2637,6 +2764,14 @@ fn menu_taps(mut taps: MessageReader<crate::touch::Tap>, mut ms: ResMut<MenuStat
                     ms.tapped = Some((Tab::Talents, 1000 + t.index));
                     ms.dirty = true;
                 }
+            }
+            // (the skill tree's enhancements and its reset, as X, Y and RT)
+            TapScope::Menu if ms.tab == Tab::Talents && t.index >= 2000 => {
+                controls.force(match t.index {
+                    2000 => Btn::X,
+                    2001 => Btn::Y,
+                    _ => Btn::RT,
+                });
             }
             TapScope::Menu => {
                 let ti = tab_index(ms.tab);
