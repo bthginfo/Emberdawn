@@ -30,7 +30,7 @@ pub fn coop_of(slot: usize) -> Option<(usize, bool)> {
         _ => None,
     }
 }
-pub const SAVE_VERSION: u32 = 4;
+pub const SAVE_VERSION: u32 = 5;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ActiveQuest {
@@ -637,6 +637,17 @@ pub fn upgrade_to_skill_tree(c: &mut Character) {
     c.version = 4;
 }
 
+/// Version 5 (Emberdawn 3.3): the world has its own names; the places found keep being found under them.
+pub fn upgrade_world_names(c: &mut Character) {
+    if c.version >= 5 {
+        return;
+    }
+    for l in c.landmarks.iter_mut() {
+        *l = crate::world::layout::renamed(l);
+    }
+    c.version = 5;
+}
+
 pub fn load_character(slot: usize) -> Option<Character> {
     let p = slot_path(slot);
     let read = |p: &std::path::Path| std::fs::read_to_string(p).ok().and_then(|s| serde_json::from_str::<Character>(&s).ok());
@@ -668,6 +679,7 @@ pub fn load_character(slot: usize) -> Option<Character> {
     // (version 4, Emberdawn 3.2: the own skill tree in place of Emberwake's talents, specialisations and ascents; the
     // points are given back and spent as a player starting out might, to be spent anew in the tree at no cost)
     upgrade_to_skill_tree(&mut c);
+    upgrade_world_names(&mut c);
     c.talents.retain(|id, r| crate::data::talents::talent(id).is_some_and(|t| *r <= t.max_rank));
     // (a specialisation's talents only of the way taken, and that way only of the hero's class)
     if c.spec.is_some_and(|s| s.class() != c.class) {
@@ -867,6 +879,18 @@ mod tests {
 
     /// A save from before Emberdawn's skill tree (3.2) loads with Emberwake's talents, way and ascent gone and its
     /// points spent anew in the skill tree: every skill on its bar known, no point left.
+    #[test]
+    fn places_found_before_the_new_names_stay_found() {
+        let mut c = Character::new(0, "Alt".into(), Class::Warrior);
+        c.version = 4;
+        c.landmarks = vec!["Herdmoor".into(), "Die Hohle Gruft".into(), "Spiegelsee".into()];
+        upgrade_world_names(&mut c);
+        assert_eq!(c.version, 5);
+        for l in &c.landmarks {
+            assert!(crate::world::layout::LANDMARKS.iter().any(|m| m.name == l), "{l} is no place any more");
+        }
+    }
+
     #[test]
     fn saves_from_before_the_skill_tree_are_given_one() {
         let mut old = serde_json::to_value(Character::new(0, "Alt".into(), Class::Mage)).unwrap();

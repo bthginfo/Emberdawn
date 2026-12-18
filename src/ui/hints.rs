@@ -31,7 +31,7 @@ struct HintDef {
 const HINTS: &[HintDef] = &[
     HintDef {
         id: "move",
-        title: "Willkommen in Aldmere",
+        title: "Willkommen in Ascharon",
         lines: &[(Btn::L3, "Linker Stick: Bewegen"), (Btn::R3, "R3: Kamera näher oder weiter")],
         touch: &["Linke Bildschirmhälfte: Daumen ziehen zum Laufen", "Zwei Finger: Kamera näher oder weiter"],
     },
@@ -67,14 +67,14 @@ const HINTS: &[HintDef] = &[
     HintDef {
         id: "spec",
         title: "Spezialisierung verfügbar",
-        lines: &[(Btn::A, "Gildenmeisterin Odila in Herdmoor lehrt die Wege der Meisterschaft"), (Btn::Start, "Menü → Talente → X: die drei Wege ansehen")],
-        touch: &["Gildenmeisterin Odila in Herdmoor lehrt die Wege der Meisterschaft", "Menü → Talente → „Spezialisierung“: die drei Wege ansehen"],
+        lines: &[(Btn::A, "Gildenmeisterin Odila in Kohlstatt lehrt die Wege der Meisterschaft"), (Btn::Start, "Menü → Talente → X: die drei Wege ansehen")],
+        touch: &["Gildenmeisterin Odila in Kohlstatt lehrt die Wege der Meisterschaft", "Menü → Talente → „Spezialisierung“: die drei Wege ansehen"],
     },
     HintDef {
         id: "ascent",
         title: "Aufstieg verfügbar",
-        lines: &[(Btn::A, "Gildenmeisterin Odila in Herdmoor zeigt die Pfade des Aufstiegs"), (Btn::Start, "Menü → Talente → X → X: zweite Spezialisierung")],
-        touch: &["Gildenmeisterin Odila in Herdmoor zeigt die Pfade des Aufstiegs", "Menü → Talente → „Aufstieg“: zweite Spezialisierung"],
+        lines: &[(Btn::A, "Gildenmeisterin Odila in Kohlstatt zeigt die Pfade des Aufstiegs"), (Btn::Start, "Menü → Talente → X → X: zweite Spezialisierung")],
+        touch: &["Gildenmeisterin Odila in Kohlstatt zeigt die Pfade des Aufstiegs", "Menü → Talente → „Aufstieg“: zweite Spezialisierung"],
     },
     HintDef {
         id: "spec_points",
@@ -111,7 +111,7 @@ fn trigger_hints(
         c.tutorial_done.push("intro_depths".into());
         toasts.write(crate::ui::Toast::banner(
             "Die Aschentiefen",
-            "Unter Aldmere glimmt es. Die alten Gewölbe ordnen sich bei jedem Besuch neu, und hinter ihren Meistern öffnet sich ein Glutriss – tiefer, immer tiefer.",
+            "Unter Ascharon glimmt es. Die alten Gewölbe ordnen sich bei jedem Besuch neu, und hinter ihren Meistern öffnet sich ein Glutriss – tiefer, immer tiefer.",
         ));
     }
     // (the greeting out in the land ends as one goes down into a dungeon)

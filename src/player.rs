@@ -941,7 +941,7 @@ fn mount_step(
         if mv.mounted {
             dismount = true;
         } else if !has_mount {
-            toasts.write(crate::ui::Toast::error("Ihr besitzt noch kein Reittier (ab Stufe 10 bei Kutscherin Mira in Dornwacht)."));
+            toasts.write(crate::ui::Toast::error("Ihr besitzt noch kein Reittier (ab Stufe 10 bei Kutscherin Mira in Rußwacht)."));
         } else if unit.in_combat() {
             toasts.write(crate::ui::Toast::error("Im Kampf nicht möglich."));
         } else if mv.mount_cast <= 0.0 {

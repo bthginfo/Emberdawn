@@ -563,11 +563,11 @@ fn menu_input(
                 if a || y {
                     ms.message = Some((
                         if asc {
-                            "Gildenmeisterin Odila in Herdmoor zeigt Euch die Pfade des Aufstiegs.".to_string()
+                            "Gildenmeisterin Odila in Kohlstatt zeigt Euch die Pfade des Aufstiegs.".to_string()
                         } else if c.level < crate::data::specs::UNLOCK_LEVEL {
                             format!("Ab Stufe {} wählt Ihr einen Weg der Meisterschaft.", crate::data::specs::UNLOCK_LEVEL)
                         } else {
-                            "Gildenmeisterin Odila in Herdmoor lehrt die Wege der Meisterschaft.".to_string()
+                            "Gildenmeisterin Odila in Kohlstatt lehrt die Wege der Meisterschaft.".to_string()
                         },
                         2.5,
                     ));
@@ -626,7 +626,7 @@ fn menu_input(
             }
             if y {
                 ms.message = Some((
-                    if asc { "Den Aufstieg wechselt Ihr bei Gildenmeisterin Odila (Herdmoor); die Punkte werden erstattet." } else { "Den Weg wechselt Ihr bei Gildenmeisterin Odila (Herdmoor); die Punkte werden erstattet." }.into(),
+                    if asc { "Den Aufstieg wechselt Ihr bei Gildenmeisterin Odila (Kohlstatt); die Punkte werden erstattet." } else { "Den Weg wechselt Ihr bei Gildenmeisterin Odila (Kohlstatt); die Punkte werden erstattet." }.into(),
                     2.5,
                 ));
                 ms.dirty = true;
@@ -769,7 +769,7 @@ fn menu_input(
                         ms.message = Some((format!("{} ist schon gesattelt.", m.name), 2.0));
                     }
                 } else if !c.has_mount {
-                    ms.message = Some(("Euer erstes Reittier gibt Kutscherin Mira in Dornwacht (ab Stufe 10).".into(), 3.0));
+                    ms.message = Some(("Euer erstes Reittier gibt Kutscherin Mira in Rußwacht (ab Stufe 10).".into(), 3.0));
                     sfx.write(Sfx::ui("ui_error"));
                 } else {
                     ms.message = Some((format!("{} kauft Ihr im Stall eines Kutschers ({}).", m.name, money_str(m.price)), 3.0));
@@ -1048,7 +1048,7 @@ fn draw_menu(
             format!("{} von {} Fähigkeiten erlernt", all.iter().filter(|d| c.knows(d.id)).count(), all.len())
         }
         Tab::Talents if ms.spec_view && ms.asc_view => match c.ascent {
-            None => "Pfad des Aufstiegs wählbar: Gildenmeisterin Odila, Herdmoor".to_string(),
+            None => "Pfad des Aufstiegs wählbar: Gildenmeisterin Odila, Kohlstatt".to_string(),
             Some(s) => match c.ascent_points_left() {
                 0 => format!("Aufstieg: {}  ·  alle Punkte vergeben", s.name()),
                 1 => format!("Aufstieg: {}  ·  1 Punkt zu vergeben", s.name()),
@@ -1057,7 +1057,7 @@ fn draw_menu(
         },
         Tab::Talents if ms.spec_view => match c.spec {
             None if c.level < crate::data::specs::UNLOCK_LEVEL => format!("Spezialisierung ab Stufe {}", crate::data::specs::UNLOCK_LEVEL),
-            None => "Spezialisierung wählbar: Gildenmeisterin Odila, Herdmoor".to_string(),
+            None => "Spezialisierung wählbar: Gildenmeisterin Odila, Kohlstatt".to_string(),
             Some(s) => match c.spec_points_left() {
                 0 => format!("{}  ·  alle Punkte vergeben", s.name()),
                 1 => format!("{}  ·  1 Punkt zu vergeben", s.name()),
@@ -1081,7 +1081,7 @@ fn draw_menu(
         Tab::Map => match &zone {
             // (what has been found stands here in the heading: as a plate on the map it lay over the lands' names)
             Some(z) if stats.is_some_and(|s| s.2.translation.x < 1200.0) => format!("{}  ·  {}  ·  Orte {} / {}  ·  Splitter {} / 3", z.0.name(), z.0.levels(), c.landmarks.len(), LANDMARKS.len(), c.shards()),
-            _ => format!("Aldmere  ·  Orte {} / {}  ·  Splitter {} / 3", c.landmarks.len(), LANDMARKS.len(), c.shards()),
+            _ => format!("Ascharon  ·  Orte {} / {}  ·  Splitter {} / 3", c.landmarks.len(), LANDMARKS.len(), c.shards()),
         },
         Tab::Options => String::new(),
     };
@@ -1890,7 +1890,7 @@ fn draw_spec_tree(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut 
         });
         body.spawn(lay.scroll(1, Node { row_gap: px(8), width: px(if lay.phone { 230.0 } else { 260.0 }), flex_shrink: 0.0, ..default() })).with_children(|right| {
             right.spawn(text(ga, "Pfade des Aufstiegs", FontKind::Title, 20.0, GOLD_HI));
-            right.spawn(text(ga, "Ab Stufe 40 wählt Ihr bei Gildenmeisterin Odila in Herdmoor einen zweiten Weg – zusätzlich zu Eurem Weg der Meisterschaft.", FontKind::Body, 15.0, PARCH));
+            right.spawn(text(ga, "Ab Stufe 40 wählt Ihr bei Gildenmeisterin Odila in Kohlstatt einen zweiten Weg – zusätzlich zu Eurem Weg der Meisterschaft.", FontKind::Body, 15.0, PARCH));
             right.spawn(text(ga, "Jeder Pfad bringt einen eigenen Talentbaum und drei neue Zauber. Punkte gibt es für jede Stufe ab 40 und für jede zweite Glutstufe.", FontKind::Ui, 13.5, PARCH_DIM));
         });
         return;
@@ -1907,9 +1907,9 @@ fn draw_spec_tree(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut 
         body.spawn(lay.scroll(1, Node { row_gap: px(8), width: px(if lay.phone { 230.0 } else { 260.0 }), flex_shrink: 0.0, ..default() })).with_children(|right| {
             right.spawn(text(ga, "Wege der Meisterschaft", FontKind::Title, 20.0, GOLD_HI));
             let when = if c.level < UNLOCK_LEVEL {
-                format!("Ab Stufe {UNLOCK_LEVEL} wählt Ihr einen der drei Wege Eurer Klasse – bei Gildenmeisterin Odila in Herdmoor.")
+                format!("Ab Stufe {UNLOCK_LEVEL} wählt Ihr einen der drei Wege Eurer Klasse – bei Gildenmeisterin Odila in Kohlstatt.")
             } else {
-                "Gildenmeisterin Odila in Herdmoor lehrt Euch jetzt einen der drei Wege. Die erste Wahl kostet nichts.".to_string()
+                "Gildenmeisterin Odila in Kohlstatt lehrt Euch jetzt einen der drei Wege. Die erste Wahl kostet nichts.".to_string()
             };
             right.spawn(text(ga, when, FontKind::Body, 15.0, PARCH));
             right.spawn(text(ga, "Jeder Weg bringt einen eigenen Talentbaum mit eigenen Punkten und drei neue Fähigkeiten. Punkte gibt es für jede Stufe ab 30, die ersten heroischen Siege in sechs Dungeons und die Meilensteine des Glutpfads.", FontKind::Ui, 13.5, PARCH_DIM));
@@ -2045,7 +2045,7 @@ fn draw_quests(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut Ico
             let d = qdata::def(aq.id);
             if last_zone != Some(d.zone) {
                 last_zone = Some(d.zone);
-                l.spawn((Node { margin: UiRect::top(px(if i == 0 { 0 } else { 6 })), ..default() }, text(ga, d.zone.name(), FontKind::Title, 15.0, GOLD)));
+                l.spawn((Node { margin: UiRect::top(px(if i == 0 { 0 } else { 6 })), ..default() }, text(ga, format!("Akt {} · {}", ["I", "II", "III", "IV", "V"][(d.zone.act().0 as usize).clamp(1, 5) - 1], d.zone.name()), FontKind::Title, 15.0, GOLD)));
             }
             let sel = i == cur;
             let ready = crate::quests::objectives_done(c, aq.id);
@@ -2143,7 +2143,7 @@ fn draw_mounts(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut Ico
                     } else if own {
                         "im Stall".to_string()
                     } else if m.price == 0 {
-                        "Miras Lohn in Dornwacht".to_string()
+                        "Miras Lohn in Rußwacht".to_string()
                     } else {
                         format!("{}  ·  ab Stufe {}", money_str(m.price), m.level)
                     };
@@ -2163,7 +2163,7 @@ fn draw_mounts(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut Ico
         } else if own {
             ("In Eurem Stall. A sattelt es: danach kommt es, wenn Ihr ruft.".to_string(), PARCH)
         } else if m.price == 0 {
-            ("Das Glutross gibt Kutscherin Mira in Dornwacht als Lohn (ab Stufe 10).".to_string(), PARCH_DIM)
+            ("Das Glutross gibt Kutscherin Mira in Rußwacht als Lohn (ab Stufe 10).".to_string(), PARCH_DIM)
         } else {
             (format!("Zu kaufen im Stall jedes Kutschers für {} (ab Stufe {}).", money_str(m.price), m.level), PARCH_DIM)
         };

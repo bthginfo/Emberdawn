@@ -883,7 +883,7 @@ pub static ENEMIES: &[EnemyDef] = &[
         ..e(En::Azhuul, "Azhuul, Hand der Leere", CharModel::Troll, Family::Humanoid) },
     EnemyDef { rank: Rank::Boss, scale: 2.7, tint: Some(0x1a1030), glow: Some(0xa050ff), hp: 2.2, dmg: 1.25, armor: 1.8, special: Special::Boss, weapons: &["2H_Sword"], aggro: 24.0, social: false, school: School::Shadow,
         ranged: Some(RangedAttack { school: School::Shadow, cast: 2.2, range: 30.0, coef: 1.35, name: "Ende aller Sterne" }),
-        ..e(En::Azoth, "Leerenfürst Azoth", CharModel::Knight, Family::Humanoid) },
+        ..e(En::Azoth, "Aschenfürst Azoth", CharModel::Knight, Family::Humanoid) },
     // ---------------------------------------------------------------- Gezeitengrund (50–53)
     EnemyDef { hp: 1.05, dmg: 1.15, move_speed: 6.4, special: Special::Bite, tint: Some(0x6a8a9a), social: false, ..e(En::ReefShark, "Riffhai", CharModel::Shark, Family::Beast) },
     EnemyDef { hp: 1.5, dmg: 1.0, move_speed: 3.8, armor: 2.0, social: false, tint: Some(0x7a9a6a), ..e(En::SeaTurtle, "Panzerschildkröte", CharModel::SeaTurtle, Family::Beast) },

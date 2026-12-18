@@ -514,7 +514,7 @@ fn raw_height(p: Vec2, zs: &ZoneSample, road_d: f32) -> f32 {
 
 const ZONE_COLORS: [[u32; 4]; 4] = [
     // light, mid, dark, accent
-    [0x9fd040, 0x58ae3c, 0x2f8a40, 0xe2e85a], // meadow
+    [0xa8a46a, 0x7d8048, 0x55603a, 0xc8783a], // meadow (the Glimmtal: ash-grey grass, rust where embers fell)
     [0x4f8f3a, 0x2f6e36, 0x1c4a30, 0x6a5a8a], // forest (purple moss accent)
     [0x8a6a50, 0x5a4636, 0x3a2b22, 0xc8501c], // ashen
     [0xf2f6fb, 0xdde6f2, 0xb8c8e0, 0x9fe6ff], // frost

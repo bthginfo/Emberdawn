@@ -890,7 +890,7 @@ const TIPS: &[&str] = &[
     "Grüne Pfeile in den Taschen zeigen Verbesserungen an.",
     "Talente lassen sich jederzeit kostenlos neu verteilen.",
     "Mit dem Steuerkreuz trinkt Ihr Tränke: ↑ Heilung, ↓ Erfrischung.",
-    "Ab Stufe 10 wartet in Dornwacht ein Glutross auf Euch.",
+    "Ab Stufe 10 wartet in Rußwacht ein Glutross auf Euch.",
 ];
 
 fn enter_loading(mut commands: Commands, ga: Res<GameAssets>, mut timer: ResMut<LoadingTimer>) {
@@ -906,7 +906,7 @@ fn enter_loading(mut commands: Commands, ga: Res<GameAssets>, mut timer: ResMut<
         ))
         .with_children(|p| {
             p.spawn(text(&ga, "EMBERDAWN", FontKind::Title, 56.0, EMBER));
-            p.spawn(text(&ga, "Aldmere erwacht …", FontKind::Body, 22.0, PARCH));
+            p.spawn(text(&ga, "Ascharon erwacht …", FontKind::Body, 22.0, PARCH));
             p.spawn((Node { width: px(420), height: px(10), border: UiRect::all(px(1)), border_radius: BorderRadius::all(px(5)), overflow: Overflow::clip(), ..default() }, BorderColor::all(GOLD), BackgroundColor(INDIGO)))
                 .with_children(|b| {
                     b.spawn((Node { width: percent(0), height: percent(100), ..default() }, BackgroundColor(EMBER), LoadingBar));

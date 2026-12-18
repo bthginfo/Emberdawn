@@ -207,7 +207,7 @@ pub fn spawn_npcs(
     let entrance = Vec3::new(CRYPT_ENTRANCE.x + 4.0, ground_height(&terrain, CRYPT_ENTRANCE.x + 4.0, CRYPT_ENTRANCE.y + 4.0), CRYPT_ENTRANCE.y + 4.0);
     let inside = CRYPT_ORIGIN + Vec3::new(0.0, 0.0, 104.0);
     for (at, to, label, yaw) in [
-        (entrance, inside + Vec3::new(0.0, 0.0, -4.0), "Die Hohle Gruft betreten", std::f32::consts::PI),
+        (entrance, inside + Vec3::new(0.0, 0.0, -4.0), "Die Rußgruft betreten", std::f32::consts::PI),
         (inside + Vec3::new(0.0, 0.0, 3.0), entrance + Vec3::new(3.0, 0.0, 3.0), "Die Gruft verlassen", 0.8),
     ] {
         commands.spawn((Transform::from_translation(at), Visibility::default(), Portal { to, label, yaw }, DespawnOnExit(AppState::Playing)));

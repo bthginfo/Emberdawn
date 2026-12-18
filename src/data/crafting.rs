@@ -87,9 +87,9 @@ impl Mat {
     /// where it is found
     pub fn whence(self) -> &'static str {
         match self.tier() {
-            1 => "Morgentau-Tal, Flüsterwald",
-            2 => "Sturmküste, Aschenöde",
-            3 => "Frostgipfel, Schattenmoor",
+            1 => "Glimmtal, Rußwald",
+            2 => "Brandküste, Schlackenöde",
+            3 => "Eiszacken, Rauchmoor",
             4 => "Die Splitterlande",
             _ => "Truhen der Dungeons",
         }

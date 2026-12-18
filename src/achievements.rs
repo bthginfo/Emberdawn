@@ -86,34 +86,34 @@ pub static ACHIEVEMENTS: &[AchievementDef] = &[
     AchievementDef { id: "lvl10", name: "Halber Weg", desc: "Erreicht Stufe 10.", check: |c| c.level >= 10 },
     AchievementDef { id: "lvl20", name: "Glutgeweiht", desc: "Erreicht Stufe 20.", check: |c| c.level >= 20 },
     AchievementDef { id: "lvl30", name: "Meister der Glut", desc: "Erreicht Stufe 30.", check: |c| c.level >= 30 },
-    AchievementDef { id: "lvl40", name: "Legende von Aldmere", desc: "Erreicht Stufe 40.", check: |c| c.level >= 40 },
+    AchievementDef { id: "lvl40", name: "Legende von Ascharon", desc: "Erreicht Stufe 40.", check: |c| c.level >= 40 },
     AchievementDef { id: "lvl50", name: "Held der Splitterlande", desc: "Erreicht Stufe 50.", check: |c| c.level >= 50 },
     AchievementDef { id: "lvl55", name: "Wanderer der Dämmermark", desc: "Erreicht Stufe 55.", check: |c| c.level >= 55 },
     AchievementDef { id: "lvl60", name: "Bezwinger der Dämmerung", desc: "Erreicht Stufe 60.", check: |c| c.level >= 60 },
-    AchievementDef { id: "newlands", name: "Jenseits der Hälse", desc: "Betretet die Bernsteinsteppe und die Smaragdwildnis.", check: |c| c.hubs.contains(&crate::world::layout::HubId::Bernsteinwacht) && c.hubs.contains(&crate::world::layout::HubId::Smaragdhain) },
+    AchievementDef { id: "newlands", name: "Jenseits der Hälse", desc: "Betretet die Funkensteppe und die Dampfwildnis.", check: |c| c.hubs.contains(&crate::world::layout::HubId::Bernsteinwacht) && c.hubs.contains(&crate::world::layout::HubId::Smaragdhain) },
     AchievementDef { id: "kills100", name: "Wächter des Tals", desc: "Besiegt 100 Gegner.", check: |c| c.kills >= 100 },
     AchievementDef { id: "kills500", name: "Schrecken der Wildnis", desc: "Besiegt 500 Gegner.", check: |c| c.kills >= 500 },
     AchievementDef { id: "grubbel", name: "Schlammkönig gestürzt", desc: "Besiegt Grubbel.", check: |c| c.quest_done(Q::Grubbel) },
-    AchievementDef { id: "altgrimm", name: "Legende von Herdmoor", desc: "Erlegt Altgrimm.", check: |c| c.quest_done(Q::Altgrimm) },
-    AchievementDef { id: "crypt", name: "Die Gruft ist still", desc: "Besiegt alle drei Wächter der Hohlen Gruft.", check: |c| c.quest_done(Q::HollowCrypt) },
+    AchievementDef { id: "altgrimm", name: "Legende von Kohlstatt", desc: "Erlegt Altgrimm.", check: |c| c.quest_done(Q::Altgrimm) },
+    AchievementDef { id: "crypt", name: "Die Gruft ist still", desc: "Besiegt alle drei Wächter der Rußgruft.", check: |c| c.quest_done(Q::HollowCrypt) },
     AchievementDef { id: "mount", name: "Glutreiter", desc: "Erhaltet das Glutross.", check: |c| c.has_mount },
     AchievementDef { id: "stable3", name: "Stallbesitzer", desc: "Besitzt drei Reittiere.", check: |c| crate::data::mounts::count(c) >= 3 },
     AchievementDef { id: "dragonrider", name: "Drachenreiter", desc: "Sattelt den Jungdrachen.", check: |c| c.mounts.iter().any(|m| m == "glutdrache") },
     AchievementDef { id: "shards", name: "Splitter der Krone", desc: "Sammelt alle drei Splitter der Glutkrone.", check: |c| c.shards() >= 3 },
     AchievementDef { id: "victory", name: "Die Glut brennt wieder", desc: "Besiegt Malvoren den Schleiergeborenen.", check: |c| c.quest_done(Q::Malvoren) },
-    AchievementDef { id: "explorer", name: "Kartograf von Aldmere", desc: "Entdeckt alle Orte.", check: |c| c.landmarks.len() >= LANDMARKS.len() },
+    AchievementDef { id: "explorer", name: "Kartograf von Ascharon", desc: "Entdeckt alle Orte.", check: |c| c.landmarks.len() >= LANDMARKS.len() },
     AchievementDef { id: "rare", name: "Blauer Schimmer", desc: "Besitzt einen seltenen Gegenstand.", check: |c| has_rarity(c, Rarity::Rare) },
     AchievementDef { id: "epic", name: "Violettes Wunder", desc: "Besitzt einen epischen Gegenstand.", check: |c| has_rarity(c, Rarity::Epic) },
     AchievementDef { id: "ravenheart", name: "Ende eines Freibeuters", desc: "Besiegt Kapitän Rabenherz.", check: |c| c.quest_done(Q::Ravenheart) },
     AchievementDef { id: "surfmother", name: "Die Brandung schweigt", desc: "Besiegt die Mutter der Brandung.", check: |c| c.quest_done(Q::SurfMother) },
     AchievementDef { id: "bogmother", name: "Holzfäller des Moores", desc: "Fällt die Sumpfmutter.", check: |c| c.quest_done(Q::BogMother) },
     AchievementDef { id: "vael", name: "Schattenbrecher", desc: "Besiegt Schattenfürst Vael.", check: |c| c.quest_done(Q::Vael) },
-    AchievementDef { id: "lore_meadow", name: "Held des Morgentau-Tals", desc: "Schließt jede Quest im Morgentau-Tal ab.", check: |c| zone_done(c, ZoneId::Meadow) },
-    AchievementDef { id: "lore_forest", name: "Held des Flüsterwalds", desc: "Schließt jede Quest im Flüsterwald ab.", check: |c| zone_done(c, ZoneId::Forest) },
-    AchievementDef { id: "lore_coast", name: "Held der Sturmküste", desc: "Schließt jede Quest an der Sturmküste ab.", check: |c| zone_done(c, ZoneId::Coast) },
-    AchievementDef { id: "lore_ashen", name: "Held der Aschenöde", desc: "Schließt jede Quest in der Aschenöde ab.", check: |c| zone_done(c, ZoneId::Ashen) },
-    AchievementDef { id: "lore_frost", name: "Held der Frostgipfel", desc: "Schließt jede Quest in den Frostgipfeln ab.", check: |c| zone_done(c, ZoneId::Frost) },
-    AchievementDef { id: "lore_moor", name: "Held des Schattenmoors", desc: "Schließt jede Quest im Schattenmoor ab.", check: |c| zone_done(c, ZoneId::Moor) },
+    AchievementDef { id: "lore_meadow", name: "Held des Glimmtals", desc: "Schließt jede Quest im Glimmtal ab.", check: |c| zone_done(c, ZoneId::Meadow) },
+    AchievementDef { id: "lore_forest", name: "Held des Rußwalds", desc: "Schließt jede Quest im Rußwald ab.", check: |c| zone_done(c, ZoneId::Forest) },
+    AchievementDef { id: "lore_coast", name: "Held der Brandküste", desc: "Schließt jede Quest an der Brandküste ab.", check: |c| zone_done(c, ZoneId::Coast) },
+    AchievementDef { id: "lore_ashen", name: "Held der Schlackenöde", desc: "Schließt jede Quest in der Schlackenöde ab.", check: |c| zone_done(c, ZoneId::Ashen) },
+    AchievementDef { id: "lore_frost", name: "Held der Eiszacken", desc: "Schließt jede Quest in den Eiszacken ab.", check: |c| zone_done(c, ZoneId::Frost) },
+    AchievementDef { id: "lore_moor", name: "Held des Rauchmoors", desc: "Schließt jede Quest im Rauchmoor ab.", check: |c| zone_done(c, ZoneId::Moor) },
     AchievementDef { id: "all_quests", name: "Freund aller", desc: "Schließt jede Quest ab.", check: |c| {
         let closed = closed_all(c);
         QUESTS.iter().filter(|d| !d.daily).all(|d| c.quest_done(d.id) || closed[d.id as usize])
@@ -139,15 +139,15 @@ pub static ACHIEVEMENTS: &[AchievementDef] = &[
     AchievementDef { id: "ilvl60", name: "Unvergleichlich", desc: "Tragt ein Teil mit Gegenstandsstufe 60 oder mehr.", check: |c| c.equipment.iter().flatten().any(|i| i.ilvl >= 60) },
     AchievementDef { id: "legendary", name: "Orangenes Leuchten", desc: "Besitzt einen legendären Gegenstand.", check: |c| has_rarity(c, Rarity::Legendary) },
     // ---- die Splitterlande
-    AchievementDef { id: "shattered_hubs", name: "Wanderer der Splitter", desc: "Erreicht Windhorst, Farnwacht, Myzelheim, Prismenhall und den Sternenanker.", check: |c| {
+    AchievementDef { id: "shattered_hubs", name: "Wanderer der Splitter", desc: "Erreicht Wolkenhorst, Kesselwacht, Pilzheim, Glashall und den Sternensteg.", check: |c| {
         use crate::world::layout::HubId::*;
         [Windhorst, Farnwacht, Myzelheim, Prismenhall, Sternenanker].iter().all(|h| c.hubs.contains(h))
     } },
-    AchievementDef { id: "lore_sky", name: "Held des Himmelsbruchs", desc: "Schließt jede Quest im Himmelsbruch ab.", check: |c| zone_done(c, ZoneId::Sky) },
-    AchievementDef { id: "lore_primal", name: "Held des Urzeitkessels", desc: "Schließt jede Quest im Urzeitkessel ab.", check: |c| zone_done(c, ZoneId::Primal) },
-    AchievementDef { id: "lore_spore", name: "Held des Sporenschlunds", desc: "Schließt jede Quest im Sporenschlund ab.", check: |c| zone_done(c, ZoneId::Spore) },
-    AchievementDef { id: "lore_crystal", name: "Held des Kristallhains", desc: "Schließt jede Quest im Kristallhain ab.", check: |c| zone_done(c, ZoneId::Crystal) },
-    AchievementDef { id: "lore_astral", name: "Held der Astralweite", desc: "Schließt jede Quest in der Astralweite ab.", check: |c| zone_done(c, ZoneId::Astral) },
+    AchievementDef { id: "lore_sky", name: "Held des Himmelsrisss", desc: "Schließt jede Quest im Himmelsriss ab.", check: |c| zone_done(c, ZoneId::Sky) },
+    AchievementDef { id: "lore_primal", name: "Held des Urglutkessels", desc: "Schließt jede Quest im Urglutkessel ab.", check: |c| zone_done(c, ZoneId::Primal) },
+    AchievementDef { id: "lore_spore", name: "Held des Pilzschlunds", desc: "Schließt jede Quest im Pilzschlund ab.", check: |c| zone_done(c, ZoneId::Spore) },
+    AchievementDef { id: "lore_crystal", name: "Held des Glashains", desc: "Schließt jede Quest im Glashain ab.", check: |c| zone_done(c, ZoneId::Crystal) },
+    AchievementDef { id: "lore_astral", name: "Held der Sternenöde", desc: "Schließt jede Quest in der Sternenöde ab.", check: |c| zone_done(c, ZoneId::Astral) },
     AchievementDef { id: "tempestor", name: "Der Sturm legt sich", desc: "Bezwingt Tempestor, den Wolkenfürsten.", check: |c| c.quest_done(Q::Tempestor) },
     AchievementDef { id: "rexmagmaris", name: "König ohne Krone", desc: "Bezwingt Rex Magmaris.", check: |c| c.quest_done(Q::RexMagmaris) },
     AchievementDef { id: "ssylla", name: "Die Fäulnis weicht", desc: "Bezwingt die Fäulnismutter Ssylla.", check: |c| c.quest_done(Q::Ssylla) },
@@ -156,19 +156,19 @@ pub static ACHIEVEMENTS: &[AchievementDef] = &[
     AchievementDef { id: "shattered_rares", name: "Jäger der Splitterlande", desc: "Erlegt Aeris, den Alten Dreihorn, Xith, Diamantmähne und Ylith.", check: |c| {
         [Q::Aeris, Q::OldHorn, Q::Xith, Q::Diamondmane, Q::Ylith].iter().all(|q| c.quest_done(*q))
     } },
-    AchievementDef { id: "throne", name: "Vor dem Thron", desc: "Steht am Fuß des Throns des Leerenfürsten.", check: |c| c.quest_done(Q::BeforeTheThrone) },
+    AchievementDef { id: "throne", name: "Vor dem Thron", desc: "Steht am Fuß des Throns des Aschenfürsten.", check: |c| c.quest_done(Q::BeforeTheThrone) },
     AchievementDef { id: "dailies10", name: "Jeden Tag ein Splitter", desc: "Schließt 10 Tagesquests der Splitterwacht ab.", check: |c| c.dailies_done >= 10 },
     AchievementDef { id: "rep_friendly", name: "Freund der Splitterwacht", desc: "Erreicht bei der Splitterwacht den Ruf „Freundlich“.", check: |c| rep_at(c, "Freundlich") },
     AchievementDef { id: "rep_respected", name: "Respektiert in den Splitterlanden", desc: "Erreicht bei der Splitterwacht den Ruf „Respektiert“.", check: |c| rep_at(c, "Respektiert") },
     AchievementDef { id: "rep_exalted", name: "Ehrfürchtig verehrt", desc: "Erreicht bei der Splitterwacht den Ruf „Ehrfürchtig“.", check: |c| rep_at(c, "Ehrfürchtig") },
     // ---- die Dämmermark
-    AchievementDef { id: "mark_hubs", name: "Pilger der Dämmermark", desc: "Erreicht Perlwacht, Gebeinwacht und Letztlicht.", check: |c| {
+    AchievementDef { id: "mark_hubs", name: "Pilger der Dämmermark", desc: "Erreicht Flutwacht, Riesenwacht und Abendglut.", check: |c| {
         use crate::world::layout::HubId::*;
         [Perlwacht, Gebeinwacht, Letztlicht].iter().all(|h| c.hubs.contains(h))
     } },
-    AchievementDef { id: "lore_tide", name: "Held des Gezeitengrunds", desc: "Schließt jede Quest im Gezeitengrund ab.", check: |c| zone_done(c, ZoneId::Tide) },
-    AchievementDef { id: "lore_titan", name: "Held des Titanengrabs", desc: "Schließt jede Quest im Titanengrab ab.", check: |c| zone_done(c, ZoneId::Titan) },
-    AchievementDef { id: "lore_dusk", name: "Held des Dämmerreichs", desc: "Schließt jede Quest im Dämmerreich ab.", check: |c| zone_done(c, ZoneId::Dusk) },
+    AchievementDef { id: "lore_tide", name: "Held des Flutgrunds", desc: "Schließt jede Quest im Flutgrund ab.", check: |c| zone_done(c, ZoneId::Tide) },
+    AchievementDef { id: "lore_titan", name: "Held des Riesengrabs", desc: "Schließt jede Quest im Riesengrab ab.", check: |c| zone_done(c, ZoneId::Titan) },
+    AchievementDef { id: "lore_dusk", name: "Held des Zwielichtreichs", desc: "Schließt jede Quest im Zwielichtreich ab.", check: |c| zone_done(c, ZoneId::Dusk) },
     AchievementDef { id: "nerathis", name: "Ebbe", desc: "Bezwingt Nerathis, die Gezeitenschlange.", check: |c| c.quest_done(Q::Nerathis) },
     AchievementDef { id: "ymrok", name: "Gebrochen", desc: "Bezwingt Ymrok den Ungebrochenen.", check: |c| c.quest_done(Q::Ymrok) },
     AchievementDef { id: "umbrael", name: "Gold unter Schwarz", desc: "Bezwingt Umbrael, den Dämmerdrachen.", check: |c| c.quest_done(Q::Umbrael) },

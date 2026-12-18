@@ -319,7 +319,7 @@ static HANDMADE: [DungeonDef; 4] = [
     DungeonDef {
         id: DungeonId::Grotto,
         name: "Die Salzgrotte",
-        zone: "Sturmküste",
+        zone: "Brandküste",
         levels: (13, 16),
         theme: Theme::Grotto,
         entrance: Vec2::new(-604.0, 126.0),
@@ -364,14 +364,14 @@ static HANDMADE: [DungeonDef; 4] = [
         ],
         bosses: &[(Grollo, Vec2::new(0.0, 36.0)), (Nerissa, Vec2::new(-60.0, -94.0)), (Morvath, Vec2::new(12.0, -238.0))],
         par: 24.0 * 60.0,
-        lore: "Unter den Klippen der Sturmküste haben Rabenherz' Schmuggler eine alte Grotte zu ihrem Lager gemacht. Doch weiter unten, wo das Meer durch den Fels drückt, wohnt etwas Älteres: der Ertrunkene König, dem die Flut gehorcht.",
+        lore: "Unter den Klippen der Brandküste haben Rabenherz' Schmuggler eine alte Grotte zu ihrem Lager gemacht. Doch weiter unten, wo das Meer durch den Fels drückt, wohnt etwas Älteres: der Ertrunkene König, dem die Flut gehorcht.",
         seed: 0,
     },
     // ---------------------------------------------------------------- a dwarves' forge
     DungeonDef {
         id: DungeonId::Forge,
         name: "Die Glutschmiede",
-        zone: "Aschenöde",
+        zone: "Schlackenöde",
         levels: (18, 21),
         theme: Theme::Forge,
         entrance: Vec2::new(296.0, 236.0),
@@ -417,14 +417,14 @@ static HANDMADE: [DungeonDef; 4] = [
         ],
         bosses: &[(Ferrox, Vec2::new(0.0, 16.0)), (Kor, Vec2::new(-88.0, -68.0)), (Ignivar, Vec2::new(36.0, -282.0))],
         par: 26.0 * 60.0,
-        lore: "Tief im Berg unter Glutfeste liegt die erste Schmiede der Zwerge, in der einst die Glutkrone gegossen wurde. Der Aschenkult hat sie besetzt und schürt ihre Feuer mit etwas, das nicht schlafen sollte: dem ersten Funken selbst.",
+        lore: "Tief im Berg unter Schlackenfeste liegt die erste Schmiede der Zwerge, in der einst die Glutkrone gegossen wurde. Der Aschenkult hat sie besetzt und schürt ihre Feuer mit etwas, das nicht schlafen sollte: dem ersten Funken selbst.",
         seed: 0,
     },
     // ---------------------------------------------------------------- an ice cave
     DungeonDef {
         id: DungeonId::Frost,
         name: "Die Eisherzkaverne",
-        zone: "Frostgipfel",
+        zone: "Eiszacken",
         levels: (22, 25),
         theme: Theme::Frost,
         entrance: Vec2::new(258.0, -268.0),
@@ -469,14 +469,14 @@ static HANDMADE: [DungeonDef; 4] = [
         ],
         bosses: &[(Hrimgar, Vec2::new(0.0, 20.0)), (Ylva, Vec2::new(-72.0, -80.0)), (Skarn, Vec2::new(12.0, -264.0))],
         par: 25.0 * 60.0,
-        lore: "Unter dem Gletscher von Reifwacht schlägt ein Herz aus Eis. Seit Ysolde fiel, sammelt sich die Kälte dort, und mit ihr ein König, den der Frost nicht sterben ließ.",
+        lore: "Unter dem Gletscher von Weißwacht schlägt ein Herz aus Eis. Seit Ysolde fiel, sammelt sich die Kälte dort, und mit ihr ein König, den der Frost nicht sterben ließ.",
         seed: 0,
     },
     // ---------------------------------------------------------------- a castle
     DungeonDef {
         id: DungeonId::Veil,
         name: "Die Schleierfeste",
-        zone: "Schattenmoor",
+        zone: "Rauchmoor",
         levels: (27, 30),
         theme: Theme::Castle,
         entrance: Vec2::new(640.0, -118.0),
@@ -527,7 +527,7 @@ static HANDMADE: [DungeonDef; 4] = [
         ],
         bosses: &[(Grauna, Vec2::new(-76.0, 22.0)), (Brak, Vec2::new(0.0, -128.0)), (Morwen, Vec2::new(80.0, -256.0))],
         par: 28.0 * 60.0,
-        lore: "Wo das Moor am tiefsten ist, steht die Schleierfeste, die Burg des Schleiers: was er aus Aldmere geraubt hat, liegt dort, bewacht von Rittern, Hexen, Ghulen und Fürstin Morwen, die Malvorens Beute hütet. Wer die Glut wirklich retten will, muss ihr Herz brechen.",
+        lore: "Wo das Moor am tiefsten ist, steht die Schleierfeste, die Burg des Schleiers: was er aus Ascharon geraubt hat, liegt dort, bewacht von Rittern, Hexen, Ghulen und Fürstin Morwen, die Malvorens Beute hütet. Wer die Glut wirklich retten will, muss ihr Herz brechen.",
         seed: 0,
     },
 ];
@@ -846,7 +846,7 @@ use EliteKind::*;
 
 pub static PLANS: [HallPlan; 34] = [
     HallPlan {
-        id: DungeonId::WolfDen, name: "Die Wolfsbaue", zone: "Morgentau-Tal", levels: (4, 6), theme: Theme::Burrow, entrance: Vec2::new(-296.0, 56.0), steps: 4,
+        id: DungeonId::WolfDen, name: "Die Wolfsbaue", zone: "Glimmtal", levels: (4, 6), theme: Theme::Burrow, entrance: Vec2::new(-296.0, 56.0), steps: 4,
         roster: &[Wolf, Mudling, Boar, MudShaman],
         elites: &[(Wolf, "Narbenfell", Warcry), (MudShaman, "Schlickrufer Mopp", Mender)],
         rare: (Boar, "Der Borstenkönig", Cleave),
@@ -854,7 +854,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Unter dem Wolfshain graben die Wölfe seit Generationen ihre Baue. Seit die Glut erlischt, ist etwas in sie gefahren: eine Rudelmutter, so groß wie ein Pferd, und Schlammlinge, die ihr dienen wie Hunde.",
     },
     HallPlan {
-        id: DungeonId::MillCrypt, name: "Die Mühlengruft", zone: "Morgentau-Tal", levels: (5, 7), theme: Theme::Crypt, entrance: Vec2::new(-24.0, 256.0), steps: 4,
+        id: DungeonId::MillCrypt, name: "Die Mühlengruft", zone: "Glimmtal", levels: (2, 4), theme: Theme::Crypt, entrance: Vec2::new(-24.0, 256.0), steps: 4,
         roster: &[SkelMinion, Slime, SkelWarrior, GrottoBat],
         elites: &[(SkelWarrior, "Knochenmüller", Cleave), (SkelMage, "Staubrufer", Mender)],
         rare: (Slime, "Der Mehlschleim", Nova),
@@ -862,23 +862,23 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Die alte Mühle am Bach mahlt seit hundert Jahren nicht mehr. Doch nachts klappert es unter ihr: In der Gruft der Müllerfamilie stehen die Toten auf, und etwas, das man im Dorf nur den Sackmann nennt, wartet auf Kinder, die zu nah herangehen.",
     },
     HallPlan {
-        id: DungeonId::WebMaw, name: "Der Netzschlund", zone: "Flüsterwald", levels: (8, 10), theme: Theme::Burrow, entrance: Vec2::new(-56.0, -200.0), steps: 5,
+        id: DungeonId::WebMaw, name: "Der Netzschlund", zone: "Rußwald", levels: (8, 10), theme: Theme::Burrow, entrance: Vec2::new(-56.0, -200.0), steps: 5,
         roster: &[Spider, Treant, GrottoBat],
         elites: &[(Spider, "Giftmutter Sskara", Nova), (Treant, "Altdorn", Cleave)],
         rare: (Spider, "Die Achtäugige", Warcry),
         bosses: &[Krix, Moosbart, Zyrra],
-        lore: "Wo der Flüsterwald am dichtesten ist, öffnet sich der Boden zu einem Schlund voller Seide. Die Netzspinnen des Waldes kommen von hier, und ihre Königin wird jedes Jahr größer.",
+        lore: "Wo der Rußwald am dichtesten ist, öffnet sich der Boden zu einem Schlund voller Seide. Die Netzspinnen des Waldes kommen von hier, und ihre Königin wird jedes Jahr größer.",
     },
     HallPlan {
-        id: DungeonId::RobberKeep, name: "Die Räuberfeste", zone: "Flüsterwald", levels: (9, 11), theme: Theme::Castle, entrance: Vec2::new(-40.0, -480.0), steps: 5,
+        id: DungeonId::RobberKeep, name: "Die Räuberfeste", zone: "Rußwald", levels: (9, 11), theme: Theme::Castle, entrance: Vec2::new(-40.0, -480.0), steps: 5,
         roster: &[Bandit, BanditArcher, Acolyte],
         elites: &[(Bandit, "Hauptmann Kral", Warcry), (BanditArcher, "Scharfschützin Lene", Shielder), (Acolyte, "Schleierbote Ansgar", Mender)],
         rare: (Bandit, "Der Kerkermeister", Cleave),
         bosses: &[Gunther, Ysme, Ottokar],
-        lore: "Eine verlassene Grenzburg im Norden des Waldes, von Wegelagerern besetzt. Was sie den Händlern auf der Nordstraße rauben, horten sie dort – und der Schleierkult kauft ihnen die Gefangenen ab.",
+        lore: "Eine verlassene Grenzburg im Norden des Waldes, von Wegelagerern besetzt. Was sie den Händlern auf der Nordstraße rauben, horten sie dort – und der Rußkult kauft ihnen die Gefangenen ab.",
     },
     HallPlan {
-        id: DungeonId::TideCatacombs, name: "Die Gezeitenkatakomben", zone: "Sturmküste", levels: (12, 14), theme: Theme::Crypt, entrance: Vec2::new(-632.0, -168.0), steps: 5,
+        id: DungeonId::TideCatacombs, name: "Die Gezeitenkatakomben", zone: "Brandküste", levels: (12, 14), theme: Theme::Crypt, entrance: Vec2::new(-632.0, -168.0), steps: 5,
         roster: &[Drowned, Crab, SeaWitch, Smuggler],
         elites: &[(SeaWitch, "Flutsängerin Wella", Mender), (Drowned, "Seemann Knarre", Cleave)],
         rare: (Crab, "Der Panzerkönig", Nova),
@@ -886,15 +886,15 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Unter dem alten Leuchtturm begruben die Küstenleute ihre Seefahrer, und bei Springflut läuft das Meer durch die Gänge. Seit die Glut schwächer wird, kehren die Toten nicht mehr in ihre Nischen zurück.",
     },
     HallPlan {
-        id: DungeonId::MagmaMaw, name: "Der Magmaschlund", zone: "Aschenöde", levels: (16, 18), theme: Theme::Lair, entrance: Vec2::new(240.0, 48.0), steps: 5,
+        id: DungeonId::MagmaMaw, name: "Der Magmaschlund", zone: "Schlackenöde", levels: (16, 18), theme: Theme::Lair, entrance: Vec2::new(240.0, 48.0), steps: 5,
         roster: &[Glutling, Scorpion, AshCultist, AshBrute],
         elites: &[(AshBrute, "Schlackenbrecher", Warcry), (AshCultist, "Glutpriesterin Sera", Mender)],
         rare: (Scorpion, "Der Glutstachel", Nova),
         bosses: &[Brosk, Ssarak, Vulkanherz],
-        lore: "Ein Riss in der Aschenöde, aus dem es Tag und Nacht glüht. Die Aschenkultisten nennen ihn den Mund der Welt und werfen Opfergaben hinein. Etwas da unten hat angefangen, sie anzunehmen.",
+        lore: "Ein Riss in der Schlackenöde, aus dem es Tag und Nacht glüht. Die Aschenkultisten nennen ihn den Mund der Welt und werfen Opfergaben hinein. Etwas da unten hat angefangen, sie anzunehmen.",
     },
     HallPlan {
-        id: DungeonId::GlacierKeep, name: "Die Gletscherfeste", zone: "Frostgipfel", levels: (21, 23), theme: Theme::IceHall, entrance: Vec2::new(24.0, -304.0), steps: 5,
+        id: DungeonId::GlacierKeep, name: "Die Gletscherfeste", zone: "Eiszacken", levels: (21, 23), theme: Theme::IceHall, entrance: Vec2::new(24.0, -304.0), steps: 5,
         roster: &[FrostWolf, IceWraith, FrostTroll, Yeti],
         elites: &[(FrostTroll, "Eisfaust", Cleave), (IceWraith, "Winterhauch", Shielder)],
         rare: (Yeti, "Der weiße Schrecken", Nova),
@@ -902,7 +902,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Die Halle der alten Frostjarle, halb vom Gletscher verschluckt. Eisjarl Thorvald hat sie wieder bezogen, mit Wölfen, Geistern und einem Riesen, der im Eis geschlafen hat.",
     },
     HallPlan {
-        id: DungeonId::AbbeyCrypt, name: "Die Abteigruft", zone: "Schattenmoor", levels: (25, 27), theme: Theme::Crypt, entrance: Vec2::new(568.0, 112.0), steps: 5,
+        id: DungeonId::AbbeyCrypt, name: "Die Abteigruft", zone: "Rauchmoor", levels: (25, 27), theme: Theme::Crypt, entrance: Vec2::new(568.0, 112.0), steps: 5,
         roster: &[Ghoul, BogWitch, MoorWisp, BogLurker],
         elites: &[(Ghoul, "Leichenfresser", Cleave), (BogWitch, "Schwester Agna", Mender)],
         rare: (MoorWisp, "Das Irrlicht der Äbtissin", Nova),
@@ -910,15 +910,15 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Unter der im Moor versunkenen Abtei liegen die Grüfte der Schwestern. Vor hundert Jahren hat ihre Äbtissin den Schleier hereingebeten und ist mit ihnen allen daran gestorben; seither läutet unten eine Glocke, die niemand zieht.",
     },
     HallPlan {
-        id: DungeonId::GoblinWarrens, name: "Die Krummzahnbaue", zone: "Bernsteinsteppe", levels: (30, 32), theme: Theme::Burrow, entrance: Vec2::new(-136.0, -776.0), steps: 5,
+        id: DungeonId::GoblinWarrens, name: "Die Krummzahnbaue", zone: "Funkensteppe", levels: (30, 32), theme: Theme::Burrow, entrance: Vec2::new(-136.0, -776.0), steps: 5,
         roster: &[Goblin, GoblinShaman, SteppeBoar, Raptor],
         elites: &[(Goblin, "Boss Ratzfatz", Warcry), (GoblinShaman, "Funkenhexer Zisch", Mender)],
         rare: (SteppeBoar, "Eisenhauer", Cleave),
         bosses: &[Grok, Ixxi, Krummzahn],
-        lore: "Unter der Steppe haben die Krummzahn-Goblins ein Labyrinth gegraben, voller Beute, Pulver und Raptoren, die sie mit Bernstein füttern. Ihr Häuptling will Bernsteinwacht noch vor dem Winter.",
+        lore: "Unter der Steppe haben die Krummzahn-Goblins ein Labyrinth gegraben, voller Beute, Pulver und Raptoren, die sie mit Bernstein füttern. Ihr Häuptling will Funkenwacht noch vor dem Winter.",
     },
     HallPlan {
-        id: DungeonId::TrollBarrow, name: "Das Trollhügelgrab", zone: "Bernsteinsteppe", levels: (32, 33), theme: Theme::Crypt, entrance: Vec2::new(-8.0, -584.0), steps: 5,
+        id: DungeonId::TrollBarrow, name: "Das Trollhügelgrab", zone: "Funkensteppe", levels: (32, 33), theme: Theme::Crypt, entrance: Vec2::new(-8.0, -584.0), steps: 5,
         roster: &[HillTroll, SkelWarrior, SkelArcher],
         elites: &[(HillTroll, "Felsbeißer", Cleave), (SkelMage, "Hügelrufer", Mender)],
         rare: (HillTroll, "Der Steinalte", Warcry),
@@ -926,7 +926,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Ein Hügel am Hals der Steppe, der keiner ist: das Grab der alten Trollkönige. Grabräuber haben es geöffnet, und was darin schlief, ist nicht mehr ganz tot.",
     },
     HallPlan {
-        id: DungeonId::RootTemple, name: "Der Wurzeltempel", zone: "Smaragdwildnis", levels: (33, 34), theme: Theme::Temple, entrance: Vec2::new(-136.0, 768.0), steps: 5,
+        id: DungeonId::RootTemple, name: "Der Wurzeltempel", zone: "Dampfwildnis", levels: (33, 34), theme: Theme::Temple, entrance: Vec2::new(-136.0, 768.0), steps: 5,
         roster: &[Dryad, Strangler, JungleToad],
         elites: &[(Strangler, "Würgerfürst", Cleave), (Dryad, "Blütenhüterin", Mender)],
         rare: (JungleToad, "Die Giftmutter", Nova),
@@ -934,7 +934,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Ein Tempel aus hellem Stein, den die Wurzeln der Wildnis gesprengt und wieder zusammengehalten haben. In seinem Herzen steht der Erste Baum, und die Dryaden nennen ihn Vater.",
     },
     HallPlan {
-        id: DungeonId::BatGrotto, name: "Die Flattergrotte", zone: "Smaragdwildnis", levels: (34, 35), theme: Theme::Burrow, entrance: Vec2::new(-64.0, 680.0), steps: 5,
+        id: DungeonId::BatGrotto, name: "Die Flattergrotte", zone: "Dampfwildnis", levels: (34, 35), theme: Theme::Burrow, entrance: Vec2::new(-64.0, 680.0), steps: 5,
         roster: &[GrottoBat, JungleSpider, JungleToad],
         elites: &[(JungleSpider, "Smaragdweberin", Nova), (GrottoBat, "Nachtschwinge", Warcry)],
         rare: (JungleSpider, "Die Achtbeinige Alte", Cleave),
@@ -942,7 +942,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Wenn es dämmert, steigt aus der Grotte am Rand der Wildnis eine Wolke aus Flügeln. Tief drinnen, unter Seide und Tropfstein, frisst sich etwas Großes durch den Fels.",
     },
     HallPlan {
-        id: DungeonId::GlassPalace, name: "Der Glaspalast", zone: "Glaswüste", levels: (35, 36), theme: Theme::Temple, entrance: Vec2::new(136.0, 776.0), steps: 5,
+        id: DungeonId::GlassPalace, name: "Der Glaspalast", zone: "Sengwüste", levels: (35, 36), theme: Theme::Temple, entrance: Vec2::new(136.0, 776.0), steps: 5,
         roster: &[DesertGhoul, GlassScorpion, Centipede],
         elites: &[(DesertGhoul, "Sandfürst", Cleave), (GlassScorpion, "Spiegelstachel", Shielder)],
         rare: (Centipede, "Der Hundertfuß", Nova),
@@ -950,7 +950,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Der Palast eines Sultans, den der Glutsturm vor tausend Jahren zu Glas brannte. Jetzt regiert dort wieder einer: aus Scherben zusammengesetzt, und seine Prophetin ruft den Sand zu den Waffen.",
     },
     HallPlan {
-        id: DungeonId::WormNest, name: "Das Wurmnest", zone: "Glaswüste", levels: (36, 37), theme: Theme::Burrow, entrance: Vec2::new(96.0, 672.0), steps: 5,
+        id: DungeonId::WormNest, name: "Das Wurmnest", zone: "Sengwüste", levels: (36, 37), theme: Theme::Burrow, entrance: Vec2::new(96.0, 672.0), steps: 5,
         roster: &[SandWorm, Centipede, GlassScorpion],
         elites: &[(SandWorm, "Dünenbrecher", Cleave), (Centipede, "Giftzange", Nova)],
         rare: (GlassScorpion, "Glasstachel", Warcry),
@@ -958,7 +958,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Wo die Karawanen verschwinden, bebt die Wüste von innen. Darunter liegt das Nest, aus dem alle Sandwürmer kommen – und die Mutter, die sie legt.",
     },
     HallPlan {
-        id: DungeonId::BroodCaves, name: "Die Brutkammern", zone: "Drachenkamm", levels: (38, 39), theme: Theme::Lair, entrance: Vec2::new(128.0, -776.0), steps: 6,
+        id: DungeonId::BroodCaves, name: "Die Brutkammern", zone: "Lindwurmgrat", levels: (38, 39), theme: Theme::Lair, entrance: Vec2::new(128.0, -776.0), steps: 6,
         roster: &[DragonWhelp, FireGolem, AshTroll],
         elites: &[(FireGolem, "Glutkern", Nova), (AshTroll, "Aschenfaust", Warcry)],
         rare: (DragonWhelp, "Der Rotschuppige", Cleave),
@@ -966,7 +966,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Im Bauch des Kamms liegen die Gelege der Drachen, warm gehalten von der Lava. Glutschwinges Schwester Schwelgard hütet sie, und jede Brut ist größer als die letzte.",
     },
     HallPlan {
-        id: DungeonId::CultKeep, name: "Die Kultfeste des Drachen", zone: "Drachenkamm", levels: (39, 40), theme: Theme::Castle, entrance: Vec2::new(56.0, -680.0), steps: 6,
+        id: DungeonId::CultKeep, name: "Die Kultfeste des Drachen", zone: "Lindwurmgrat", levels: (39, 40), theme: Theme::Castle, entrance: Vec2::new(56.0, -680.0), steps: 6,
         roster: &[DragonCultist, AshTroll, FireGolem, DragonWhelp],
         elites: &[(DragonCultist, "Flammenrufer", Mender), (AshTroll, "Torbrecher", Cleave), (DragonCultist, "Schildträgerin der Glut", Shielder)],
         rare: (FireGolem, "Der Ewige Ofen", Nova),
@@ -975,7 +975,7 @@ pub static PLANS: [HallPlan; 34] = [
     },
     // ================================================================ the Splitterlande
     HallPlan {
-        id: DungeonId::CloudTemple, name: "Der Wolkentempel", zone: "Himmelsbruch", levels: (41, 43), theme: Theme::Temple, entrance: Vec2::new(941.0, -959.0), steps: 5,
+        id: DungeonId::CloudTemple, name: "Der Wolkentempel", zone: "Himmelsriss", levels: (41, 43), theme: Theme::Temple, entrance: Vec2::new(941.0, -959.0), steps: 5,
         roster: &[StormSpirit, WindCaller, StormCrow, CloudLion],
         elites: &[(WindCaller, "Sturmpriesterin Aelis", Mender), (CloudLion, "Wolkenmähne", Cleave), (StormSpirit, "Böenwächter", Shielder)],
         rare: (StormSpirit, "Das Auge des Sturms", Nova),
@@ -983,7 +983,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Jenseits des Risses, wo die Wolken am Boden liegen, steht ein Tempel, den keine Hand gebaut hat. Die Windrufer beten dort zu einem Sturm, der denken kann – und seit der Himmel gebrochen ist, antwortet er ihnen.",
     },
     HallPlan {
-        id: DungeonId::StormEyrie, name: "Der Sturmadlerhorst", zone: "Himmelsbruch", levels: (42, 44), theme: Theme::Grotto, entrance: Vec2::new(961.0, -559.0), steps: 5,
+        id: DungeonId::StormEyrie, name: "Der Sturmadlerhorst", zone: "Himmelsriss", levels: (42, 44), theme: Theme::Grotto, entrance: Vec2::new(961.0, -559.0), steps: 5,
         roster: &[CliffFlyer, StormCrow, SkyRay, CloudLion],
         elites: &[(CliffFlyer, "Horstwächter Krah", Warcry), (SkyRay, "Gewitterrochen", Shielder)],
         rare: (StormCrow, "Die Schwarze Feder", Cleave),
@@ -991,7 +991,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "In den Klippen über dem Abgrund nisten die Sturmadler, so groß, dass ihr Schatten ein Haus verdunkelt. Ihr Horst ist ein Labyrinth aus Höhlen im Fels, und was dort hineingetragen wird, kommt nicht wieder heraus.",
     },
     HallPlan {
-        id: DungeonId::CraterPits, name: "Die Glutkratergruben", zone: "Urzeitkessel", levels: (43, 45), theme: Theme::Lair, entrance: Vec2::new(910.0, 698.0), steps: 5,
+        id: DungeonId::CraterPits, name: "Die Glutkratergruben", zone: "Urglutkessel", levels: (43, 45), theme: Theme::Lair, entrance: Vec2::new(910.0, 698.0), steps: 5,
         roster: &[EmberShaman, LizardHunter, Snapper, TarCroc],
         elites: &[(EmberShaman, "Aschenrufer Mokk", Mender), (TarCroc, "Teerschlund", Cleave)],
         rare: (Clubtail, "Der Lavarücken", Nova),
@@ -999,7 +999,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Unter dem Vulkan des Kessels haben die Echsenschamanen Gänge in den Fels geschmolzen. Sie füttern den Berg mit Opfern, damit er schläft. Doch der Berg ist hungrig geworden, und etwas in der Glut hat gelernt, sich zu bewegen.",
     },
     HallPlan {
-        id: DungeonId::LizardNest, name: "Das Echsenkönigsnest", zone: "Urzeitkessel", levels: (44, 46), theme: Theme::Burrow, entrance: Vec2::new(961.0, 561.0), steps: 6,
+        id: DungeonId::LizardNest, name: "Das Echsenkönigsnest", zone: "Urglutkessel", levels: (44, 46), theme: Theme::Burrow, entrance: Vec2::new(961.0, 561.0), steps: 6,
         roster: &[LizardHunter, Snapper, Hornbull, Trumpeter],
         elites: &[(LizardHunter, "Rudelführer Zzik", Warcry), (Hornbull, "Brecherhorn", Cleave), (EmberShaman, "Brutpriester Ssen", Mender)],
         rare: (Plateback, "Der Steinpanzer", Nova),
@@ -1007,7 +1007,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Wo die Echsenjäger ihre Eier legen, herrscht ein König, der älter ist als jedes Volk des Kessels: Rexxor, der Schreckenszahn. Seine Jäger zähmen Dreihörner und Schnapper und treiben sie in seine Höhlen – als Wachen, oder als Futter.",
     },
     HallPlan {
-        id: DungeonId::MyceliumBrood, name: "Die Myzelbrut", zone: "Sporenschlund", levels: (45, 47), theme: Theme::Burrow, entrance: Vec2::new(-959.0, 561.0), steps: 5,
+        id: DungeonId::MyceliumBrood, name: "Die Myzelbrut", zone: "Pilzschlund", levels: (45, 47), theme: Theme::Burrow, entrance: Vec2::new(-959.0, 561.0), steps: 5,
         roster: &[MyceliumAnt, ShellBeetle, Mantis, SporeCultist],
         elites: &[(SporeCultist, "Sporenmutter Ylka", Mender), (Mantis, "Klingenarm", Cleave)],
         rare: (ShellBeetle, "Der Kristallkäfer", Nova),
@@ -1015,7 +1015,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Die Ameisen des Schlunds graben nicht für sich. Ihre Gänge führen hinab zu einer Kammer, in der das Myzel selbst eine Königin gezüchtet hat – und zu dem, was die Königin füttert: dem Fresser, der nie satt wird.",
     },
     HallPlan {
-        id: DungeonId::RotGrottoes, name: "Die Faulwassergrotten", zone: "Sporenschlund", levels: (46, 48), theme: Theme::Grotto, entrance: Vec2::new(-920.0, 957.0), steps: 5,
+        id: DungeonId::RotGrottoes, name: "Die Faulwassergrotten", zone: "Pilzschlund", levels: (46, 48), theme: Theme::Grotto, entrance: Vec2::new(-920.0, 957.0), steps: 5,
         roster: &[GlowSlug, ChasmKraken, SporeDrake, SporeCultist],
         elites: &[(SporeCultist, "Faulpriester Murr", Shielder), (ChasmKraken, "Tiefgreifer", Cleave)],
         rare: (GlowSlug, "Die Leuchtmutter", Mender),
@@ -1023,23 +1023,23 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Unter dem Faulwassergrund liegt ein See, der leuchtet. Die Sporenkultisten nennen ihn das Herz des Myzels und tauchen ihre Toten hinein, damit sie wiederkehren. Sie kehren wieder. Nur nicht als das, was sie waren.",
     },
     HallPlan {
-        id: DungeonId::PrismMines, name: "Die Prismenminen", zone: "Kristallhain", levels: (47, 49), theme: Theme::Frost, entrance: Vec2::new(-959.0, -559.0), steps: 5,
+        id: DungeonId::PrismMines, name: "Die Prismenminen", zone: "Glashain", levels: (47, 49), theme: Theme::Frost, entrance: Vec2::new(-959.0, -559.0), steps: 5,
         roster: &[CrystalGolem, GlassWasp, CrystalWyrmling, PrismWolf],
         elites: &[(CrystalGolem, "Vorarbeiter Quarz", Warcry), (CrystalWyrmling, "Splitterbrut", Nova)],
         rare: (CrystalGolem, "Der Rohdiamant", Cleave),
         bosses: &[Quarzbart, Spiegelgolem, Facettenkoenigin],
-        lore: "Prismenhall wurde reich an diesen Minen. Dann gruben die Bergleute zu tief und trafen auf ein Nest aus lebendem Kristall. Die Golems, die sie zum Schutz gebaut hatten, gehorchen nun der Kristallmutter.",
+        lore: "Glashall wurde reich an diesen Minen. Dann gruben die Bergleute zu tief und trafen auf ein Nest aus lebendem Kristall. Die Golems, die sie zum Schutz gebaut hatten, gehorchen nun der Kristallmutter.",
     },
     HallPlan {
-        id: DungeonId::SingingDome, name: "Der Klingende Dom", zone: "Kristallhain", levels: (48, 50), theme: Theme::IceHall, entrance: Vec2::new(-759.0, -959.0), steps: 6,
+        id: DungeonId::SingingDome, name: "Der Klingende Dom", zone: "Glashain", levels: (48, 50), theme: Theme::IceHall, entrance: Vec2::new(-759.0, -959.0), steps: 6,
         roster: &[PrismWeaver, GlassWeaver, PrismWolf, GlassWasp],
         elites: &[(PrismWeaver, "Chormeisterin Vey", Mender), (PrismKnight, "Domritter Aurel", Shielder), (GlassWeaver, "Spiegelweberin", Nova)],
         rare: (PrismKnight, "Der Falsche Ton", Cleave),
         bosses: &[Resonanzwaechter, Lyra, Glissar],
-        lore: "Der Dom von Prismenhall war ein Ort der Musik. Sein Kristall klang mit jeder Stimme, die in ihm sang. Seit die Leere an der Welt zieht, singt er einen Ton, der Glas bricht – und Verstand.",
+        lore: "Der Dom von Glashall war ein Ort der Musik. Sein Kristall klang mit jeder Stimme, die in ihm sang. Seit die Leere an der Welt zieht, singt er einen Ton, der Glas bricht – und Verstand.",
     },
     HallPlan {
-        id: DungeonId::Observatory, name: "Die Sternwarte des Zeitenbruchs", zone: "Astralweite", levels: (49, 50), theme: Theme::Castle, entrance: Vec2::new(851.0, 201.0), steps: 6,
+        id: DungeonId::Observatory, name: "Die Sternwarte des Zeitenbruchs", zone: "Sternenöde", levels: (49, 50), theme: Theme::Castle, entrance: Vec2::new(851.0, 201.0), steps: 6,
         roster: &[VoidShade, StarGuard, AstralJelly, VoidCaller],
         elites: &[(StarGuard, "Stundenwächter", Shielder), (VoidCaller, "Leerenruferin Isk", Mender), (VoidShade, "Schattensplitter", Nova)],
         rare: (StarLion, "Arkas der Sternenlöwe", Cleave),
@@ -1047,23 +1047,23 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Auf der Insel des Zeitenbruchs maßen die Astronomen einst den Lauf der Sterne. Dann fiel ein Stern auf ihre Sternwarte, und die Zeit darin zerbrach. Nun laufen ihre Gänge im Kreis, und ihr Hüter kämpft in drei Augenblicken zugleich.",
     },
     HallPlan {
-        id: DungeonId::SoulWell, name: "Der Seelenbrunnen", zone: "Astralweite", levels: (49, 50), theme: Theme::Crypt, entrance: Vec2::new(916.0, 331.0), steps: 6,
+        id: DungeonId::SoulWell, name: "Der Seelenbrunnen", zone: "Sternenöde", levels: (49, 50), theme: Theme::Crypt, entrance: Vec2::new(916.0, 331.0), steps: 6,
         roster: &[VoidShade, VoidEel, VoidWyrmling, VoidCaller],
         elites: &[(VoidCaller, "Seelenhirtin Mara", Mender), (VoidWyrmling, "Leerenbrut", Nova), (VoidShade, "Der Vergessene", Warcry)],
         rare: (VoidEel, "Der Seelenaal", Warcry),
         bosses: &[Morna, Schemenschwarm, Leerenmaul],
-        lore: "Wohin gehen die Seelen der Toten? In der Astralweite weiß man es: in den Brunnen. Und tief unten wartet das Leerenmaul darauf, dass er voll wird.",
+        lore: "Wohin gehen die Seelen der Toten? In der Sternenöde weiß man es: in den Brunnen. Und tief unten wartet das Leerenmaul darauf, dass er voll wird.",
     },
     HallPlan {
-        id: DungeonId::VoidThrone, name: "Thron des Leerenfürsten", zone: "Astralweite", levels: (50, 50), theme: Theme::Castle, entrance: Vec2::new(1006.0, -276.0), steps: 7,
+        id: DungeonId::VoidThrone, name: "Thron des Aschenfürsten", zone: "Sternenöde", levels: (50, 50), theme: Theme::Castle, entrance: Vec2::new(1006.0, -276.0), steps: 7,
         roster: &[StarGuard, VoidShade, VoidCaller, VoidWyrmling, CometColossus],
         elites: &[(StarGuard, "Leerenritter Vaal", Shielder), (VoidCaller, "Hohepriester der Leere", Mender), (CometColossus, "Kometenbrecher", Cleave), (VoidShade, "Herold des Fürsten", Warcry)],
         rare: (StarLion, "Der Sternenfresser", Nova),
         bosses: &[Kaelzor, Nox, Kometenherz, Astrael, Azhuul, Azoth],
-        lore: "Der Schlachtzug. Auf der höchsten Insel der Astralweite thront Azoth, der Leerenfürst, der die Welt in Splitter gerissen hat, um sie Stück für Stück zu verschlingen. Sechs seiner Diener stehen zwischen Euch und ihm. Geht nur mit Eurer stärksten Gruppe – und nur, wenn Ihr bereit seid, alles zu verlieren.",
+        lore: "Der Schlachtzug. Auf der höchsten Insel der Sternenöde thront Azoth, der Aschenfürst, der die Welt in Splitter gerissen hat, um sie Stück für Stück zu verschlingen. Sechs seiner Diener stehen zwischen Euch und ihm. Geht nur mit Eurer stärksten Gruppe – und nur, wenn Ihr bereit seid, alles zu verlieren.",
     },    // ---------------------------------------------------------------- the Dämmermark
     HallPlan {
-        id: DungeonId::SighingWreck, name: "Das Wrack der Seufzerin", zone: "Gezeitengrund", levels: (51, 52), theme: Theme::Grotto, entrance: Vec2::new(-845.0, 60.0), steps: 5,
+        id: DungeonId::SighingWreck, name: "Das Wrack der Seufzerin", zone: "Flutgrund", levels: (51, 52), theme: Theme::Grotto, entrance: Vec2::new(-845.0, 60.0), steps: 5,
         roster: &[DrownedKnight, DeepEel, TideWraith, HermitCrab],
         elites: &[(DrownedKnight, "Steuermann Grell", Cleave), (TideWraith, "Die Klagende", Nova), (HermitCrab, "Panzerkapitän", Warcry)],
         rare: (ReefShark, "Der Schiffsfresser", Warcry),
@@ -1071,7 +1071,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Die 'Seufzerin' sank vor hundert Jahren mit Mann und Maus – und mit der Fracht, die niemand je an Bord sah. Bei jeder Flut hört man sie seufzen. Die Mannschaft ist noch an Bord. Und unter dem Rumpf wartet etwas, das größer ist als das Schiff.",
     },
     HallPlan {
-        id: DungeonId::SunkenCity, name: "Die Versunkene Hochstadt", zone: "Gezeitengrund", levels: (52, 53), theme: Theme::Temple, entrance: Vec2::new(-1000.0, 108.0), steps: 6,
+        id: DungeonId::SunkenCity, name: "Die Versunkene Hochstadt", zone: "Flutgrund", levels: (52, 53), theme: Theme::Temple, entrance: Vec2::new(-1000.0, 108.0), steps: 6,
         roster: &[CoralWitch, DrownedKnight, TideWraith, DeepEel],
         elites: &[(CoralWitch, "Korallenschwester Ilse", Mender), (DrownedKnight, "Gardist der Flut", Shielder), (TideWraith, "Wellenbrecher", Nova)],
         rare: (SeaTurtle, "Der Tempelpanzer", Cleave),
@@ -1079,7 +1079,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Einst die stolzeste Stadt der Mark, dann holte das Meer sie in einer einzigen Nacht. König Nerath wollte nicht gehen – also blieb er, und mit ihm sein Hof. Die Hohepriesterin betet noch immer zur Flut, die sie verschlang.",
     },
     HallPlan {
-        id: DungeonId::SkullHalls, name: "Die Schädelhallen", zone: "Titanengrab", levels: (54, 55), theme: Theme::Crypt, entrance: Vec2::new(-1012.0, -340.0), steps: 6,
+        id: DungeonId::SkullHalls, name: "Die Schädelhallen", zone: "Riesengrab", levels: (54, 55), theme: Theme::Crypt, entrance: Vec2::new(-1012.0, -340.0), steps: 6,
         roster: &[BoneWarrior, BoneShaman, GraveWolf, CarrionCrow],
         elites: &[(BoneWarrior, "Knochenhauptmann", Warcry), (BoneShaman, "Ahnenrufer", Mender), (GraveWolf, "Grabhund", Cleave)],
         rare: (StoneGiant, "Der Gebeinträger", Cleave),
@@ -1087,7 +1087,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Im Schädel des gefallenen Titanen bestatteten seine Krieger ihre Toten – Reihe um Reihe, Halle um Halle. Die Grabmutter wacht über sie und singt ihnen Wiegenlieder. Manche hören zu. Manche stehen auf.",
     },
     HallPlan {
-        id: DungeonId::TitanHeart, name: "Das Titanenherz", zone: "Titanengrab", levels: (55, 56), theme: Theme::Lair, entrance: Vec2::new(-975.0, -398.0), steps: 6,
+        id: DungeonId::TitanHeart, name: "Das Titanenherz", zone: "Riesengrab", levels: (55, 56), theme: Theme::Lair, entrance: Vec2::new(-975.0, -398.0), steps: 6,
         roster: &[TitanSentinel, BoneShaman, StoneGiant, BoneWarrior],
         elites: &[(TitanSentinel, "Herzwacht", Shielder), (StoneGiant, "Felsenfaust", Cleave), (BoneShaman, "Glutrufer", Nova)],
         rare: (BoneMammoth, "Der Urmammut", Warcry),
@@ -1095,7 +1095,7 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Der Titan ist nicht tot. Tief unter seinen Rippen schlägt noch sein Herz, langsam, glühend – und jeder Schlag lässt die Mark erzittern. Orgrom schläft dort. Wenn er erwacht, steht der Titan mit ihm auf.",
     },
     HallPlan {
-        id: DungeonId::DuskTower, name: "Der Dämmerturm", zone: "Dämmerreich", levels: (57, 58), theme: Theme::Castle, entrance: Vec2::new(-1012.0, 180.0), steps: 6,
+        id: DungeonId::DuskTower, name: "Der Dämmerturm", zone: "Zwielichtreich", levels: (57, 58), theme: Theme::Castle, entrance: Vec2::new(-1012.0, 180.0), steps: 6,
         roster: &[DuskKnight, DuskStalker, DuskWisp, WebWeaver],
         elites: &[(DuskKnight, "Turmritter Aldwin", Shielder), (DuskStalker, "Die Klinge der Herrin", Cleave), (DuskWisp, "Abendfeuer", Nova)],
         rare: (WebWeaver, "Die Glockenspinne", Warcry),
@@ -1103,15 +1103,15 @@ pub static PLANS: [HallPlan; 34] = [
         lore: "Der Dämmerturm wirft keinen Schatten, denn er ist selbst einer. Turmherrin Vesper läutet jeden Abend die Glocke, und jeden Abend wird es ein wenig dunkler im Reich. Ihr Kastellan hält das Tor, und in den Gewölben spinnt Nyss ihre Netze.",
     },
     HallPlan {
-        id: DungeonId::MoonGrave, name: "Das Mondgrab", zone: "Dämmerreich", levels: (59, 60), theme: Theme::Crypt, entrance: Vec2::new(-930.0, 395.0), steps: 7,
+        id: DungeonId::MoonGrave, name: "Das Mondgrab", zone: "Zwielichtreich", levels: (59, 60), theme: Theme::Crypt, entrance: Vec2::new(-930.0, 395.0), steps: 7,
         roster: &[DuskWisp, GraveWolf, DuskStalker, TwilightDryad],
         elites: &[(TwilightDryad, "Mondhüterin", Mender), (DuskStalker, "Grabschatten", Warcry), (GraveWolf, "Mondheuler", Cleave), (DuskWisp, "Silberflamme", Nova)],
         rare: (ShadowFox, "Der Mondfuchs", Warcry),
         bosses: &[Mondwitwe, Lunaris, Sorn],
-        lore: "Als Sorn den Mond verschlang, begruben die Priester von Letztlicht ihn mit dem, was vom Mond übrig blieb. Lunaris – das letzte Mondlicht – bewacht sein Grab. Doch Sorn ist hungrig geblieben, und das Licht wird schwächer.",
+        lore: "Als Sorn den Mond verschlang, begruben die Priester von Abendglut ihn mit dem, was vom Mond übrig blieb. Lunaris – das letzte Mondlicht – bewacht sein Grab. Doch Sorn ist hungrig geblieben, und das Licht wird schwächer.",
     },
     HallPlan {
-        id: DungeonId::DuskCrown, name: "Die Krone der Dämmerung", zone: "Dämmerreich", levels: (60, 60), theme: Theme::Castle, entrance: Vec2::new(-1005.0, 345.0), steps: 7,
+        id: DungeonId::DuskCrown, name: "Die Krone der Dämmerung", zone: "Zwielichtreich", levels: (60, 60), theme: Theme::Castle, entrance: Vec2::new(-1005.0, 345.0), steps: 7,
         roster: &[DuskKnight, DuskStalker, TwilightDryad, DuskWisp, StoneGiant],
         elites: &[(DuskKnight, "Kronritter Ewald", Shielder), (TwilightDryad, "Hofheilerin", Mender), (StoneGiant, "Torbrecher", Cleave), (DuskStalker, "Herold der Königin", Warcry)],
         rare: (DuskStag, "Der Kronhirsch", Nova),

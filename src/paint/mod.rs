@@ -510,8 +510,8 @@ fn hex(c: u32) -> Vec4 {
 /// Each zone's greens: fresh, yellow, straw, lush (meadow ones are Small Magic's own).
 pub fn zone_greens() -> [Vec4; 16] {
     [
-        // meadow
-        hex(0x56b23a), hex(0x8cc63a), hex(0xcfd058), hex(0x2a8c46),
+        // meadow (Emberdawn's Glimmtal: dry grass grey with ash, straw and rust between, dark olive where it grows thick)
+        hex(0x7a8846), hex(0xa29a50), hex(0xc4a466), hex(0x4f6236),
         // forest: deeper, bluer, with moss
         hex(0x3f9440), hex(0x6aa83a), hex(0xa8b050), hex(0x1f6a48),
         // ashen: dry olive and straw under the char

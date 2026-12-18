@@ -23,6 +23,13 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v3.3.0 – Eigene Welt, eigener Anfang
+- **Die Welt heißt Ascharon:** Alle Länder und Städte haben eigene Namen, etwa Glimmtal, Rußwald, Schlackenöde, Brandküste, Kohlstatt (Startstadt), Rußwacht, Schlackenfeste und Brandhafen. Die Leute der Startstadt heißen anders (Asra, Hauptmann Varn, Kolja, Ysolde, Hedda, Torben). Der Gegner heißt Rußkult, sein Herr Aschenfürst.
+- **Das Glimmtal sieht anders aus:** Aschgraues, trockenes Gras mit Rostflecken statt sattem Grün, verbrannte kahle Bäume, Herbstlaub statt Blütenbäumen. Die Minikarte zeigt dasselbe.
+- **Kampagne in fünf Akten:** I Glimmende Asche (Stufe 1–15), II Die Schlackenlande (15–30), III Funkenflug (30–40), IV Die Splitterlande (40–50), V Zwielicht (50–60). Der Akt steht beim Betreten eines Landes, auf der Karte und im Questbuch.
+- **Erster Dungeon in Minuten:** Direkt nach der Meldung bei Hauptmann Varn schickt er Euch mit „Der erste Abstieg“ in die Mühlengruft. Sie ist jetzt für Stufe 2–4 und wird wie alle Dungeons bei jedem Besuch neu ausgewürfelt.
+- **Alte Spielstände:** Entdeckte Orte bleiben unter den neuen Namen entdeckt.
+
 ### v3.2.0 – Eigene Klassen, Fertigkeitsbaum
 - **Sechs eigene Klassen:** Aschenbrecher, Funkenwirker, Aschenjäger, Sturmrufer, Wildwandler und Knochenbinder, jede mit eigener Beschreibung. Die Wut heißt jetzt „Glut“, das Mana „Essenz“.
 - **Fertigkeitsbaum statt Talenten und Spezialisierung:** Je Stufe ein Punkt. Der Baum hat sechs Ränge (Grund ab Stufe 1, Kern 3, Taktik 6, Wehr 10, Mächte 15, Ultimativ 22), je Klasse 17 Fertigkeiten. Jede Fertigkeit lässt sich bis Rang 5 steigern (+12 % Schaden je Rang). Ab Rang 3 wählt Ihr eine von zwei Ausprägungen, etwa „Wucht“ (+30 % Schaden) oder „Takt“ (−30 % Abklingzeit). Dazu sechs passive Fähigkeiten je Klasse, ab Stufe 4.

@@ -317,7 +317,7 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
                     let state = if mounts::owns(c, m) {
                         if mounts::active(c).id == m.id { "■ gesattelt".to_string() } else { "□ im Stall – satteln".to_string() }
                     } else if m.price == 0 {
-                        "Miras Lohn in Dornwacht".to_string()
+                        "Miras Lohn in Rußwacht".to_string()
                     } else if c.level < m.level {
                         format!("{}  ·  ab Stufe {}", money_str(m.price), m.level)
                     } else {
@@ -488,7 +488,7 @@ fn dialogue_input(
                     save.write(SaveNow);
                 }
             } else if !character.has_mount {
-                toasts.write(Toast::error("Erst wer das Glutross reitet, bekommt ein Tier aus dem Stall (ab Stufe 10 bei Kutscherin Mira in Dornwacht)."));
+                toasts.write(Toast::error("Erst wer das Glutross reitet, bekommt ein Tier aus dem Stall (ab Stufe 10 bei Kutscherin Mira in Rußwacht)."));
             } else if character.level < m.level {
                 toasts.write(Toast::error(&format!("{} lässt sich erst ab Stufe {} reiten.", m.name, m.level)));
             } else if character.gold < m.price {
@@ -1957,9 +1957,9 @@ fn spawn_victory(mut commands: Commands, ga: Res<GameAssets>, controls: Res<Cont
             // (Malvoren's fall; and at the very end, the scattered sparks brought home)
             let last = c.quest_done(crate::data::quests::Q::Glutschwinge);
             let (title, body) = if last {
-                ("Die verstreuten Funken", "Glutschwinge ist gefallen. Aus ihr und aus Euch stiegen die Funken auf, die der Schleier geraubt hatte, und zogen heim zum Spiegelsee, zur Weltenglut. Über der Steppe, der Wildnis, der Wüste und dem Kamm wurde es in dieser Nacht hell, und niemand in Aldmere fürchtete das Dunkel.\n\nDie Glut ist ganz. Und Ihr habt sie heimgebracht.")
+                ("Die verstreuten Funken", "Glutschwinge ist gefallen. Aus ihr und aus Euch stiegen die Funken auf, die der Schleier geraubt hatte, und zogen heim zum Schwelsee, zur Weltenglut. Über der Steppe, der Wildnis, der Wüste und dem Kamm wurde es in dieser Nacht hell, und niemand in Ascharon fürchtete das Dunkel.\n\nDie Glut ist ganz. Und Ihr habt sie heimgebracht.")
             } else {
-                ("Die Glut brennt wieder", "Malvoren ist gefallen. Die drei Splitter verschmolzen zur Glutkrone, und ihr Licht flutete über den Spiegelsee, über Wälder und Gipfel. In Herdmoor läuten die Glocken, in Glutfeste dröhnen die Essen, und in Reifwacht taut das Eis.\n\nDoch in derselben Nacht zogen Funken nach Norden, über die Landenge hinaus, und kehrten nicht heim. Die Glutwächterin am Spiegelsee wird Euch mehr sagen.")
+                ("Die Glut brennt wieder", "Malvoren ist gefallen. Die drei Splitter verschmolzen zur Glutkrone, und ihr Licht flutete über den Schwelsee, über Wälder und Gipfel. In Kohlstatt läuten die Glocken, in Schlackenfeste dröhnen die Essen, und in Weißwacht taut das Eis.\n\nDoch in derselben Nacht zogen Funken nach Norden, über die Landenge hinaus, und kehrten nicht heim. Die Glutwächterin am Schwelsee wird Euch mehr sagen.")
             };
             p.spawn((text(&ga, title, FontKind::Title, 52.0, EMBER), TextShadow { offset: Vec2::new(2.0, 2.0), color: Color::BLACK }));
             p.spawn(text(&ga, body, FontKind::Body, 21.0, PARCH));

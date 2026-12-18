@@ -4,7 +4,7 @@ Immer lesen: diese Datei und `docs/STATUS.md`. Vor jedem Vorschlag: `docs/ENTSCH
 
 ## Was das Spiel ist
 
-Emberdawn ist ein Offline-Action-RPG im Stil klassischer Hack-and-Slay-Spiele: feste Schrägsicht von oben, viele Gegner in Rudeln, Beute mit Zufallswerten, Fertigkeiten und Talente, eine große offene Welt und **prozedurale Dungeons, die bei jedem Besuch neu ausgewürfelt werden**. Es baut direkt auf Emberwake auf (Bevy 0.20, Rust; Welt Aldmere, Klassen, Zauber, Städte, Koop), übernommen aus `bthginfo/emberwake-rpg` (Stand 10.2.3). Ausführlich: `docs/GDD.md`.
+Emberdawn ist ein Offline-Action-RPG im Stil klassischer Hack-and-Slay-Spiele: feste Schrägsicht von oben, viele Gegner in Rudeln, Beute mit Zufallswerten, Fertigkeiten und Talente, eine große offene Welt und **prozedurale Dungeons, die bei jedem Besuch neu ausgewürfelt werden**. Es baut direkt auf Emberwake auf (Bevy 0.20, Rust; Welt, Zauber, Städte, Koop; seit 3.3 heißt die Welt Ascharon, seit 3.2 eigene Klassen und Fertigkeitsbaum), übernommen aus `bthginfo/emberwake-rpg` (Stand 10.2.3). Ausführlich: `docs/GDD.md`.
 
 - **Geräte:** Android-Tablet (Galaxy Tab S9 FE+) mit Xbox-Controller, auch **zu zweit im geteilten Bildschirm** mit zwei Controllern; Android-Handy (Galaxy S24 Ultra) mit Touch. Desktop zum Testen.
 - **Vertrieb:** privat als APK aus den GitHub-Releases (`Emberdawn-Tablet-*.apk`, `Emberdawn-Phone-*.apk`), Pakete `com.emberdawn.game` und `com.emberdawn.game.phone`.

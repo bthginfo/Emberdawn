@@ -838,9 +838,11 @@ impl TreeKind {
         let h = hash2((x * 3.0) as i32, (z * 3.0) as i32, 5501);
         let grove = value_noise(x * 0.011, z * 0.011, 5503);
         match (zone, self) {
+            // (the Glimmtal: here and there a tree the ash fall burnt bare)
+            (ZoneId::Meadow, Green | Warm) if h < 0.16 => Dead,
             (ZoneId::Meadow, Green | Warm) if grove > 0.6 && h < 0.75 => Birch,
-            (ZoneId::Meadow, Green | Warm) if h > 0.93 => Blossom,
-            (ZoneId::Meadow, BushGreen | BushWarm) if h > 0.6 => BushBlossom,
+            (ZoneId::Meadow, Green | Warm) if h > 0.93 => Warm,
+            (ZoneId::Meadow, BushGreen | BushWarm) if h > 0.6 => BushWarm,
             (ZoneId::Forest, Forest | Green) if h > 0.955 => Red,
             (ZoneId::Forest, Forest | Green) if grove > 0.66 && h < 0.5 => Birch,
             (ZoneId::Coast, Warm) if h < 0.55 => Birch,
@@ -1443,7 +1445,7 @@ pub fn generate(terrain: &Terrain, colliders: &mut Colliders, density: f32) -> (
                 (ZoneId::Steppe, 0) => TreeKind::Thorn,
                 (ZoneId::Steppe, _) => TreeKind::Autumn,
                 (ZoneId::Coast, 1) | (ZoneId::Meadow, 2) => TreeKind::Birch,
-                (ZoneId::Meadow, 1) => TreeKind::Blossom,
+                (ZoneId::Meadow, 1) => TreeKind::Warm,
                 (ZoneId::Coast, _) | (ZoneId::Meadow, 0) => TreeKind::Warm,
                 (ZoneId::Sky, 0) => TreeKind::Pine,
                 (ZoneId::Sky, _) | (ZoneId::Crystal, 0) => TreeKind::Birch,

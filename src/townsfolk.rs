@@ -248,10 +248,10 @@ fn town_line(town: usize, k: usize) -> &'static str {
         Some(crate::world::layout::HubId::Prismenhall) => &["Hört Ihr das Summen? Das sind die Wände.", "Kristall bricht das Licht – und manchmal das Herz.", "Der Dom singt falsch. Seit Wochen.", "Fasst die Splitter nicht an. Sie schneiden auch durch Handschuhe."],
         Some(crate::world::layout::HubId::Sternenanker) => &["Schaut nicht nach unten.", "Die Sterne sind hier so nah, man könnte sie pflücken.", "Gestern hat die Leere geblinzelt. Ich schwöre es.", "Wer die Brücken verlässt, fällt ewig."],
         _ => &[
-            "Willkommen in Herdmoor!",
+            "Willkommen in Kohlstatt!",
             "Der Hauptmann sucht Leute mit Mut.",
-            "Tobins Brunnen gibt wieder klares Wasser, dem Himmel sei Dank.",
-            "Man sagt, im Flüsterwald flüstern die Bäume wirklich.",
+            "Koljas Brunnen gibt wieder klares Wasser, dem Himmel sei Dank.",
+            "Man sagt, im Rußwald glimmen die Bäume nachts noch.",
             "Mein Vetter ist zur Küste gezogen. Ob er noch lebt?",
         ],
     };

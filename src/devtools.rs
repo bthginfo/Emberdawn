@@ -1957,7 +1957,11 @@ fn scenario(name: &str) -> Vec<Step> {
         "crawl" => {
             let lvl: u32 = std::env::var("EMBERDAWN_CRAWL_LEVEL").ok().and_then(|v| v.parse().ok()).unwrap_or(6);
             let gear: u8 = std::env::var("EMBERDAWN_CRAWL_GEAR").ok().and_then(|v| v.parse().ok()).unwrap_or(1);
-            let id = crate::data::dungeons::DungeonId::WolfDen;
+            // (EMBERDAWN_CRAWL_DUNGEON=mill: the Mühlengruft, the first dungeon of the campaign)
+            let id = match std::env::var("EMBERDAWN_CRAWL_DUNGEON").as_deref() {
+                Ok("mill") => crate::data::dungeons::DungeonId::MillCrypt,
+                _ => crate::data::dungeons::DungeonId::WolfDen,
+            };
             vec![
                 Wait(2.0), Level(lvl), Gear(gear), Wait(0.5), Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("c1_inside"),
                 Crawl(25.0), Shot("c2_fight"), Crawl(90.0), Shot("c3_deeper"), Crawl(400.0), Shot("c4_end"), Wait(4.0), Descend(20.0), Wait(5.0), Shot("c4b_depth2"), Crawl(60.0), Shot("c4c_depth2_fight"), Crawl(500.0), Shot("c4d_depth2_end"), Wait(4.0), Gate(crate::data::dungeons::DungeonId::WolfDen), Wait(3.0),
@@ -2458,6 +2462,16 @@ fn scenario(name: &str) -> Vec<Step> {
             Exit,
         ],
         // the quest log with quests of several zones
+        // Emberdawn's opening: the Glimmtal from above, Kohlstatt, the first quest with its act, the way into the Mühlengruft
+        "opening" => {
+            use crate::data::quests::Q;
+            use crate::data::dungeons::DungeonId::MillCrypt;
+            vec![
+                Wait(3.0), Shot("op_start"), Tp(-250.0, 250.0), Wait(3.0), Shot("op_town"), Tp(-120.0, 260.0), Wait(3.0), Shot("op_valley"),
+                Level(2), Accept(Q::FirstDescent), Wait(0.5), Press(Btn::Start), Wait(1.0), Press(Btn::RB), Wait(0.5), Press(Btn::RB), Wait(0.5), Press(Btn::RB), Wait(0.5), Press(Btn::RB), Wait(1.0), Shot("op_log"),
+                Press(Btn::B), Wait(1.0), Gate(MillCrypt), Wait(1.0), Shot("op_gate"), Press(Btn::A), Wait(6.0), Shot("op_inside"), Wait(1.5), Exit,
+            ]
+        }
         "questlog" => {
             use crate::data::quests::Q;
             vec![

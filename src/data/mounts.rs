@@ -66,7 +66,7 @@ pub const MOUNTS: &[MountDef] = &[
         tint: Some([0.5, 0.57, 0.64]), glow: None, skin: 0, school: School::Frost, stride: 11.0,
     },
     MountDef {
-        id: "smaragdlaeufer", name: "Smaragdläufer", desc: "Eine Laufechse aus der Smaragdwildnis. Zwei Beine, kein Erbarmen mit der Strecke.",
+        id: "smaragdlaeufer", name: "Smaragdläufer", desc: "Eine Laufechse aus der Dampfwildnis. Zwei Beine, kein Erbarmen mit der Strecke.",
         model: CharModel::Raptor, scale: 2.0, seat: Vec3::new(0.0, 0.7, -0.08), speed: 2.1, call: 1.0, price: 50 * G, level: 26,
         tint: Some([0.3, 0.78, 0.5]), glow: None, skin: 0, school: School::Nature, stride: 12.0,
     },

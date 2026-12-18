@@ -641,7 +641,7 @@ pub fn potion(kind: Consumable, tier: u32) -> Item {
         (Consumable::ResourcePotion, 2) => ("Großer Erfrischungstrank", Glyph::Drop, 0.55, 15, 400),
         (Consumable::ResourcePotion, 3) => ("Glut-Erfrischungstrank", Glyph::Drop, 0.7, 25, 900),
         (Consumable::ResourcePotion, _) => ("Sternen-Erfrischungstrank", Glyph::Drop, 0.85, 42, 2400),
-        (Consumable::Food, _) => ("Herdmoorer Honigbrot", Glyph::Food, 0.05, 1, 40),
+        (Consumable::Food, _) => ("Kohlstatter Honigbrot", Glyph::Food, 0.05, 1, 40),
         (Consumable::ElixirMight, _) => ("Elixier der Wucht", Glyph::Potion, 0.08, 15, 300),
         (Consumable::ElixirStone, _) => ("Elixier des Steins", Glyph::Potion, 0.08, 15, 300),
     };
@@ -770,7 +770,7 @@ pub const SETS: [&str; 23] = [
     "Sporenchitin",
     "Prismenglanz",
     "Sternenleere",
-    "Leerenfürst",
+    "Aschenfürst",
     "Tiefenperle",
     "Titanengebein",
     "Mondsilber",
