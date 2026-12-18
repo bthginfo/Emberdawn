@@ -1053,8 +1053,9 @@ fn palette_base(zone: ZoneId) -> Palette {
             cloudiness: 0.6,
         },
         ZoneId::Crypt => Palette {
-            sun: l3(0x6a58a0, 0.22),
-            sky: l3(0x6a60b0, 0.42),
+            // (6.0: dimmer, so that the halls' own lights and the hero's glow carry the picture)
+            sun: l3(0x6a58a0, 0.16),
+            sky: l3(0x6a60b0, 0.27),
             haze: l3(0x120e1c, 1.0),
             haze_sun: l3(0x120e1c, 1.0),
             density: 0.03,

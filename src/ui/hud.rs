@@ -1652,6 +1652,10 @@ fn update_prompt(
 
 // ---------------------------------------------------------------- toasts
 
+/// A boss's shout in the log.
+#[derive(Component)]
+struct YellLine;
+
 #[allow(clippy::too_many_arguments)]
 fn show_toasts(
     mut commands: Commands,
@@ -1667,6 +1671,7 @@ fn show_toasts(
     mut cache: ResMut<HudCache>,
     mut sfx: MessageWriter<crate::audio::Sfx>,
     kids: Query<&Children>,
+    yells: Query<Entity, With<YellLine>>,
 ) {
     // (Emberdawn 2.0: each column keeps only so many lines; the oldest goes first, so a burst of news never runs over
     // the bars and the map)
@@ -1714,7 +1719,15 @@ fn show_toasts(
             }
         }
         match &t.kind {
-            ToastKind::Banner { subtitle } => cache.banners.push((t.text.clone(), subtitle.clone(), GOLD_HI, 4.0)),
+            ToastKind::Banner { subtitle } => {
+                // (6.0: a boss's last shout does not stand over the banner of its fall)
+                if t.text.ends_with("bezwungen") {
+                    for e in &yells {
+                        commands.entity(e).try_despawn();
+                    }
+                }
+                cache.banners.push((t.text.clone(), subtitle.clone(), GOLD_HI, 4.0))
+            }
             ToastKind::Zone { levels } => cache.banners.push((t.text.clone(), levels.clone(), PARCH, 3.5)),
             ToastKind::Boss => {
                 cache.banners.push((t.text.clone(), "Bossgegner".into(), Color::srgb(1.0, 0.45, 0.25), 2.5));
@@ -1776,7 +1789,7 @@ fn show_toasts(
                 if let Ok(e) = log.single() {
                     make_room(&mut commands, e, 4);
                     commands.entity(e).with_children(|p| {
-                        p.spawn((text(&ga, format!("{speaker} schreit: {}", t.text), FontKind::Bold, 16.0, Color::srgb(1.0, 0.4, 0.3)), Fading { life: 0.0, max: 9.0, rise: 0.0 }));
+                        p.spawn((text(&ga, format!("{speaker} schreit: {}", t.text), FontKind::Bold, 16.0, Color::srgb(1.0, 0.4, 0.3)), YellLine, Fading { life: 0.0, max: 6.0, rise: 0.0 }));
                     });
                 }
                 sfx.write(crate::audio::Sfx::ui("ui_open"));

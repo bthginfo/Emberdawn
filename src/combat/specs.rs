@@ -224,7 +224,10 @@ pub fn execute(
         }
     }
     let fail = |fx: &mut Fx, msg: &str| {
-        fx.toasts.write(crate::ui::Toast::error(msg));
+        // (6.0: no foe in reach is a sound alone, as in abilities.rs)
+        if !msg.starts_with("Kein Gegner") {
+            fx.toasts.write(crate::ui::Toast::error(msg));
+        }
         fx.sfx.write(Sfx::ui("ui_error"));
         Some(false)
     };

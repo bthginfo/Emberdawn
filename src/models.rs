@@ -1688,12 +1688,16 @@ fn punch(time: Res<Time>, mut q: Query<(&mut Punch, &Children)>, mut vis: Query<
 #[derive(Component, Default)]
 pub struct Far(pub bool);
 
+/// A far figure's animation graph, kept while its bones rest (see `unit_lod`).
+#[derive(Component)]
+pub struct ParkedGraph(AnimationGraphHandle);
+
 fn unit_lod(
     time: Res<Time<Real>>,
     mut acc: Local<f32>,
     cams: Query<&GlobalTransform, With<Camera3d>>,
     mut units: Query<(&GlobalTransform, &mut Visibility, Option<&GltfAnimator>, Option<&mut Far>, Entity), With<AnimCtl>>,
-    mut players: Query<&mut AnimationPlayer>,
+    mut players: Query<(&mut AnimationPlayer, Option<&AnimationGraphHandle>, Option<&ParkedGraph>)>,
     mut commands: Commands,
     settings: Res<crate::settings::Settings>,
 ) {
@@ -1718,6 +1722,21 @@ fn unit_lod(
         let p = gt.translation();
         let is_far = eyes.iter().all(|c| p.distance(*c) > far_dist);
         let changed = far.as_ref().map(|f| f.0 != is_far).unwrap_or(true);
+        // (6.0: a paused figure's bones are still worked out every frame; without its graph they are passed over.
+        // Looked at on every round, not only as it goes far: a figure may get its player after it went)
+        if let Some(pe) = anim.and_then(|a| a.player) {
+            if let Ok((_, graph, parked)) = players.get(pe) {
+                match (is_far, graph, parked) {
+                    (true, Some(g), _) => {
+                        commands.entity(pe).try_insert(ParkedGraph(g.clone())).try_remove::<AnimationGraphHandle>();
+                    }
+                    (false, None, Some(g)) => {
+                        commands.entity(pe).try_insert(g.0.clone()).try_remove::<ParkedGraph>();
+                    }
+                    _ => {}
+                }
+            }
+        }
         if !changed {
             continue;
         }
@@ -1730,7 +1749,7 @@ fn unit_lod(
         *vis = if is_far { Visibility::Hidden } else { Visibility::Inherited };
         if let Some(a) = anim {
             if let Some(pe) = a.player {
-                if let Ok(mut p) = players.get_mut(pe) {
+                if let Ok((mut p, _, _)) = players.get_mut(pe) {
                     if is_far {
                         p.pause_all();
                     } else {

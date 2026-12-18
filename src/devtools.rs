@@ -1387,6 +1387,7 @@ fn probe_end(
     awake: Query<&crate::models::Far, With<crate::combat::ai::Enemy>>,
     player: Query<&Transform, With<crate::combat::Player>>,
     kinds: Query<(Has<Mesh3d>, Has<bevy::camera::visibility::VisibilityRange>, Has<bevy::mesh::skinning::SkinnedMesh>, Has<bevy::animation::AnimationTargetId>, Has<crate::world::towns::WorldModel>, Has<ChildOf>, Has<crate::combat::ai::Enemy>)>,
+    rigs: Query<Has<AnimationGraphHandle>, With<AnimationPlayer>>,
     mut once: Local<u32>,
 ) {
     if let Some(t) = p.start.take() {
@@ -1414,6 +1415,7 @@ fn probe_end(
             c[6] += en as usize;
             c[7] += (!m && !at && ch) as usize;
         }
+        info!("PERF rigs: {} of {} animated", rigs.iter().filter(|g| *g).count(), rigs.iter().count());
         info!("PERF kinds: meshes {} ranged {} skinned {} bones {} world-model roots {} children {} enemies {} other children {}", c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
     }
     let mut v = std::mem::take(&mut p.ms);

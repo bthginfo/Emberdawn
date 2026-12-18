@@ -23,6 +23,14 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v6.0.0 – Grundüberholung
+- **Schneller im Dungeon und draußen:** Figuren außerhalb des Bildes werden nicht mehr animiert (bisher nur ausgeblendet, ihre Knochen wurden weiter berechnet; auch die der ganzen Oberwelt, während man unten war). Im Test-Dungeon bewegen sich noch 10–20 von rund 200 Figuren.
+- **Weniger Meldungen im Kampf:** „… ist noch nicht bereit“ und „Kein Gegner/Ziel in Reichweite“ erscheinen nicht mehr als Text, nur noch als leiser Ton.
+- **Siegesbild aufgeräumt:** Der letzte Ruf eines Bosses verschwindet, sobald das Banner „… bezwungen“ kommt; Rufe stehen 6 statt 9 Sekunden.
+- **Dungeon-Licht:** Die Hallen sind dunkler, der Held trägt einen warmen Lichtschein (im Splitscreen jeder Held seinen eigenen).
+- **Zu zweit:** Spieler 2 liest in seiner Hälfte, wenn ein Aschenriss aufbricht, welche Welle läuft und wann er zu ist. Löst Spieler 1 ein Kopfgeld ein, bekommt Spieler 2 dieselben 15 Glutmarken. Im Dungeon bekommt Spieler 2 jetzt genauso viele Glutmarken wie Spieler 1 (mit Tiefe und Tagesbonus), und Beute, die nicht mehr in seine Taschen passt, wird zu Glutmarken zerlegt statt zu verfallen.
+- **Testpanel:** Schnitt 5,6 von 10 (`docs/tests/v6.0.md`). Größte offene Punkte: überladene Hälfte von Spieler 1 im Splitscreen, zu viele Schilder im Kampf, wenig Abwechslung in Tiefe 2.
+
 ### v5.1.0 – Nachschliff der eigenen Geschichte
 - **Eigene Namen für die einfachen Gegner:** 102 Gegner, 81 Elite und 56 Seltene in den Dungeons sowie 17 Jagdziele heißen neu (Gruftbeschwörer → Beinhausbeschwörer, Aschenkultist → Rußzelot, Glutling → Zunderling, Altgrimm → Aschenbrumm …). Gewöhnliche Namen wie Yeti, Wegelagerer oder Sandwurm bleiben.
 - **Geschichte gegengelesen:** zehn Quests korrigiert, in denen sich die Länder widersprachen (falscher Bossname im Rauchmoor, Übergang von Akt IV zu V, Zeitangaben zum Himmelsriss, Zählung der Funken).

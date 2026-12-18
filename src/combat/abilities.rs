@@ -680,6 +680,15 @@ fn cast_for<F: QueryFilter>(
             caster.last_error = 0.6;
         }
     };
+    // (6.0: what happens in every fight, a skill still cooling or no foe in reach, is a soft sound and no line of text)
+    let quiet = |fx: &mut Fx, caster: &mut Caster| {
+        if caster.last_error <= 0.0 {
+            if !*fx.second {
+                fx.sfx.write(Sfx::ui("ui_error"));
+            }
+            caster.last_error = 0.6;
+        }
+    };
     if !character.knows(ab) {
         let why = match crate::data::skilltree::teaches(ab) {
             Some(t) => format!("{} wird im Fertigkeitsbaum erlernt (ab Stufe {}).", d.name, crate::data::skilltree::opens_at(t)),
@@ -717,7 +726,7 @@ fn cast_for<F: QueryFilter>(
         }
     }
     if caster.cd(ab) > 0.0 {
-        fail(&format!("{} ist noch nicht bereit.", d.name), &mut fx, &mut caster);
+        quiet(&mut fx, &mut caster);
         return;
     }
     let cost = cost_of(ab, &unit);
@@ -733,7 +742,7 @@ fn cast_for<F: QueryFilter>(
     }
     // (a blow or a burst about the hero needs a foe within its reach: none there, nothing is spent)
     if d.target == TargetMode::AroundSelf && d.coef > 0.0 && enemies_near(&others, ptf.translation, d.radius.max(MELEE_RANGE)).is_empty() {
-        fail("Kein Gegner in Reichweite.", &mut fx, &mut caster);
+        quiet(&mut fx, &mut caster);
         return;
     }
     let facing = Vec3::new(mv.yaw.sin(), 0.0, mv.yaw.cos());
@@ -752,7 +761,7 @@ fn cast_for<F: QueryFilter>(
                 }
             }
             let Some(t) = tgt else {
-                fail("Kein Ziel in Reichweite.", &mut fx, &mut caster);
+                quiet(&mut fx, &mut caster);
                 return;
             };
             if !seen(t) {

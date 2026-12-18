@@ -261,18 +261,77 @@ pub fn open_rift(r: &Rifts) -> Option<Vec3> {
     r.open.as_ref().map(|o| o.pos)
 }
 
+/// For two (6.0): the second player reads in their own half what the rift does; the first player's log is not theirs.
+fn rift_notes(rifts: Res<Rifts>, mut last: Local<Option<u32>>, second: Query<(), With<PlayerTwo>>, mut notes: MessageWriter<crate::partner::P2Note>) {
+    let now = rifts.open.as_ref().map(|r| r.wave);
+    if now == *last {
+        return;
+    }
+    let was = std::mem::replace(&mut *last, now);
+    if second.is_empty() {
+        return;
+    }
+    let col = Color::srgb(1.0, 0.7, 0.42);
+    match (was, now) {
+        (None, Some(_)) => {
+            notes.write(crate::partner::P2Note::new("Ein Aschenriss bricht auf: tretet hinein.".into(), col));
+        }
+        (Some(_), Some(w)) if w >= 1 => {
+            notes.write(crate::partner::P2Note::new(format!("Aschenriss: Welle {w} von {WAVES}"), col));
+        }
+        (Some(_), None) => {
+            notes.write(crate::partner::P2Note::new("Der Aschenriss ist zu.".into(), col));
+        }
+        _ => {}
+    }
+}
+
+/// For two (6.0): a bounty the first player is paid for pays the second player its marks as well.
+fn bounty_share(character: Res<Character>, partner: Option<ResMut<crate::save::Partner>>, mut last: Local<Option<(String, u64, u32, u32)>>, mut notes: MessageWriter<crate::partner::P2Note>) {
+    let b = &character.bounties;
+    let now = (character.name.clone(), b.day, b.paid.iter().filter(|p| **p).count() as u32, b.owed);
+    let Some(was) = last.replace(now.clone()) else { return };
+    if was.0 != now.0 || was.1 != now.1 {
+        return;
+    }
+    let paid = newly_paid((was.2, was.3), (now.2, now.3));
+    if paid == 0 {
+        return;
+    }
+    if let Some(mut p) = partner {
+        let marks = paid * crate::data::bounties::BOUNTY_MARKS;
+        p.0.marks += marks;
+        notes.write(crate::partner::P2Note::new(format!("Kopfgeld eingelöst · +{marks} Glutmarken"), crate::ui::theme::GOLD_HI));
+    }
+}
+
+/// How many bounties were paid between two looks at the log of one day: (paid today, owed from earlier days).
+fn newly_paid(was: (u32, u32), now: (u32, u32)) -> u32 {
+    now.0.saturating_sub(was.0) + was.1.saturating_sub(now.1)
+}
+
 pub struct EventsPlugin;
 
 impl Plugin for EventsPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<Rifts>()
             .add_systems(OnExit(AppState::Playing), |mut r: ResMut<Rifts>| *r = Rifts::default())
-            .add_systems(Update, rifts.run_if(in_state(AppState::Playing).and_then(sim_running)));
+            .add_systems(Update, rifts.run_if(in_state(AppState::Playing).and_then(sim_running)))
+            .add_systems(Update, (rift_notes, bounty_share).after(rifts).run_if(in_state(AppState::Playing)));
     }
 }
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_paid_bounty_is_counted_once_for_the_second_player() {
+        // one of the day's paid, one owed from before paid, nothing changed, a new one only done (owed grows)
+        assert_eq!(super::newly_paid((0, 2), (1, 2)), 1);
+        assert_eq!(super::newly_paid((1, 2), (1, 1)), 1);
+        assert_eq!(super::newly_paid((1, 1), (1, 1)), 0);
+        assert_eq!(super::newly_paid((1, 1), (1, 2)), 0);
+    }
+
     use super::*;
 
     #[test]

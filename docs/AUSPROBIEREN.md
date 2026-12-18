@@ -2,6 +2,12 @@
 
 (neuester Eintrag oben)
 
+## 6.0.0
+- Dungeon auf dem Tablet und dem Handy: Läuft er flüssiger als 5.1, vor allem in großen Hallen mit vielen Gegnern? Tauchen Gegner am Bildrand ohne Ruck auf (sie stehen still, bis sie ins Bild kommen)?
+- Dungeon-Licht: Ist der Lichtschein um den Helden angenehm, oder sind die Ränder der Hallen auf dem Handy zu dunkel?
+- Im Kampf eine Fertigkeit drücken, die noch abklingt: Reicht der leise Ton ohne Text?
+- Zu zweit: Sieht Spieler 2 die Zeilen zum Aschenriss in seiner Hälfte? Kopfgeld in der Gilde einlösen: bekommt Spieler 2 seine 15 Glutmarken?
+
 ## 5.1.0
 - Glutriss auf der Wiese schließen: Ist er jetzt fordernd, aber allein schaffbar (Champions ab Welle 2)? Liest sich das Abschlussbanner?
 - Spielstand aus 5.0 oder 4.0 laden: Questlog, entdeckte Orte und Gefährten (Bertram, Meret, Runhild) in Ordnung?

@@ -395,7 +395,7 @@ fn update_partner_hud(
                     col.0 = if f.faction == Faction::Hostile { Color::srgb(1.0, 0.62, 0.55) } else { PARCH };
                 }
             }
-            P2Text::TargetHp => set_text(&mut t, foe.map(|f| if f.dead { "tot".to_string() } else { format!("{:.0} %", f.hp_frac() * 100.0) }).unwrap_or_default()),
+            P2Text::TargetHp => set_text(&mut t, foe.map(|f| if f.dead { "Tot".to_string() } else { format!("{:.0} %", f.hp_frac() * 100.0) }).unwrap_or_default()),
             P2Text::Cast => set_text(&mut t, cast.map(|c| c.1.to_string()).unwrap_or_default()),
             P2Text::Xp => set_text(&mut t, if at_max { format!("Höchste Stufe  ·  {} Glutmarken", c.marks) } else { format!("EP {} / {}", c.xp, xp_to_next(c.level)) }),
             P2Text::Note(i) => {

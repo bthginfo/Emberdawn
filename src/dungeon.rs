@@ -1536,7 +1536,7 @@ fn on_deaths(
         if n == of && !run.done {
             run.done = true;
             let dd = dungeons::def(run.id);
-            cleared(&mut commands, &server, &mut character, &mut run, dd, tf.translation, &mut toasts, &mut rng);
+            let p1_marks = cleared(&mut commands, &server, &mut character, &mut run, dd, tf.translation, &mut toasts, &mut rng);
             // (Emberdawn 2.0: the day's bounties for this hall and for this depth)
             let (lvl, id, depth) = (character.level, run.id, run.depth);
             for b in character.bounties.note(today(), lvl, |b| match b {
@@ -1576,12 +1576,13 @@ fn on_deaths(
                 }
                 w.resource_scope(|w, mut partner: Mut<crate::save::Partner>| {
                     let c = &mut partner.0;
-                    let (marks, crystals) = match diff {
-                        Difficulty::Normal => (10, 1),
-                        Difficulty::Heroic => (20, 2),
-                        Difficulty::Path(n) => (20 + 5 * n, 2 + n / 3),
-                        Difficulty::Hard => (14, 1),
-                        Difficulty::Torment(n) => (16 + 4 * n, 1 + n),
+                    // (6.0: the same marks as the first player, depth and the day's bonus with them)
+                    let marks = p1_marks;
+                    let crystals = match diff {
+                        Difficulty::Normal | Difficulty::Hard => 1,
+                        Difficulty::Heroic => 2,
+                        Difficulty::Path(n) => 2 + n / 3,
+                        Difficulty::Torment(n) => 1 + n,
                     };
                     let before = c.spec_points();
                     {
@@ -1620,7 +1621,7 @@ fn on_deaths(
 
 /// The spoils of a cleared hall: a chest, marks, the bond with the companions, and on the Glutpfad the next levels.
 #[allow(clippy::too_many_arguments)]
-fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run: &mut Run, d: &DungeonDef, at: Vec3, toasts: &mut MessageWriter<Toast>, rng: &mut Rng) {
+fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run: &mut Run, d: &DungeonDef, at: Vec3, toasts: &mut MessageWriter<Toast>, rng: &mut Rng) -> u32 {
     let spec_before = c.spec_points();
     let first_today = !c.daily.iter().any(|x| x.0 == today() && x.1 == d.id);
     if first_today {
@@ -1761,6 +1762,7 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
         commands.entity(s).try_insert(DungeonPiece);
         toasts.write(Toast::info(&format!("Ein Glutriss öffnet sich: hinein geht es zur Tiefe {}", run.depth + 1)));
     }
+    marks
 }
 
 /// Walking into the rift: down to the next level of the hall, laid out anew.
@@ -1960,6 +1962,29 @@ fn overworld_sleep(
         } else if asleep {
             *v = Visibility::Inherited;
             commands.entity(e).try_remove::<Asleep>();
+        }
+    }
+}
+
+/// The glow a hero carries below (6.0): the halls are dim, and what is near the hero stands in warm light.
+#[derive(Component)]
+struct HeroGlow(Entity);
+
+fn hero_glow(mut commands: Commands, heroes: Query<(Entity, &Transform), Or<(With<Player>, With<crate::combat::PlayerTwo>)>>, mut glows: Query<(Entity, &HeroGlow, &mut Transform), (Without<Player>, Without<crate::combat::PlayerTwo>)>) {
+    for (e, g, mut tf) in &mut glows {
+        match heroes.get(g.0) {
+            Ok((_, h)) if h.translation.x > 1200.0 => tf.translation = h.translation + Vec3::Y * 2.6,
+            _ => commands.entity(e).try_despawn(),
+        }
+    }
+    for (e, h) in &heroes {
+        if h.translation.x > 1200.0 && !glows.iter().any(|(_, g, _)| g.0 == e) {
+            commands.spawn((
+                PointLight { color: Color::srgb(1.0, 0.74, 0.5), intensity: 300_000.0, range: 16.0, shadow_maps_enabled: false, ..default() },
+                Transform::from_translation(h.translation + Vec3::Y * 2.6),
+                HeroGlow(e),
+                DespawnOnExit(AppState::Playing),
+            ));
         }
     }
 }
@@ -3379,7 +3404,7 @@ impl Plugin for DungeonPlugin {
             )
             .add_systems(Update, on_deaths.in_set(crate::combat::CombatSet::React).run_if(in_state(AppState::Playing)))
             .add_systems(Update, dismiss.before(crate::combat::CombatSet::React).run_if(in_state(AppState::Playing)))
-            .add_systems(Update, (run_panel, cull_pieces, descend, keep_bonus, overworld_sleep).run_if(in_state(AppState::Playing)));
+            .add_systems(Update, (run_panel, cull_pieces, descend, keep_bonus, overworld_sleep, hero_glow).run_if(in_state(AppState::Playing)));
     }
 }
 

@@ -264,18 +264,21 @@ pub fn give_partner(c: &mut Character, loot: Loot) -> Vec<crate::partner::P2Note
         c.gold += loot.gold;
         lines.push(crate::partner::P2Note::new(format!("+{}", crate::util::money_str(loot.gold)), crate::ui::theme::GOLD_HI));
     }
-    let mut full = false;
+    let mut full = 0;
     for it in loot.items {
         let line = if it.count > 1 { format!("{} ×{}", it.name, it.count) } else { it.name.clone() };
         let colour = it.rarity.color();
+        let melt = crate::ui::dialogue::salvage_marks(it.rarity);
         if c.add_item(it) {
             lines.push(crate::partner::P2Note::new(line, colour));
         } else {
-            full = true;
+            // (6.0: a piece that does not fit is not lost: it is broken up for its marks, as at the guild's anvil)
+            full += melt;
         }
     }
-    if full {
-        lines.push(crate::partner::P2Note::new("Eure Taschen sind voll.".into(), Color::srgb(1.0, 0.45, 0.4)));
+    if full > 0 {
+        c.marks += full;
+        lines.push(crate::partner::P2Note::new(format!("Taschen voll – Fund zerlegt, +{full} Glutmarken"), Color::srgb(1.0, 0.45, 0.4)));
     }
     lines
 }
