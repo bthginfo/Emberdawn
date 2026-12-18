@@ -21,12 +21,20 @@ Offline-Action-RPG für Android-Tablet (Xbox-Controller, zu zweit im geteilten B
 - Controller wie Emberwake: RT/X/Y/B Fähigkeiten (LT für die zweite Reihe), LB Ausweichrolle, RB Ziel, Steuerkreuz ↑/↓ Tränke, Start Menü, Select Karte.
 
 ## Welt
-Aldmere aus Emberwake (2176 × 2176 m, 20 Gebiete, 18 Städte) ist die offene Welt. Später: eine neue Region der Aschentiefen an der Oberfläche (v2).
+Aldmere aus Emberwake (2176 × 2176 m, 20 Gebiete, 18 Städte) ist die offene Welt. Draußen brechen seit 2.0 Glutrisse auf (Wellen der Tiere des Landes, Lohn in Gold, Marken und Ausrüstung). Eine neue Region ist auf später verschoben.
 
-## Dungeons (Stand 0.1)
+## Dungeons
 - 34 Dungeons aus Plänen: bei jedem Betreten neuer Seed (`dungeon::enter` → `dungeons::reroll`).
 - Generator `raise_seeded`: Gänge gerade oder geknickt, Hallen als Rechteck, mit Flügel oder als Kreuz, Seitenarme auf beiden Seiten, manchmal zwei Räume tief; 3–5 Rudel pro Halle, gelegentlich eines im Gang; Meister in Hallen und Seitenräumen, der letzte in der großen Endhalle.
 - Test: jeder Plan mit 40 Seeds zusammenhängend, alle Rudel und Meister auf begehbarem Boden.
+- Tiefen: Nach dem letzten Meister führt ein Glutriss eine Ebene tiefer (neuer Grundriss, Gegner auf Heldenstufe, je Tiefe +16 % Leben, +10 % Schaden, +50 % Glutmarken). Bosse ab Tiefe 2 tragen eine Champion-Kraft.
+- Schwierigkeit: Normal, Hart (Leben ×1,35, Schaden ×1,5), Qual I–IV ab Stufe 20/30/40/50; Heldenhaft und Glutpfad ab Stufe 30.
+
+## Beute und Fortschritt
+- Seltenheiten grau bis legendär mit Zufallsaffixen; legendäre Teile tragen eine von acht Glutkräften (`data/powers.rs`).
+- Glutschmiede in der Gilde: zerlegen (Glutmarken), verhüllt kaufen, neu schmieden. Truhe beim Wirt (70 Plätze).
+- Runen (ab Stufe 8/14/20) auf Fertigkeiten mit Abklingzeit; über die Zeit gleich stark (Test `no_rune_outweighs_the_others_over_time`).
+- Kopfgelder des Tages (drei Aufträge je Tag) und Glutrisse in der offenen Welt.
 
 ## Fahrplan
 | Version | Schwerpunkt |
@@ -36,9 +44,9 @@ Aldmere aus Emberwake (2176 × 2176 m, 20 Gebiete, 18 Städte) ist die offene We
 | 0.3 | Mehrere Ebenen pro Dungeon, Wegpunkte, Schwierigkeitsgrade, Splitscreen-Prüfung |
 | 1.0 | Erste runde Fassung: Truhe, Laufzusammenfassung, Tiefen auf Heldenstufe, aufgeräumter HUD (auch Splitscreen), Story-Einstieg, Bot-Urteil PASS/FAIL |
 | 1.5 | Glutkräfte auf legendären Teilen, Glutschmiede (Zerlegen, verhüllt kaufen, neu schmieden), Tiefen mit Uhr und Gegnerzähler, Bosse mit Champion-Kraft ab Tiefe 2, schlafende Oberwelt |
-| 2.0 | Fertigkeitsrunen, Weltereignisse, Kopfgelder, neue Region |
+| 2.0 | Fertigkeitsrunen (Glut/Sturm/Echo), Glutrisse als Weltereignisse, tägliche Kopfgelder in der Gilde, Tiefen-Bonus auf Glutmarken, Rückfrage beim Zerlegen, aufgeräumtes Siegesbild, begrenzte Meldungsspalten. Die neue Region ist verschoben (Welt bleibt Emberwakes 2176 × 2176 m) |
 | 3.0 | Fehlerfrei: Durchsicht aller Systeme, Leistung, Speicherstände, Koop |
 
 ## Offene Fragen
-- Wie stark das Kampftempo (globale Abklingzeit 1,0 s aus Emberwake) gesenkt wird, ohne die Zauber-Balance zu brechen.
+- Ob die globale Abklingzeit (0,8 s seit 0.2, Emberwake 1,0 s) auf dem Tablet schnell genug wirkt.
 - Wie viele gleichzeitige Gegner das Tablet (Mali-G68) im Dungeon trägt.

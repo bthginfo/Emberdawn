@@ -2,6 +2,13 @@
 
 (neuester Eintrag oben)
 
+## 2.0.0
+- Zauberbuch (Menü → Zauberbuch), eine Fertigkeit mit Abklingzeit wählen, X drücken: Steht die Rune orange darunter? Ändert sich die Abklingzeit in der Zeile?
+- Draußen ein paar Minuten unterwegs sein: Kommt die Meldung „Ganz in der Nähe bricht ein Glutriss auf“, und ist der orange Punkt auf der Minikarte? Hineinlaufen, drei Wellen schaffen: Kommt der Lohn?
+- In der Gilde (z. B. Odila in Herdmoor) „Kopfgelder des Tages“: Einen Auftrag erfüllen, einlösen. Am nächsten Tag: neue Aufträge?
+- Ein episches Teil zerlegen wollen: Kommt die Rückfrage?
+- Viele Meldungen auf einmal (Bosskampf, Beute): Bleibt der Bildschirm lesbar?
+
 ## 1.5.0
 - In der Gilde „Glutschmiede: Verhülltes kaufen“ (30 Glutmarken): Was kommt heraus? Bei legendär: Steht die Glutkraft orange im Tooltip, und spürt man sie (z. B. Aschenwanderer schneller, Seelenzehrer heilt bei Kills)?
 - „Glutschmiede: Ausrüstung zerlegen“ → „Alles Graue, Weiße und Blaue zerlegen“: Werden die Taschen leer und die Glutmarken mehr?

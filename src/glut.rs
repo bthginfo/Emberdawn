@@ -23,7 +23,10 @@ fn on_blows(
     mut out: MessageWriter<DamageMsg>,
     mut rng: ResMut<Rng>,
     vfxa: Res<VfxAssets>,
+    time: Res<Time>,
+    mut last_burst: Local<Vec<(Entity, f64)>>,
 ) {
+    let now = time.elapsed_secs_f64();
     for d in done.read() {
         if d.quiet || d.amount <= 0.0 || matches!(d.kind, DmgKind::Heal | DmgKind::Periodic) {
             continue;
@@ -33,8 +36,10 @@ fn on_blows(
         if st.powers == 0 {
             continue;
         }
-        let Ok((_, at, _)) = foes.get(d.dst) else { continue };
+        let Ok((_, at, struck)) = foes.get(d.dst) else { continue };
         let at = at.translation();
+        // (the blow without the hunter's share against the strong: each spark takes its own again where it lands)
+        let base = if struck.rank >= crate::data::Rank::Elite && has(st.powers, Power::EliteHunter) { d.amount / 1.3 } else { d.amount };
         let near = |r: f32| -> Vec<(Entity, f32)> {
             let mut v: Vec<(Entity, f32)> = foes
                 .iter()
@@ -44,16 +49,20 @@ fn on_blows(
             v.sort_by(|a, b| a.1.total_cmp(&b.1));
             v
         };
-        if d.crit && has(st.powers, Power::Sparkburst) {
+        // (a burst at most every 0.4 s per hero: a flurry of crits is not a carpet of them)
+        let ready = last_burst.iter().find(|(e, _)| *e == src).is_none_or(|(_, t)| now - t > 0.4);
+        if d.crit && ready && has(st.powers, Power::Sparkburst) {
+            last_burst.retain(|(e, _)| *e != src);
+            last_burst.push((src, now));
             for (e, _) in near(3.0).into_iter().take(6) {
-                out.write(DamageMsg { src: Some(src), dst: e, amount: d.amount * 0.35, school: School::Fire, kind: DmgKind::Direct, crit: false, quiet: true });
+                out.write(DamageMsg { src: Some(src), dst: e, amount: base * 0.35, school: School::Fire, kind: DmgKind::Direct, crit: false, quiet: true });
             }
             vfx::aoe_burst(&mut commands, &vfxa, at, 3.0, School::Fire, 0.7);
         }
         if has(st.powers, Power::ChainSpark) && rng.chance(0.2) {
             let hit = near(3.5);
             for (e, _) in hit.iter().take(2) {
-                out.write(DamageMsg { src: Some(src), dst: *e, amount: d.amount * 0.4, school: School::Nature, kind: DmgKind::Direct, crit: false, quiet: true });
+                out.write(DamageMsg { src: Some(src), dst: *e, amount: base * 0.4, school: School::Nature, kind: DmgKind::Direct, crit: false, quiet: true });
             }
             if !hit.is_empty() {
                 vfx::aoe_burst(&mut commands, &vfxa, at, 1.6, School::Nature, 0.5);
@@ -76,7 +85,8 @@ fn on_kills(mut died: MessageReader<Died>, mut units: Query<(&mut Unit, &Stats, 
             u.hp = (u.hp + u.max_hp * 0.03).min(u.max_hp);
         }
         if has(st.powers, Power::WrathWell) {
-            u.res = (u.res + 6.0).min(u.max_res);
+            // (6 fury, or 4 % of a deep pool of mana or focus, whichever is more)
+            u.res = (u.res + (u.max_res * 0.04).max(6.0)).min(u.max_res);
         }
         if strong && has(st.powers, Power::EliteHunter) {
             if let Some(mut c) = caster {

@@ -23,6 +23,20 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v2.0.0 – Runen, Risse und Kopfgelder
+- **Runen auf Fertigkeiten (ab Stufe 8):** Im Zauberbuch legt X eine Rune auf die gewählte Fertigkeit mit Abklingzeit: **Glutrune** (+40 % Schaden, 15 % längere Abklingzeit), **Sturmrune** (ab Stufe 14: 30 % kürzere Abklingzeit, 15 % weniger Schaden), **Echorune** (ab Stufe 20: 18 % Chance, dass die Fertigkeit sofort wieder bereit ist). Alle drei sind über die Zeit gleich stark, sie fühlen sich nur anders an.
+- **Glutrisse in der offenen Welt:** Etwa alle vier Minuten draußen (nicht in Städten) bricht in der Nähe ein Glutriss auf, auch als orangener Punkt auf der Minikarte. Wer hineintritt, ruft drei Wellen der Tiere der Gegend, in der letzten mit einem Champion. Geschlossen bringt er Gold, 5 Glutmarken, Erfahrung und ein seltenes oder episches Teil. Unbeachtet erlischt er nach zwei Minuten.
+- **Kopfgelder des Tages in der Gilde:** Drei Aufträge, jeden Tag neue (einen bestimmten Dungeon bezwingen, eine Tiefe räumen, Elite-Gegner besiegen). Jeder bringt 15 Glutmarken und ein seltenes Teil, alle drei zusammen ein verhülltes episches oder legendäres.
+- **Tiefer lohnt sich:** Jede Tiefe unter der ersten gibt 50 % mehr Glutmarken. Auf „Hart“ schlagen die Gegner etwas weniger zu (×1,5 statt ×1,6), Tiefe 2 war eine Wand.
+- **Glutschmiede:** Epische und legendäre Teile werden vor dem Zerlegen noch einmal nachgefragt. Benannte Boss- und Questteile behalten beim Neuschmieden ihren Namen.
+- **Glutkräfte:** Alte legendäre Teile bekommen beim Laden eine Kraft. Zornquell und Kugelsammler geben Mana und Fokus anteilig (spürbar auch für Zauberer). Funkenschlag zündet höchstens alle 0,4 Sekunden, und Funken bekommen den Elitejäger-Bonus nicht doppelt.
+- **Aufgeräumtes Siegesbild:** Mit dem letzten Boss verschwinden seine gerufenen Diener und die Champion-Zeichen am Boden.
+- **Weniger Text auf einmal:** Meldungen stapeln sich höchstens drei bis vier hoch; die älteste weicht zuerst, nichts läuft mehr über Leisten und Karte.
+- **Die Begleiterin spricht:** Beim Abstieg, wenn Ihr in Not seid und nach dem Sieg sagt der Begleiter ein paar Worte, jeder auf seine Art.
+- **Zahlen auf Deutsch:** Kritische Treffer, Tempo, Abklingzeiten und Schaden pro Sekunde mit Komma („5,8 %“).
+- **Behoben:** Warnungen beim Verlassen eines Dungeons nach dem Sieg (Diener des Bosses fallen jetzt regulär, statt einfach zu verschwinden).
+- Test-Bot: neue Szenarien `rift` (schließt einen Glutriss, mit Urteil) und `runes` (Runen und Kopfgeld-Tafel im Bild).
+
 ### v1.5.0 – Glut und Schmiede
 - **Glutkräfte:** Jedes legendäre Teil trägt eine von acht Kräften, die das Spiel verändern: Funkenschlag (kritische Treffer bersten in Glut), Seelenzehrer (Leben pro Kill), Zornquell (Wut/Mana/Fokus pro Kill), Glutpanzer (weniger Schaden bei wenig Leben), Kettenfunke (Treffer springen als Blitz über), Elitejäger (+30 % gegen Elite und Bosse, kühlere Fertigkeiten bei deren Tod), Aschenwanderer (+15 % Lauftempo), Kugelsammler (rote Kugeln heilen doppelt und geben Wut/Mana/Fokus). Die Kraft steht orange im Tooltip.
 - **Glutschmiede in der Gilde:** Ausrüstung zerlegen (zu Glutmarken, mit einem Druck alles Graue, Weiße und Blaue samt Plunder), verhüllte Teile kaufen (30 Glutmarken, immer selten oder besser, eins von zehn legendär) und ein angelegtes Teil neu schmieden (alle Werte neu, Seltenheit und Stufe bleiben).

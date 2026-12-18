@@ -1098,7 +1098,7 @@ fn update_action_bar(
         let shown: String = match bar[st.0] {
             Some(a) if caster.cd(a) > 0.0 => {
                 let cd = caster.cd(a);
-                if cd > 10.0 { format!("{:.0}", cd) } else { format!("{:.1}", cd) }
+                if cd > 10.0 { format!("{:.0}", cd) } else { crate::util::dec1(cd) }
             }
             _ => String::new(),
         };
@@ -1247,6 +1247,7 @@ fn update_minimap(
     mut cache: ResMut<HudCache>,
     ga: Res<GameAssets>,
     run: Option<Res<crate::dungeon::Run>>,
+    rifts: Res<crate::events::Rifts>,
 ) {
     let Ok((ptf, mv)) = player.single() else { return };
     let p = ptf.translation;
@@ -1364,6 +1365,13 @@ fn update_minimap(
                     ));
                 }
             }
+        }
+        // (Emberdawn 2.0: an open ember rift, at the map's edge when it is farther off)
+        if let Some(rp) = crate::events::open_rift(&rifts) {
+            let d = Vec2::new(rp.x - p.x, rp.z - p.z) / span_m * size;
+            let edge = size * 0.46;
+            let d = if d.x.abs() > edge || d.y.abs() > edge { d * (edge / d.x.abs().max(d.y.abs())) } else { d };
+            dot(r, Vec2::splat(size * 0.5) + d, 11.0, Color::srgb(1.0, 0.55, 0.1));
         }
         for (t, u) in &enemies {
             if u.dead {
@@ -1658,7 +1666,29 @@ fn show_toasts(
     log: Query<Entity, With<LogArea>>,
     mut cache: ResMut<HudCache>,
     mut sfx: MessageWriter<crate::audio::Sfx>,
+    kids: Query<&Children>,
 ) {
+    // (Emberdawn 2.0: each column keeps only so many lines; the oldest goes first, so a burst of news never runs over
+    // the bars and the map)
+    let mut added: Vec<(Entity, usize)> = Vec::new();
+    let mut make_room = |commands: &mut Commands, area: Entity, keep: usize| {
+        let new = match added.iter_mut().find(|(e, _)| *e == area) {
+            Some((_, n)) => {
+                *n += 1;
+                *n
+            }
+            None => {
+                added.push((area, 1));
+                1
+            }
+        };
+        if let Ok(ch) = kids.get(area) {
+            let over = (ch.len() + new).saturating_sub(keep);
+            for c in ch.iter().take(over) {
+                commands.entity(c).try_despawn();
+            }
+        }
+    };
     for t in toasts.read() {
         match &t.kind {
             ToastKind::Banner { subtitle } => cache.banners.push((t.text.clone(), subtitle.clone(), GOLD_HI, 4.0)),
@@ -1691,6 +1721,7 @@ fn show_toasts(
                         }
                         _ => (t.text.clone(), PARCH, 17.0),
                     };
+                    make_room(&mut commands, e, 3);
                     commands.entity(e).with_children(|p| {
                         p.spawn((text(&ga, msg, FontKind::Bold, size, col), Fading { life: 0.0, max: 3.5, rise: 0.0 }));
                     });
@@ -1698,6 +1729,7 @@ fn show_toasts(
             }
             ToastKind::LootGold(_) | ToastKind::LootItem { .. } => {
                 if let Ok(e) = loot.single() {
+                    make_room(&mut commands, e, 4);
                     commands.entity(e).with_children(|p| {
                         p.spawn((
                             Node { flex_direction: FlexDirection::Row, column_gap: px(8), align_items: AlignItems::Center, padding: UiRect::axes(px(10), px(4)), border_radius: BorderRadius::all(px(14)), ..default() },
@@ -1719,6 +1751,7 @@ fn show_toasts(
             }
             ToastKind::Yell { speaker } => {
                 if let Ok(e) = log.single() {
+                    make_room(&mut commands, e, 4);
                     commands.entity(e).with_children(|p| {
                         p.spawn((text(&ga, format!("{speaker} schreit: {}", t.text), FontKind::Bold, 16.0, Color::srgb(1.0, 0.4, 0.3)), Fading { life: 0.0, max: 9.0, rise: 0.0 }));
                     });
@@ -1728,6 +1761,7 @@ fn show_toasts(
             ToastKind::Emote | ToastKind::Info => {
                 if let Ok(e) = log.single() {
                     let col = if matches!(t.kind, ToastKind::Emote) { Color::srgb(1.0, 0.7, 0.42) } else { PARCH };
+                    make_room(&mut commands, e, 4);
                     commands.entity(e).with_children(|p| {
                         p.spawn((text(&ga, t.text.clone(), FontKind::Body, 16.0, col), over_world(), Fading { life: 0.0, max: 8.0, rise: 0.0 }));
                     });

@@ -97,6 +97,10 @@ pub struct Character {
     pub dungeons: Vec<crate::dungeon::DungeonRecord>,
     /// the chest at the inns (Emberdawn): gear laid by, the same at every inn
     pub stash: Vec<Item>,
+    /// the runes laid on skills (Emberdawn 2.0): one per skill
+    pub runes: Vec<(crate::data::abilities::Ab, crate::data::runes::Rune)>,
+    /// the day's bounties and how far they have come (Emberdawn 2.0)
+    pub bounties: crate::data::bounties::BountyLog,
     /// marks of ember, from the dungeons
     pub marks: u32,
     /// the dungeons cleared on a day (for the first clear's double marks): (day, which)
@@ -194,6 +198,8 @@ impl Character {
             party_set: false,
             dungeons: Vec::new(),
             stash: Vec::new(),
+            runes: Vec::new(),
+            bounties: Default::default(),
             marks: 0,
             daily: Vec::new(),
             mats: Vec::new(),
@@ -321,6 +327,18 @@ impl Character {
     pub fn next_bar(&mut self) {
         let next = (self.bar_set + 1) % BAR_SETS;
         self.switch_bar(next);
+    }
+
+    /// The rune laid on a skill, if any.
+    pub fn rune(&self, ab: crate::data::abilities::Ab) -> Option<crate::data::runes::Rune> {
+        self.runes.iter().find(|(a, _)| *a == ab).map(|(_, r)| *r)
+    }
+    /// Lay a rune on a skill (or take it off with None).
+    pub fn set_rune(&mut self, ab: crate::data::abilities::Ab, r: Option<crate::data::runes::Rune>) {
+        self.runes.retain(|(a, _)| *a != ab);
+        if let Some(r) = r {
+            self.runes.push((ab, r));
+        }
     }
 
     pub fn talent_rank(&self, id: &str) -> u32 {
@@ -626,6 +644,10 @@ pub fn load_character(slot: usize) -> Option<Character> {
     let way = c.spec;
     let ascent = c.ascent;
     c.talents.retain(|id, _| crate::data::talents::talent(id).is_some_and(|t| t.spec.is_none() || t.spec == way || (ascent.is_some() && t.spec == ascent)));
+    // (Emberdawn 2.0: legendary pieces from before the Glutkräfte are given one, the same each time it loads)
+    give_powers(&mut c);
+    // (runes only on skills of the hero's own)
+    c.runes.retain(|(ab, _)| crate::data::abilities::def(*ab).cooldown > 0.0);
     // (quests given more to do since they were taken up: their progress as long as their tasks)
     for a in &mut c.quests {
         a.progress.resize(crate::data::quests::def(a.id).objs.len(), 0);
@@ -731,6 +753,20 @@ pub fn list_slots() -> Vec<Option<SlotSummary>> {
 }
 
 /// Both heroes of a game for two (the first player's, the second's); none unless both are there.
+/// A power for each legendary piece without one, drawn from its name and level (so it is the same every time).
+pub fn give_powers(c: &mut Character) {
+    use crate::data::powers::Power;
+    let mut fix = |it: &mut crate::data::items::Item| {
+        if it.rarity == crate::data::Rarity::Legendary && it.glut.is_none() && matches!(it.kind, crate::data::items::ItemKind::Equip(_)) {
+            let h = it.name.bytes().fold(it.ilvl as u64 ^ 0x9E37, |h, b| h.wrapping_mul(31).wrapping_add(b as u64));
+            it.glut = Some(Power::ALL[(h % Power::ALL.len() as u64) as usize]);
+        }
+    };
+    c.equipment.iter_mut().flatten().for_each(&mut fix);
+    c.bag.iter_mut().flatten().for_each(&mut fix);
+    c.stash.iter_mut().for_each(&mut fix);
+}
+
 pub fn load_coop(i: usize) -> Option<(Character, Character)> {
     Some((load_character(COOP_A + i)?, load_character(COOP_B + i)?))
 }
@@ -756,6 +792,27 @@ pub fn now_secs() -> u64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Legendary pieces from before the Glutkräfte get one on loading, always the same; a save of 1.5 without runes or
+    /// bounties still reads.
+    #[test]
+    fn old_legendaries_are_given_a_power_and_old_saves_read() {
+        let mut rng = crate::util::Rng::new(7);
+        let mut it = crate::data::items::generate_equipment(30, crate::data::Rarity::Legendary, crate::data::items::Slot::Chest, crate::data::Class::Warrior, &mut rng);
+        it.glut = None;
+        let mut c = Character::default();
+        c.bag[0] = Some(it.clone());
+        c.stash.push(it);
+        give_powers(&mut c);
+        let a = c.bag[0].as_ref().and_then(|i| i.glut);
+        assert!(a.is_some());
+        assert_eq!(a, c.stash[0].glut);
+        let mut json: serde_json::Value = serde_json::to_value(&c).unwrap();
+        json.as_object_mut().unwrap().remove("runes");
+        json.as_object_mut().unwrap().remove("bounties");
+        let back: Character = serde_json::from_value(json).unwrap();
+        assert!(back.runes.is_empty() && back.bounties.day == 0);
+    }
 
     /// The heroes of a game for two have their own files, apart from the single slots and from each other.
     #[test]

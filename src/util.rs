@@ -140,6 +140,11 @@ pub fn lin_hex(hex: u32) -> LinearRgba {
 }
 
 /// Copper → "2 Gold 3 Silber 5 Kupfer" style string (omits zero leading units).
+/// A number with one place after the comma, the German way ("5,8").
+pub fn dec1(x: f32) -> String {
+    format!("{:.1}", x).replace('.', ",")
+}
+
 pub fn money_str(copper: u64) -> String {
     let g = copper / 10_000;
     let s = (copper / 100) % 100;

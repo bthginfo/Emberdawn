@@ -1016,6 +1016,93 @@ fn party_frames(
 
 pub struct PartyPlugin;
 
+// ---------------------------------------------------------------- what the companions say (Emberdawn 3.0)
+
+/// When a companion speaks up: going down, the hero in need, the hall won.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Moment {
+    Down,
+    Hurt,
+    Won,
+}
+
+/// A companion's words for a moment (two to choose from, so that it is not always the same).
+pub fn words(id: Comp, m: Moment) -> [&'static str; 2] {
+    use Moment::*;
+    match (id, m) {
+        (Comp::Hagen, Down) => ["Hinter mich. Was hier unten wartet, trifft zuerst meinen Schild.", "Tiefer also. Haltet die Augen offen, die Gänge lügen."],
+        (Comp::Hagen, Hurt) => ["Zurück zu mir, ich halte sie auf!", "Trinkt etwas, ich nehme ihren Zorn!"],
+        (Comp::Hagen, Won) => ["Der Schild hält. Weiter.", "Gut gekämpft. Das hätte schlimmer ausgehen können."],
+        (Comp::Ilvy, Down) => ["Die Glut ist hier dünn. Bleibt in meiner Nähe, dann reicht mein Licht.", "Ich spüre Asche in der Luft. Tiefer als zuvor."],
+        (Comp::Ilvy, Hurt) => ["Bleibt stehen, ich heile Euch!", "Nicht so weit vor, ich erreiche Euch kaum!"],
+        (Comp::Ilvy, Won) => ["Möge die Glut über ihnen ruhen.", "Niemand verloren. Die Glut ist mit uns."],
+        (Comp::Fenn, Down) => ["Spuren, frisch. Es sind viele, und sie warten.", "Ich zähle mindestens drei Rudel. Leise jetzt."],
+        (Comp::Fenn, Hurt) => ["Ich decke Euch, zieht Euch zurück!", "Weg da, ich hab sie im Visier!"],
+        (Comp::Fenn, Won) => ["Sauberer Schuss, sauberer Sieg.", "Das war das letzte. Ich höre nichts mehr."],
+        (Comp::Liora, Down) => ["Hier unten brennt die Luft fast von selbst. Herrlich.", "Mehr Dunkel. Gebt mir einen Grund, es anzuzünden."],
+        (Comp::Liora, Hurt) => ["Weg von ihnen, ich brenne sie nieder!", "Ihr blutet! Lasst mich das regeln!"],
+        (Comp::Liora, Won) => ["Asche zu Asche. Ich liebe diesen Teil.", "Nichts mehr da, was brennen könnte. Schade."],
+        (Comp::Garrek, Down) => ["Endlich. Ich dachte schon, wir gehen nur spazieren.", "Tiefer, stärker, besser. Los!"],
+        (Comp::Garrek, Hurt) => ["Steht auf, das ist doch nur ein Kratzer!", "Ich hol sie von Euch runter!"],
+        (Comp::Garrek, Won) => ["Ha! Wer ist der Nächste?", "Zu schnell vorbei. Gehen wir tiefer?"],
+    }
+}
+
+/// The first companion speaks at the moments that matter, now and then, as a line in the log.
+fn chatter(
+    run: Option<Res<crate::dungeon::Run>>,
+    comps: Query<&Companion>,
+    hero: Query<&Unit, With<Player>>,
+    time: Res<Time>,
+    mut seen: Local<Option<(crate::data::dungeons::DungeonId, u32, bool)>>,
+    mut quiet: Local<f32>,
+    mut rng: Local<Option<Rng>>,
+    mut toasts: MessageWriter<crate::ui::Toast>,
+) {
+    *quiet -= time.delta_secs();
+    let Some(run) = run else {
+        *seen = None;
+        *quiet = 0.0;
+        return;
+    };
+    let Some(c) = comps.iter().min_by_key(|c| c.slot) else { return };
+    let rng = rng.get_or_insert_with(|| Rng::new(0xC0_4A_77));
+    let mut say = |m: Moment, rng: &mut Rng| {
+        let w = words(c.id, m);
+        let line = w[(rng.next_u32() % 2) as usize];
+        toasts.write(crate::ui::Toast::emote(&format!("{}: „{line}“", def(c.id).name)));
+    };
+    let now = (run.id, run.depth, run.done);
+    match *seen {
+        None => {
+            // (a moment after coming in, not on top of the hall's own banner)
+            if *quiet < -2.5 {
+                *seen = Some(now);
+                *quiet = 25.0;
+                say(Moment::Down, rng);
+            }
+            return;
+        }
+        Some((id, depth, done)) => {
+            if (id, depth) != (now.0, now.1) {
+                *seen = None;
+                *quiet = 0.0;
+                return;
+            }
+            if run.done && !done {
+                *seen = Some(now);
+                *quiet = 25.0;
+                say(Moment::Won, rng);
+                return;
+            }
+        }
+    }
+    if *quiet <= 0.0 && hero.single().is_ok_and(|u| !u.dead && u.hp_frac() < 0.3) {
+        *quiet = 45.0;
+        say(Moment::Hurt, rng);
+    }
+}
+
 impl Plugin for PartyPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<Trail>().add_systems(
@@ -1025,13 +1112,24 @@ impl Plugin for PartyPlugin {
                 .in_set(crate::combat::CombatSet::Act)
                 .run_if(in_state(AppState::Playing).and_then(sim_running)),
         )
-        .add_systems(Update, party_frames.run_if(in_state(AppState::Playing)));
+        .add_systems(Update, party_frames.run_if(in_state(AppState::Playing)))
+        .add_systems(Update, chatter.run_if(in_state(AppState::Playing).and_then(sim_running)));
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_companion_has_two_lines_for_every_moment() {
+        for id in [Comp::Hagen, Comp::Ilvy, Comp::Fenn, Comp::Liora, Comp::Garrek] {
+            for m in [Moment::Down, Moment::Hurt, Moment::Won] {
+                let w = words(id, m);
+                assert!(!w[0].is_empty() && w[0] != w[1], "{id:?} {m:?}");
+            }
+        }
+    }
 
     #[test]
     fn bonds_grow() {

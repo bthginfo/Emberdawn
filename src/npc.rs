@@ -76,7 +76,7 @@ pub struct DialogueState {
     pub cursor: usize,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum DView {
     Root,
     Offer(Q),
@@ -100,6 +100,10 @@ pub enum DView {
     Salvage(usize),
     Gamble,
     Reforge,
+    /// an epic or legendary piece to be salvaged: asked once more
+    SalvageSure(usize),
+    /// the guild's board of the day's bounties (Emberdawn 2.0)
+    Bounties,
 }
 
 pub fn spawn_npcs(

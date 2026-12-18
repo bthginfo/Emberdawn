@@ -21,6 +21,8 @@ pub struct AutoTest {
     pub verdict: (u32, u32, u32, u32),
     /// the lowest share of life the hero fell to in a crawl (how much pressure the halls put on)
     pub min_hp: f32,
+    /// the rift scenario (Emberdawn 2.0): a rift seen open, gold and marks before it, the highest wave seen
+    pub rift: Option<(u64, u32, u32)>,
     pub scenario: String,
     pub class: Class,
     pub t: f32,
@@ -70,7 +72,7 @@ fn setup(mut commands: Commands, mut settings: ResMut<crate::settings::Settings>
     info!("AUTOTEST scenario={s} class={class:?} shots={shots}");
     // (the blows and bolts between spells would be taken for what a tested spell did, and cloud its pictures)
     settings.auto_attack = !matches!(s.as_str(), "selfcheck" | "forms" | "fxsheet" | "specs" | "spells");
-    commands.insert_resource(AutoTest { stuck_at: Vec2::ZERO, stuck_t: 0.0, unstick: 0.0, left_seen: 0, stall: 0.0, verdict: (0, 0, 0, 0), min_hp: 1.0, scenario: s, class, t: 0.0, step: 0, shots, hold: vec![], move_axis: Vec2::ZERO, run_dir: None, look_axis: Vec2::ZERO, log: vec![], step_t: 0.0, fight_t: 0.0, fight_i: 0, touch_up: vec![], drag: None, drag_step: None, slot: None, lineup: None, dummy: None, aerial: None });
+    commands.insert_resource(AutoTest { stuck_at: Vec2::ZERO, stuck_t: 0.0, unstick: 0.0, left_seen: 0, stall: 0.0, verdict: (0, 0, 0, 0), min_hp: 1.0, rift: None, scenario: s, class, t: 0.0, step: 0, shots, hold: vec![], move_axis: Vec2::ZERO, run_dir: None, look_axis: Vec2::ZERO, log: vec![], step_t: 0.0, fight_t: 0.0, fight_i: 0, touch_up: vec![], drag: None, drag_step: None, slot: None, lineup: None, dummy: None, aerial: None });
 }
 
 /// Inject virtual input after real input was gathered.
@@ -245,6 +247,7 @@ struct DevExtra<'w, 's> {
     foe_auras: Query<'w, 's, &'static crate::combat::Auras, (With<crate::combat::ai::Enemy>, Without<Player>)>,
     helpers: Query<'w, 's, (Option<&'static crate::combat::Pet>, Option<&'static crate::combat::classes::Totem>)>,
     threats: Query<'w, 's, &'static crate::combat::Threat>,
+    ember_rifts: Option<ResMut<'w, crate::events::Rifts>>,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -549,6 +552,81 @@ fn drive(
                             at.verdict.1 = at.verdict.1.max(r.depth);
                             at.verdict.2 = at.verdict.2.max(r.deaths);
                         }
+                        done = true;
+                    }
+                }
+                Step::Rift(secs) => {
+                    let (ppos, dead, hp) = player.single().map(|(t, u)| (t.translation, u.dead, u.hp_frac())).unwrap_or((Vec3::ZERO, false, 1.0));
+                    if !dead {
+                        at.min_hp = at.min_hp.min(hp);
+                    }
+                    let (gold, marks) = character.as_ref().map(|c| (c.gold, c.marks)).unwrap_or((0, 0));
+                    let open = extra.ember_rifts.as_ref().and_then(|r| r.open.as_ref().map(|o| (o.pos, o.wave)));
+                    if at.rift.is_none() {
+                        if let Some(r) = extra.ember_rifts.as_mut() {
+                            if open.is_none() && r.timer < crate::events::RIFT_EVERY - 1.0 {
+                                r.timer = crate::events::RIFT_EVERY;
+                            }
+                        }
+                        if open.is_some() {
+                            at.rift = Some((gold, marks, 0));
+                            info!("AUTOTEST rift opened at {:.0} m", open.map(|o| o.0.distance(ppos)).unwrap_or(0.0));
+                        }
+                    }
+                    if let (Some((pos, wave)), Some(r)) = (open, at.rift.as_mut()) {
+                        r.2 = r.2.max(wave);
+                        let near: Vec<Vec3> = extra.foes.iter().filter(|(_, t, u)| !u.dead && t.translation.distance(pos) < 30.0).map(|(_, t, _)| t.translation).collect();
+                        let foe = near.iter().min_by(|a, b| a.distance(ppos).total_cmp(&b.distance(ppos))).copied();
+                        if dead {
+                            at.move_axis = Vec2::ZERO;
+                            at.fight_t -= dt;
+                            if at.fight_t <= 0.0 && !at.hold.iter().any(|(b, _)| *b == Btn::A) {
+                                at.fight_t = 0.5;
+                                press(&mut at, Btn::A);
+                            }
+                        } else if let Some(e) = foe.filter(|_| wave > 0) {
+                            let reach = if matches!(at.class, Class::Warrior) { 2.6 } else { 14.0 };
+                            if e.distance(ppos) > reach {
+                                walk_to(&mut at, Vec2::new(e.x, e.z), 0.5);
+                            } else {
+                                at.move_axis = Vec2::ZERO;
+                            }
+                            if e.distance(ppos) < reach + 6.0 {
+                                at.fight_t -= dt;
+                                if at.fight_t <= 0.0 {
+                                    at.fight_t = 0.35;
+                                    let order = [Btn::RT, Btn::X, Btn::RT, Btn::Y, Btn::RT, Btn::B];
+                                    at.fight_i = (at.fight_i + 1) % order.len();
+                                    let b = order[at.fight_i];
+                                    press(&mut at, b);
+                                }
+                            }
+                            if hp < 0.4 {
+                                press(&mut at, Btn::Up);
+                            }
+                        } else {
+                            // (into the rift, or back to it between the waves)
+                            walk_to(&mut at, Vec2::new(pos.x, pos.z), 1.0);
+                        }
+                    }
+                    let closed = at.rift.is_some() && open.is_none();
+                    // (told once: a later step after the rift closed has nothing more to say)
+                    if closed && at.verdict.0 == 1 {
+                        done = true;
+                    } else if closed || (at.step_t > secs && secs >= 100.0) {
+                        at.verdict.0 = 1;
+                        at.move_axis = Vec2::ZERO;
+                        let (g0, m0, waves) = at.rift.unwrap_or((gold, marks, 0));
+                        let paid = closed && gold > g0 && marks > m0;
+                        let deaths = character.as_ref().map(|c| c.deaths).unwrap_or(0);
+                        info!("AUTOTEST rift: opened {} closed {} waves {} gold +{} marks +{} lowest life {:.0} %", at.rift.is_some(), paid, waves, gold.saturating_sub(g0), marks.saturating_sub(m0), at.min_hp * 100.0);
+                        let errors = crate::crashlog::LIVE.lock().map(|l| l.len()).unwrap_or(0);
+                        let pass = paid && waves > crate::events::WAVES && errors == 0;
+                        info!("AUTOTEST verdict: {} (rift closed {paid}, waves {waves}, errors {errors}, deaths {deaths})", if pass { "PASS" } else { "FAIL" });
+                        done = true;
+                    } else if at.step_t > secs {
+                        at.move_axis = Vec2::ZERO;
+                        info!("AUTOTEST rift: still open, wave {}", open.map(|o| o.1).unwrap_or(0));
                         done = true;
                     }
                 }
@@ -1174,6 +1252,24 @@ fn drive(
                     extra.next_play.set(crate::states::PlayState::Menu);
                     done = true;
                 }
+                Step::Spellbook => {
+                    commands.queue(|w: &mut World| {
+                        if let Some(mut ms) = w.get_resource_mut::<crate::ui::menu::MenuState>() {
+                            ms.open(crate::ui::menu::Tab::Spells);
+                        }
+                    });
+                    extra.next_play.set(crate::states::PlayState::Menu);
+                    done = true;
+                }
+                Step::DialogueView(v) => {
+                    commands.queue(move |w: &mut World| {
+                        if let Some(mut st) = w.get_resource_mut::<crate::npc::DialogueState>() {
+                            st.view = v;
+                            st.cursor = 0;
+                        }
+                    });
+                    done = true;
+                }
                 Step::TalentSpec => {
                     commands.queue(|w: &mut World| {
                         if let Some(mut ms) = w.get_resource_mut::<crate::ui::menu::MenuState>() {
@@ -1509,6 +1605,13 @@ pub enum Step {
     Crawl(f32),
     /// walk into the rift to the next depth (done when the visit below has begun, or after the seconds)
     Descend(f32),
+    /// out in the world (Emberdawn 2.0): an ember rift is called up near the hero, who walks into it and fights its
+    /// waves as a player would; logs whether it closed and what it paid (AUTOTEST rift, with a verdict)
+    Rift(f32),
+    /// open the spell book (Emberdawn 2.0: for its runes)
+    Spellbook,
+    /// with a dialogue open: show this view of it (Emberdawn 2.0: the guild's board of bounties)
+    DialogueView(crate::npc::DView),
     /// keep running this way (world x, z; the length is how hard the stick is pushed; 0, 0 stops)
     RunDir(f32, f32),
     /// equip generated gear of a rarity for the current level
@@ -1847,6 +1950,28 @@ fn scenario(name: &str) -> Vec<Step> {
                 Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("c5_second_visit"), Crawl(40.0), Shot("c6_second_fight"), Exit,
             ]
         }
+        // Emberdawn 2.0: an ember rift out on the meadows, called up and closed by the bot as a player would
+        "rift" => {
+            let lvl: u32 = std::env::var("EMBERDAWN_CRAWL_LEVEL").ok().and_then(|v| v.parse().ok()).unwrap_or(10);
+            vec![
+                Wait(2.0), Level(lvl), Gear(2), Wait(0.5), Tp(-200.0, 335.0), Wait(3.0), Shot("r0_meadow"), Rift(25.0), Shot("r1_open"), Rift(30.0), Shot("r2_wave"),
+                Rift(300.0), Shot("r3_closed"), Wait(1.0), Exit,
+            ]
+        }
+        // in and straight out again (Emberdawn 2.0: the world waking up after a hall must not trip over anything)
+        "inout" => {
+            let id = crate::data::dungeons::DungeonId::WolfDen;
+            vec![
+                Wait(2.0), Level(6), Gear(1), Wait(0.5), Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("io1_in"), Crawl(20.0),
+                Gate(id), Wait(5.0), Shot("io2_out"), Gate(id), Wait(1.0), Press(Btn::A), Wait(6.0), Gate(id), Wait(5.0), Exit,
+            ]
+        }
+        // Emberdawn 2.0: runes turned in the spell book, the day's bounties at the guild
+        "runes" => vec![
+            Wait(2.0), Level(22), Gear(3), Wait(0.5), Spellbook, Wait(1.2), Press(Btn::Down), Wait(0.6), Shot("ru0_book"),
+            Press(Btn::X), Wait(0.6), Shot("ru1_ember"), Press(Btn::X), Wait(0.6), Shot("ru2_storm"), Press(Btn::X), Wait(0.6), Shot("ru3_echo"), Press(Btn::B), Wait(1.0),
+            GotoNpc(Npc::Odila), Press(Btn::A), Wait(1.0), Shot("ru4_guild"), DialogueView(crate::npc::DView::Bounties), Wait(1.0), Shot("ru5_bounties"), Wait(0.5), Exit,
+        ],
         "dungeonmap" => vec![
             Wait(2.0), Level(16), Gear(3), Wait(0.5), Gate(crate::data::dungeons::DungeonId::Veil), Wait(1.0), Press(Btn::A), Wait(6.0), Shot("dm1"),
             Tp(3600.0, 44.0), Wait(3.0), Shot("dm2"), Wait(1.0), Exit,

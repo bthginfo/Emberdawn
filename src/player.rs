@@ -153,6 +153,10 @@ pub fn compute_stats(c: &Character, auras: &Auras) -> (Stats, f32, f32) {
             _ => {}
         }
     }
+    // (Emberdawn 2.0: the runes laid on skills)
+    for (ab, r) in &c.runes {
+        s.ab_bonus.push((*ab, r.dmg_bonus()));
+    }
     // (the Glutstufen beyond the highest level)
     let pg = crate::progression::paragon_bonus(c.paragon);
     s.dmg_mult += pg;

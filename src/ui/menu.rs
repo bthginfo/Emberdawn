@@ -509,6 +509,22 @@ fn menu_input(
                     sfx.write(Sfx::ui("ui_move"));
                 }
             }
+            // (Emberdawn 2.0: X turns the rune on a skill with a cooldown: none, then each one open, then none)
+            if x {
+                let ab = list[cur];
+                if !c.knows(ab) || def(ab).cooldown <= 0.0 {
+                    ms.message = Some(("Runen lassen sich nur auf erlernte Fertigkeiten mit Abklingzeit legen.".into(), 2.0));
+                    sfx.write(Sfx::ui("ui_error"));
+                } else if c.level < crate::data::runes::Rune::Ember.level() {
+                    ms.message = Some((format!("Runen öffnen sich ab Stufe {}.", crate::data::runes::Rune::Ember.level()), 2.0));
+                    sfx.write(Sfx::ui("ui_error"));
+                } else {
+                    let next = crate::data::runes::Rune::next(c.rune(ab), c.level);
+                    c.set_rune(ab, next);
+                    sfx.write(Sfx::ui(if next.is_some() { "equip" } else { "ui_tab" }));
+                }
+                ms.dirty = true;
+            }
             if a {
                 let ab = list[cur];
                 if c.knows(ab) {
@@ -1158,7 +1174,7 @@ fn draw_menu(
                             Tab::Character if second => vec![(Btn::X, "Ablegen")],
                             Tab::Character => vec![(Btn::X, "Ablegen"), (Btn::Y, "Heimstein")],
                             Tab::Bags => vec![(Btn::A, "Benutzen/Anlegen"), (Btn::X, if ms.confirm.is_some() { "Wirklich zerstören?" } else { "Zerstören" }), (Btn::Y, "Sortieren")],
-                            Tab::Spells => if ms.assign.is_some() { vec![(Btn::A, "Auf Platz legen"), (Btn::B, "Abbrechen")] } else { vec![(Btn::A, "Auf Leiste legen")] },
+                            Tab::Spells => if ms.assign.is_some() { vec![(Btn::A, "Auf Platz legen"), (Btn::B, "Abbrechen")] } else { vec![(Btn::A, "Auf Leiste legen"), (Btn::X, "Rune")] },
                             // (no "learn" where nothing can be learned: no way taken, or no points left)
                             Tab::Talents if ms.spec_view && ms.asc_view && (c.ascent.is_none() || c.ascent_points_left() == 0) => vec![(Btn::X, "Grundtalente")],
                             Tab::Talents if ms.spec_view && ms.asc_view => vec![(Btn::A, "Rang lernen"), (Btn::X, "Grundtalente")],
@@ -1345,7 +1361,7 @@ fn draw_character(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut 
                 let need = crate::progression::paragon_need(c.paragon);
                 k.spawn(Node { flex_direction: FlexDirection::Row, justify_content: JustifyContent::SpaceBetween, column_gap: px(12), ..default() }).with_children(|r| {
                     r.spawn(text(ga, "Glutstufe", FontKind::Ui, 15.0, PARCH_DIM));
-                    r.spawn(text(ga, format!("{}  ({} / {need} EP)  +{:.1} %", c.paragon, c.xp, crate::progression::paragon_bonus(c.paragon) * 100.0), FontKind::Bold, 15.0, GOLD_HI));
+                    r.spawn(text(ga, format!("{}  ({} / {need} EP)  +{} %", c.paragon, c.xp, crate::util::dec1(crate::progression::paragon_bonus(c.paragon) * 100.0)), FontKind::Bold, 15.0, GOLD_HI));
                 });
             }
             // (standing with the Splitterwacht and the Dämmerwacht, once the hero has any)
@@ -1378,8 +1394,8 @@ fn draw_character(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut 
                 ("Gesundheit", format!("{:.0}", u.max_hp)),
                 (u.res_kind.name(), format!("{:.0}", u.max_res)),
                 (if matches!(c.class, crate::data::Class::Warrior | crate::data::Class::Ranger) { "Angriffskraft" } else { "Zaubermacht" }, format!("{:.0}", s.power)),
-                ("Kritische Treffer", format!("{:.1} %", s.crit)),
-                ("Tempo", format!("{:.1} %", s.haste)),
+                ("Kritische Treffer", format!("{} %", crate::util::dec1(s.crit))),
+                ("Tempo", format!("{} %", crate::util::dec1(s.haste))),
                 ("Rüstung", format!("{:.0}  (−{:.0} %)", s.armor, crate::combat::armor_reduction(s.armor, c.level) * 100.0)),
                 ("Waffenschaden", format!("{:.0}–{:.0}", s.weapon_min, s.weapon_max)),
                 // (the blows, shots or staff's bolts between spells, a second)
@@ -1519,16 +1535,19 @@ fn draw_spells(
                     t.spawn(text(ga, d.name, FontKind::Bold, 17.0, if locked { MUTED } else { PARCH }));
                     let mut info = vec![d.school.name().to_string()];
                     if d.cast > 0.0 {
-                        info.push(format!("{:.1} Sek.", d.cast));
+                        info.push(format!("{} Sek.", crate::util::dec1(d.cast)));
                     } else if d.channel > 0.0 {
                         info.push("Kanalisiert".into());
                     } else {
                         info.push("Sofort".into());
                     }
                     if d.cooldown > 0.0 {
-                        info.push(format!("{:.0} Sek. Abklingzeit", d.cooldown));
+                        info.push(format!("{:.0} Sek. Abklingzeit", crate::combat::abilities::effective_cooldown(c, d.id)));
                     }
                     t.spawn(text(ga, info.join(" · "), FontKind::Ui, 13.5, PARCH_DIM));
+                    if let Some(r) = c.rune(d.id) {
+                        t.spawn(text(ga, r.name(), FontKind::Bold, 13.0, EMBER));
+                    }
                 });
                 if locked {
                     let why = match talents::granted_by(d.id) {
@@ -1551,6 +1570,21 @@ fn draw_spells(
         right.spawn(text(ga, d.name, FontKind::Title, 26.0, d.school.color()));
         if let Some(s) = stats {
             right.spawn(text(ga, tooltip(d.id, s, c.class), FontKind::Body, 18.0, PARCH));
+        }
+        // (Emberdawn 2.0: the rune on it, and what the next would do)
+        if d.cooldown > 0.0 && c.knows(d.id) && c.level >= crate::data::runes::Rune::Ember.level() {
+            let now = match c.rune(d.id) {
+                Some(r) => format!("{}: {}", r.name(), r.text()),
+                None => "Keine Rune gelegt.".into(),
+            };
+            right.spawn(text(ga, now, FontKind::Ui, 15.0, EMBER));
+            let open: Vec<&str> = crate::data::runes::Rune::ALL.iter().filter(|r| r.level() <= c.level).map(|r| r.name()).collect();
+            let shut: Vec<String> = crate::data::runes::Rune::ALL.iter().filter(|r| r.level() > c.level).map(|r| format!("{} ab Stufe {}", r.name(), r.level())).collect();
+            let mut line = format!("X wechselt die Rune ({})", open.join(", "));
+            if !shut.is_empty() {
+                line.push_str(&format!(" · {}", shut.join(", ")));
+            }
+            right.spawn(text(ga, line, FontKind::Ui, 13.5, PARCH_DIM));
         }
         let cost = match c.class.resource() {
             crate::data::ResourceKind::Mana if d.cost > 0.0 => format!("Kosten: {:.0} % Mana", d.cost),
@@ -2492,7 +2526,7 @@ fn draw_options(body: &mut ChildSpawnerCommands, ga: &GameAssets, s: &Settings, 
     let rows: Vec<(&str, String)> = vec![
         ("Musik", pct(s.music_volume)),
         ("Effekte & Umgebung", pct(s.sfx_volume)),
-        ("Kameraempfindlichkeit", format!("{:.1}", s.camera_sensitivity)),
+        ("Kameraempfindlichkeit", crate::util::dec1(s.camera_sensitivity)),
         ("Y-Achse invertieren", onoff(s.invert_y)),
         ("Kamera folgt automatisch", onoff(s.camera_auto_follow)),
         ("Schadenszahlen", onoff(s.damage_numbers)),

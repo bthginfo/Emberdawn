@@ -65,10 +65,22 @@ enum Opt {
     GambleBuy(usize),
     Reforge,
     ReforgeOne(usize),
+    /// salvaging an epic or legendary piece, once confirmed
+    SalvageSure(usize),
+    /// the day's bounties: the board, and one of them paid
+    Bounties,
+    BountyClaim(usize),
 }
 
 /// The ember forge's prices (Emberdawn): what a piece salvaged gives in marks, by its rarity; a veiled piece; forging
 /// a worn one anew.
+/// The day's bounties as the board shows them (drawn afresh for a new day, without touching the hero).
+fn bounty_board(c: &Character) -> crate::data::bounties::BountyLog {
+    let mut log = c.bounties.clone();
+    log.fresh(crate::dungeon::today(), c.level);
+    log
+}
+
 pub fn salvage_marks(r: crate::data::Rarity) -> u32 {
     use crate::data::Rarity::*;
     match r {
@@ -133,6 +145,9 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
                 v.push((Opt::Salvage(0), "Glutschmiede: Ausrüstung zerlegen".into()));
                 v.push((Opt::Gamble, format!("Glutschmiede: Verhülltes kaufen ({GAMBLE_COST} Glutmarken)")));
                 v.push((Opt::Reforge, "Glutschmiede: Teil neu schmieden".into()));
+                let log = bounty_board(c);
+                let ready = (0..3).filter(|i| log.done(*i) && !log.paid[*i]).count();
+                v.push((Opt::Bounties, if ready > 0 { format!("! Kopfgelder des Tages ({ready} einzulösen)") } else { format!("Kopfgelder des Tages ({}/3 erfüllt)", (0..3).filter(|i| log.done(*i)).count()) }));
             }
             // (the guild's master teaches the ways of mastery, from level 30)
             if st.npc == npcs::Npc::Odila && c.level >= crate::data::specs::UNLOCK_LEVEL {
@@ -215,6 +230,34 @@ fn options(c: &Character, st: &DialogueState) -> Vec<(Opt, String)> {
             if pages > 1 {
                 v.push((Opt::Salvage((page + 1) % pages), format!("Weiter (Seite {} von {pages})", page + 1)));
             }
+            v.push((Opt::Back, "Zurück".into()));
+            v
+        }
+        DView::SalvageSure(i) => {
+            let mut v = Vec::new();
+            if let Some(Some(it)) = c.bag.get(*i) {
+                v.push((Opt::SalvageSure(*i), format!("Ja, {} zerlegen (+{} Glutmarken)", it.name, salvage_marks(it.rarity))));
+            }
+            v.push((Opt::Salvage(0), "Nein, behalten".into()));
+            v
+        }
+        DView::Bounties => {
+            let log = bounty_board(c);
+            let mut v: Vec<(Opt, String)> = log
+                .list()
+                .iter()
+                .enumerate()
+                .map(|(i, b)| {
+                    let state = if log.paid[i] {
+                        "eingelöst".to_string()
+                    } else if log.done(i) {
+                        format!("einlösen: +{} Glutmarken und ein Fund", crate::data::bounties::BOUNTY_MARKS)
+                    } else {
+                        format!("{}/{}", log.progress[i], b.goal())
+                    };
+                    (Opt::BountyClaim(i), format!("{} – {state}", b.text()))
+                })
+                .collect();
             v.push((Opt::Back, "Zurück".into()));
             v
         }
@@ -554,7 +597,58 @@ fn dialogue_input(
             st.view = DView::Reforge;
             st.cursor = 0;
         }
-        Opt::SalvageOne(i) => {
+        Opt::SalvageOne(i) if character.bag.get(i).and_then(|s| s.as_ref()).is_some_and(|it| it.rarity >= crate::data::Rarity::Epic) => {
+            // (Emberdawn 2.0: an epic or legendary piece is asked about once more)
+            st.view = DView::SalvageSure(i);
+            st.cursor = 1;
+        }
+        Opt::Bounties => {
+            let (day, lvl) = (crate::dungeon::today(), character.level);
+            character.bounties.fresh(day, lvl);
+            st.view = DView::Bounties;
+            st.cursor = 0;
+        }
+        Opt::BountyClaim(i) => {
+            use crate::data::Rarity;
+            let (day, lvl) = (crate::dungeon::today(), character.level);
+            character.bounties.fresh(day, lvl);
+            let log = character.bounties.clone();
+            if log.paid[i] {
+                toasts.write(Toast::info("Dieses Kopfgeld ist schon eingelöst."));
+                return;
+            }
+            if !log.done(i) {
+                toasts.write(Toast::error(&format!("Noch nicht erfüllt: {}", log.list()[i].text())));
+                return;
+            }
+            if !character.bag.iter().any(|s| s.is_none()) {
+                toasts.write(Toast::error("Die Taschen sind voll."));
+                return;
+            }
+            let mut rng = crate::util::Rng::new(day.wrapping_mul(7919) ^ (i as u64 * 104_729) ^ character.kills as u64);
+            let slot = *rng.pick(GAMBLE_KINDS[3].1);
+            let it = crate::data::items::generate_equipment(character.level, Rarity::Rare, slot, character.class, &mut rng);
+            character.marks += crate::data::bounties::BOUNTY_MARKS;
+            character.bounties.paid[i] = true;
+            toasts.write(Toast::progress(&format!("Kopfgeld eingelöst · +{} Glutmarken · {}", crate::data::bounties::BOUNTY_MARKS, it.name)));
+            character.add_item(it);
+            // (all three of the day: a veiled piece besides, epic or legendary)
+            if character.bounties.paid.iter().all(|p| *p) && !character.bounties.crowned && character.bag.iter().any(|s| s.is_none()) {
+                character.bounties.crowned = true;
+                let slot = *rng.pick(GAMBLE_KINDS[3].1);
+                let rarity = if rng.chance(0.3) { Rarity::Legendary } else { Rarity::Epic };
+                let it = crate::data::items::generate_equipment(character.level, rarity, slot, character.class, &mut rng);
+                toasts.write(Toast::progress(&format!("Alle Kopfgelder des Tages! Dazu: {} ({})", it.name, rarity.name())));
+                character.add_item(it);
+            }
+            sfx.write(Sfx::ui("loot_rare"));
+            save.write(SaveNow);
+        }
+        Opt::SalvageOne(i) | Opt::SalvageSure(i) => {
+            if matches!(st.view, DView::SalvageSure(_)) {
+                st.view = DView::Salvage(0);
+                st.cursor = 0;
+            }
             if let Some(it) = character.bag.get_mut(i).and_then(|s| s.take()) {
                 let m = salvage_marks(it.rarity);
                 character.marks += m;
@@ -633,6 +727,10 @@ fn dialogue_input(
             if it.flavor.is_empty() {
                 it.flavor = old.flavor.clone();
             }
+            // (a named piece, a master's or a quest's, keeps its name: only its values are new)
+            if !old.flavor.is_empty() {
+                it.name = old.name.clone();
+            }
             character.marks -= cost;
             toasts.write(Toast::progress(&format!("Neu geschmiedet: {}", it.name)));
             character.equipment[i] = Some(it);
@@ -706,13 +804,14 @@ fn sign_of(opt: &Opt) -> Sign {
         Opt::Trade => Sign::Glyph(Glyph::Coin, GOLD_HI),
         Opt::Inn => Sign::Glyph(Glyph::Hearth, EMBER),
         Opt::Stash(_) | Opt::StashPut(_) | Opt::StashTake(_) | Opt::StashPage(_) => Sign::Glyph(Glyph::Gem, GOLD_HI),
-        Opt::Salvage(_) | Opt::SalvageOne(_) | Opt::SalvagePlain | Opt::Gamble | Opt::GambleBuy(_) | Opt::Reforge | Opt::ReforgeOne(_) => Sign::Glyph(Glyph::Gem, Color::srgb(1.0, 0.62, 0.22)),
+        Opt::Salvage(_) | Opt::SalvageOne(_) | Opt::SalvageSure(_) | Opt::SalvagePlain | Opt::Gamble | Opt::GambleBuy(_) | Opt::Reforge | Opt::ReforgeOne(_) => Sign::Glyph(Glyph::Gem, Color::srgb(1.0, 0.62, 0.22)),
         Opt::Coach | Opt::Travel(_) => Sign::Glyph(Glyph::Horse, GOLD_HI),
         Opt::Stable | Opt::Steed(_) => Sign::Glyph(Glyph::Paw, EMBER),
         Opt::Dungeon(_) | Opt::Enter => Sign::Glyph(Glyph::Swords, EMBER),
         Opt::Party | Opt::Toggle(_) => Sign::Glyph(Glyph::Shield, Color::srgb(0.55, 0.75, 1.0)),
         Opt::Upgrade | Opt::Raise(_) => Sign::Glyph(Glyph::Gem, Color::srgb(0.75, 0.55, 1.0)),
         Opt::Journal => Sign::Glyph(Glyph::Book, PARCH),
+        Opt::Bounties | Opt::BountyClaim(_) => Sign::Glyph(Glyph::Scroll, GOLD_HI),
         Opt::Specs => Sign::Glyph(Glyph::Crown, GOLD_HI),
         Opt::Ascents => Sign::Glyph(Glyph::Ascend, Color::srgb(1.0, 0.85, 0.5)),
         Opt::Difficulty => Sign::Glyph(Glyph::Skull, Color::srgb(1.0, 0.55, 0.45)),
@@ -1056,6 +1155,14 @@ fn draw_dialogue(
                                 p.spawn(text(&ga, format!("Truhe · {}/{STASH_MAX}", c.stash.len()), FontKind::Title, 20.0, EMBER));
                                 let line = if *put { "Was Ihr hier ablegt, wartet in jedem Gasthaus auf Euch." } else { "Wählt, was zurück in die Taschen soll." };
                                 p.spawn(text(&ga, line, FontKind::Body, body_size - 1.0, PARCH));
+                            }
+                            DView::Bounties => {
+                                p.spawn(text(&ga, "Kopfgelder des Tages", FontKind::Title, 20.0, EMBER));
+                                p.spawn(text(&ga, format!("Drei Aufträge, jeden Tag neue. Jeder erfüllte bringt {} Glutmarken und ein seltenes Teil, alle drei dazu ein verhülltes episches oder legendäres.", crate::data::bounties::BOUNTY_MARKS), FontKind::Body, body_size - 1.0, PARCH));
+                            }
+                            DView::SalvageSure(_) => {
+                                p.spawn(text(&ga, "Wirklich zerlegen?", FontKind::Title, 20.0, EMBER));
+                                p.spawn(text(&ga, "Ein episches oder legendäres Teil ist danach fort.", FontKind::Body, body_size - 1.0, PARCH));
                             }
                             DView::Salvage(_) | DView::Gamble | DView::Reforge => {
                                 p.spawn(text(&ga, format!("Glutschmiede · {} Glutmarken", c.marks), FontKind::Title, 20.0, EMBER));

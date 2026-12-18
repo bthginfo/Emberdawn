@@ -200,8 +200,8 @@ fn stat_lines(it: &Item) -> Vec<(String, Color)> {
     let mut v = Vec::new();
     let s = &it.stats;
     if let Some(w) = &it.weapon {
-        v.push((format!("{:.0} – {:.0} Schaden    Tempo {:.1}", w.min, w.max, w.speed), PARCH));
-        v.push((format!("({:.1} Schaden pro Sekunde)", w.dps()), PARCH_DIM));
+        v.push((format!("{:.0} – {:.0} Schaden    Tempo {}", w.min, w.max, crate::util::dec1(w.speed)), PARCH));
+        v.push((format!("({} Schaden pro Sekunde)", crate::util::dec1(w.dps())), PARCH_DIM));
     }
     if s.armor > 0 {
         v.push((format!("{} Rüstung", s.armor), PARCH));
@@ -212,10 +212,10 @@ fn stat_lines(it: &Item) -> Vec<(String, Color)> {
         }
     }
     if s.crit > 0.0 {
-        v.push((format!("Anlegen: +{:.1} % kritische Trefferchance", s.crit), GREEN));
+        v.push((format!("Anlegen: +{} % kritische Trefferchance", crate::util::dec1(s.crit)), GREEN));
     }
     if s.haste > 0.0 {
-        v.push((format!("Anlegen: +{:.1} % Tempo", s.haste), GREEN));
+        v.push((format!("Anlegen: +{} % Tempo", crate::util::dec1(s.haste)), GREEN));
     }
     // (Emberdawn: the rolled properties, in the blue of magic)
     let blue = Color::srgb(0.55, 0.72, 1.0);
@@ -225,9 +225,9 @@ fn stat_lines(it: &Item) -> Vec<(String, Color)> {
         (s.regen as f32, format!("+{} Leben pro Sekunde", s.regen)),
         (s.speed, format!("+{:.0} % Lauftempo", s.speed)),
         (s.elite_dmg, format!("+{:.0} % Schaden gegen Elite und Meister", s.elite_dmg)),
-        (s.cdr, format!("−{:.1} % Abklingzeiten", s.cdr)),
+        (s.cdr, format!("−{} % Abklingzeiten", crate::util::dec1(s.cdr))),
         (s.find, format!("+{:.0} % Chance auf magische Gegenstände", s.find)),
-        (s.all_dmg, format!("+{:.1} % Schaden", s.all_dmg)),
+        (s.all_dmg, format!("+{} % Schaden", crate::util::dec1(s.all_dmg))),
     ] {
         if val > 0.0 {
             v.push((text, blue));
@@ -344,7 +344,7 @@ fn diff_stats(a: &Item, b: &Item) -> String {
     if let (Some(wa), Some(wb)) = (&a.weapon, &b.weapon) {
         let d = wa.dps() - wb.dps();
         if d.abs() > 0.05 {
-            parts.push(format!("{}{:.1} DPS", if d > 0.0 { "+" } else { "" }, d));
+            parts.push(format!("{}{} DPS", if d > 0.0 { "+" } else { "" }, crate::util::dec1(d)));
         }
     }
     parts.join("  ")

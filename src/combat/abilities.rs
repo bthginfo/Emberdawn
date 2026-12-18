@@ -96,7 +96,21 @@ pub fn talent_cast_reduction(c: &Character, ab: Ab) -> f32 {
 pub fn effective_cooldown(c: &Character, ab: Ab) -> f32 {
     // (Emberdawn: shorter cooldowns from gear, at most a third off)
     let cdr: f32 = c.equipment.iter().flatten().map(|it| it.stats.cdr).sum::<f32>().min(33.0);
-    ((def(ab).cooldown - talent_cd_reduction(c, ab)) * (1.0 - cdr / 100.0)).max(0.0)
+    let rune = c.rune(ab).map(|r| r.cd_mult()).unwrap_or(1.0);
+    ((def(ab).cooldown - talent_cd_reduction(c, ab)) * (1.0 - cdr / 100.0) * rune).max(0.0)
+}
+
+/// Start a skill's cooldown after it was used, unless its Echorune brings it back at once (Emberdawn 2.0).
+pub fn start_cooldown(caster: &mut Caster, c: &Character, ab: Ab, rng: &mut Rng) -> bool {
+    let cd = effective_cooldown(c, ab);
+    if cd <= 0.0 {
+        return false;
+    }
+    if c.rune(ab) == Some(crate::data::runes::Rune::Echo) && rng.chance(crate::data::runes::ECHO_CHANCE) {
+        return true;
+    }
+    caster.cooldowns.insert(ab, cd);
+    false
 }
 
 pub fn effective_cast(c: &Character, ab: Ab, stats: &Stats) -> f32 {
@@ -487,10 +501,7 @@ fn cast_for<F: QueryFilter>(
             if ok {
                 unit.res -= cost_of(cast.ab, &unit);
                 unit.res = unit.res.max(0.0);
-                let cd = effective_cooldown(&character, cast.ab);
-                if cd > 0.0 {
-                    caster.cooldowns.insert(cast.ab, cd);
-                }
+                start_cooldown(&mut caster, &character, cast.ab, &mut fx.rng);
                 gain_resource(&mut unit, def(cast.ab).gain, stats);
             }
             caster.face = None;
@@ -859,7 +870,7 @@ fn cast_for<F: QueryFilter>(
         if d.channel > 0.0 {
             unit.res -= cost;
             if d.cooldown > 0.0 {
-                caster.cooldowns.insert(ab, effective_cooldown(&character, ab));
+                start_cooldown(&mut caster, &character, ab, &mut fx.rng);
             }
         }
     } else {
@@ -868,10 +879,7 @@ fn cast_for<F: QueryFilter>(
             unit.res -= cost;
             unit.res = unit.res.max(0.0);
             gain_resource(&mut unit, d.gain, stats);
-            let cd = effective_cooldown(&character, ab);
-            if cd > 0.0 {
-                caster.cooldowns.insert(ab, cd);
-            }
+            start_cooldown(&mut caster, &character, ab, &mut fx.rng);
             unit.combat_timer = unit.combat_timer.min(4.0);
         }
     }

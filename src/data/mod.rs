@@ -7,6 +7,8 @@ pub mod abilities;
 pub mod enemies;
 pub mod items;
 pub mod powers;
+pub mod runes;
+pub mod bounties;
 pub mod mounts;
 pub mod npcs;
 pub mod quests;

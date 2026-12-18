@@ -493,7 +493,7 @@ fn update_partner_bar(
         let s = match bar[i] {
             Some(a) if caster.cd(a) > 0.0 => {
                 let cd = caster.cd(a);
-                if cd > 10.0 { format!("{:.0}", cd) } else { format!("{:.1}", cd) }
+                if cd > 10.0 { format!("{:.0}", cd) } else { crate::util::dec1(cd) }
             }
             Some(a) if def(a).level > c.level => format!("{}", def(a).level),
             _ => String::new(),

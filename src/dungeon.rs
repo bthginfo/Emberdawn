@@ -72,8 +72,9 @@ impl Difficulty {
             Difficulty::Normal => (1.0, 1.0),
             Difficulty::Heroic => (1.3, 1.1),
             Difficulty::Path(n) => (1.3 * 1.09f32.powi(n as i32), 1.1 * 1.07f32.powi(n as i32)),
-            // (Emberdawn 1.5: harder means more dangerous rather than only longer: less life, harder blows)
-            Difficulty::Hard => (1.35, 1.6),
+            // (Emberdawn 1.5: harder means more dangerous rather than only longer: less life, harder blows; 2.0: a little
+            // less hard, the second depth was a wall)
+            Difficulty::Hard => (1.35, 1.5),
             Difficulty::Torment(n) => (2.0 * 1.4f32.powi(n as i32 - 1), 2.0 * 1.25f32.powi(n as i32 - 1)),
         }
     }
@@ -427,7 +428,8 @@ fn elite_ai(
                 g.interval = 0.6;
                 g.telegraph = Some(vfx::telegraph(&mut commands, &vfxa, &mut meshes, pos, Shape::Circle, 2.1, 0.7));
                 commands.spawn((g, DespawnOnExit(AppState::Playing)));
-                vfx::ground_sigil(&mut commands, &vfxa, pos, 2.1, School::Fire, 4.1);
+                let sign = vfx::ground_sigil(&mut commands, &vfxa, pos, 2.1, School::Fire, 4.1);
+                commands.entity(sign).try_insert(FoeSign);
             }
             EliteKind::Frozen if el.cd <= 0.0 && tp.distance(pos) < 22.0 => {
                 el.cd = 7.0;
@@ -439,7 +441,8 @@ fn elite_ai(
                     g.telegraph = Some(vfx::telegraph(&mut commands, &vfxa, &mut meshes, at, Shape::Circle, 2.6, 1.7));
                     commands.spawn((g, DespawnOnExit(AppState::Playing)));
                     // (blue frost writing over the warning: one sees at once which champion it is)
-                    vfx::ground_sigil(&mut commands, &vfxa, at, 2.6, School::Frost, 2.0);
+                    let sign = vfx::ground_sigil(&mut commands, &vfxa, at, 2.6, School::Frost, 2.0);
+                commands.entity(sign).try_insert(FoeSign);
                 }
                 sfx.write(Sfx::at("telegraph", tp));
             }
@@ -451,7 +454,8 @@ fn elite_ai(
                 g.interval = 0.5;
                 g.telegraph = Some(vfx::telegraph(&mut commands, &vfxa, &mut meshes, tp, Shape::Circle, 2.6, 0.9));
                 commands.spawn((g, DespawnOnExit(AppState::Playing)));
-                vfx::ground_sigil(&mut commands, &vfxa, tp, 2.6, School::Shadow, 4.4);
+                let sign = vfx::ground_sigil(&mut commands, &vfxa, tp, 2.6, School::Shadow, 4.4);
+                commands.entity(sign).try_insert(FoeSign);
             }
             EliteKind::Swift => {
                 en.enraged = true;
@@ -460,7 +464,8 @@ fn elite_ai(
                 el.cd = 13.0;
                 shields.push((pos, e));
                 // (Emberdawn: a small sign under the shielder, not a circle over half the screen)
-                vfx::ground_sigil(&mut commands, &vfxa, pos, 2.4, School::Arcane, 1.2);
+                let sign = vfx::ground_sigil(&mut commands, &vfxa, pos, 2.4, School::Arcane, 1.2);
+                commands.entity(sign).try_insert(FoeSign);
             }
             _ => {}
         }
@@ -1477,6 +1482,7 @@ fn on_deaths(
     mut rng: ResMut<Rng>,
     mut quest_ev: MessageWriter<crate::quests::QuestEvent>,
     grounds: Query<(Entity, &GroundEffect)>,
+    fading: Query<(Entity, &Transform, Has<FoeSign>), Or<(With<crate::combat::ai::BossAdd>, With<FoeSign>)>>,
 ) {
     let Some(mut run) = run else {
         died.clear();
@@ -1494,6 +1500,13 @@ fn on_deaths(
         }
         let Ok((_, m, u, tf)) = mobs.get(d.entity) else { continue };
         run.slain += 1;
+        // (Emberdawn 2.0: the day's bounty for elites, champions and masters)
+        if u.rank > Rank::Normal {
+            let lvl = character.level;
+            for b in character.bounties.note(today(), lvl, |b| matches!(b, crate::data::bounties::Bounty::Elites(_)) as u32) {
+                toasts.write(Toast::progress(&format!("Kopfgeld erfüllt: {} – in der Gilde einlösen", b.text())));
+            }
+        }
         // bursting: whoever falls of the others bursts (the blast is one of the living's: the dead strike no one)
         let living = mobs.iter().find(|x| !x.2.dead && x.0 != d.entity).map(|x| x.0);
         if let (None, true, Some(src)) = (m.boss, run.affixes.contains(&Affix::Bursting), living) {
@@ -1516,6 +1529,27 @@ fn on_deaths(
             run.done = true;
             let dd = dungeons::def(run.id);
             cleared(&mut commands, &server, &mut character, &mut run, dd, tf.translation, &mut toasts, &mut rng);
+            // (Emberdawn 2.0: the day's bounties for this hall and for this depth)
+            let (lvl, id, depth) = (character.level, run.id, run.depth);
+            for b in character.bounties.note(today(), lvl, |b| match b {
+                crate::data::bounties::Bounty::Clear(h) => (h == id) as u32,
+                crate::data::bounties::Bounty::Depth(n) => (depth >= n) as u32,
+                _ => 0,
+            }) {
+                toasts.write(Toast::progress(&format!("Kopfgeld erfüllt: {} – in der Gilde einlösen", b.text())));
+            }
+            // (the master's servants go with it, and the champions' signs on the floor fade at once)
+            // (they fall as any foe does, so that nothing that still has them in mind reaches into the void)
+            for (fe, ft, sign) in &fading {
+                if ft.translation.distance(tf.translation) < 60.0 {
+                    if sign {
+                        crate::magic::seal::release(&mut commands, fe);
+                    } else {
+                        vfx::aoe_burst(&mut commands, &vfxa, ft.translation, 1.2, School::Shadow, 0.6);
+                        commands.entity(fe).try_insert(Dismissed);
+                    }
+                }
+            }
             // (Emberdawn: with the last master the foes' fire and warnings go out, so the victory is to be seen)
             for (ge, g) in &grounds {
                 if g.faction == Faction::Hostile {
@@ -1592,6 +1626,8 @@ fn cleared(commands: &mut Commands, server: &AssetServer, c: &mut Character, run
         Difficulty::Heroic => 20,
         Difficulty::Path(n) => 20 + 5 * n,
     };
+    // (Emberdawn 2.0: the deeper, the richer: +50 % for every depth below the first)
+    marks += marks * run.depth.saturating_sub(1) / 2;
     if first_today {
         marks *= 2;
     }
@@ -1871,6 +1907,25 @@ fn before_hero(p: Vec2, hero: Vec2, along_min: f32, wide: f32) -> bool {
 pub struct Asleep;
 
 #[allow(clippy::type_complexity)]
+/// A champion's sign on the floor (gone with the hall's last master).
+#[derive(Component)]
+pub struct FoeSign;
+
+/// A master's servant whose master has fallen: it falls too.
+#[derive(Component)]
+pub struct Dismissed;
+
+fn dismiss(mut q: Query<(Entity, &mut Unit), With<Dismissed>>, mut died: MessageWriter<Died>, mut commands: Commands) {
+    for (e, mut u) in &mut q {
+        commands.entity(e).remove::<Dismissed>();
+        if !u.dead {
+            u.hp = 0.0;
+            u.dead = true;
+            died.write(Died { entity: e, killer: None });
+        }
+    }
+}
+
 fn overworld_sleep(
     mut commands: Commands,
     mut last: Local<bool>,
@@ -3311,6 +3366,7 @@ impl Plugin for DungeonPlugin {
                     .run_if(in_state(AppState::Playing).and_then(sim_running)),
             )
             .add_systems(Update, on_deaths.in_set(crate::combat::CombatSet::React).run_if(in_state(AppState::Playing)))
+            .add_systems(Update, dismiss.before(crate::combat::CombatSet::React).run_if(in_state(AppState::Playing)))
             .add_systems(Update, (run_panel, cull_pieces, descend, keep_bonus, overworld_sleep).run_if(in_state(AppState::Playing)));
     }
 }

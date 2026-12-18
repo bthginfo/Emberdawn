@@ -552,7 +552,7 @@ fn health_orbs(
                     let gather = crate::data::powers::has(st.powers, crate::data::powers::Power::OrbGatherer);
                     u.hp = (u.hp + u.max_hp * ORB_HEAL * if gather { 2.0 } else { 1.0 }).min(u.max_hp);
                     if gather {
-                        u.res = (u.res + 10.0).min(u.max_res);
+                        u.res = (u.res + (u.max_res * 0.06).max(10.0)).min(u.max_res);
                     }
                 }
             }

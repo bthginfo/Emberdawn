@@ -12,6 +12,7 @@ pub mod devtools;
 pub mod dungeon;
 pub mod gear;
 pub mod glut;
+pub mod events;
 pub mod icons;
 pub mod input;
 pub mod loot;
@@ -160,7 +161,7 @@ pub fn main() {
         townsfolk::TownsfolkPlugin,
         combat::classes::ClassesPlugin,
     ))
-    .add_plugins((quest_tasks::QuestTasksPlugin, quest_sites::QuestSitesPlugin, coop::CoopPlugin, partner::PartnerPlugin, glut::GlutPlugin))
+    .add_plugins((quest_tasks::QuestTasksPlugin, quest_sites::QuestSitesPlugin, coop::CoopPlugin, partner::PartnerPlugin, glut::GlutPlugin, events::EventsPlugin))
     .add_systems(Update, (apply_camera_quality, crashlog::notice_toast.run_if(in_state(states::AppState::Playing))));
     app.add_systems(Last, crashlog::track_run);
     app.add_systems(Update, (crashlog::show_live, crashlog::path_fallback));
