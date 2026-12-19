@@ -23,6 +23,10 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v6.2.0 – Gameplay: Launen der Tiefe, Glutrausch
+- **Launen der Tiefe:** Ab Tiefe 2 hat jede Halle eigene Eigenschaften, bei jedem Besuch neu gewürfelt: in Tiefe 2 eine der milderen (Gepanzert, Todeswut, Funkenflug), in Tiefe 3 dazu eine harte (Erdstöße, Glutboden, Verschleiert), ab Tiefe 4 drei. Beim Betreten sagt ein Banner, welche es sind; sie stehen auch in der Zielliste. Bisher gab es diese Eigenschaften nur auf dem Glutpfad.
+- **Glutrausch:** Wer Gegner Schlag auf Schlag besiegt (höchstens 3,5 Sekunden zwischen zwei Siegen), bekommt am Ende der Serie ab fünf Gegnern zusätzliche Erfahrung, je Gegner mehr, bis höchstens 30.
+
 ### v6.1.0 – Befunde aus dem Testpanel
 - **Splitscreen, Hälfte von Spieler 1:** Banner sind dort kleiner und stehen links neben der Minikarte unter dem Zielrahmen statt darüber; die Fortschrittszeile steht darunter; das Protokoll unten links ist schmaler und endet vor den Knöpfen.
 - **Weniger Schilder im Kampf:** Solange der Held kämpft, tragen nur seltene und bessere Funde ein Namensschild; Gold und einfache Funde werden beschriftet, sobald der Kampf vorbei ist. Namensschilder verwundeter einfacher Gegner erscheinen erst ab 14 m statt 30 m.

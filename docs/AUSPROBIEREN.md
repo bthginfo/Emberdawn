@@ -2,6 +2,10 @@
 
 (neuester Eintrag oben)
 
+## 6.2.0
+- Nach dem ersten Dungeon durch den Glutriss in Tiefe 2 und 3: Spielt sich die Halle spürbar anders (z. B. berstende Gegner, bebender Boden)? Ist Tiefe 3 mit zwei Launen für einen Helden auf passender Stufe schaffbar oder zu hart?
+- Ein großes Rudel am Stück besiegen: Kommt die Zeile „Glutrausch: N Gegner in einem Zug“ und fühlt sich der Zusatz an Erfahrung lohnend an, ohne das Aufsteigen zu schnell zu machen?
+
 ## 6.1.0
 - Zu zweit im Dungeon einen Boss besiegen: Steht das Banner bei Spieler 1 lesbar links neben der Minikarte, ohne Zielrahmen und Gruppenrahmen zu verdecken? Ist die Schrift auf dem Tablet groß genug?
 - Im dichten Kampf: Fehlen Euch die Namen der einfachen Funde, oder ist das Bild so ruhiger? Kommen sie nach dem Kampf zuverlässig?

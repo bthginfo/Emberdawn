@@ -305,6 +305,59 @@ fn bounty_share(character: Res<Character>, partner: Option<ResMut<crate::save::P
     }
 }
 
+/// A run of kills (6.2): foes struck down in quick succession count up; when the run ends, five or more are paid in
+/// experience. Fighting on through a pack is worth more than stopping after each foe.
+#[derive(Resource, Default)]
+pub struct Streak {
+    pub n: u32,
+    /// seconds left to strike the next one down
+    pub left: f32,
+}
+
+/// The seconds a run of kills stays alive after a kill.
+const STREAK_WINDOW: f32 = 3.5;
+
+/// The experience for a run of `n` kills at the hero's level: nothing under five, then more for each one, capped at
+/// thirty so that a rift's waves do not pay without end.
+pub fn streak_bonus(n: u32, level: u32) -> u32 {
+    if n < 5 {
+        return 0;
+    }
+    n.min(30) * (4 + level * 2)
+}
+
+fn streaks(
+    time: Res<Time>,
+    mut streak: ResMut<Streak>,
+    mut died: MessageReader<crate::combat::Died>,
+    foes: Query<&Unit, With<crate::combat::ai::Enemy>>,
+    heroes: Query<&Transform, With<Player>>,
+    character: Res<Character>,
+    mut toasts: MessageWriter<Toast>,
+    mut xp: MessageWriter<crate::progression::GainXp>,
+) {
+    for d in died.read() {
+        if d.killer.is_some() && foes.get(d.entity).is_ok_and(|u| u.faction == crate::combat::Faction::Hostile) {
+            streak.n += 1;
+            streak.left = STREAK_WINDOW;
+        }
+    }
+    if streak.n == 0 {
+        return;
+    }
+    streak.left -= time.delta_secs();
+    if streak.left > 0.0 {
+        return;
+    }
+    let n = std::mem::take(&mut streak.n);
+    let bonus = streak_bonus(n, character.level);
+    if bonus > 0 {
+        info!("streak: {n} kills, +{bonus} xp");
+        toasts.write(Toast::emote(&format!("Glutrausch: {n} Gegner in einem Zug · +{bonus} EP")));
+        xp.write(crate::progression::GainXp { amount: bonus, at: heroes.single().ok().map(|t| t.translation) });
+    }
+}
+
 /// How many bounties were paid between two looks at the log of one day: (paid today, owed from earlier days).
 fn newly_paid(was: (u32, u32), now: (u32, u32)) -> u32 {
     now.0.saturating_sub(was.0) + was.1.saturating_sub(now.1)
@@ -315,6 +368,9 @@ pub struct EventsPlugin;
 impl Plugin for EventsPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<Rifts>()
+            .init_resource::<Streak>()
+            .add_systems(OnExit(AppState::Playing), |mut s: ResMut<Streak>| *s = Streak::default())
+            .add_systems(Update, streaks.run_if(in_state(AppState::Playing).and_then(sim_running)))
             .add_systems(OnExit(AppState::Playing), |mut r: ResMut<Rifts>| *r = Rifts::default())
             .add_systems(Update, rifts.run_if(in_state(AppState::Playing).and_then(sim_running)))
             .add_systems(Update, (rift_notes, bounty_share).after(rifts).run_if(in_state(AppState::Playing)));
@@ -323,6 +379,14 @@ impl Plugin for EventsPlugin {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_run_of_kills_pays_from_five_and_not_without_end() {
+        assert_eq!(super::streak_bonus(4, 10), 0);
+        assert_eq!(super::streak_bonus(5, 10), 5 * 24);
+        assert!(super::streak_bonus(12, 10) > super::streak_bonus(6, 10));
+        assert_eq!(super::streak_bonus(30, 10), super::streak_bonus(80, 10));
+    }
+
     #[test]
     fn a_paid_bounty_is_counted_once_for_the_second_player() {
         // one of the day's paid, one owed from before paid, nothing changed, a new one only done (owed grows)

@@ -197,6 +197,33 @@ pub fn affixes(diff: Difficulty, day: u64) -> Vec<Affix> {
     v
 }
 
+/// The moods of the depths (6.2): below the first level a hall has moods of its own, drawn anew with every visit, so
+/// that going deeper is not the same hall again with more life. One at depth 2 (of the milder ones), two at depth 3,
+/// three from depth 4; none that the hall already has.
+pub fn depth_moods(depth: u32, seed: u64, have: &[Affix]) -> Vec<Affix> {
+    if depth < 2 {
+        return vec![];
+    }
+    let mut rng = Rng::new(seed ^ (depth as u64).wrapping_mul(7919) ^ 0xA5C3);
+    let mut mild: Vec<Affix> = [Affix::Fortified, Affix::Raging, Affix::Bursting].into_iter().filter(|a| !have.contains(a)).collect();
+    let mut harsh: Vec<Affix> = [Affix::Quaking, Affix::Volcanic, Affix::Veiled].into_iter().filter(|a| !have.contains(a)).collect();
+    let mut v = Vec::new();
+    let mut draw = |pool: &mut Vec<Affix>, v: &mut Vec<Affix>| {
+        if !pool.is_empty() {
+            let i = (rng.next_u32() as usize) % pool.len();
+            v.push(pool.remove(i));
+        }
+    };
+    draw(&mut mild, &mut v);
+    if depth >= 3 {
+        draw(&mut harsh, &mut v);
+    }
+    if depth >= 4 {
+        draw(&mut mild, &mut v);
+    }
+    v
+}
+
 /// The way in chosen at the gate (set by the recruiter's dialogue, taken up on arrival).
 #[derive(Resource, Default, Clone)]
 pub struct Plan(pub Option<(DungeonId, Difficulty)>);
@@ -1336,9 +1363,17 @@ fn come_and_go(
             if !colliders_done {
                 built.0.push(d.id);
             }
-            let aff = affixes(diff, today());
+            let mut aff = affixes(diff, today());
             let depth = next_depth.0.max(1);
             next_depth.0 = 0;
+            let moods = depth_moods(depth, d.seed, &aff);
+            if !moods.is_empty() {
+                toasts.write(Toast::banner(&format!("Tiefe {depth}: {}", moods.iter().map(|a| a.name()).collect::<Vec<_>>().join(" · ")), moods[0].text()));
+                for m in moods.iter().skip(1) {
+                    toasts.write(Toast::info(&format!("{}: {}", m.name(), m.text())));
+                }
+            }
+            aff.extend(moods);
             people(&mut commands, &b.server, &b.pa, &mut b.meshes, d, diff, &aff, &character, depth);
             let start = d.world(d.start);
             // (with a second player, their companion takes a place in the party, and no companion comes twice)
@@ -1355,7 +1390,8 @@ fn come_and_go(
             party::spawn_party(&mut commands, &b.server, &b.pa, &mut b.meshes, &character, start, std::f32::consts::PI, &party_list);
             let deep = if depth > 1 { format!(" · Tiefe {depth}") } else { String::new() };
             toasts.write(Toast::zone(d.name, &format!("Dungeon · {}{deep}", diff.name())));
-            if !aff.is_empty() {
+            // (the depths' own moods have had their banner above)
+            if !aff.is_empty() && matches!(diff, Difficulty::Path(_)) {
                 toasts.write(Toast::info(&format!("Launen des Glutpfads: {}", aff.iter().map(|a| a.name()).collect::<Vec<_>>().join(", "))));
             }
             let base = match diff {
@@ -3470,6 +3506,19 @@ mod tests {
     #[test]
     fn the_path_grows_harder_and_moody() {
         assert!(Difficulty::Path(5).scale().0 > Difficulty::Path(4).scale().0);
+        // (6.2: the moods of the depths: none on the first level, more the deeper, never one twice, the same for a seed)
+        assert!(depth_moods(1, 42, &[]).is_empty());
+        for seed in 0..200u64 {
+            for depth in 2..7 {
+                let have = if seed % 2 == 0 { vec![Affix::Fortified] } else { vec![] };
+                let m = depth_moods(depth, seed, &have);
+                assert_eq!(m.len(), (depth as usize - 1).min(3));
+                assert!(m.iter().all(|a| !have.contains(a) && *a != Affix::Tyrannical));
+                assert!(m.iter().enumerate().all(|(i, a)| !m[..i].contains(a)));
+                assert_eq!(m, depth_moods(depth, seed, &have));
+            }
+        }
+        assert!((0..40u64).map(|s| depth_moods(2, s, &[])[0].name()).collect::<std::collections::HashSet<_>>().len() >= 3);
         assert!(affixes(Difficulty::Path(1), 0).is_empty());
         assert_eq!(affixes(Difficulty::Path(4), 3).len(), 2);
         assert_eq!(affixes(Difficulty::Path(9), 5).len(), 3);
