@@ -228,13 +228,13 @@ fn drop_labels(
     ga: Res<crate::assets::GameAssets>,
     root: Query<Entity, With<crate::ui::hud::HudRoot>>,
     cam: Query<(&Camera, &GlobalTransform), (With<Camera3d>, Without<crate::coop::CoopCam>)>,
-    player: Query<&GlobalTransform, With<Player>>,
+    player: Query<(&GlobalTransform, &crate::combat::Unit), With<Player>>,
     drops: Query<(Entity, &GlobalTransform, &Loot, &GroundDrop)>,
     mut labels: Query<(Entity, &DropLabel, &mut Node, &mut Text, &mut TextColor)>,
     ui_scale: Res<UiScale>,
     state: Res<State<PlayState>>,
 ) {
-    let (Ok(root), Ok((cam, ctf)), Ok(ptf)) = (root.single(), cam.single(), player.single()) else {
+    let (Ok(root), Ok((cam, ctf)), Ok((ptf, pu))) = (root.single(), cam.single(), player.single()) else {
         for (e, ..) in &labels {
             commands.entity(e).try_despawn();
         }
@@ -251,6 +251,10 @@ fn drop_labels(
             let at = gt.translation();
             let dist = at.distance(hero);
             if dist > 15.0 {
+                continue;
+            }
+            // (6.1: in a fight only what is rare or better is named; the rest is named once the fight is over)
+            if pu.in_combat() && loot.items.first().is_none_or(|it| it.rarity < crate::data::Rarity::Rare) {
                 continue;
             }
             let (name, col) = match loot.items.first() {

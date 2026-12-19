@@ -2,6 +2,11 @@
 
 (neuester Eintrag oben)
 
+## 6.1.0
+- Zu zweit im Dungeon einen Boss besiegen: Steht das Banner bei Spieler 1 lesbar links neben der Minikarte, ohne Zielrahmen und Gruppenrahmen zu verdecken? Ist die Schrift auf dem Tablet groß genug?
+- Im dichten Kampf: Fehlen Euch die Namen der einfachen Funde, oder ist das Bild so ruhiger? Kommen sie nach dem Kampf zuverlässig?
+- Gegner besiegen und weiterkämpfen: Verschwindet der Zielrahmen nach gut einer Sekunde?
+
 ## 6.0.0
 - Dungeon auf dem Tablet und dem Handy: Läuft er flüssiger als 5.1, vor allem in großen Hallen mit vielen Gegnern? Tauchen Gegner am Bildrand ohne Ruck auf (sie stehen still, bis sie ins Bild kommen)?
 - Dungeon-Licht: Ist der Lichtschein um den Helden angenehm, oder sind die Ränder der Hallen auf dem Handy zu dunkel?

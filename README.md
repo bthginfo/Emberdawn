@@ -23,6 +23,14 @@ Updates lassen sich über ältere Versionen installieren (gleicher Signaturschl�
 
 ## Änderungen
 
+### v6.1.0 – Befunde aus dem Testpanel
+- **Splitscreen, Hälfte von Spieler 1:** Banner sind dort kleiner und stehen links neben der Minikarte unter dem Zielrahmen statt darüber; die Fortschrittszeile steht darunter; das Protokoll unten links ist schmaler und endet vor den Knöpfen.
+- **Weniger Schilder im Kampf:** Solange der Held kämpft, tragen nur seltene und bessere Funde ein Namensschild; Gold und einfache Funde werden beschriftet, sobald der Kampf vorbei ist. Namensschilder verwundeter einfacher Gegner erscheinen erst ab 14 m statt 30 m.
+- **Zielrahmen:** verschwindet 1,5 Sekunden nach dem Tod des Ziels, statt auf „Tot“ stehen zu bleiben.
+- **Boss-Rufe:** Derselbe Ruf innerhalb von drei Sekunden steht nur einmal im Protokoll.
+- **Dungeon-Ziele:** Sind alle Meister besiegt, steht dort „bezwungen · N Nachzügler“ statt „N Gegner übrig“.
+- **Texte:** „Rüstung 12 (1 % weniger Schaden)“ statt „(−1 %)“. Der Hinweis „Die Aschentiefen“ kommt beim ersten Betreten eines Dungeons, nicht mehr auf der Wiese.
+
 ### v6.0.0 – Grundüberholung
 - **Schneller im Dungeon und draußen:** Figuren außerhalb des Bildes werden nicht mehr animiert (bisher nur ausgeblendet, ihre Knochen wurden weiter berechnet; auch die der ganzen Oberwelt, während man unten war). Im Test-Dungeon bewegen sich noch 10–20 von rund 200 Figuren.
 - **Weniger Meldungen im Kampf:** „… ist noch nicht bereit“ und „Kein Gegner/Ziel in Reichweite“ erscheinen nicht mehr als Text, nur noch als leiser Ton.

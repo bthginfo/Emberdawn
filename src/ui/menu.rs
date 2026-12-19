@@ -1385,7 +1385,7 @@ fn draw_character(body: &mut ChildSpawnerCommands, ga: &GameAssets, icons: &mut 
                 (if matches!(c.class, crate::data::Class::Warrior | crate::data::Class::Ranger) { "Angriffskraft" } else { "Zaubermacht" }, format!("{:.0}", s.power)),
                 ("Kritische Treffer", format!("{} %", crate::util::dec1(s.crit))),
                 ("Tempo", format!("{} %", crate::util::dec1(s.haste))),
-                ("Rüstung", format!("{:.0}  (−{:.0} %)", s.armor, crate::combat::armor_reduction(s.armor, c.level) * 100.0)),
+                ("Rüstung", format!("{:.0}  ({:.0} % weniger Schaden)", s.armor, crate::combat::armor_reduction(s.armor, c.level) * 100.0)),
                 ("Waffenschaden", format!("{:.0}–{:.0}", s.weapon_min, s.weapon_max)),
                 // (the blows, shots or staff's bolts between spells, a second)
                 ("Automatischer Angriff", format!("{:.0} / s", crate::combat::abilities::auto_dps(c.class, s))),

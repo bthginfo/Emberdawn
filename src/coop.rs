@@ -347,9 +347,36 @@ fn split_screen(
     mut cams: Query<(&mut Camera, Has<CoopCam>), With<Camera3d>>,
     mut hud: Query<&mut Node, (With<crate::ui::hud::HudRoot>, Without<crate::ui::hud::TargetFrame>)>,
     mut target_frame: Query<&mut Node, (With<crate::ui::hud::TargetFrame>, Without<crate::ui::hud::HudRoot>)>,
-    mut rows: Query<&mut UiTransform, With<crate::ui::hud::ActionRow>>,
+    mut rows: Query<&mut UiTransform, (With<crate::ui::hud::ActionRow>, Without<crate::ui::hud::BannerArea>)>,
+    mut banner: Query<(&mut Node, &mut UiTransform), (With<crate::ui::hud::BannerArea>, Without<crate::ui::hud::HudRoot>, Without<crate::ui::hud::TargetFrame>, Without<crate::ui::hud::LogArea>)>,
+    mut log: Query<&mut Node, (With<crate::ui::hud::LogArea>, Without<crate::ui::hud::HudRoot>, Without<crate::ui::hud::TargetFrame>, Without<crate::ui::hud::BannerArea>, Without<crate::ui::hud::ProgressArea>)>,
+    mut progress: Query<&mut Node, (With<crate::ui::hud::ProgressArea>, Without<crate::ui::hud::HudRoot>, Without<crate::ui::hud::TargetFrame>, Without<crate::ui::hud::BannerArea>)>,
 ) {
     let two = (coop.active && coop.cam.is_some()) || coop.duo;
+    // (6.1: in a half, a banner is smaller and stands left of the map and under the target's frame; the log is
+    // narrower, so that it ends before the buttons)
+    for (mut n, mut t) in &mut banner {
+        // (as wide as a banner's title at full size, so that it is not broken in two; made smaller about its middle)
+        let (top, left, w, sc) = if two { (px(182), px(-85), px(600), 0.62) } else { (px(110), Val::Auto, percent(100), 1.0) };
+        if n.top != top {
+            n.top = top;
+            n.left = left;
+            n.width = w;
+            t.scale = Vec2::splat(sc);
+        }
+    }
+    for mut n in &mut log {
+        let w = if two { px(300) } else { px(420) };
+        if n.max_width != w {
+            n.max_width = w;
+        }
+    }
+    for mut n in &mut progress {
+        let top = if two { px(262) } else { px(230) };
+        if n.top != top {
+            n.top = top;
+        }
+    }
     for mut t in &mut rows {
         // (three crosses of buttons and the bar's sign beside them: a little over a half of the screen at full size)
         let want = Vec2::splat(if two { 0.62 } else { 1.0 });

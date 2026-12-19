@@ -2065,7 +2065,9 @@ fn run_panel(
         // (Emberdawn: the clock of the level and how many foes are left in it)
         let left = mobs.iter().filter(|u| !u.dead).count();
         let secs = run.t.max(0.0) as u32;
-        lines.push(format!("{}:{:02} · {} Gegner übrig", secs / 60, secs % 60, left));
+        // (6.1: with every master down the hall is won; who is left are stragglers)
+        let won = run.killed.iter().take(d.bosses.len()).all(|k| *k);
+        lines.push(if won { format!("{}:{:02} · bezwungen · {} Nachzügler", secs / 60, secs % 60, left) } else { format!("{}:{:02} · {} Gegner übrig", secs / 60, secs % 60, left) });
     }
     for (i, (en, _)) in d.bosses.iter().enumerate() {
         lines.push(format!("{} {}", if run.killed[i] { "◆" } else { "◇" }, crate::data::enemies::def(*en).name));

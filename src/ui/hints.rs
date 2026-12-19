@@ -107,7 +107,9 @@ fn trigger_hints(
     // (Emberdawn: a new hero hears once what lies under the land)
     // (Emberdawn 3.0: only once the greeting has gone, so the two do not lie over each other)
     let greeted = character.tutorial_done.iter().any(|x| x == "move") && st.current.is_none();
-    if st.elapsed > 2.5 && greeted && *state.get() == PlayState::World && !character.tutorial_done.iter().any(|x| x == "intro_depths") {
+    // (6.1: said below, the first time a hall is entered, not on the meadow before it)
+    let _ = greeted;
+    if st.elapsed > 2.5 && run.is_some() && *state.get() == PlayState::World && !character.tutorial_done.iter().any(|x| x == "intro_depths") {
         let c = character.bypass_change_detection();
         c.tutorial_done.push("intro_depths".into());
         toasts.write(crate::ui::Toast::banner(

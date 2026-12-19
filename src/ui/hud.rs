@@ -122,15 +122,15 @@ struct PromptText;
 #[derive(Component)]
 struct PromptBadge;
 #[derive(Component)]
-struct BannerArea;
+pub struct BannerArea;
 #[derive(Component)]
 struct ErrorArea;
 #[derive(Component)]
-struct ProgressArea;
+pub struct ProgressArea;
 #[derive(Component)]
 struct LootArea;
 #[derive(Component)]
-struct LogArea;
+pub struct LogArea;
 #[derive(Component)]
 struct UtilDodge;
 #[derive(Component)]
@@ -176,6 +176,10 @@ struct Fct {
 
 #[derive(Resource, Default)]
 struct HudCache {
+    /// seconds the first player's target has lain dead (its frame goes after a moment; 6.1)
+    dead_t: f32,
+    /// the last shout shown and when (the same one twice in a breath is shown once; 6.1)
+    last_yell: (String, f32),
     slot_ab: [Option<(Ab, bool)>; BAR_SLOTS],
     tracker_rev: u64,
     lag_player: f32,
@@ -886,8 +890,10 @@ fn update_frames(
         cache.last_target = tinfo.map(|x| x.0);
         cache.lag_target = tinfo.map(|x| x.1 .0.hp_frac()).unwrap_or(1.0);
     }
+    cache.dead_t = if tinfo.is_some_and(|x| x.1 .0.dead) { cache.dead_t + dt } else { 0.0 };
+    let shown = tinfo.is_some() && cache.dead_t < 1.5;
     for mut n in &mut q.p5() {
-        n.display = if tinfo.is_some() { Display::Flex } else { Display::None };
+        n.display = if shown { Display::Flex } else { Display::None };
     }
     let Some((_, (tu, _ta, ten))) = tinfo else { return };
     let thp = tu.hp_frac();
@@ -1672,6 +1678,7 @@ fn show_toasts(
     mut sfx: MessageWriter<crate::audio::Sfx>,
     kids: Query<&Children>,
     yells: Query<Entity, With<YellLine>>,
+    real: Res<Time<Real>>,
 ) {
     // (Emberdawn 2.0: each column keeps only so many lines; the oldest goes first, so a burst of news never runs over
     // the bars and the map)
@@ -1786,6 +1793,11 @@ fn show_toasts(
                 }
             }
             ToastKind::Yell { speaker } => {
+                let (line, now) = (format!("{speaker}: {}", t.text), real.elapsed_secs());
+                if cache.last_yell.0 == line && now - cache.last_yell.1 < 3.0 {
+                    continue;
+                }
+                cache.last_yell = (line, now);
                 if let Ok(e) = log.single() {
                     make_room(&mut commands, e, 4);
                     commands.entity(e).with_children(|p| {
@@ -1993,7 +2005,7 @@ fn nameplates(
         let show = visible && !u.dead && match u.faction {
             // (Emberdawn: from above, a plate over every foe of a pack is a wall of text: a plain foe shows one only
             // when targeted or wounded, the strong ones always)
-            Faction::Hostile => d < 40.0 && (is_target || u.rank >= Rank::Elite || (u.hp_frac() < 0.999 && d < 30.0)),
+            Faction::Hostile => d < 40.0 && (is_target || u.rank >= Rank::Elite || (u.hp_frac() < 0.999 && d < 14.0)),
             Faction::Friendly => d < 18.0 && npc.is_some(),
             _ => d < 25.0,
         };
